@@ -166,12 +166,10 @@ export function cellsOf(
     .querySelectorAll(".mk-group")
     .find((x) => x.querySelector("h3")?.text.trim() === title);
   if (!g) throw new Error(`Missing group ${file}: ${title}`);
-  return g
-    .querySelectorAll(":scope > .mk-cell")
-    .map((c) => ({
-      label: c.querySelector(".mk-label")?.text.trim() ?? "",
-      html: prefixIds(clean(c.querySelector(".mk-demo")!.innerHTML), idp),
-    }));
+  return g.querySelectorAll(":scope > .mk-cell").map((c) => ({
+    label: c.querySelector(".mk-label")?.text.trim() ?? "",
+    html: prefixIds(clean(c.querySelector(".mk-demo")!.innerHTML), idp),
+  }));
 }
 export function firstOf(file: string, selector: string, idp = file): string {
   const el = mock(file).querySelector(selector);
