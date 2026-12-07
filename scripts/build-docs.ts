@@ -164,7 +164,7 @@ function nav(current: string, root: string): string {
   return (["Foundations", "Components", "Resources"] as const)
     .map((g) => {
       const items = pages.filter((p) => p.group === g);
-      const open = items.some((p) => p.id === current) || current === "home";
+      const open = items.some((p) => p.id === current);
       return `<details class="gen-doc-nav__group"${open ? " open" : ""}><summary class="gen-doc-nav__h gen-focusable"><span>${g}</span><span class="gen-doc-nav__count gen-mono">${String(items.length).padStart(2, "0")}</span>${ICON.chev}</summary><ul role="list">${items.map((p) => `<li><a class="gen-doc-nav__link gen-focusable" href="${root}${p.path}/"${p.id === current ? ' aria-current="page"' : ""}>${esc(p.title)}</a></li>`).join("")}</ul></details>`;
     })
     .join("");
@@ -419,9 +419,9 @@ const philosophy = (
  <div class="gen-doc-cluster__grid">
   <div class="gen-doc-cluster__a" data-live="button"></div>
   <div class="gen-doc-cluster__b" data-live="input"></div>
-  <div class="gen-doc-cluster__c"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${close}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button></div>
+  <div class="gen-doc-cluster__c"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${close}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button><div class="gen-menu-host"><button class="gen-btn gen-focusable" aria-haspopup="menu" aria-expanded="false" data-menu-trigger aria-controls="home-menu-live-light"><span class="gen-btn__label">Actions</span></button>${menu.replace(/\shidden(="")?/, " hidden")}</div></div>
   <div class="gen-doc-cluster__d" data-live="toast"></div>
-  <div class="gen-doc-cluster__e"><div class="gen-menu-host"><button class="gen-btn gen-focusable" aria-haspopup="menu" aria-expanded="false" data-menu-trigger aria-controls="home-menu-live-light"><span class="gen-btn__label">Actions</span></button>${menu.replace(/\shidden(="")?/, " hidden")}</div></div>
+  
  </div>
 </div>`;
   const card = (cls: string, p: PageDef, pv: string) =>
