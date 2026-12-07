@@ -1,0 +1,1 @@
+Each folder in this directory is one package with its own language and toolchain. Foundation values come only from `packages/values`. Other packages generate their output from it. Runtime packages (errors, logging, config, i18n) live here too.

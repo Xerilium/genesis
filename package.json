@@ -1,0 +1,20 @@
+{
+  "name": "genesis",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Open design system, components, and runtime framework",
+  "devDependencies": {
+    "@xerilium/catalyst": "0.4.1",
+    "prettier": "3.6.2",
+    "markdownlint-cli2": "0.18.1"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.0.8",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\""
+  }
+}
