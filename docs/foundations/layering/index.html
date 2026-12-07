@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Layering | Genesis design language</title>
+<meta name="description" content="Panels, dialogs, flyouts, functional glass" />
+<script>(function(){var m="light";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
+<link rel="stylesheet" href="../../mockups/mockups.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../">Genesis</a><span class="gen-doc-bar__sub">Design language</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--compact mk-toggle gen-focusable" id="mode-toggle" aria-pressed="false"><span class="gen-btn__label">Dark mode</span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Foundations</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/" aria-current="page">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Components</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Resources</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></div></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc"><header class="gen-doc-head"><p class="gen-doc-eyebrow">Foundations</p><h1 class="gen-doc-title">Layering</h1><p class="gen-doc-lede">Panels, dialogs, flyouts, functional glass</p></header><section class="gen-doc-examples" aria-labelledby="examples"><h2 id="examples">Examples</h2><div class="gen-doc-setup"><div class="gen-doc-setup__row"><p>Every example uses the shared stylesheet and the <code>data-gen-mode</code> attribute.</p><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-10"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-10"><span class="gen-btn__label">Copy setup</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><pre class="gen-doc-code" id="code-10" hidden tabindex="0"><code>&lt;<span class="tk-t">link</span> <span class="tk-a">rel</span>=<span class="tk-s">"stylesheet"</span> <span class="tk-a">href</span>=<span class="tk-s">"https://xerilium.github.io/genesis/mockups/mockups.css"</span> /&gt;
+&lt;<span class="tk-t">html</span> <span class="tk-a">data-gen-mode</span>=<span class="tk-s">"light"</span>&gt;</code></pre></div>
+<section class="gen-doc-set" aria-labelledby="l-el"><h3 id="l-el">Elevation</h3><ul class="gen-doc-elev" role="list"><li><span class="gen-doc-elev__box" style="box-shadow:none"></span><strong>L0 Resting</strong><span class="gen-hint">Integrated into the canvas</span></li><li><span class="gen-doc-elev__box" style="box-shadow:var(--gen-shape-elevation-1)"></span><strong>L1 Raised</strong><span class="gen-hint">Tonal separation and a shallow shadow</span></li><li><span class="gen-doc-elev__box" style="box-shadow:var(--gen-shape-elevation-2)"></span><strong>L2 Floating</strong><span class="gen-hint">A defined shadow with depth</span></li></ul></section>
+<section class="gen-doc-set" aria-labelledby="l-gl"><h3 id="l-gl">Glass over content</h3><div class="gen-doc-glass"><div class="gen-doc-glass__back" aria-hidden="true"><span></span><span></span><span></span></div><div class="gen-doc-glass__front"><ul class="gen-menu gen-menu--glass" role="menu" aria-label="Request actions"><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="0"><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5" ></path></svg></span><span class="gen-menu__label">Open request</span><span class="gen-menu__hint gen-mono">Enter</span></button></li><li role="none"><button class="gen-menu__item is-hover" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M9 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M6 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 9 18q.62 0 1.21-.06A6 6 0 0 1 9.6 17L9 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 3 13a1 1 0 0 1 1-1h5.6q.27-.54.66-1zm10.5 8a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0-7c.28 0 .5.22.5.5V14h1.5a.5.5 0 0 1 0 1H15v1.5a.5.5 0 0 1-1 0V15h-1.5a.5.5 0 0 1 0-1H14v-1.5c0-.28.22-.5.5-.5" ></path></svg></span><span class="gen-menu__label">Assign reviewer</span><span class="gen-menu__hint gen-mono">A</span></button></li><li role="none"><button class="gen-menu__item is-focus" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M7 7H5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2h1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm8-5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm-4 1a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" ></path></svg></span><span class="gen-menu__label">Duplicate</span><span class="gen-menu__hint gen-mono">D</span></button></li><li role="none"><button class="gen-menu__item is-active" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 6a.5.5 0 0 1 .09 1H6a3 3 0 0 0-.2 6H8a.5.5 0 0 1 .09 1H6a4 4 0 0 1-.22-8H8m6 0a4 4 0 0 1 .22 8H12a.5.5 0 0 1-.09-1H14a3 3 0 0 0 .2-6H12a.5.5 0 0 1-.09-1H14M6 9.5h8a.5.5 0 0 1 .09 1H6a.5.5 0 0 1-.09-1zh8z" ></path></svg></span><span class="gen-menu__label">Copy link</span><span class="gen-menu__hint gen-mono">L</span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M4.5 3A2.5 2.5 0 0 0 2 5.5v9A2.5 2.5 0 0 0 4.5 17h5.1q-.24-.48-.4-1H4.5A1.5 1.5 0 0 1 3 14.5V8h4.09c.4 0 .78-.16 1.06-.44L9.7 6h5.79c.83 0 1.5.67 1.5 1.5v2.1q.54.27 1 .66V7.5A2.5 2.5 0 0 0 15.5 5H9.7L8.23 3.51A1.8 1.8 0 0 0 6.98 3zM3 5.5C3 4.67 3.67 4 4.5 4h2.48q.32 0 .53.22L8.8 5.5 7.44 6.85a.5.5 0 0 1-.35.15H3zM14.5 10a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9m2.35 4.85a.5.5 0 0 0 .15-.35.5.5 0 0 0-.15-.35l-2-2a.5.5 0 0 0-.7.7L15.29 14H12.5a.5.5 0 0 0 0 1h2.8l-1.15 1.15a.5.5 0 0 0 .7.7z" ></path></svg></span><span class="gen-menu__label">Move to</span><span class="gen-menu__sub" aria-hidden="true" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5.65 3.15a.5.5 0 0 0 0 .7L9.79 8l-4.14 4.15a.5.5 0 0 0 .7.7l4.5-4.5a.5.5 0 0 0 0-.7l-4.5-4.5a.5.5 0 0 0-.7 0" ></path></svg></span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="-1" aria-disabled="true" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5" ></path></svg></span><span class="gen-menu__label">Export summary</span></button></li><li role="separator" class="gen-menu__sep"></li><li role="none"><ul role="group" aria-labelledby="glass-prio-light" style="margin: 0; padding: 0; list-style: none" ><li role="presentation" class="gen-menu__heading" > Priority </li><li role="none"><button class="gen-menu__item" role="menuitemradio" tabindex="-1" aria-checked="true" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M7.03 13.9 3.56 10a.75.75 0 0 0-1.12 1l4 4.5c.29.32.79.34 1.09.03l10.5-10.5a.75.75 0 0 0-1.06-1.06z" ></path></svg></span><span class="gen-menu__label">High</span></button></li><li role="none"><button class="gen-menu__item" role="menuitemradio" tabindex="-1" aria-checked="false" ><span class="gen-menu__icon" aria-hidden="true"></span><span class="gen-menu__label">Normal</span></button></li></ul></li><li role="separator" class="gen-menu__sep"></li><li role="none"><button class="gen-menu__item gen-menu__item--danger" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.05l-1.2 10.34A3 3 0 0 1 12.27 18H7.73a3 3 0 0 1-2.98-2.66L3.55 5H2.5a.5.5 0 0 1 0-1zM5.74 15.23A2 2 0 0 0 7.73 17h4.54a2 2 0 0 0 1.99-1.77L15.44 5H4.56zM8.5 7.5c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V8c0-.28.22-.5.5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" ></path></svg></span><span class="gen-menu__label">Delete request</span></button></li></ul></div></div></section>
+<section class="gen-doc-set" aria-labelledby="set-action-menulive-menu"><h3 id="set-action-menulive-menu">Live menu</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Live menu</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-9"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-9"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div class="gen-menu-host"><button class="gen-btn gen-focusable" aria-haspopup="menu" aria-expanded="false" data-menu-trigger aria-controls="action-menu-menu-live-light" > Actions<svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7" ></path></svg></button><ul class="gen-menu" id="action-menu-menu-live-light" role="menu" aria-label="Live request actions" hidden style="position: absolute; z-index: 10" ><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="-1"><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5" ></path></svg></span><span class="gen-menu__label">Open request</span><span class="gen-menu__hint gen-mono">Enter</span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="-1"><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M9 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M6 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 9 18q.62 0 1.21-.06A6 6 0 0 1 9.6 17L9 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 3 13a1 1 0 0 1 1-1h5.6q.27-.54.66-1zm10.5 8a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0-7c.28 0 .5.22.5.5V14h1.5a.5.5 0 0 1 0 1H15v1.5a.5.5 0 0 1-1 0V15h-1.5a.5.5 0 0 1 0-1H14v-1.5c0-.28.22-.5.5-.5" ></path></svg></span><span class="gen-menu__label">Assign reviewer</span><span class="gen-menu__hint gen-mono">A</span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="-1"><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M7 7H5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2h1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm8-5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm-4 1a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" ></path></svg></span><span class="gen-menu__label">Duplicate</span><span class="gen-menu__hint gen-mono">D</span></button></li></ul></div><p class="gen-hint" style="margin-block-start: 140px"> Select Actions to open. Press Escape to close. </p></div><pre class="gen-doc-code" id="code-9" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu-host"</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-focusable"</span> <span class="tk-a">aria-haspopup</span>=<span class="tk-s">"menu"</span> <span class="tk-a">aria-expanded</span>=<span class="tk-s">"false"</span> data-menu-trigger <span class="tk-a">aria-controls</span>=<span class="tk-s">"action-menu-menu-live-light"</span> &gt;
+    Actions
+    &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+      &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"</span> &gt;
+    &lt;/<span class="tk-t">path</span>&gt;
+  &lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">ul</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu"</span> <span class="tk-a">id</span>=<span class="tk-s">"action-menu-menu-live-light"</span> <span class="tk-a">role</span>=<span class="tk-s">"menu"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Live request actions"</span> hidden <span class="tk-a">style</span>=<span class="tk-s">"position: absolute; z-index: 10"</span> &gt;
+  &lt;<span class="tk-t">li</span> <span class="tk-a">role</span>=<span class="tk-s">"none"</span>&gt;
+    &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__item"</span> <span class="tk-a">role</span>=<span class="tk-s">"menuitem"</span> <span class="tk-a">tabindex</span>=<span class="tk-s">"-1"</span>&gt;
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__icon"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+        &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"20"</span> <span class="tk-a">height</span>=<span class="tk-s">"20"</span> viewBox=<span class="tk-s">"0 0 20 20"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+          &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5"</span> &gt;
+        &lt;/<span class="tk-t">path</span>&gt;
+      &lt;/<span class="tk-t">svg</span>&gt;
+    &lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__label"</span>&gt;Open request&lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__hint gen-mono"</span>&gt;Enter&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span> <span class="tk-a">role</span>=<span class="tk-s">"none"</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__item"</span> <span class="tk-a">role</span>=<span class="tk-s">"menuitem"</span> <span class="tk-a">tabindex</span>=<span class="tk-s">"-1"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__icon"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+      &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"20"</span> <span class="tk-a">height</span>=<span class="tk-s">"20"</span> viewBox=<span class="tk-s">"0 0 20 20"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+        &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M9 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M6 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 9 18q.62 0 1.21-.06A6 6 0 0 1 9.6 17L9 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 3 13a1 1 0 0 1 1-1h5.6q.27-.54.66-1zm10.5 8a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0-7c.28 0 .5.22.5.5V14h1.5a.5.5 0 0 1 0 1H15v1.5a.5.5 0 0 1-1 0V15h-1.5a.5.5 0 0 1 0-1H14v-1.5c0-.28.22-.5.5-.5"</span> &gt;
+      &lt;/<span class="tk-t">path</span>&gt;
+    &lt;/<span class="tk-t">svg</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__label"</span>&gt;Assign reviewer&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__hint gen-mono"</span>&gt;A&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span> <span class="tk-a">role</span>=<span class="tk-s">"none"</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__item"</span> <span class="tk-a">role</span>=<span class="tk-s">"menuitem"</span> <span class="tk-a">tabindex</span>=<span class="tk-s">"-1"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__icon"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+    &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"20"</span> <span class="tk-a">height</span>=<span class="tk-s">"20"</span> viewBox=<span class="tk-s">"0 0 20 20"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+      &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M7 7H5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2h1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm8-5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm-4 1a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"</span> &gt;
+    &lt;/<span class="tk-t">path</span>&gt;
+  &lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__label"</span>&gt;Duplicate&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-menu__hint gen-mono"</span>&gt;D&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;/<span class="tk-t">ul</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span> <span class="tk-a">style</span>=<span class="tk-s">"margin-block-start: 140px"</span>&gt;Select Actions to open. Press Escape to close.&lt;/<span class="tk-t">p</span>&gt;</code></pre></figure></div></section></section><section class="gen-doc-examples"><section class="gen-doc-set" aria-labelledby="dd"><h3 id="dd">Do and don't</h3><div class="gen-doc-dd"><div class="gen-doc-dd__col gen-doc-dd__col--do"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"/></svg>Do</h4><ul><li>Use transparency only when preserving underlying context provides value.</li><li>Use subtle tonal separation to establish surface boundaries.</li><li>Use controlled backdrop blur, tint, and opacity.</li><li>Use physically plausible, restrained shadows.</li><li>Pair shadows with subtle hairline boundaries where needed.</li></ul></div><div class="gen-doc-dd__col gen-doc-dd__col--dont"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m2.35 3.65a.5.5 0 0 0-.7 0L8 7.29 6.35 5.65a.5.5 0 1 0-.7.7L7.29 8 5.65 9.65a.5.5 0 0 0 .7.7L8 8.71l1.65 1.64a.5.5 0 0 0 .7-.7L8.71 8l1.64-1.65a.5.5 0 0 0 0-.7"/></svg>Don't</h4><ul><li>Avoid decorative layering, unnecessary borders, and competing surfaces.</li><li>No decorative transparency or illumination.</li><li>No iridescent gradients or intelligence-style glow by default.</li><li>Do not use glow to communicate ordinary elevation.</li><li>Avoid nested cards and unnecessary elevation.</li></ul></div></div></section></section><div class="gen-doc-prose"><h2 id="philosophy">Philosophy</h2>
+<p>Layering establishes functional depth, preserves context, and directs attention.</p>
+<ul>
+<li>Containerless by default.</li>
+<li>Introduce surfaces when content requires an independent functional boundary.</li>
+<li>Introduce elevation when spatial separation is necessary.</li>
+<li>Use transparency only when preserving underlying context provides value.</li>
+<li>Avoid decorative layering, unnecessary borders, and competing surfaces.</li>
+</ul>
+
+<h2 id="independent-dimensions">Independent dimensions</h2>
+<p>Material, elevation, and intelligence are independent and composable.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Dimension</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface (material)</td>
+<td>Solid, Glass</td>
+</tr>
+<tr>
+<td>Elevation</td>
+<td>L0 Resting, L1 Raised, L2 Floating</td>
+</tr>
+<tr>
+<td>Intelligence</td>
+<td>None, Contextual, Hero</td>
+</tr>
+</tbody>
+</table></div><p>Material does not determine elevation.
+Elevation does not determine importance or intelligence.</p>
+
+<h2 id="surfaces-materials">Surfaces (materials)</h2>
+<h3 id="solid">Solid</h3>
+<p>Opaque, stable, and readable.</p>
+<ul>
+<li>Default material for content, panels, controls, and overlays.</li>
+<li>Use subtle tonal separation to establish surface boundaries.</li>
+<li>No decorative transparency or illumination.</li>
+</ul>
+<h3 id="glass">Glass</h3>
+<p>Translucent material for functional overlap.</p>
+<ul>
+<li>Preserve meaningful awareness of underlying content.</li>
+<li>Use controlled backdrop blur, tint, and opacity.</li>
+<li>Maintain readable foreground content regardless of the backdrop.</li>
+<li>Provide an opaque alternative when transparency is unsuitable.</li>
+<li>No iridescent gradients or intelligence-style glow by default.</li>
+</ul>
+<p>Glass is justified by overlap, not elevation.</p>
+
+<h2 id="elevation">Elevation</h2>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>Resting</td>
+<td>Integrated surface; no shadow</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Raised</td>
+<td>Subtle tonal separation and shallow shadow</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Floating</td>
+<td>Defined shadow, separation, and occlusion</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Communicate depth through tonal separation, shadows, and subtle edge lighting.</li>
+<li>Use physically plausible, restrained shadows.</li>
+<li>Pair shadows with subtle hairline boundaries where needed.</li>
+<li>Adapt shadow and tonal treatments for light and dark modes.</li>
+<li>Do not use glow to communicate ordinary elevation.</li>
+<li>Elevation levels do not dictate implementation stacking order.</li>
+</ul>
+
+<h2 id="layering-patterns">Layering patterns</h2>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Pattern</th>
+<th>Elevation</th>
+<th>Default material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-flow panel</td>
+<td>L0 or L1</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Docked drawer</td>
+<td>L0 or L1</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Overlay drawer</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Dialog</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Popover</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Floating toolbar</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Command palette</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+</tbody>
+</table></div><p>Glass remains optional wherever listed.</p>
+
+<h2 id="panels">Panels</h2>
+<p>Panels establish independently composable functional regions.</p>
+<ul>
+<li>Prefer open, containerless sections for ordinary content.</li>
+<li>Use containers for independently movable, interactive, or composable regions.</li>
+<li>Use spacing and tonal separation before introducing borders.</li>
+<li>Avoid nested cards and unnecessary elevation.</li>
+</ul>
+
+<h2 id="dialogs">Dialogs</h2>
+<p>Dialogs provide focused interaction requiring temporary separation from surrounding content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid material by default.</li>
+<li>4px radius; 8px only for exceptional large surfaces.</li>
+<li>Clear heading, concise content, and relevant actions.</li>
+<li>Modal dialogs use a restrained backdrop to establish focus.</li>
+<li>Destructive confirmation follows the Actions specification.</li>
+<li>Avoid unnecessary confirmation dialogs.</li>
+</ul>
+
+<h2 id="drawers">Drawers</h2>
+<p>Drawers provide contextual content or tasks alongside the main experience.</p>
+<h3 id="docked">Docked</h3>
+<ul>
+<li>Integrated into the layout.</li>
+<li>L0 Resting or L1 Raised.</li>
+<li>Solid material.</li>
+<li>0px radius for edge-to-edge surfaces.</li>
+</ul>
+<h3 id="overlay">Overlay</h3>
+<ul>
+<li>Floats above existing content.</li>
+<li>L2 Floating.</li>
+<li>Solid material by default.</li>
+<li>Subtle shadow establishes separation.</li>
+<li>Backdrop only when interaction with underlying content must be blocked.</li>
+</ul>
+
+<h2 id="menus">Menus</h2>
+<p>Menus provide anchored access to related actions or destinations.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid by default; Glass where context is valuable.</li>
+<li>4px container radius.</li>
+<li>2px item radius.</li>
+<li>No resting borders on individual items.</li>
+<li>Restrained hover and selection treatments.</li>
+<li>Group items through spacing and proximity.</li>
+<li>Use dividers selectively.</li>
+<li>Apply Actions and Navigation specifications.</li>
+</ul>
+
+<h2 id="popovers">Popovers</h2>
+<p>Popovers provide anchored interactive content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>4px radius.</li>
+<li>Maintain a clear spatial relationship with the trigger.</li>
+<li>Support compact forms, filter editors, and contextual information.</li>
+<li>Avoid blocking unrelated interaction unnecessarily.</li>
+</ul>
+
+<h2 id="tooltips">Tooltips</h2>
+<p>Tooltips provide brief, supplementary information.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid material.</li>
+<li>2px radius.</li>
+<li>Compact typography and spacing.</li>
+<li>No interactive content.</li>
+<li>No intelligence treatment or decorative illumination.</li>
+<li>Accessible through pointer hover and keyboard focus.</li>
+</ul>
+<p>Use popovers for content requiring interaction.</p>
+
+<h2 id="floating-toolbars">Floating toolbars</h2>
+<p>Floating toolbars provide contextual commands near affected content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>4px radius.</li>
+<li>Borderless tertiary commands by default.</li>
+<li>Icon + text or icon-only presentation as appropriate.</li>
+<li>Group commands through spacing and proximity.</li>
+<li>Preserve awareness of the underlying content.</li>
+</ul>
+
+<h2 id="command-palettes">Command palettes</h2>
+<p>Command palettes provide quick access to actions and destinations.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>Search follows Inputs &amp; selection.</li>
+<li>Results use restrained selection and keyboard-highlight treatments.</li>
+<li>Keyboard shortcuts use Geist Mono.</li>
+<li>Apply Navigation and Actions specifications.</li>
+</ul>
+
+<h2 id="backdrops">Backdrops</h2>
+<p>Backdrops establish separation between modal experiences and underlying content.</p>
+<ul>
+<li>Neutral, desaturated dimming.</li>
+<li>Preserve context without competing with the foreground.</li>
+<li>Optional restrained blur where justified.</li>
+<li>No decorative gradients, color washes, or glow.</li>
+<li>Non-modal overlays do not require backdrops by default.</li>
+</ul>
+
+<h2 id="geometry">Geometry</h2>
+<p>Apply the established Foundations radius system.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Radius</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0px</td>
+<td>Structural regions, docked panels, edge-to-edge drawers</td>
+</tr>
+<tr>
+<td>2px</td>
+<td>Tooltips, menu items, compact controls</td>
+</tr>
+<tr>
+<td>4px</td>
+<td>Menus, popovers, dialogs, floating toolbars</td>
+</tr>
+<tr>
+<td>8px</td>
+<td>Exceptional large floating surfaces</td>
+</tr>
+</tbody>
+</table></div><p>Elevation and material do not independently change radius.</p>
+
+<h2 id="intelligence">Intelligence</h2>
+<p>Intelligence may layer onto any surface or elevation level. Treatments are defined in <a href="../../components/intelligence/">Intelligence</a>.</p>
+<ul>
+<li>None: Standard surface treatment.</li>
+<li>Contextual: Gradient perimeter.</li>
+<li>Hero: Gradient perimeter, inner glow, and halo.</li>
+<li>Flux: Active intelligent operations only.</li>
+</ul>
+<p>Ordinary glass and elevated surfaces must not resemble intelligence.</p>
+<p>Preserve semantic feedback, action importance, and independent focus treatments.</p>
+
+<h2 id="motion">Motion</h2>
+<p>Motion reinforces spatial relationships.</p>
+<ul>
+<li>Overlays enter and exit in relation to their origin.</li>
+<li>Drawers move from their associated edge.</li>
+<li>Menus and popovers preserve their relationship to their trigger.</li>
+<li>Avoid excessive movement, elastic transitions, and decorative animation.</li>
+<li>Provide reduced-motion alternatives.</li>
+</ul>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>WCAG 2.2 AA across both themes.</li>
+<li>Validate glass contrast against variable underlying content.</li>
+<li>Provide opaque and forced-colors alternatives where needed.</li>
+<li>Preserve visible, additive keyboard focus.</li>
+<li>Manage focus appropriately when overlays open and close.</li>
+<li>Contain focus within modal experiences.</li>
+<li>Restore focus to the originating control where appropriate.</li>
+<li>Support predictable keyboard dismissal.</li>
+<li>Prevent unintended interaction with content behind modal overlays.</li>
+<li>Ensure tooltips and overlays do not obscure essential focused content.</li>
+<li>Respect reduced-motion preferences.</li>
+</ul>
+</div></article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/geometry/"><span class="gen-hint">Previous</span><span>Geometry</span></a><a class="gen-focusable gen-doc-pn__next" href="../../foundations/motion/"><span class="gen-hint">Next</span><span>Motion and Flux</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a class="gen-focusable" href="#examples">Examples</a></li><li><a class="gen-focusable" href="#philosophy">Philosophy</a></li><li><a class="gen-focusable" href="#independent-dimensions">Independent dimensions</a></li><li><a class="gen-focusable" href="#surfaces-materials">Surfaces (materials)</a></li><li><a class="gen-focusable" href="#elevation">Elevation</a></li><li><a class="gen-focusable" href="#layering-patterns">Layering patterns</a></li><li><a class="gen-focusable" href="#panels">Panels</a></li><li><a class="gen-focusable" href="#dialogs">Dialogs</a></li><li><a class="gen-focusable" href="#drawers">Drawers</a></li><li><a class="gen-focusable" href="#menus">Menus</a></li><li><a class="gen-focusable" href="#popovers">Popovers</a></li><li><a class="gen-focusable" href="#tooltips">Tooltips</a></li><li><a class="gen-focusable" href="#floating-toolbars">Floating toolbars</a></li><li><a class="gen-focusable" href="#command-palettes">Command palettes</a></li><li><a class="gen-focusable" href="#backdrops">Backdrops</a></li><li><a class="gen-focusable" href="#geometry">Geometry</a></li><li><a class="gen-focusable" href="#intelligence">Intelligence</a></li><li><a class="gen-focusable" href="#motion">Motion</a></li><li><a class="gen-focusable" href="#accessibility">Accessibility</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js" data-root="../../"></script>
+</body>
+</html>

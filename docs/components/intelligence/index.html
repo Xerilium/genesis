@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Intelligence | Genesis design language</title>
+<meta name="description" content="Contextual and hero intelligence, autonomy, human control" />
+<script>(function(){var m="light";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
+<link rel="stylesheet" href="../../mockups/mockups.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../">Genesis</a><span class="gen-doc-bar__sub">Design language</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--compact mk-toggle gen-focusable" id="mode-toggle" aria-pressed="false"><span class="gen-btn__label">Dark mode</span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Foundations</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Components</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/" aria-current="page">Intelligence</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Resources</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></div></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc"><header class="gen-doc-head"><p class="gen-doc-eyebrow">Components</p><h1 class="gen-doc-title">Intelligence</h1><p class="gen-doc-lede">Contextual and hero intelligence, autonomy, human control</p></header><section class="gen-doc-examples" aria-labelledby="examples"><h2 id="examples">Examples</h2><div class="gen-doc-setup"><div class="gen-doc-setup__row"><p>Every example uses the shared stylesheet and the <code>data-gen-mode</code> attribute.</p><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-121"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-121"><span class="gen-btn__label">Copy setup</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><pre class="gen-doc-code" id="code-121" hidden tabindex="0"><code>&lt;<span class="tk-t">link</span> <span class="tk-a">rel</span>=<span class="tk-s">"stylesheet"</span> <span class="tk-a">href</span>=<span class="tk-s">"https://xerilium.github.io/genesis/mockups/mockups.css"</span> /&gt;
+&lt;<span class="tk-t">html</span> <span class="tk-a">data-gen-mode</span>=<span class="tk-s">"light"</span>&gt;</code></pre></div><section class="gen-doc-set" aria-labelledby="pg-button"><h3 id="pg-button">Button playground</h3><div class="gen-doc-play" data-playground="button"><div class="gen-doc-variant__bar"><span class="gen-doc-variant__cap">Live preview</span><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-114"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-114"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage gen-doc-stage--play" data-stage aria-live="polite"><button class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">New request</span></button></div><form class="gen-doc-play__controls" aria-label="Button options" onsubmit="return false"><fieldset class="gen-doc-ctl" data-control="importance"><legend>Importance</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-importance" value="primary" checked /><span>Primary</span></label><label class="gen-doc-opt"><input type="radio" name="button-importance" value="secondary" /><span>Secondary</span></label><label class="gen-doc-opt"><input type="radio" name="button-importance" value="tertiary" /><span>Tertiary</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset><fieldset class="gen-doc-ctl" data-control="intent"><legend>Intent</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-intent" value="standard" checked /><span>Standard</span></label><label class="gen-doc-opt"><input type="radio" name="button-intent" value="destructive" /><span>Destructive</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset><fieldset class="gen-doc-ctl" data-control="intelligence"><legend>Intelligence</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-intelligence" value="none" checked /><span>None</span></label><label class="gen-doc-opt"><input type="radio" name="button-intelligence" value="contextual" /><span>Contextual</span></label><label class="gen-doc-opt"><input type="radio" name="button-intelligence" value="hero" /><span>Hero</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset><fieldset class="gen-doc-ctl" data-control="size"><legend>Size</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-size" value="small" /><span>Small</span></label><label class="gen-doc-opt"><input type="radio" name="button-size" value="medium" checked /><span>Medium</span></label><label class="gen-doc-opt"><input type="radio" name="button-size" value="large" /><span>Large</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset><fieldset class="gen-doc-ctl" data-control="presentation"><legend>Presentation</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-presentation" value="text" checked /><span>Text</span></label><label class="gen-doc-opt"><input type="radio" name="button-presentation" value="icon-text" /><span>Icon and text</span></label><label class="gen-doc-opt"><input type="radio" name="button-presentation" value="icon" /><span>Icon only</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset><fieldset class="gen-doc-ctl" data-control="state"><legend>State</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="button-state" value="resting" checked /><span>Resting</span></label><label class="gen-doc-opt"><input type="radio" name="button-state" value="hover" /><span>Hover</span></label><label class="gen-doc-opt"><input type="radio" name="button-state" value="active" /><span>Active</span></label><label class="gen-doc-opt"><input type="radio" name="button-state" value="focus" /><span>Focus-visible</span></label><label class="gen-doc-opt"><input type="radio" name="button-state" value="progress" /><span>In progress</span></label><label class="gen-doc-opt"><input type="radio" name="button-state" value="disabled" /><span>Disabled</span></label></div><p class="gen-hint gen-doc-note" data-note hidden></p></fieldset></form><pre class="gen-doc-code" id="code-114" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;New request&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></div></section><section class="gen-doc-set" aria-labelledby="an-headAi"><h3 id="an-headAi">Anatomy: Page head with contextual intelligence</h3><div class="gen-doc-anat" data-anatomy><div class="gen-doc-stage gen-doc-stage--anat" data-anatomy-stage><header class="gen-head gen-head--wash"><div class="gen-head__row"><h4 class="gen-head__title">Draft summary</h4><div class="gen-head__actions"><button class="gen-btn gen-focusable">Edit</button><button class="gen-btn gen-btn--primary gen-focusable"> Accept draft </button></div></div><div class="gen-head__meta"><span class="gen-flag gen-flag--ai" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z" ></path></svg>Generated draft</span><span>Written from 3 sources</span></div></header></div><ol class="gen-doc-parts"><li><button type="button" class="gen-doc-part gen-focusable" data-part=".gen-head--wash" data-n="1"><span class="gen-doc-part__n" aria-hidden="true">1</span><span class="gen-doc-part__l">Head with wash</span><code>.gen-head--wash</code></button></li><li><button type="button" class="gen-doc-part gen-focusable" data-part=".gen-head__title" data-n="2"><span class="gen-doc-part__n" aria-hidden="true">2</span><span class="gen-doc-part__l">Title</span><code>.gen-head__title</code></button></li><li><button type="button" class="gen-doc-part gen-focusable" data-part=".gen-flag--ai" data-n="3"><span class="gen-doc-part__n" aria-hidden="true">3</span><span class="gen-doc-part__l">Intelligence flag</span><code>.gen-flag--ai</code></button></li><li><button type="button" class="gen-doc-part gen-focusable" data-part=".gen-head__actions" data-n="4"><span class="gen-doc-part__n" aria-hidden="true">4</span><span class="gen-doc-part__l">Actions</span><code>.gen-head__actions</code></button></li></ol></div></section><section class="gen-doc-set" aria-labelledby="set-buttonimportance-by-intelligence"><h3 id="set-buttonimportance-by-intelligence">Importance by intelligence</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Importance by intelligence</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-115"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-115"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div class="mk-matrix" role="group" aria-label="Importance by intelligence" ><span></span><span class="mk-matrix__h">None</span><span class="mk-matrix__h">Contextual</span><span class="mk-matrix__h">Hero</span><span class="mk-matrix__r">Primary</span><button class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--primary gen-btn--ctx gen-focusable" ><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--primary gen-btn--hero gen-focusable" ><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Run analysis</span></button><span class="mk-matrix__r">Secondary</span><button class="gen-btn gen-focusable"><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--ctx gen-focusable"><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--hero gen-focusable"><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Run analysis</span></button><span class="mk-matrix__r">Tertiary</span><button class="gen-btn gen-btn--subtle gen-focusable"><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--subtle gen-focusable"><span class="gen-btn__label">Run analysis</span></button><button class="gen-btn gen-btn--subtle gen-focusable"><span class="gen-btn__label">Run analysis</span></button></div><p class="gen-hint"> Tertiary actions stay unchanged at rest under every intelligence level. </p></div><pre class="gen-doc-code" id="code-115" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix"</span> <span class="tk-a">role</span>=<span class="tk-s">"group"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Importance by intelligence"</span> &gt;
+  &lt;<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__h"</span>&gt;None&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__h"</span>&gt;Contextual&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__h"</span>&gt;Hero&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__r"</span>&gt;Primary&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--ctx gen-focusable"</span> &gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--hero gen-focusable"</span> &gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__glow"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+      &lt;<span class="tk-t">i</span>&gt;
+      &lt;/<span class="tk-t">i</span>&gt;
+    &lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__r"</span>&gt;Secondary&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--ctx gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--hero gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__glow"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+      &lt;<span class="tk-t">i</span>&gt;
+      &lt;/<span class="tk-t">i</span>&gt;
+    &lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-matrix__r"</span>&gt;Tertiary&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-focusable"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Run analysis&lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span>&gt;Tertiary actions stay unchanged at rest under every intelligence level.&lt;/<span class="tk-t">p</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-buttonintelligent-operation-in-progress"><h3 id="set-buttonintelligent-operation-in-progress">Intelligent operation in progress</h3><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Contextual</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-116"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-116"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button><span class="gen-hint" >Flux drifts inside the control. The label states the operation.</span></div><pre class="gen-doc-code" id="code-116" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Resolving dependencies&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-spinner gen-spinner--over"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span> &gt;Flux drifts inside the control. The label states the operation.&lt;/<span class="tk-t">span</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Hero</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-117"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-117"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button></div><pre class="gen-doc-code" id="code-117" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__glow"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+    &lt;<span class="tk-t">i</span>&gt;
+    &lt;/<span class="tk-t">i</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Resolving dependencies&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-spinner gen-spinner--over"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-inputcontextual-intelligence"><h3 id="set-inputcontextual-intelligence">Contextual intelligence</h3><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Suggested value</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-118"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-118"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div class="gen-field"><label class="gen-field__label" for="input-lk">Title</label><input class="gen-input gen-input--ctx" id="input-lk" type="text" value="Review quarterly access changes" ><span class="gen-suggest" ><span>Suggested from the request.</span><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" ><span class="gen-btn__label">Accept</span></button><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" ><span class="gen-btn__label">Dismiss</span></button></span></div></div><pre class="gen-doc-code" id="code-118" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-field"</span>&gt;
+  &lt;<span class="tk-t">label</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-field__label"</span> <span class="tk-a">for</span>=<span class="tk-s">"input-lk"</span>&gt;Title&lt;/<span class="tk-t">label</span>&gt;
+  &lt;<span class="tk-t">input</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-input gen-input--ctx"</span> <span class="tk-a">id</span>=<span class="tk-s">"input-lk"</span> <span class="tk-a">type</span>=<span class="tk-s">"text"</span> <span class="tk-a">value</span>=<span class="tk-s">"Review quarterly access changes"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-suggest"</span> &gt;
+    &lt;<span class="tk-t">span</span>&gt;Suggested from the request.&lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-focusable"</span> &gt;
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Accept&lt;/<span class="tk-t">span</span>&gt;
+    &lt;/<span class="tk-t">button</span>&gt;
+    &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-focusable"</span> &gt;
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Dismiss&lt;/<span class="tk-t">span</span>&gt;
+    &lt;/<span class="tk-t">button</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-headpage-head-with-contextual-intelligence"><h3 id="set-headpage-head-with-contextual-intelligence">Page head with contextual intelligence</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Page head with contextual intelligence</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-119"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-119"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><header class="gen-head gen-head--wash"><div class="gen-head__row"><h4 class="gen-head__title">Draft summary</h4><div class="gen-head__actions"><button class="gen-btn gen-focusable">Edit</button><button class="gen-btn gen-btn--primary gen-focusable"> Accept draft </button></div></div><div class="gen-head__meta"><span class="gen-flag gen-flag--ai" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z" ></path></svg>Generated draft</span><span>Written from 3 sources</span></div></header></div><pre class="gen-doc-code" id="code-119" hidden tabindex="0"><code>&lt;<span class="tk-t">header</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head gen-head--wash"</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__row"</span>&gt;
+    &lt;<span class="tk-t">h4</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__title"</span>&gt;Draft summary&lt;/<span class="tk-t">h4</span>&gt;
+    &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__actions"</span>&gt;
+      &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-focusable"</span>&gt;Edit&lt;/<span class="tk-t">button</span>&gt;
+      &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-focusable"</span>&gt;Accept draft&lt;/<span class="tk-t">button</span>&gt;
+    &lt;/<span class="tk-t">div</span>&gt;
+  &lt;/<span class="tk-t">div</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__meta"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--ai"</span> &gt;
+      &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+        &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"</span> &gt;
+      &lt;/<span class="tk-t">path</span>&gt;
+    &lt;/<span class="tk-t">svg</span>&gt;
+    Generated draft
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span>&gt;Written from 3 sources&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">header</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-flagkinds"><h3 id="set-flagkinds">Kinds</h3><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Default</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-120"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-120"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><span class="gen-flag gen-flag--success" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z" ></path></svg><span class="gen-flag__label">Approved</span></span><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg><span class="gen-flag__label">In review</span></span><span class="gen-flag gen-flag--warning" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5" ></path></svg><span class="gen-flag__label">Needs changes</span></span><span class="gen-flag gen-flag--danger" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5" ></path></svg><span class="gen-flag__label">Failed</span></span><span class="gen-flag" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2" ></path></svg><span class="gen-flag__label">Pending</span></span><span class="gen-flag gen-flag--ai" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z" ></path></svg><span class="gen-flag__label">Generated draft</span></span></div><pre class="gen-doc-code" id="code-120" hidden tabindex="0"><code>&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--success"</span> &gt;
+  &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+    &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"</span> &gt;
+  &lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;Approved&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+  &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;In review&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--warning"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;Needs changes&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--danger"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;Failed&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;Pending&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--ai"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag__label"</span>&gt;Generated draft&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;</code></pre></figure></div></section></section><section class="gen-doc-examples"><section class="gen-doc-set" aria-labelledby="dd"><h3 id="dd">Do and don't</h3><div class="gen-doc-dd"><div class="gen-doc-dd__col gen-doc-dd__col--do"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"/></svg>Do</h4><ul><li>Use functional iconography, not sparkles, magic metaphors, or branded AI symbols.</li><li>Make intelligent activity transparent, inspectable, and controllable.</li><li>Use Flux during intelligent activity, not as permanent decoration.</li><li>Use containers only where functional boundaries warrant them.</li></ul></div><div class="gen-doc-dd__col gen-doc-dd__col--dont"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m2.35 3.65a.5.5 0 0 0-.7 0L8 7.29 6.35 5.65a.5.5 0 1 0-.7.7L7.29 8 5.65 9.65a.5.5 0 0 0 .7.7L8 8.71l1.65 1.64a.5.5 0 0 0 .7-.7L8.71 8l1.64-1.65a.5.5 0 0 0 0-.7"/></svg>Don't</h4><ul><li>No intelligence-specific styling.</li><li>No external halo.</li><li>Do not imply that generated content has already been applied.</li><li>No unnecessary glow on surrounding components.</li><li>Never communicate meaning through color, glow, or motion alone.</li></ul></div></div></section></section><div class="gen-doc-prose"><h2 id="philosophy">Philosophy</h2>
+<p>Intelligence is infrastructure, not a feature or novelty.</p>
+<ul>
+<li>Intelligence is integrated throughout the product experience.</li>
+<li>Describe actions and outcomes rather than advertising AI.</li>
+<li>Use functional iconography, not sparkles, magic metaphors, or branded AI symbols.</li>
+<li>Express intelligence through color, luminosity, material treatment, and behavior.</li>
+<li>Make intelligent activity transparent, inspectable, and controllable.</li>
+</ul>
+
+<h2 id="intelligence-presence">Intelligence presence</h2>
+<p>Intelligence has three levels of visual prominence, independent of
+importance, surface material, elevation, and activity state.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Presence</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>Standard component appearance</td>
+</tr>
+<tr>
+<td>Contextual</td>
+<td>Thin gradient perimeter and restrained background tint</td>
+</tr>
+<tr>
+<td>Hero</td>
+<td>Gradient perimeter, concentrated corner illumination, diffused halo</td>
+</tr>
+</tbody>
+</table></div><h3 id="none">None</h3>
+<p>Intelligence may operate behind the scenes without explicit visual emphasis.</p>
+<ul>
+<li>No intelligence-specific styling.</li>
+<li>Standard interaction and feedback treatments.</li>
+<li>Disclose intelligent involvement where meaningful to the user.</li>
+</ul>
+<h3 id="contextual">Contextual</h3>
+<p>Intelligence integrated into an existing experience.</p>
+<ul>
+<li>Full-saturation cyan-to-magenta gradient perimeter.</li>
+<li>Subtle tinted background where appropriate.</li>
+<li>No external halo.</li>
+<li>Preserve the underlying component's visual identity.</li>
+</ul>
+<p>Use for recommendations, generated content, intelligent inputs,
+suggested actions, and secondary intelligent operations.</p>
+<p>Tertiary actions remain visually unchanged at rest.</p>
+<h3 id="hero">Hero</h3>
+<p>Intelligence is the primary experience or focal point.</p>
+<ul>
+<li>Full-saturation cyan-to-magenta gradient perimeter.</li>
+<li>Concentrated edge and corner illumination.</li>
+<li>Controlled, diffused external halo.</li>
+<li>Rich internal illumination where contrast permits.</li>
+<li>Flux during active processing.</li>
+</ul>
+<p>Use for autonomous workflows, significant agent activity,
+and primary intelligent experiences.</p>
+<p>Hero intelligence does not inherently imply elevation,
+larger radii, or primary action importance.</p>
+
+<h2 id="composability">Composability</h2>
+<p>Intelligence layers onto existing components without replacing
+their underlying appearance.</p>
+<ul>
+<li>Preserve action importance.</li>
+<li>Preserve surface material and elevation.</li>
+<li>Preserve component geometry.</li>
+<li>Preserve semantic feedback.</li>
+<li>Focus remains a separate, additive treatment.</li>
+<li>Destructive actions do not use intelligence-specific styling.</li>
+</ul>
+
+<h2 id="activity-states">Activity states</h2>
+<p>Activity is independent of intelligence presence.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>State</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Available</td>
+<td>Resting intelligence treatment</td>
+</tr>
+<tr>
+<td>Recommended</td>
+<td>Contextual treatment with suggested action</td>
+</tr>
+<tr>
+<td>In progress</td>
+<td>Flux, activity status, and progress where measurable</td>
+</tr>
+<tr>
+<td>Awaiting approval</td>
+<td>Static treatment with explicit decision controls</td>
+</tr>
+<tr>
+<td>Paused</td>
+<td>Static treatment with resume or stop controls</td>
+</tr>
+<tr>
+<td>Completed</td>
+<td>Settled illumination with outcome feedback</td>
+</tr>
+<tr>
+<td>Failed</td>
+<td>Semantic error treatment with recovery options</td>
+</tr>
+</tbody>
+</table></div><p>Motion communicates ongoing activity, not merely the presence
+of intelligence.</p>
+<p>Inactive intelligence should remain visually stable.</p>
+
+<h2 id="contextual-assistance">Contextual assistance</h2>
+<p>Intelligence should appear where it is relevant to the current task.</p>
+<ul>
+<li>Inline recommendations.</li>
+<li>Suggested values.</li>
+<li>Proposed changes.</li>
+<li>Contextual explanations.</li>
+<li>Generated content.</li>
+<li>Recommended next actions.</li>
+</ul>
+<p>Keep assistance close to the affected content.</p>
+<p>Provide acceptance, dismissal, editing, or inspection controls
+where appropriate.</p>
+<p>Avoid dedicated assistant panels when intelligence can be
+integrated directly into the experience.</p>
+
+<h2 id="generated-content">Generated content</h2>
+<p>Distinguish generated content from committed content where
+the distinction is meaningful.</p>
+<ul>
+<li>Clearly identify drafts and proposed changes.</li>
+<li>Preserve visibility of existing content.</li>
+<li>Provide inspection and editing capabilities.</li>
+<li>Allow acceptance or rejection.</li>
+<li>Communicate provenance where relevant.</li>
+<li>Do not imply that generated content has already been applied.</li>
+</ul>
+
+<h2 id="autonomous-operations">Autonomous operations</h2>
+<p>Make ongoing intelligent work understandable.</p>
+<p>Display relevant information:</p>
+<ul>
+<li>Current operation.</li>
+<li>Activity state.</li>
+<li>Progress, where measurable.</li>
+<li>Current and completed steps.</li>
+<li>Affected resources.</li>
+<li>Results and outcomes.</li>
+</ul>
+<p>Use Geist Mono for identifiers, metrics, durations, and technical data.</p>
+<p>Do not fabricate progress percentages or completion estimates.</p>
+
+<h2 id="human-control">Human control</h2>
+<p>Provide appropriate intervention capabilities:</p>
+<ul>
+<li>Inspect</li>
+<li>Approve</li>
+<li>Reject</li>
+<li>Pause</li>
+<li>Resume</li>
+<li>Stop</li>
+<li>Retry</li>
+<li>Undo</li>
+</ul>
+<p>Use the existing Actions specification for control importance
+and destructive intent.</p>
+<p>Consequential actions require clear approval boundaries.</p>
+<p>Approval requests communicate the proposed action, affected
+resources, and anticipated consequences.</p>
+<p>Awaiting approval is not an active processing state.</p>
+
+<h2 id="flux">Flux</h2>
+<p>Flux is the Genesis motion language for active intelligence. It is defined in <a href="../../foundations/motion/">Motion and Flux</a>.</p>
+<ul>
+<li>Use Flux during intelligent activity, not as permanent decoration.</li>
+<li>Paused, completed, failed, and approval-pending operations settle into static treatments.</li>
+<li>Flux must not replace explicit activity status or measurable progress.</li>
+</ul>
+
+<h2 id="illumination">Illumination</h2>
+<p>Preserve the vibrancy of intelligence independently of the
+underlying component's accessible color palette.</p>
+<ul>
+<li>Full-saturation gradient perimeters.</li>
+<li>Concentrated corner and edge illumination.</li>
+<li>Controlled external halos.</li>
+<li>Restrained illumination behind foreground content.</li>
+<li>No unnecessary glow on surrounding components.</li>
+</ul>
+<p>Constrain where light falls, not how brightly it shines.</p>
+
+<h2 id="voice">Voice</h2>
+<p>Describe the operation rather than the technology.</p>
+<ul>
+<li>&quot;Review changes&quot; rather than &quot;Review with AI.&quot;</li>
+<li>&quot;Resolving dependencies&quot; rather than &quot;AI is thinking.&quot;</li>
+<li>&quot;Awaiting approval&quot; rather than &quot;AI needs your help.&quot;</li>
+</ul>
+<p>Use direct, contextual language without hype, novelty,
+or unnecessary anthropomorphism.</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>WCAG 2.2 AA across both themes.</li>
+<li>Validate contrast throughout gradients and animation phases.</li>
+<li>Validate the final composited illumination.</li>
+<li>Preserve independent, visible keyboard focus.</li>
+<li>Provide explicit activity and outcome descriptions.</li>
+<li>Never communicate meaning through color, glow, or motion alone.</li>
+<li>Provide equivalent reduced-motion and static treatments.</li>
+<li>Ensure intervention controls remain accessible during processing.</li>
+</ul>
+
+<h2 id="composition">Composition</h2>
+<ul>
+<li>Containerless by default.</li>
+<li>Contextual intelligence integrates into existing content.</li>
+<li>Hero intelligence establishes a deliberate focal point.</li>
+<li>Avoid competing hero treatments within the same visual region.</li>
+<li>Separate independent regions through spacing and proximity.</li>
+<li>Use containers only where functional boundaries warrant them.</li>
+<li>Preserve the professional character of ordinary interactions.</li>
+</ul>
+<p>The product should feel intelligent without constantly
+announcing that it uses intelligence.</p>
+</div></article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../components/data/"><span class="gen-hint">Previous</span><span>Data and tables</span></a><a class="gen-focusable gen-doc-pn__next" href="../../resources/principles/"><span class="gen-hint">Next</span><span>Design principles</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a class="gen-focusable" href="#examples">Examples</a></li><li><a class="gen-focusable" href="#philosophy">Philosophy</a></li><li><a class="gen-focusable" href="#intelligence-presence">Intelligence presence</a></li><li><a class="gen-focusable" href="#composability">Composability</a></li><li><a class="gen-focusable" href="#activity-states">Activity states</a></li><li><a class="gen-focusable" href="#contextual-assistance">Contextual assistance</a></li><li><a class="gen-focusable" href="#generated-content">Generated content</a></li><li><a class="gen-focusable" href="#autonomous-operations">Autonomous operations</a></li><li><a class="gen-focusable" href="#human-control">Human control</a></li><li><a class="gen-focusable" href="#flux">Flux</a></li><li><a class="gen-focusable" href="#illumination">Illumination</a></li><li><a class="gen-focusable" href="#voice">Voice</a></li><li><a class="gen-focusable" href="#accessibility">Accessibility</a></li><li><a class="gen-focusable" href="#composition">Composition</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js" data-root="../../"></script>
+</body>
+</html>

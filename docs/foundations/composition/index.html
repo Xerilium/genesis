@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Composition | Genesis design language</title>
+<meta name="description" content="Layout, density, hierarchy, spatial relationships" />
+<script>(function(){var m="light";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
+<link rel="stylesheet" href="../../mockups/mockups.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../">Genesis</a><span class="gen-doc-bar__sub">Design language</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--compact mk-toggle gen-focusable" id="mode-toggle" aria-pressed="false"><span class="gen-btn__label">Dark mode</span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Foundations</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/" aria-current="page">Composition</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Components</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Resources</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></div></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc"><header class="gen-doc-head"><p class="gen-doc-eyebrow">Foundations</p><h1 class="gen-doc-title">Composition</h1><p class="gen-doc-lede">Layout, density, hierarchy, spatial relationships</p></header><section class="gen-doc-examples" aria-labelledby="examples"><h2 id="examples">Examples</h2><div class="gen-doc-setup"><div class="gen-doc-setup__row"><p>Every example uses the shared stylesheet and the <code>data-gen-mode</code> attribute.</p><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-19"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-19"><span class="gen-btn__label">Copy setup</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><pre class="gen-doc-code" id="code-19" hidden tabindex="0"><code>&lt;<span class="tk-t">link</span> <span class="tk-a">rel</span>=<span class="tk-s">"stylesheet"</span> <span class="tk-a">href</span>=<span class="tk-s">"https://xerilium.github.io/genesis/mockups/mockups.css"</span> /&gt;
+&lt;<span class="tk-t">html</span> <span class="tk-a">data-gen-mode</span>=<span class="tk-s">"light"</span>&gt;</code></pre></div><section class="gen-doc-set" aria-labelledby="set-headpage-head"><h3 id="set-headpage-head">Page head</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Page head</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-15"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-15"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><header class="gen-head"><nav aria-label="Breadcrumb"><ol class="gen-head__crumbs"><li><a class="gen-link gen-focusable" href="#">Workspace</a></li><li><a class="gen-link gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol></nav><div class="gen-head__row"><h4 class="gen-head__title">Review request</h4><div class="gen-head__actions"><button class="gen-btn gen-focusable">Share</button><button class="gen-btn gen-btn--primary gen-focusable"> Approve </button></div></div><p class="gen-head__desc"> Check the summary, add comments, and approve or return the request. </p><div class="gen-head__meta"><span class="gen-mono">REQ-1042</span><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg>In review</span><span>Updated <time class="gen-mono">09:42</time></span></div></header></div><pre class="gen-doc-code" id="code-15" hidden tabindex="0"><code>&lt;<span class="tk-t">header</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head"</span>&gt;
+  &lt;<span class="tk-t">nav</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Breadcrumb"</span>&gt;
+    &lt;<span class="tk-t">ol</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__crumbs"</span>&gt;
+      &lt;<span class="tk-t">li</span>&gt;
+        &lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-link gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span>&gt;Workspace&lt;/<span class="tk-t">a</span>&gt;
+      &lt;/<span class="tk-t">li</span>&gt;
+      &lt;<span class="tk-t">li</span>&gt;
+        &lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-link gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span>&gt;Requests&lt;/<span class="tk-t">a</span>&gt;
+      &lt;/<span class="tk-t">li</span>&gt;
+      &lt;<span class="tk-t">li</span> <span class="tk-a">aria-current</span>=<span class="tk-s">"page"</span>&gt;REQ-1042&lt;/<span class="tk-t">li</span>&gt;
+    &lt;/<span class="tk-t">ol</span>&gt;
+  &lt;/<span class="tk-t">nav</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__row"</span>&gt;
+    &lt;<span class="tk-t">h4</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__title"</span>&gt;Review request&lt;/<span class="tk-t">h4</span>&gt;
+    &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__actions"</span>&gt;
+      &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-focusable"</span>&gt;Share&lt;/<span class="tk-t">button</span>&gt;
+      &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-focusable"</span>&gt;Approve&lt;/<span class="tk-t">button</span>&gt;
+    &lt;/<span class="tk-t">div</span>&gt;
+  &lt;/<span class="tk-t">div</span>&gt;
+  &lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__desc"</span>&gt;Check the summary, add comments, and approve or return the request.&lt;/<span class="tk-t">p</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__meta"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1042&lt;/<span class="tk-t">span</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+      &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+        &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+      &lt;/<span class="tk-t">path</span>&gt;
+    &lt;/<span class="tk-t">svg</span>&gt;
+    In review
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span>&gt;
+    Updated
+    &lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:42&lt;/<span class="tk-t">time</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">header</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-headsection-head"><h3 id="set-headsection-head">Section head</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Section head</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-16"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-16"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div class="gen-head gen-head--section"><div class="gen-head__row" style="align-items: center"><h4 class="gen-head__title"> Open requests <span class="gen-mono gen-hint">12</span></h4><a class="gen-link gen-focusable" href="#">View all</a></div></div></div><pre class="gen-doc-code" id="code-16" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head gen-head--section"</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__row"</span> <span class="tk-a">style</span>=<span class="tk-s">"align-items: center"</span>&gt;
+    &lt;<span class="tk-t">h4</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head__title"</span>&gt;
+      Open requests
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono gen-hint"</span>&gt;12&lt;/<span class="tk-t">span</span>&gt;
+    &lt;/<span class="tk-t">h4</span>&gt;
+    &lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-link gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span>&gt;View all&lt;/<span class="tk-t">a</span>&gt;
+  &lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-list-rowstates"><h3 id="set-list-rowstates">States</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>States</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-17"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-17"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><ul class="gen-list"><li><div class="gen-row"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#" >Review request<span class="gen-sr"> REQ-1042</span></a><span class="gen-row__meta" ><span class="gen-mono">REQ-1042</span><span >Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg>In review</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div></div></li><li><div class="gen-row is-hover"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#" >Review request<span class="gen-sr"> REQ-1043</span></a><span class="gen-row__meta" ><span class="gen-mono">REQ-1043</span><span >Updated <time class="gen-mono">09:38</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg>In review</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1043" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div></div></li><li><div class="gen-row is-focus"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#" >Review request<span class="gen-sr"> REQ-1044</span></a><span class="gen-row__meta" ><span class="gen-mono">REQ-1044</span><span >Updated <time class="gen-mono">09:31</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg>In review</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1044" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div></div></li><li><div class="gen-row is-active"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#" >Review request<span class="gen-sr"> REQ-1045</span></a><span class="gen-row__meta" ><span class="gen-mono">REQ-1045</span><span >Updated <time class="gen-mono">09:27</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg>In review</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1045" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div></div></li><li><div class="gen-row is-selected"><span class="gen-row__check" aria-hidden="true" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8m9.85-1.15a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z" ></path></svg></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#" aria-current="true" >Review request<span class="gen-sr"> REQ-1046, selected</span></a><span class="gen-row__meta" ><span class="gen-mono">REQ-1046</span><span >Updated <time class="gen-mono">09:12</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--success" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z" ></path></svg>Approved</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1046" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div></div></li><li><div class="gen-row is-disabled"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><span class="gen-row__title">Review request</span><span class="gen-row__meta" ><span class="gen-mono">REQ-1047</span><span >Updated <time class="gen-mono">08:55</time></span></span></div><div class="gen-row__trail"><span class="gen-flag" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2" ></path></svg>Pending</span><span class="gen-hint">Locked by owner</span></div></div></li></ul><p class="gen-hint"> Top to bottom: default, hover, focus-visible, active, selected, disabled. </p></div><pre class="gen-doc-code" id="code-17" hidden tabindex="0"><code>&lt;<span class="tk-t">ul</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-list"</span>&gt;
+  &lt;<span class="tk-t">li</span>&gt;
+    &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row"</span>&gt;
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+      &lt;/<span class="tk-t">span</span>&gt;
+      &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+        &lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span> &gt;
+          Review request
+          &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;REQ-1042&lt;/<span class="tk-t">span</span>&gt;
+        &lt;/<span class="tk-t">a</span>&gt;
+        &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+          &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1042&lt;/<span class="tk-t">span</span>&gt;
+          &lt;<span class="tk-t">span</span> &gt;
+            Updated
+            &lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:42&lt;/<span class="tk-t">time</span>&gt;
+          &lt;/<span class="tk-t">span</span>&gt;
+        &lt;/<span class="tk-t">span</span>&gt;
+      &lt;/<span class="tk-t">div</span>&gt;
+      &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+        &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+          &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+            &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+          &lt;/<span class="tk-t">path</span>&gt;
+        &lt;/<span class="tk-t">svg</span>&gt;
+        In review
+      &lt;/<span class="tk-t">span</span>&gt;
+      &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for Review request REQ-1042"</span> &gt;
+        &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+          &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+        &lt;/<span class="tk-t">path</span>&gt;
+      &lt;/<span class="tk-t">svg</span>&gt;
+    &lt;/<span class="tk-t">button</span>&gt;
+  &lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row is-hover"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+    &lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span> &gt;
+      Review request
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;REQ-1043&lt;/<span class="tk-t">span</span>&gt;
+    &lt;/<span class="tk-t">a</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+      &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1043&lt;/<span class="tk-t">span</span>&gt;
+      &lt;<span class="tk-t">span</span> &gt;
+        Updated
+        &lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:38&lt;/<span class="tk-t">time</span>&gt;
+      &lt;/<span class="tk-t">span</span>&gt;
+    &lt;/<span class="tk-t">span</span>&gt;
+  &lt;/<span class="tk-t">div</span>&gt;
+  &lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+    &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+      &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+        &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+      &lt;/<span class="tk-t">path</span>&gt;
+    &lt;/<span class="tk-t">svg</span>&gt;
+    In review
+  &lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for Review request REQ-1043"</span> &gt;
+    &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+      &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+    &lt;/<span class="tk-t">path</span>&gt;
+  &lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row is-focus"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+&lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span> &gt;
+  Review request
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;REQ-1044&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">a</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1044&lt;/<span class="tk-t">span</span>&gt;
+  &lt;<span class="tk-t">span</span> &gt;
+    Updated
+    &lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:31&lt;/<span class="tk-t">time</span>&gt;
+  &lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+  &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+    &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+  &lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+In review
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for Review request REQ-1044"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+  &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row is-active"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+&lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span> &gt;
+Review request
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;REQ-1045&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">a</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1045&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> &gt;
+Updated
+&lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:27&lt;/<span class="tk-t">time</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--info"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+In review
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for Review request REQ-1045"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row is-selected"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M1 8a7 7 0 1 1 14 0A7 7 0 0 1 1 8m9.85-1.15a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+&lt;<span class="tk-t">a</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title gen-focusable"</span> <span class="tk-a">href</span>=<span class="tk-s">"#"</span> <span class="tk-a">aria-current</span>=<span class="tk-s">"true"</span> &gt;
+Review request
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;REQ-1046, selected&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">a</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1046&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> &gt;
+Updated
+&lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;09:12&lt;/<span class="tk-t">time</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag gen-flag--success"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+Approved
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for Review request REQ-1046"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">li</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row is-disabled"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__check"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__main"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__title"</span>&gt;Review request&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__meta"</span> &gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;REQ-1047&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> &gt;
+Updated
+&lt;<span class="tk-t">time</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-mono"</span>&gt;08:55&lt;/<span class="tk-t">time</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-row__trail"</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-flag"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+Pending
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span>&gt;Locked by owner&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;/<span class="tk-t">li</span>&gt;
+&lt;/<span class="tk-t">ul</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span>&gt;Top to bottom: default, hover, focus-visible, active, selected, disabled.&lt;/<span class="tk-t">p</span>&gt;</code></pre></figure></div></section><section class="gen-doc-set" aria-labelledby="set-filter-pillscommand-bar-and-table"><h3 id="set-filter-pillscommand-bar-and-table">Command bar and table</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Command bar and table</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-18"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-18"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div style="display: flex; gap: 20px; flex-wrap: wrap"><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5" ></path></svg><span class="gen-btn__label">New</span></button><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8" ></path></svg><span class="gen-btn__label">Refresh</span></button><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5" ></path></svg><span class="gen-btn__label">Export</span></button><button class="gen-btn gen-btn--subtle gen-btn--danger gen-btn--compact gen-focusable" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.05l-1.2 10.34A3 3 0 0 1 12.27 18H7.73a3 3 0 0 1-2.98-2.66L3.55 5H2.5a.5.5 0 0 1 0-1zM5.74 15.23A2 2 0 0 0 7.73 17h4.54a2 2 0 0 0 1.99-1.77L15.44 5H4.56zM8.5 7.5c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V8c0-.28.22-.5.5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" ></path></svg><span class="gen-btn__label">Delete</span></button><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></div><div class="mk-scroll"><table class="gen-table"><caption class="gen-sr"> Requests </caption><thead><tr><th><span class="gen-sr">Select</span></th><th aria-sort="ascending"><button class="gen-sort gen-focusable">ID</button></th><th><button class="gen-sort gen-focusable">Request</button></th><th>Status</th><th><button class="gen-sort gen-focusable">Updated</button></th><th class="is-num">Items</th><th><span class="gen-sr">Actions</span></th></tr></thead><tbody><tr class="is-selected"><td><input type="checkbox" class="gen-check gen-focusable" aria-label="Select REQ-1042" checked ></td><td class="is-id">REQ-1042</td><td>Quarterly access review</td><td><span class="gen-status gen-status--info" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8" ></path></svg><span>In review</span></span></td><td class="is-date">2026-12-05 09:42</td><td class="is-num">128</td><td><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More actions for REQ-1042" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></td></tr><tr class=" "><td><input type="checkbox" class="gen-check gen-focusable" aria-label="Select REQ-1043" ></td><td class="is-id">REQ-1043</td><td>Rotate service keys</td><td><span class="gen-status gen-status--success" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z" ></path></svg><span>Approved</span></span></td><td class="is-date">2026-12-05 08:15</td><td class="is-num">14</td><td><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More actions for REQ-1043" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></td></tr><tr class=" "><td><input type="checkbox" class="gen-check gen-focusable" aria-label="Select REQ-1044" ></td><td class="is-id">REQ-1044</td><td>Update retention policy</td><td><span class="gen-status gen-status--warning" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5" ></path></svg><span>Needs changes</span></span></td><td class="is-date">2026-12-04 17:03</td><td class="is-num">6</td><td><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More actions for REQ-1044" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></td></tr><tr class=" "><td><input type="checkbox" class="gen-check gen-focusable" aria-label="Select REQ-1045" ></td><td class="is-id">REQ-1045</td><td>Export audit logs</td><td><span class="gen-status gen-status--danger" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5" ></path></svg><span>Failed</span></span></td><td class="is-date">2026-12-04 11:27</td><td class="is-num">2,048</td><td><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More actions for REQ-1045" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></td></tr><tr class="is-disabled"><td><input type="checkbox" class="gen-check gen-focusable" aria-label="Select REQ-1046" ></td><td class="is-id">REQ-1046</td><td>Archive old workspaces</td><td><span class="gen-status gen-status--neutral" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2" ></path></svg><span>Pending</span></span></td><td class="is-date">2026-12-03 15:50</td><td class="is-num">32</td><td><button class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable" aria-label="More actions for REQ-1046" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2" ></path></svg></button></td></tr></tbody></table></div><p class="gen-hint"> Status is an icon and text, never a pill. One row is selected and one is disabled. </p></div><pre class="gen-doc-code" id="code-18" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">style</span>=<span class="tk-s">"display: flex; gap: 20px; flex-wrap: wrap"</span>&gt;
+  &lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-focusable"</span> &gt;
+    &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+      &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"</span> &gt;
+    &lt;/<span class="tk-t">path</span>&gt;
+  &lt;/<span class="tk-t">svg</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;New&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-focusable"</span> &gt;
+  &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+    &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8"</span> &gt;
+  &lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Refresh&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-focusable"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 20 20"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+  &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Export&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--danger gen-btn--compact gen-focusable"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 20 20"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.05l-1.2 10.34A3 3 0 0 1 12.27 18H7.73a3 3 0 0 1-2.98-2.66L3.55 5H2.5a.5.5 0 0 1 0-1zM5.74 15.23A2 2 0 0 0 7.73 17h4.54a2 2 0 0 0 1.99-1.77L15.44 5H4.56zM8.5 7.5c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V8c0-.28.22-.5.5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Delete&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"mk-scroll"</span>&gt;
+&lt;<span class="tk-t">table</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-table"</span>&gt;
+&lt;<span class="tk-t">caption</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;Requests&lt;/<span class="tk-t">caption</span>&gt;
+&lt;<span class="tk-t">thead</span>&gt;
+&lt;<span class="tk-t">tr</span>&gt;
+&lt;<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;Select&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span> <span class="tk-a">aria-sort</span>=<span class="tk-s">"ascending"</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sort gen-focusable"</span>&gt;ID&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sort gen-focusable"</span>&gt;Request&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span>&gt;Status&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sort gen-focusable"</span>&gt;Updated&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;Items&lt;/<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">th</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;Actions&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">th</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;/<span class="tk-t">thead</span>&gt;
+&lt;<span class="tk-t">tbody</span>&gt;
+&lt;<span class="tk-t">tr</span> <span class="tk-a">class</span>=<span class="tk-s">"is-selected"</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">"checkbox"</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-check gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Select REQ-1042"</span> checked &gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-id"</span>&gt;REQ-1042&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;Quarterly access review&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-status gen-status--info"</span> &gt;
+  &lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+    &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"</span> &gt;
+  &lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span>&gt;In review&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-date"</span>&gt;2026-12-05 09:42&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;128&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for REQ-1042"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+  &lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;<span class="tk-t">tr</span> <span class="tk-a">class</span>=<span class="tk-s">" "</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">"checkbox"</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-check gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Select REQ-1043"</span> &gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-id"</span>&gt;REQ-1043&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;Rotate service keys&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-status gen-status--success"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span>&gt;Approved&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-date"</span>&gt;2026-12-05 08:15&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;14&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for REQ-1043"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;<span class="tk-t">tr</span> <span class="tk-a">class</span>=<span class="tk-s">" "</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">"checkbox"</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-check gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Select REQ-1044"</span> &gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-id"</span>&gt;REQ-1044&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;Update retention policy&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-status gen-status--warning"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span>&gt;Needs changes&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-date"</span>&gt;2026-12-04 17:03&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;6&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for REQ-1044"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;<span class="tk-t">tr</span> <span class="tk-a">class</span>=<span class="tk-s">" "</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">"checkbox"</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-check gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Select REQ-1045"</span> &gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-id"</span>&gt;REQ-1045&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;Export audit logs&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-status gen-status--danger"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span>&gt;Failed&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-date"</span>&gt;2026-12-04 11:27&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;2,048&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for REQ-1045"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;<span class="tk-t">tr</span> <span class="tk-a">class</span>=<span class="tk-s">"is-disabled"</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">input</span> <span class="tk-a">type</span>=<span class="tk-s">"checkbox"</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-check gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"Select REQ-1046"</span> &gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-id"</span>&gt;REQ-1046&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;Archive old workspaces&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-status gen-status--neutral"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;<span class="tk-t">span</span>&gt;Pending&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-date"</span>&gt;2026-12-03 15:50&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span> <span class="tk-a">class</span>=<span class="tk-s">"is-num"</span>&gt;32&lt;/<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">td</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"</span> <span class="tk-a">aria-label</span>=<span class="tk-s">"More actions for REQ-1046"</span> &gt;
+&lt;<span class="tk-t">svg</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-icon"</span> <span class="tk-a">width</span>=<span class="tk-s">"16"</span> <span class="tk-a">height</span>=<span class="tk-s">"16"</span> viewBox=<span class="tk-s">"0 0 16 16"</span> <span class="tk-a">fill</span>=<span class="tk-s">"currentColor"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> <span class="tk-a">focusable</span>=<span class="tk-s">"false"</span> &gt;
+&lt;<span class="tk-t">path</span> <span class="tk-a">d</span>=<span class="tk-s">"M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"</span> &gt;
+&lt;/<span class="tk-t">path</span>&gt;
+&lt;/<span class="tk-t">svg</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;/<span class="tk-t">td</span>&gt;
+&lt;/<span class="tk-t">tr</span>&gt;
+&lt;/<span class="tk-t">tbody</span>&gt;
+&lt;/<span class="tk-t">table</span>&gt;
+&lt;/<span class="tk-t">div</span>&gt;
+&lt;<span class="tk-t">p</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span>&gt;Status is an icon and text, never a pill. One row is selected and one is disabled.&lt;/<span class="tk-t">p</span>&gt;</code></pre></figure></div></section></section><section class="gen-doc-examples"><section class="gen-doc-set" aria-labelledby="dd"><h3 id="dd">Do and don't</h3><div class="gen-doc-dd"><div class="gen-doc-dd__col gen-doc-dd__col--do"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"/></svg>Do</h4><ul><li>Use spacing to establish relationships.</li><li>Use alignment to establish structure.</li><li>Use containers to establish independent functional boundaries.</li><li>Use elevation to establish spatial separation.</li><li>Use typography to establish information hierarchy.</li></ul></div><div class="gen-doc-dd__col gen-doc-dd__col--dont"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m2.35 3.65a.5.5 0 0 0-.7 0L8 7.29 6.35 5.65a.5.5 0 1 0-.7.7L7.29 8 5.65 9.65a.5.5 0 0 0 .7.7L8 8.71l1.65 1.64a.5.5 0 0 0 .7-.7L8.71 8l1.64-1.65a.5.5 0 0 0 0-.7"/></svg>Don't</h4><ul><li>Avoid decorative offsets and angled structural elements.</li><li>Avoid unnecessary horizontal scrolling.</li><li>Do not associate density with action importance or intelligence.</li><li>Avoid dedicated containers when inline assistance is sufficient.</li><li>Avoid competing hero treatments within the same visual region.</li></ul></div></div></section></section><div class="gen-doc-prose"><h2 id="principles">Principles</h2>
+<ul>
+<li>Use spacing to establish relationships.</li>
+<li>Use alignment to establish structure.</li>
+<li>Use containers to establish independent functional boundaries.</li>
+<li>Use elevation to establish spatial separation.</li>
+<li>Use typography to establish information hierarchy.</li>
+</ul>
+<p>Containerless by default. Contained by purpose.</p>
+
+<h2 id="page-hierarchy">Page hierarchy</h2>
+<p>Organize pages in a predictable sequence:</p>
+<ol>
+<li>Location and breadcrumbs.</li>
+<li>Page title and supporting description.</li>
+<li>Page commands and primary actions.</li>
+<li>Section navigation, where applicable.</li>
+<li>Primary content.</li>
+<li>Supporting content.</li>
+</ol>
+<p>Place actions at the scope they affect: page, section, or item.</p>
+<p>Avoid unnecessary page headers, nested navigation, and repeated titles.</p>
+
+<h2 id="headings">Headings</h2>
+<ul>
+<li>Use Geist Sans.</li>
+<li>Use lightweight typography for page and section headings.</li>
+<li>Left-align headings.</li>
+<li>Use sentence case.</li>
+<li>Use size, weight, and spacing to establish hierarchy.</li>
+</ul>
+<p>The signature heading accent is optional.</p>
+<ul>
+<li>Place the accent line to the right of the heading.</li>
+<li>Keep the line horizontal.</li>
+<li>Fade toward the upper-right with a subtle 5-degree bias.</li>
+<li>Use selectively. Do not repeat at every heading level.</li>
+</ul>
+
+<h2 id="spacing">Spacing</h2>
+<p>Use the established 4px grid and spacing ramp.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Scale</th>
+<th>Values</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micro</td>
+<td>4–12px</td>
+<td>Within components</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>16–24px</td>
+<td>Between related elements</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>32–48px</td>
+<td>Between content groups</td>
+</tr>
+<tr>
+<td>Section</td>
+<td>64–96px</td>
+<td>Between independent regions</td>
+</tr>
+</tbody>
+</table></div><p>Use proximity to communicate relationships.</p>
+<p>Related elements must be closer together than unrelated elements.
+Do not compensate for insufficient spacing with borders or containers.</p>
+
+<h2 id="alignment">Alignment</h2>
+<ul>
+<li>Align related headings, controls, and content.</li>
+<li>Maintain consistent page margins and column gutters.</li>
+<li>Align content to shared edges.</li>
+<li>Right-align comparable numerical values.</li>
+<li>Preserve alignment across responsive layouts.</li>
+<li>Avoid decorative offsets and angled structural elements.</li>
+</ul>
+
+<h2 id="containment">Containment</h2>
+<p>Use open sections for ordinary content.</p>
+<p>Introduce containers when a region:</p>
+<ul>
+<li>Can move independently.</li>
+<li>Can be reordered or resized.</li>
+<li>Functions as an independent module.</li>
+<li>Requires a distinct interaction boundary.</li>
+<li>Requires spatial separation from surrounding content.</li>
+</ul>
+<p>A heading and related content do not justify a container.</p>
+<p>Avoid nested containers and interfaces composed entirely of cards.</p>
+
+<h2 id="visual-separation">Visual separation</h2>
+<p>Use the least intrusive treatment that establishes a clear boundary.</p>
+<p>Prefer, in order:</p>
+<ol>
+<li>Spacing and proximity.</li>
+<li>Alignment.</li>
+<li>Tonal separation.</li>
+<li>Elevation.</li>
+<li>Hairline dividers.</li>
+<li>Explicit borders.</li>
+</ol>
+<p>Borders remain appropriate for interactive controls, functional boundaries, and accessibility.</p>
+
+<h2 id="layout-patterns">Layout patterns</h2>
+<h3 id="single-column">Single column</h3>
+<p>Use for sequential content and focused tasks.</p>
+<ul>
+<li>Forms.</li>
+<li>Configuration.</li>
+<li>Documentation.</li>
+<li>Guided workflows.</li>
+</ul>
+<p>Maintain a readable content width.
+Avoid stretching controls across unnecessarily wide surfaces.</p>
+<h3 id="multi-column">Multi-column</h3>
+<p>Use for related content that benefits from simultaneous visibility.</p>
+<ul>
+<li>Metrics and comparisons.</li>
+<li>Parallel information groups.</li>
+<li>Independent modules.</li>
+</ul>
+<p>Maintain consistent gutters and alignment.
+Do not introduce containers solely to establish columns.</p>
+<h3 id="master-detail">Master-detail</h3>
+<p>Use when users need to browse and inspect related resources.</p>
+<ul>
+<li>Resource management.</li>
+<li>Message lists.</li>
+<li>Review queues.</li>
+<li>Configuration catalogs.</li>
+</ul>
+<p>Preserve selection and context while displaying details.</p>
+<p>Use a docked detail region when sufficient space is available.
+Use a separate view or overlay when space is limited.</p>
+<h3 id="modular">Modular</h3>
+<p>Use when users work with independently composable regions.</p>
+<ul>
+<li>Configurable workspaces.</li>
+<li>Dashboards.</li>
+<li>Monitoring experiences.</li>
+</ul>
+<p>Containers are appropriate when modules can move, resize, or function independently.</p>
+<p>Apply the Layering specification.</p>
+
+<h2 id="responsive-composition">Responsive composition</h2>
+<p>Adapt structure to available space, not device categories alone.</p>
+<ul>
+<li>Reduce columns when content no longer fits comfortably.</li>
+<li>Reflow content in logical reading order.</li>
+<li>Collapse navigation when necessary.</li>
+<li>Condense commands from icon + text to icon-only where appropriate.</li>
+<li>Move secondary commands into overflow.</li>
+<li>Preserve access to primary actions and essential information.</li>
+<li>Avoid unnecessary horizontal scrolling.</li>
+</ul>
+<p>Do not scale the entire interface proportionally.</p>
+
+<h2 id="density">Density</h2>
+<p>Density changes dimensions and spacing, not visual styling.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Density</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compact</td>
+<td>Information-dense technical workflows</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>General application experiences</td>
+</tr>
+<tr>
+<td>Comfortable</td>
+<td>Touch interaction and spacious layouts</td>
+</tr>
+</tbody>
+</table></div><p>Apply the established component sizing ramps.</p>
+<ul>
+<li>Preserve typography hierarchy.</li>
+<li>Preserve semantic colors and interaction states.</li>
+<li>Preserve component identity.</li>
+<li>Maintain accessible interaction targets.</li>
+<li>Do not associate density with action importance or intelligence.</li>
+</ul>
+
+<h2 id="commands-and-actions">Commands and actions</h2>
+<p>Place commands near the content they affect.</p>
+<ul>
+<li>Page commands affect the page or resource.</li>
+<li>Section commands affect a functional region.</li>
+<li>Item commands affect an individual resource.</li>
+</ul>
+<p>Use borderless tertiary commands by default.</p>
+<p>Primary actions remain visually prominent where appropriate.
+Group related commands through spacing and proximity.</p>
+<p>Avoid repeating the same action at multiple levels unless necessary.</p>
+
+<h2 id="intelligence-placement">Intelligence placement</h2>
+<p>Integrate intelligence into the existing layout.</p>
+<h3 id="none">None</h3>
+<p>Use standard composition without intelligence-specific styling.</p>
+<h3 id="contextual">Contextual</h3>
+<ul>
+<li>Place assistance near the affected content.</li>
+<li>Preserve the surrounding layout and hierarchy.</li>
+<li>Avoid dedicated containers when inline assistance is sufficient.</li>
+</ul>
+<h3 id="hero">Hero</h3>
+<ul>
+<li>Establish a deliberate focal point.</li>
+<li>Provide sufficient surrounding negative space.</li>
+<li>Keep intervention controls visible and accessible.</li>
+<li>Avoid competing hero treatments within the same visual region.</li>
+</ul>
+<p>Intelligence does not inherently require a separate panel, larger radius, or higher elevation.</p>
+
+<h2 id="surfaces-and-elevation">Surfaces and elevation</h2>
+<p>Apply the Layering specification.</p>
+<ul>
+<li>L0 Resting for ordinary content.</li>
+<li>L1 Raised for regions requiring additional spatial separation.</li>
+<li>L2 Floating for overlapping experiences.</li>
+<li>Solid material by default.</li>
+<li>Glass only when transparency preserves useful context.</li>
+</ul>
+<p>Material, elevation, and intelligence remain independent.</p>
+
+<h2 id="accessibility">Accessibility</h2>
+<ul>
+<li>WCAG 2.2 AA across themes and layout configurations.</li>
+<li>Preserve logical reading order and keyboard focus order.</li>
+<li>Support content reflow and text resizing.</li>
+<li>Maintain accessible interaction targets.</li>
+<li>Do not obscure essential content or focused controls.</li>
+<li>Preserve meaningful relationships across responsive layouts.</li>
+<li>Respect reduced-motion preferences.</li>
+</ul>
+</div></article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/motion/"><span class="gen-hint">Previous</span><span>Motion and Flux</span></a><a class="gen-focusable gen-doc-pn__next" href="../../components/actions/"><span class="gen-hint">Next</span><span>Actions</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a class="gen-focusable" href="#examples">Examples</a></li><li><a class="gen-focusable" href="#principles">Principles</a></li><li><a class="gen-focusable" href="#page-hierarchy">Page hierarchy</a></li><li><a class="gen-focusable" href="#headings">Headings</a></li><li><a class="gen-focusable" href="#spacing">Spacing</a></li><li><a class="gen-focusable" href="#alignment">Alignment</a></li><li><a class="gen-focusable" href="#containment">Containment</a></li><li><a class="gen-focusable" href="#visual-separation">Visual separation</a></li><li><a class="gen-focusable" href="#layout-patterns">Layout patterns</a></li><li><a class="gen-focusable" href="#responsive-composition">Responsive composition</a></li><li><a class="gen-focusable" href="#density">Density</a></li><li><a class="gen-focusable" href="#commands-and-actions">Commands and actions</a></li><li><a class="gen-focusable" href="#intelligence-placement">Intelligence placement</a></li><li><a class="gen-focusable" href="#surfaces-and-elevation">Surfaces and elevation</a></li><li><a class="gen-focusable" href="#accessibility">Accessibility</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js" data-root="../../"></script>
+</body>
+</html>

@@ -5,8 +5,10 @@
   "description": "Open design system, components, and runtime framework",
   "devDependencies": {
     "@xerilium/catalyst": "0.4.1",
-    "prettier": "3.6.2",
-    "markdownlint-cli2": "0.18.1"
+    "markdown-it": "^14.1.0",
+    "markdownlint-cli2": "0.18.1",
+    "node-html-parser": "^7.1.0",
+    "prettier": "3.6.2"
   },
   "engines": {
     "node": ">=22"
@@ -15,6 +17,7 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "docs:build": "node --experimental-strip-types --no-warnings scripts/build-docs.ts",
     "lint": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\""
   }
 }
