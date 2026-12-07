@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="en" data-gen-mode="light">
+<html lang="en" data-gen-mode="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Motion and Flux | Genesis design language</title>
-<meta name="description" content="Transitions, easing, durations, reduced motion, Flux" />
-<script>(function(){var m="light";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" /><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
+<meta name="description" content="Motion explains change. Flux is the living motion language of active intelligence." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
 <link rel="stylesheet" href="../../mockups/mockups.css" />
 <link rel="stylesheet" href="../../assets/site.css" />
 </head>
@@ -14,24 +17,30 @@
 <a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
 <header class="gen-doc-bar">
 <button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
-<a class="gen-doc-brand gen-focusable" href="../../">Genesis</a><span class="gen-doc-bar__sub">Design language</span>
+<a class="gen-doc-brand gen-focusable" href="../../" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
+<span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
 <span class="gen-doc-bar__fill"></span>
 <button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
 <a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
-<button class="gen-btn gen-btn--compact mk-toggle gen-focusable" id="mode-toggle" aria-pressed="false"><span class="gen-btn__label">Dark mode</span></button>
+<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 2a.5.5 0 0 1 .43.75A5 5 0 0 0 15.25 9.07a.5.5 0 0 1 .75.43A6.5 6.5 0 1 1 8.5 2m-.9 1.13a5.5 5.5 0 1 0 5.27 8.99A6 6 0 0 1 7.6 3.13"/></svg></span><span class="gen-doc-ico-sun"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5m0 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m6.5-2.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5M8.5 13a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zM3 8a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1A.5.5 0 0 1 3 8"/></svg></span></button>
 </header>
 <div class="gen-doc-shell">
-<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Foundations</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/" aria-current="page">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Components</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></div><div class="gen-doc-nav__group"><h2 class="gen-doc-nav__h">Resources</h2><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></div></nav>
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><details class="gen-doc-nav__group" open><summary class="gen-doc-nav__h gen-focusable"><span>Foundations</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/" aria-current="page">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Components</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Resources</span><span class="gen-doc-nav__count gen-mono">03</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></details></nav>
 <main id="main" class="gen-doc-main" tabindex="-1">
-<article class="gen-doc"><header class="gen-doc-head"><p class="gen-doc-eyebrow">Foundations</p><h1 class="gen-doc-title">Motion and Flux</h1><p class="gen-doc-lede">Transitions, easing, durations, reduced motion, Flux</p></header><section class="gen-doc-examples" aria-labelledby="examples"><h2 id="examples">Examples</h2><div class="gen-doc-setup"><div class="gen-doc-setup__row"><p>Every example uses the shared stylesheet and the <code>data-gen-mode</code> attribute.</p><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-14"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-14"><span class="gen-btn__label">Copy setup</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><pre class="gen-doc-code" id="code-14" hidden tabindex="0"><code>&lt;<span class="tk-t">link</span> <span class="tk-a">rel</span>=<span class="tk-s">"stylesheet"</span> <span class="tk-a">href</span>=<span class="tk-s">"https://xerilium.github.io/genesis/mockups/mockups.css"</span> /&gt;
-&lt;<span class="tk-t">html</span> <span class="tk-a">data-gen-mode</span>=<span class="tk-s">"light"</span>&gt;</code></pre></div>
-<section class="gen-doc-play" data-motion aria-labelledby="m-tr"><h3 id="m-tr">Timing and easing</h3><div class="gen-doc-play__grid"><div class="gen-doc-play__main"><div class="gen-doc-stage gen-doc-stage--play gen-doc-motion"><span class="gen-doc-motion__track" aria-hidden="true"><span class="gen-doc-motion__dot" data-dot></span></span><div><button type="button" class="gen-btn gen-btn--primary gen-focusable" data-play><span class="gen-btn__label">Play</span></button> <span class="gen-hint" data-motion-note>Moves 240px with the chosen duration and easing.</span></div></div></div><form class="gen-doc-play__controls" aria-label="Motion options" onsubmit="return false"><fieldset class="gen-doc-ctl"><legend>Duration</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="mo-Duration" value="immediate" /><span>100ms</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Duration" value="small" /><span>150ms</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Duration" value="standard" checked /><span>200ms</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Duration" value="expand" /><span>250ms</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Duration" value="large" /><span>300ms</span></label></div></fieldset><fieldset class="gen-doc-ctl"><legend>Easing</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="mo-Easing" value="out" /><span>Ease out</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Easing" value="in" /><span>Ease in</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Easing" value="in-out" checked /><span>Ease in-out</span></label><label class="gen-doc-opt"><input type="radio" name="mo-Easing" value="linear" /><span>Linear</span></label></div></fieldset></form></div></section>
-<section class="gen-doc-set" aria-labelledby="set-buttonintelligent-operation-in-progress"><h3 id="set-buttonintelligent-operation-in-progress">Intelligent operation in progress</h3><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Contextual</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-11"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-11"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button><span class="gen-hint" >Flux drifts inside the control. The label states the operation.</span></div><pre class="gen-doc-code" id="code-11" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
+<article class="gen-doc" data-viz="motion"><header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Foundations</p><h1 class="gen-doc-display">Motion and Flux</h1><p class="gen-doc-lede">Motion explains change. Flux is the living motion language of active intelligence.</p></header>
+<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="player"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">01</p><h2 class="gen-doc-h2" id="player">Duration and easing</h2><p class="gen-doc-cap">Five durations race on one easing. Ordinary transitions stay short and controlled.</p></div>
+<div class="gen-doc-mo"><div class="gen-doc-mo__ctl"><fieldset class="gen-doc-seg" aria-label="Easing"><legend class="gen-sr">Easing</legend><label><input type="radio" name="mo-e" value="out" /><span>Ease out</span></label><label><input type="radio" name="mo-e" value="in" /><span>Ease in</span></label><label><input type="radio" name="mo-e" value="in-out" checked /><span>Ease in-out</span></label><label><input type="radio" name="mo-e" value="linear" /><span>Linear</span></label></fieldset><label class="gen-doc-check"><input type="checkbox" id="mo-reduce" /><span>Preview reduced motion</span></label><button type="button" class="gen-btn gen-btn--primary gen-focusable" id="mo-play"><span class="gen-btn__label">Play</span></button></div>
+<div class="gen-doc-mo__tracks"><div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">Immediate<br /><span>100ms</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="immediate"></span></span></div><div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">Small<br /><span>150ms</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="small"></span></span></div><div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">Standard<br /><span>200ms</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="standard"></span></span></div><div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">Expand<br /><span>250ms</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="expand"></span></span></div><div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">Large<br /><span>300ms</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="large"></span></span></div></div>
+<figure class="gen-doc-mo__curve"><svg viewBox="0 0 100 100" role="img" aria-label="Easing curve" id="mo-curve"><path d="M0 100 L100 0" fill="none" stroke="currentColor" stroke-width="1" opacity=".25"/><path id="mo-path" d="M0 100 C40 100 20 0 100 0" fill="none" stroke="url(#mo-g)" stroke-width="3" stroke-linecap="round"/><defs><linearGradient id="mo-g" x1="0" x2="1"><stop offset="0" stop-color="var(--gen-color-accent-cyan)"/><stop offset=".5" stop-color="var(--gen-color-accent-violet)"/><stop offset="1" stop-color="var(--gen-color-accent-orchid)"/></linearGradient></defs></svg><figcaption class="gen-mono" id="mo-curve-l">cubic-bezier(0.4, 0, 0.2, 1)</figcaption></figure></div></section>
+<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="flux"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">02</p><h2 class="gen-doc-h2" id="flux">Flux</h2><p class="gen-doc-cap">Ambient is the quiet expression. Living renders procedural ribbons with independent, evolving currents.</p></div>
+<div class="gen-doc-flux__ctl"><fieldset class="gen-doc-seg" aria-label="Intensity"><legend class="gen-sr">Intensity</legend><label><input type="radio" name="fx-i" value="compact" /><span>Compact control</span></label><label><input type="radio" name="fx-i" value="action" /><span>Intelligent action</span></label><label><input type="radio" name="fx-i" value="surface" checked /><span>Contextual surface</span></label><label><input type="radio" name="fx-i" value="hero" /><span>Hero surface</span></label></fieldset><button type="button" class="gen-btn gen-btn--compact gen-focusable" id="fx-pause" aria-pressed="false"><span class="gen-btn__label">Settle</span></button></div>
+<div class="gen-doc-flux"><figure class="gen-doc-flux__c"><div class="gen-doc-flux__ambient" aria-hidden="true"></div><figcaption><span class="gen-mono">Ambient</span> Slow gradient drift. Compact or constrained cases.</figcaption></figure><figure class="gen-doc-flux__c"><canvas data-flux="card" aria-hidden="true"></canvas><figcaption><span class="gen-mono">Living</span> Procedural ribbons. Chosen by capability, size, and preference.</figcaption></figure></div></section>
+<section class="gen-doc-block" aria-labelledby="inctl"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">03</p><h2 class="gen-doc-h2" id="inctl">Flux inside controls</h2><p class="gen-doc-cap">Flux preserves the control's own identity. The label states the operation.</p></div><section class="gen-doc-set" aria-labelledby="set-buttonintelligent-operation-in-progress"><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Contextual</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-5"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-5"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button><span class="gen-hint" >Flux drifts inside the control. The label states the operation.</span></div><pre class="gen-doc-code" id="code-5" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--ctx gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
   &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Resolving dependencies&lt;/<span class="tk-t">span</span>&gt;
   &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-spinner gen-spinner--over"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
   &lt;/<span class="tk-t">span</span>&gt;
 &lt;/<span class="tk-t">button</span>&gt;
-&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span> &gt;Flux drifts inside the control. The label states the operation.&lt;/<span class="tk-t">span</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Hero</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-12"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-12"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button></div><pre class="gen-doc-code" id="code-12" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
+&lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-hint"</span> &gt;Flux drifts inside the control. The label states the operation.&lt;/<span class="tk-t">span</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Hero</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-6"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-6"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable" aria-busy="true" ><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Resolving dependencies</span><span class="gen-spinner gen-spinner--over" aria-hidden="true" ></span></button></div><pre class="gen-doc-code" id="code-6" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--hero gen-btn--flux gen-focusable"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span> &gt;
   &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__glow"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span>&gt;
     &lt;<span class="tk-t">i</span>&gt;
     &lt;/<span class="tk-t">i</span>&gt;
@@ -39,16 +48,8 @@
   &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Resolving dependencies&lt;/<span class="tk-t">span</span>&gt;
   &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-spinner gen-spinner--over"</span> <span class="tk-a">aria-hidden</span>=<span class="tk-s">"true"</span> &gt;
   &lt;/<span class="tk-t">span</span>&gt;
-&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure></div></section>
-<section class="gen-doc-set" aria-labelledby="m-sk"><h3 id="m-sk">Loading</h3><div class="gen-doc-grid"><figure class="gen-doc-variant gen-doc-variant--wide"><div class="gen-doc-variant__bar"><figcaption>Skeleton and spinner</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-13"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-13"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><div class="gen-head" aria-busy="true"><span class="gen-skeleton" style="inline-size:96px"></span><span class="gen-skeleton" style="inline-size:40%;block-size:24px"></span><span class="gen-skeleton" style="inline-size:64%"></span><span class="gen-sr">Loading request</span></div></div><pre class="gen-doc-code" id="code-13" hidden tabindex="0"><code>&lt;<span class="tk-t">div</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-head"</span> <span class="tk-a">aria-busy</span>=<span class="tk-s">"true"</span>&gt;
-  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-skeleton"</span> <span class="tk-a">style</span>=<span class="tk-s">"inline-size:96px"</span>&gt;
-  &lt;/<span class="tk-t">span</span>&gt;
-  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-skeleton"</span> <span class="tk-a">style</span>=<span class="tk-s">"inline-size:40%;block-size:24px"</span>&gt;
-  &lt;/<span class="tk-t">span</span>&gt;
-  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-skeleton"</span> <span class="tk-a">style</span>=<span class="tk-s">"inline-size:64%"</span>&gt;
-  &lt;/<span class="tk-t">span</span>&gt;
-  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-sr"</span>&gt;Loading request&lt;/<span class="tk-t">span</span>&gt;
-&lt;/<span class="tk-t">div</span>&gt;</code></pre></figure></div></section></section><section class="gen-doc-examples"><section class="gen-doc-set" aria-labelledby="dd"><h3 id="dd">Do and don't</h3><div class="gen-doc-dd"><div class="gen-doc-dd__col gen-doc-dd__col--do"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"/></svg>Do</h4><ul><li>Use motion when it provides meaningful information.</li><li>Keep ordinary transitions short, consistent, and controlled.</li><li>Keep intervention controls visible during intelligent activity.</li><li>Keep working surfaces calm while intelligence operates.</li><li>Prefer procedural rendering for rich Flux experiences.</li></ul></div><div class="gen-doc-dd__col gen-doc-dd__col--dont"><h4><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m2.35 3.65a.5.5 0 0 0-.7 0L8 7.29 6.35 5.65a.5.5 0 1 0-.7.7L7.29 8 5.65 9.65a.5.5 0 0 0 .7.7L8 8.71l1.65 1.64a.5.5 0 0 0 .7-.7L8.71 8l1.64-1.65a.5.5 0 0 0 0-.7"/></svg>Don't</h4><ul><li>Avoid decorative movement in working interfaces.</li><li>No rigid spherical boundary.</li><li>No identifiable character or physical creature.</li><li>Avoid illuminating unrelated surrounding components.</li><li>Do not use animated illumination to indicate keyboard focus.</li></ul></div></div></section></section><div class="gen-doc-prose"><h2 id="principles">Principles</h2>
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure></div></section></section>
+<section class="gen-doc-block" aria-labelledby="guide"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">Reference</p><h2 class="gen-doc-h2" id="guide">Guidance</h2><p class="gen-doc-cap">The written direction, one topic at a time.</p></div><div class="gen-doc-accs"><details class="gen-doc-acc"><summary class="gen-focusable"><span>Principles</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Motion communicates change, activity, and spatial relationships.</p>
 <ul>
 <li>Use motion when it provides meaningful information.</li>
@@ -59,8 +60,7 @@
 <li>Respect reduced-motion preferences.</li>
 </ul>
 <p>Genesis should feel alive without being distracting.</p>
-
-<h2 id="motion-types">Motion types</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Motion types</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
 <th>Type</th>
@@ -99,8 +99,7 @@
 </tbody>
 </table></div><p>Ordinary motion communicates interaction.
 Flux communicates living computational energy.</p>
-
-<h2 id="timing">Timing</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Timing</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Use consistent duration values across products.</p>
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
@@ -133,8 +132,7 @@ Flux communicates living computational energy.</p>
 </table></div><p>Use shorter durations for smaller changes.
 Use longer durations when movement covers greater distances.</p>
 <p>These values are provisional motion foundations.</p>
-
-<h2 id="easing">Easing</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Easing</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
 <th>Easing</th>
@@ -161,8 +159,7 @@ Use longer durations when movement covers greater distances.</p>
 </tbody>
 </table></div><p>Movement should feel controlled and responsive.</p>
 <p>Avoid bouncing, elastic movement, exaggerated acceleration, and overshoot.</p>
-
-<h2 id="transition-patterns">Transition patterns</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Transition patterns</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
 <th>Component</th>
@@ -213,8 +210,7 @@ Use longer durations when movement covers greater distances.</p>
 </tbody>
 </table></div><p>Preserve the underlying component's importance, geometry, material, elevation, and intelligence treatment.</p>
 <p>Focus must become visible immediately.</p>
-
-<h2 id="ordinary-activity">Ordinary activity</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Ordinary activity</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Use restrained activity indicators for non-intelligent operations.</p>
 <ul>
 <li>Content retrieval: Neutral skeletons.</li>
@@ -224,14 +220,12 @@ Use longer durations when movement covers greater distances.</p>
 </ul>
 <p>Do not use Flux for ordinary loading.</p>
 <p>Do not fabricate progress or completion estimates.</p>
-
-<h2 id="flux">Flux</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Flux</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Flux is the Genesis motion language for living computational energy.</p>
 <p>It expresses intelligence through translucent, luminous gaseous ribbons that breathe, flow, converge, and reshape.</p>
 <p>Flux draws from Xerilium's identity as a synthetic noble agent: invisible until energized.</p>
 <p>Flux is not an icon, color, material, or intelligence presence level. It is a motion behavior.</p>
-
-<h2 id="flux-extensibility">Flux extensibility</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Flux extensibility</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Flux is public and extensible. Genesis ships the full ribbon renderer. Each organization defines what &quot;alive&quot; means for its own products.</p>
 <ul>
 <li>Ribbons are the shared Genesis capability for surfaces, controls, and regions.</li>
@@ -241,7 +235,7 @@ Use longer durations when movement covers greater distances.</p>
 <li>Organizations replace the persona, and may retune the ribbon palette, density, speed, and evolution, through theme foundations.</li>
 <li>Components call one shared activity capability, so replacing or retuning Flux never changes component code.</li>
 </ul>
-<h3 id="quality-levels">Quality levels</h3>
+<h4 id="quality-levels">Quality levels</h4>
 <p>Flux renders at a level chosen by device capability, component size, and user preference.</p>
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
@@ -264,8 +258,7 @@ Use longer durations when movement covers greater distances.</p>
 <li>Ambient is the quiet expression for small or constrained cases, not a separate product tier.</li>
 <li>Reduced motion uses static alternatives at every level.</li>
 </ul>
-
-<h2 id="flux-appearance">Flux appearance</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Flux appearance</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <ul>
 <li>Translucent gaseous ribbons.</li>
 <li>Saturated cyan, blue, violet, and magenta.</li>
@@ -288,8 +281,7 @@ Use longer durations when movement covers greater distances.</p>
 <li>Obvious short animation loops.</li>
 <li>Exaggerated neon effects.</li>
 </ul>
-
-<h2 id="flux-behavior">Flux behavior</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Flux behavior</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Flux evolves continuously during intelligent activity.</p>
 <p>Independent currents change:</p>
 <ul>
@@ -304,8 +296,7 @@ Use longer durations when movement covers greater distances.</p>
 <p>Prefer procedural animation over short, fixed animation loops.</p>
 <p>Long animation sequences, independent motion layers, and subtle orientation changes may reduce recognizable repetition.</p>
 <p>Avoid obvious rotation around a fixed axis.</p>
-
-<h2 id="flux-intensity">Flux intensity</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Flux intensity</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Scale Flux to the prominence and available space of the experience.</p>
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
@@ -339,8 +330,7 @@ Use longer durations when movement covers greater distances.</p>
 <li>Hero surfaces retain their established intelligence treatment.</li>
 </ul>
 <p>Do not increase component size or elevation solely to accommodate Flux.</p>
-
-<h2 id="intelligence-activity">Intelligence activity</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Intelligence activity</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Intelligence presence and activity are independent.</p>
 <div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
 <tr>
@@ -385,8 +375,7 @@ Use longer durations when movement covers greater distances.</p>
 </table></div><p>Preserve the underlying intelligence presence when motion stops.</p>
 <p>Do not replace intelligence styling with semantic colors unnecessarily.
 Apply semantic feedback to the relevant status or message.</p>
-
-<h2 id="intelligence-illumination">Intelligence illumination</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Intelligence illumination</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Intelligence gradients may evolve subtly during active operations.</p>
 <ul>
 <li>Preserve full-saturation perimeter colors.</li>
@@ -396,8 +385,7 @@ Apply semantic feedback to the relevant status or message.</p>
 <li>Do not use animated illumination to indicate keyboard focus.</li>
 </ul>
 <p>Constrain where light falls, not how brightly it shines.</p>
-
-<h2 id="composition">Composition</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Composition</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Motion operates within the existing component and layout structure.</p>
 <ul>
 <li>Preserve layout stability.</li>
@@ -408,8 +396,7 @@ Apply semantic feedback to the relevant status or message.</p>
 <li>Keep working surfaces calm while intelligence operates.</li>
 </ul>
 <p>Motion must not become a competing focal point.</p>
-
-<h2 id="implementation">Implementation</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Implementation</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <p>Use shared motion foundations across Xerilium products.</p>
 <ul>
 <li>Centralize duration and easing values.</li>
@@ -422,8 +409,7 @@ Apply semantic feedback to the relevant status or message.</p>
 <li>Maintain responsive interaction during animation.</li>
 </ul>
 <p>Flux implementation must scale across devices and performance capabilities.</p>
-
-<h2 id="accessibility">Accessibility</h2>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Accessibility</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
 <ul>
 <li>WCAG 2.2 AA across both themes.</li>
 <li>Respect the system's reduced-motion preference.</li>
@@ -438,13 +424,14 @@ Apply semantic feedback to the relevant status or message.</p>
 <li>Validate final composited colors, including overlapping illumination.</li>
 </ul>
 <p>Flux does not replace progress indicators, activity descriptions, or human intervention controls.</p>
-</div></article>
-<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/layering/"><span class="gen-hint">Previous</span><span>Layering</span></a><a class="gen-focusable gen-doc-pn__next" href="../../foundations/composition/"><span class="gen-hint">Next</span><span>Composition</span></a></nav>
+</div></details></div></section>
+</article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/layering/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">Layering</span></a><a class="gen-focusable gen-doc-pn__next" href="../../foundations/composition/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">Composition</span></a></nav>
 </main>
-<aside class="gen-doc-toc" aria-label="On this page"><h2>On this page</h2><ul role="list"><li><a class="gen-focusable" href="#examples">Examples</a></li><li><a class="gen-focusable" href="#principles">Principles</a></li><li><a class="gen-focusable" href="#motion-types">Motion types</a></li><li><a class="gen-focusable" href="#timing">Timing</a></li><li><a class="gen-focusable" href="#easing">Easing</a></li><li><a class="gen-focusable" href="#transition-patterns">Transition patterns</a></li><li><a class="gen-focusable" href="#ordinary-activity">Ordinary activity</a></li><li><a class="gen-focusable" href="#flux">Flux</a></li><li><a class="gen-focusable" href="#flux-extensibility">Flux extensibility</a></li><li><a class="gen-focusable" href="#flux-appearance">Flux appearance</a></li><li><a class="gen-focusable" href="#flux-behavior">Flux behavior</a></li><li><a class="gen-focusable" href="#flux-intensity">Flux intensity</a></li><li><a class="gen-focusable" href="#intelligence-activity">Intelligence activity</a></li><li><a class="gen-focusable" href="#intelligence-illumination">Intelligence illumination</a></li><li><a class="gen-focusable" href="#composition">Composition</a></li><li><a class="gen-focusable" href="#implementation">Implementation</a></li><li><a class="gen-focusable" href="#accessibility">Accessibility</a></li></ul></aside>
+<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list"><li><a class="gen-focusable" href="#player">Duration</a></li><li><a class="gen-focusable" href="#flux">Flux</a></li><li><a class="gen-focusable" href="#inctl">In controls</a></li><li><a class="gen-focusable" href="#guide">Guidance</a></li></ul></aside>
 </div>
-<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
 <script src="../../mockups/mockups.js"></script>
-<script type="module" src="../../assets/site.js" data-root="../../"></script>
+<script type="module" src="../../assets/site.js"></script>
 </body>
 </html>
