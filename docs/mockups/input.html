@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Input mockup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css"
+    />
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <main class="mk-page">
+      <div class="mk-top">
+        <div>
+          <h1>Input</h1>
+          <p>
+            Fields, validation, selection controls, and progress, with the
+            border as the focus indicator.
+          </p>
+        </div>
+        <button
+          class="gen-btn mk-toggle gen-focusable"
+          id="mode-toggle"
+          aria-pressed="false"
+        >
+          Dark page
+        </button>
+      </div>
+      <!--NAV-->
+      <div class="mk-panels" style="margin-block-start: 24px">
+        <section
+          class="mk-panel"
+          data-gen-mode="light"
+          id="light"
+          aria-label="Input, light mode"
+        >
+          <h2>Light mode</h2>
+          <section class="mk-group">
+            <h3>Text field states</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Resting</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="la">Name</label
+                  ><input
+                    class="gen-input"
+                    id="la"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Hover</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lb">Name</label
+                  ><input
+                    class="gen-input is-hover"
+                    id="lb"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Focus-visible</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lc">Name</label
+                  ><input
+                    class="gen-input is-focus"
+                    id="lc"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Filled</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="ld">Name</label
+                  ><input
+                    class="gen-input"
+                    id="ld"
+                    type="text"
+                    value="Quarterly review"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Read-only</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="le">Request ID</label
+                  ><input
+                    class="gen-input gen-input--mono"
+                    id="le"
+                    type="text"
+                    value="REQ-1042"
+                    readonly
+                  /><span class="gen-field__help" id="le-h"
+                    >Assigned by the system.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Disabled</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lf">Name</label
+                  ><input
+                    class="gen-input"
+                    id="lf"
+                    type="text"
+                    value="Quarterly review"
+                    disabled
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Validation</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Success</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lg">Endpoint</label
+                  ><input
+                    class="gen-input"
+                    id="lg"
+                    type="text"
+                    value="https://api.example.com"
+                  /><span class="gen-msg gen-msg--success" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                      /></svg
+                    ><span>Connection verified.</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Warning</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lh">Retention</label
+                  ><input
+                    class="gen-input"
+                    id="lh"
+                    type="text"
+                    value="1 day"
+                    data-state="warning"
+                  /><span class="gen-msg gen-msg--warning" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span>Logs older than 1 day are deleted.</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Error</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="li">Email</label
+                  ><input
+                    class="gen-input"
+                    id="li"
+                    type="text"
+                    value="dana@"
+                    aria-invalid="true"
+                  /><span class="gen-msg gen-msg--danger" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span
+                      >Enter an address such as name@example.com.</span
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Error, focus</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lj">Email</label
+                  ><input
+                    class="gen-input is-focus"
+                    id="lj"
+                    type="text"
+                    value="dana@"
+                    aria-invalid="true"
+                  /><span class="gen-msg gen-msg--danger" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span
+                      >Enter an address such as name@example.com.</span
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Contextual intelligence</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Suggested value</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="lk">Title</label
+                  ><input
+                    class="gen-input gen-input--ctx"
+                    id="lk"
+                    type="text"
+                    value="Review quarterly access changes"
+                  /><span class="gen-suggest"
+                    ><span>Suggested from the request.</span
+                    ><button
+                      class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                    >
+                      <span class="gen-btn__label">Accept</span></button
+                    ><button
+                      class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                    >
+                      <span class="gen-btn__label">Dismiss</span>
+                    </button></span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Search</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Populated</span>
+              <div class="mk-demo">
+                <div class="gen-search">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                    /></svg
+                  ><input
+                    class="gen-input"
+                    type="search"
+                    aria-label="Search requests"
+                    value="access review"
+                  /><button
+                    class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable gen-search__clear"
+                    aria-label="Clear search"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Selection</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Checkbox</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    data-indeterminate
+                  />Mixed</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    checked
+                    disabled
+                  />Disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Radio</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="lr"
+                    class="gen-radio gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="lr"
+                    class="gen-radio gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="ls"
+                    class="gen-radio gen-focusable"
+                    disabled
+                  />Disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Toggle</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    disabled
+                  />Off, disabled</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    checked
+                    disabled
+                  />On, disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Segmented</span>
+              <div class="mk-demo">
+                <div class="gen-segment" role="group" aria-label="View">
+                  <button class="gen-focusable" aria-pressed="true">List</button
+                  ><button class="gen-focusable" aria-pressed="false">
+                    Board</button
+                  ><button class="gen-focusable" aria-pressed="false">
+                    Timeline
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Chips</span>
+              <div class="mk-demo">
+                <span class="gen-chip"
+                  >Dana Lee<button
+                    class="gen-focusable"
+                    aria-label="Remove Dana Lee"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-chip"
+                  >Sam Ortiz<button
+                    class="gen-focusable"
+                    aria-label="Remove Sam Ortiz"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Slider</span>
+              <div class="mk-demo">
+                <div
+                  class="gen-slider"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Threshold"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="60"
+                >
+                  <span class="gen-slider__track"></span
+                  ><span
+                    class="gen-slider__fill"
+                    style="inline-size: 60%"
+                  ></span
+                  ><span
+                    class="gen-slider__thumb"
+                    style="inset-inline-start: 60%"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Progress</h3>
+            <div class="gen-progress" style="max-inline-size: 360px">
+              <div class="gen-progress__head">
+                <span>Exporting files</span
+                ><span class="gen-mono">6 of 8 · 75%</span>
+              </div>
+              <div
+                class="gen-progress__track"
+                role="progressbar"
+                aria-label="Exporting files"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="75"
+              >
+                <span
+                  class="gen-progress__fill"
+                  style="inline-size: 75%"
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Indeterminate</span>
+              <div class="mk-demo">
+                <span class="gen-spinner" aria-hidden="true"></span
+                ><span>Connecting</span>
+              </div>
+            </div>
+          </section>
+        </section>
+        <section
+          class="mk-panel"
+          data-gen-mode="dark"
+          id="dark"
+          aria-label="Input, dark mode"
+        >
+          <h2>Dark mode</h2>
+          <section class="mk-group">
+            <h3>Text field states</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Resting</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="da">Name</label
+                  ><input
+                    class="gen-input"
+                    id="da"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Hover</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="db">Name</label
+                  ><input
+                    class="gen-input is-hover"
+                    id="db"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Focus-visible</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dc">Name</label
+                  ><input
+                    class="gen-input is-focus"
+                    id="dc"
+                    type="text"
+                    placeholder="Enter a value"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Filled</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dd">Name</label
+                  ><input
+                    class="gen-input"
+                    id="dd"
+                    type="text"
+                    value="Quarterly review"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Read-only</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="de">Request ID</label
+                  ><input
+                    class="gen-input gen-input--mono"
+                    id="de"
+                    type="text"
+                    value="REQ-1042"
+                    readonly
+                  /><span class="gen-field__help" id="de-h"
+                    >Assigned by the system.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Disabled</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="df">Name</label
+                  ><input
+                    class="gen-input"
+                    id="df"
+                    type="text"
+                    value="Quarterly review"
+                    disabled
+                  />
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Validation</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Success</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dg">Endpoint</label
+                  ><input
+                    class="gen-input"
+                    id="dg"
+                    type="text"
+                    value="https://api.example.com"
+                  /><span class="gen-msg gen-msg--success" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                      /></svg
+                    ><span>Connection verified.</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Warning</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dh">Retention</label
+                  ><input
+                    class="gen-input"
+                    id="dh"
+                    type="text"
+                    value="1 day"
+                    data-state="warning"
+                  /><span class="gen-msg gen-msg--warning" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span>Logs older than 1 day are deleted.</span></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Error</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="di">Email</label
+                  ><input
+                    class="gen-input"
+                    id="di"
+                    type="text"
+                    value="dana@"
+                    aria-invalid="true"
+                  /><span class="gen-msg gen-msg--danger" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span
+                      >Enter an address such as name@example.com.</span
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Error, focus</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dj">Email</label
+                  ><input
+                    class="gen-input is-focus"
+                    id="dj"
+                    type="text"
+                    value="dana@"
+                    aria-invalid="true"
+                  /><span class="gen-msg gen-msg--danger" id=""
+                    ><svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                      /></svg
+                    ><span
+                      >Enter an address such as name@example.com.</span
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Contextual intelligence</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Suggested value</span>
+              <div class="mk-demo">
+                <div class="gen-field">
+                  <label class="gen-field__label" for="dk">Title</label
+                  ><input
+                    class="gen-input gen-input--ctx"
+                    id="dk"
+                    type="text"
+                    value="Review quarterly access changes"
+                  /><span class="gen-suggest"
+                    ><span>Suggested from the request.</span
+                    ><button
+                      class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                    >
+                      <span class="gen-btn__label">Accept</span></button
+                    ><button
+                      class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                    >
+                      <span class="gen-btn__label">Dismiss</span>
+                    </button></span
+                  >
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Search</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Populated</span>
+              <div class="mk-demo">
+                <div class="gen-search">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                    /></svg
+                  ><input
+                    class="gen-input"
+                    type="search"
+                    aria-label="Search requests"
+                    value="access review"
+                  /><button
+                    class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable gen-search__clear"
+                    aria-label="Clear search"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Selection</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Checkbox</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    data-indeterminate
+                  />Mixed</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    class="gen-check gen-focusable"
+                    checked
+                    disabled
+                  />Disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Radio</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="dr"
+                    class="gen-radio gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="dr"
+                    class="gen-radio gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="radio"
+                    name="ds"
+                    class="gen-radio gen-focusable"
+                    disabled
+                  />Disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Toggle</span>
+              <div class="mk-demo">
+                <label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                  />Off</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    checked
+                  />On</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    disabled
+                  />Off, disabled</label
+                ><label class="gen-choice"
+                  ><input
+                    type="checkbox"
+                    role="switch"
+                    class="gen-toggle gen-focusable"
+                    checked
+                    disabled
+                  />On, disabled</label
+                >
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Segmented</span>
+              <div class="mk-demo">
+                <div class="gen-segment" role="group" aria-label="View">
+                  <button class="gen-focusable" aria-pressed="true">List</button
+                  ><button class="gen-focusable" aria-pressed="false">
+                    Board</button
+                  ><button class="gen-focusable" aria-pressed="false">
+                    Timeline
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Chips</span>
+              <div class="mk-demo">
+                <span class="gen-chip"
+                  >Dana Lee<button
+                    class="gen-focusable"
+                    aria-label="Remove Dana Lee"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-chip"
+                  >Sam Ortiz<button
+                    class="gen-focusable"
+                    aria-label="Remove Sam Ortiz"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Slider</span>
+              <div class="mk-demo">
+                <div
+                  class="gen-slider"
+                  role="slider"
+                  tabindex="0"
+                  aria-label="Threshold"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="60"
+                >
+                  <span class="gen-slider__track"></span
+                  ><span
+                    class="gen-slider__fill"
+                    style="inline-size: 60%"
+                  ></span
+                  ><span
+                    class="gen-slider__thumb"
+                    style="inset-inline-start: 60%"
+                  ></span>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Progress</h3>
+            <div class="gen-progress" style="max-inline-size: 360px">
+              <div class="gen-progress__head">
+                <span>Exporting files</span
+                ><span class="gen-mono">6 of 8 · 75%</span>
+              </div>
+              <div
+                class="gen-progress__track"
+                role="progressbar"
+                aria-label="Exporting files"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="75"
+              >
+                <span
+                  class="gen-progress__fill"
+                  style="inline-size: 75%"
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Indeterminate</span>
+              <div class="mk-demo">
+                <span class="gen-spinner" aria-hidden="true"></span
+                ><span>Connecting</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="mockups.js"></script>
+  </body>
+</html>

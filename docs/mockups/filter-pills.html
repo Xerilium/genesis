@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Filters and tables mockup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css"
+    />
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <main class="mk-page">
+      <div class="mk-top">
+        <div>
+          <h1>Filters and tables</h1>
+          <p>
+            Search, applied filters, and a containerless table: the data pattern
+            in one view.
+          </p>
+        </div>
+        <button
+          class="gen-btn mk-toggle gen-focusable"
+          id="mode-toggle"
+          aria-pressed="false"
+        >
+          Dark page
+        </button>
+      </div>
+      <!--NAV-->
+      <div class="mk-panels" style="margin-block-start: 24px">
+        <section
+          class="mk-panel"
+          data-gen-mode="light"
+          id="light"
+          aria-label="Filters and tables, light mode"
+        >
+          <h2>Light mode</h2>
+          <section class="mk-group">
+            <h3>Filter bar</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-search">
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                  /></svg
+                ><input
+                  class="gen-input"
+                  type="search"
+                  aria-label="Search requests"
+                  value="access"
+                /><button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable gen-search__clear"
+                  aria-label="Clear search"
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-pills">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Owner: Dana Lee"
+                  >
+                    <span class="gen-pill__field">Owner:</span>
+                    <span>Dana Lee</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Owner"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Updated: Last 7 days"
+                  >
+                    <span class="gen-pill__field">Updated:</span>
+                    <span>Last 7 days</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Updated"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter</button
+                ><button
+                  class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                >
+                  <span class="gen-btn__label">Clear all</span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>No filters applied</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-search">
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                  /></svg
+                ><input
+                  class="gen-input"
+                  type="search"
+                  aria-label="Search requests"
+                  placeholder="Search requests"
+                />
+              </div>
+              <div class="gen-pills">
+                <button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Pill states</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied, hover</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied is-hover"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied, focus</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit is-focus gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add filter</span>
+              <div class="mk-demo">
+                <button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, hover</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-hover gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, focus</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-focus gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, active</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-active gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, disabled</span>
+              <div class="mk-demo">
+                <button
+                  class="gen-pill gen-focusable"
+                  aria-disabled="true"
+                  aria-describedby="why-pill-light"
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter</button
+                ><span class="gen-hint" id="why-pill-light"
+                  >All fields are in use.</span
+                >
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Command bar and table</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap">
+              <button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                  /></svg
+                ><span class="gen-btn__label">New</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8"
+                  /></svg
+                ><span class="gen-btn__label">Refresh</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5"
+                  /></svg
+                ><span class="gen-btn__label">Export</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--danger gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.05l-1.2 10.34A3 3 0 0 1 12.27 18H7.73a3 3 0 0 1-2.98-2.66L3.55 5H2.5a.5.5 0 0 1 0-1zM5.74 15.23A2 2 0 0 0 7.73 17h4.54a2 2 0 0 0 1.99-1.77L15.44 5H4.56zM8.5 7.5c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V8c0-.28.22-.5.5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"
+                  /></svg
+                ><span class="gen-btn__label">Delete</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                aria-label="More"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="mk-scroll">
+              <table class="gen-table">
+                <caption class="gen-sr">
+                  Requests
+                </caption>
+                <thead>
+                  <tr>
+                    <th><span class="gen-sr">Select</span></th>
+                    <th aria-sort="ascending">
+                      <button class="gen-sort gen-focusable">ID</button>
+                    </th>
+                    <th>
+                      <button class="gen-sort gen-focusable">Request</button>
+                    </th>
+                    <th>Status</th>
+                    <th>
+                      <button class="gen-sort gen-focusable">Updated</button>
+                    </th>
+                    <th class="is-num">Items</th>
+                    <th><span class="gen-sr">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-selected">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1042"
+                        checked
+                      />
+                    </td>
+                    <td class="is-id">REQ-1042</td>
+                    <td>Quarterly access review</td>
+                    <td>
+                      <span class="gen-status gen-status--info"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                          /></svg
+                        ><span>In review</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-05 09:42</td>
+                    <td class="is-num">128</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1042"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1043"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1043</td>
+                    <td>Rotate service keys</td>
+                    <td>
+                      <span class="gen-status gen-status--success"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                          /></svg
+                        ><span>Approved</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-05 08:15</td>
+                    <td class="is-num">14</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1043"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1044"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1044</td>
+                    <td>Update retention policy</td>
+                    <td>
+                      <span class="gen-status gen-status--warning"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                          /></svg
+                        ><span>Needs changes</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-04 17:03</td>
+                    <td class="is-num">6</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1044"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1045"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1045</td>
+                    <td>Export audit logs</td>
+                    <td>
+                      <span class="gen-status gen-status--danger"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                          /></svg
+                        ><span>Failed</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-04 11:27</td>
+                    <td class="is-num">2,048</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1045"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="is-disabled">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1046"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1046</td>
+                    <td>Archive old workspaces</td>
+                    <td>
+                      <span class="gen-status gen-status--neutral"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"
+                          /></svg
+                        ><span>Pending</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-03 15:50</td>
+                    <td class="is-num">32</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1046"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gen-hint">
+              Status is an icon and text, never a pill. One row is selected and
+              one is disabled.
+            </p>
+          </section>
+          <section class="mk-group">
+            <h3>Loading and error</h3>
+            <div class="gen-pills" aria-busy="true">
+              <span
+                class="gen-skeleton"
+                style="inline-size: 120px; block-size: 32px"
+              ></span
+              ><span
+                class="gen-skeleton"
+                style="inline-size: 96px; block-size: 32px"
+              ></span
+              ><span
+                class="gen-skeleton"
+                style="inline-size: 112px; block-size: 32px"
+              ></span
+              ><span class="gen-sr">Loading filters</span>
+            </div>
+            <div class="gen-alert" role="alert">
+              <svg
+                class="gen-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                /></svg
+              ><span
+                >Filters did not load. Your existing data has not changed.</span
+              ><button
+                style="margin-inline-start: auto"
+                class="gen-btn gen-btn--compact gen-focusable"
+              >
+                <span class="gen-btn__label">Retry</span>
+              </button>
+            </div>
+          </section>
+        </section>
+        <section
+          class="mk-panel"
+          data-gen-mode="dark"
+          id="dark"
+          aria-label="Filters and tables, dark mode"
+        >
+          <h2>Dark mode</h2>
+          <section class="mk-group">
+            <h3>Filter bar</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-search">
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                  /></svg
+                ><input
+                  class="gen-input"
+                  type="search"
+                  aria-label="Search requests"
+                  value="access"
+                /><button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable gen-search__clear"
+                  aria-label="Clear search"
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-pills">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Owner: Dana Lee"
+                  >
+                    <span class="gen-pill__field">Owner:</span>
+                    <span>Dana Lee</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Owner"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Updated: Last 7 days"
+                  >
+                    <span class="gen-pill__field">Updated:</span>
+                    <span>Last 7 days</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Updated"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button></span
+                ><button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter</button
+                ><button
+                  class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+                >
+                  <span class="gen-btn__label">Clear all</span>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>No filters applied</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-search">
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
+                  /></svg
+                ><input
+                  class="gen-input"
+                  type="search"
+                  aria-label="Search requests"
+                  placeholder="Search requests"
+                />
+              </div>
+              <div class="gen-pills">
+                <button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Pill states</h3>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied, hover</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied is-hover"
+                  ><button
+                    class="gen-pill__edit gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Applied, focus</span>
+              <div class="mk-demo">
+                <span class="gen-pill gen-pill--applied"
+                  ><button
+                    class="gen-pill__edit is-focus gen-focusable"
+                    aria-label="Edit filter Status: Open"
+                  >
+                    <span class="gen-pill__field">Status:</span>
+                    <span>Open</span></button
+                  ><button
+                    class="gen-pill__close gen-focusable"
+                    aria-label="Remove filter Status"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg></button
+                ></span>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add filter</span>
+              <div class="mk-demo">
+                <button class="gen-pill gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, hover</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-hover gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, focus</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-focus gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, active</span>
+              <div class="mk-demo">
+                <button class="gen-pill is-active gen-focusable">
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter
+                </button>
+              </div>
+            </div>
+            <div class="mk-cell mk-wrap">
+              <span class="mk-label">Add, disabled</span>
+              <div class="mk-demo">
+                <button
+                  class="gen-pill gen-focusable"
+                  aria-disabled="true"
+                  aria-describedby="why-pill-dark"
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                    /></svg
+                  >Add filter</button
+                ><span class="gen-hint" id="why-pill-dark"
+                  >All fields are in use.</span
+                >
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Command bar and table</h3>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap">
+              <button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                  /></svg
+                ><span class="gen-btn__label">New</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3 8a5 5 0 0 1 9-3h-2a.5.5 0 0 0 0 1h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-1 0v1.53A5.99 5.99 0 0 0 2 8a6 6 0 0 0 11.98.54.5.5 0 0 0-1-.08A5 5 0 0 1 3 8"
+                  /></svg
+                ><span class="gen-btn__label">Refresh</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5"
+                  /></svg
+                ><span class="gen-btn__label">Export</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--danger gen-btn--compact gen-focusable"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8.5 4h3a1.5 1.5 0 0 0-3 0m-1 0a2.5 2.5 0 0 1 5 0h5a.5.5 0 0 1 0 1h-1.05l-1.2 10.34A3 3 0 0 1 12.27 18H7.73a3 3 0 0 1-2.98-2.66L3.55 5H2.5a.5.5 0 0 1 0-1zM5.74 15.23A2 2 0 0 0 7.73 17h4.54a2 2 0 0 0 1.99-1.77L15.44 5H4.56zM8.5 7.5c.28 0 .5.22.5.5v6a.5.5 0 0 1-1 0V8c0-.28.22-.5.5-.5M12 8a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"
+                  /></svg
+                ><span class="gen-btn__label">Delete</span></button
+              ><button
+                class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                aria-label="More"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div class="mk-scroll">
+              <table class="gen-table">
+                <caption class="gen-sr">
+                  Requests
+                </caption>
+                <thead>
+                  <tr>
+                    <th><span class="gen-sr">Select</span></th>
+                    <th aria-sort="ascending">
+                      <button class="gen-sort gen-focusable">ID</button>
+                    </th>
+                    <th>
+                      <button class="gen-sort gen-focusable">Request</button>
+                    </th>
+                    <th>Status</th>
+                    <th>
+                      <button class="gen-sort gen-focusable">Updated</button>
+                    </th>
+                    <th class="is-num">Items</th>
+                    <th><span class="gen-sr">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="is-selected">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1042"
+                        checked
+                      />
+                    </td>
+                    <td class="is-id">REQ-1042</td>
+                    <td>Quarterly access review</td>
+                    <td>
+                      <span class="gen-status gen-status--info"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                          /></svg
+                        ><span>In review</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-05 09:42</td>
+                    <td class="is-num">128</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1042"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1043"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1043</td>
+                    <td>Rotate service keys</td>
+                    <td>
+                      <span class="gen-status gen-status--success"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                          /></svg
+                        ><span>Approved</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-05 08:15</td>
+                    <td class="is-num">14</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1043"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1044"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1044</td>
+                    <td>Update retention policy</td>
+                    <td>
+                      <span class="gen-status gen-status--warning"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                          /></svg
+                        ><span>Needs changes</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-04 17:03</td>
+                    <td class="is-num">6</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1044"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class=" ">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1045"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1045</td>
+                    <td>Export audit logs</td>
+                    <td>
+                      <span class="gen-status gen-status--danger"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                          /></svg
+                        ><span>Failed</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-04 11:27</td>
+                    <td class="is-num">2,048</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1045"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                  <tr class="is-disabled">
+                    <td>
+                      <input
+                        type="checkbox"
+                        class="gen-check gen-focusable"
+                        aria-label="Select REQ-1046"
+                      />
+                    </td>
+                    <td class="is-id">REQ-1046</td>
+                    <td>Archive old workspaces</td>
+                    <td>
+                      <span class="gen-status gen-status--neutral"
+                        ><svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"
+                          /></svg
+                        ><span>Pending</span></span
+                      >
+                    </td>
+                    <td class="is-date">2026-12-03 15:50</td>
+                    <td class="is-num">32</td>
+                    <td>
+                      <button
+                        class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                        aria-label="More actions for REQ-1046"
+                      >
+                        <svg
+                          class="gen-icon"
+                          width="16"
+                          height="16"
+                          viewBox="0 0 16 16"
+                          fill="currentColor"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path
+                            d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"
+                          />
+                        </svg>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="gen-hint">
+              Status is an icon and text, never a pill. One row is selected and
+              one is disabled.
+            </p>
+          </section>
+          <section class="mk-group">
+            <h3>Loading and error</h3>
+            <div class="gen-pills" aria-busy="true">
+              <span
+                class="gen-skeleton"
+                style="inline-size: 120px; block-size: 32px"
+              ></span
+              ><span
+                class="gen-skeleton"
+                style="inline-size: 96px; block-size: 32px"
+              ></span
+              ><span
+                class="gen-skeleton"
+                style="inline-size: 112px; block-size: 32px"
+              ></span
+              ><span class="gen-sr">Loading filters</span>
+            </div>
+            <div class="gen-alert" role="alert">
+              <svg
+                class="gen-icon"
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                /></svg
+              ><span
+                >Filters did not load. Your existing data has not changed.</span
+              ><button
+                style="margin-inline-start: auto"
+                class="gen-btn gen-btn--compact gen-focusable"
+              >
+                <span class="gen-btn__label">Retry</span>
+              </button>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="mockups.js"></script>
+  </body>
+</html>

@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Genesis component mockup</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css"
+    />
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <main class="mk-page">
+      <div class="mk-top">
+        <div>
+          <h1>Genesis component mockups</h1>
+          <p>Static states for ten base components, in light and dark mode.</p>
+        </div>
+        <button
+          class="gen-btn mk-toggle gen-focusable"
+          id="mode-toggle"
+          aria-pressed="false"
+        >
+          Dark page
+        </button>
+      </div>
+      <div class="mk-gallery">
+        <article class="mk-card">
+          <h2>
+            <a class="gen-link gen-focusable" href="button.html">Button</a>
+          </h2>
+          <p>Importance, intelligence, size, and state, each set on its own.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div
+              style="
+                display: flex;
+                gap: 24px;
+                flex-wrap: wrap;
+                align-items: center;
+                padding: 4px;
+              "
+            >
+              <button class="gen-btn gen-btn--primary gen-focusable">
+                <span class="gen-btn__label">Run</span></button
+              ><button
+                class="gen-btn gen-btn--primary gen-btn--ctx gen-focusable"
+              >
+                <span class="gen-btn__label">Run</span></button
+              ><button
+                class="gen-btn gen-btn--primary gen-btn--hero gen-focusable"
+              >
+                <span class="gen-btn__glow" aria-hidden="true"><i></i></span
+                ><span class="gen-btn__label">Run</span>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2><a class="gen-link gen-focusable" href="input.html">Input</a></h2>
+          <p>Fields, validation, selection controls, and progress.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div style="display: grid; gap: 12px">
+              <input
+                class="gen-input"
+                value="Quarterly review"
+                aria-label="Name"
+              />
+              <div style="display: flex; gap: 16px; align-items: center">
+                <input
+                  type="checkbox"
+                  class="gen-check"
+                  checked
+                  aria-label="On"
+                /><input
+                  type="checkbox"
+                  role="switch"
+                  class="gen-toggle"
+                  checked
+                  aria-label="On"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2>
+            <a class="gen-link gen-focusable" href="list-row.html">List row</a>
+          </h2>
+          <p>
+            A single item in a list: title, id, time, status, and one trailing
+            action.
+          </p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <ul class="gen-list">
+              <li>
+                <div class="gen-row">
+                  <span class="gen-row__check" aria-hidden="true"></span>
+                  <div class="gen-row__main">
+                    <a class="gen-row__title gen-focusable" href="#"
+                      >Review request<span class="gen-sr"> REQ-1042</span></a
+                    ><span class="gen-row__meta"
+                      ><span class="gen-mono">REQ-1042</span
+                      ><span
+                        >Updated <time class="gen-mono">09:42</time></span
+                      ></span
+                    >
+                  </div>
+                  <div class="gen-row__trail">
+                    <span class="gen-flag gen-flag--info"
+                      ><svg
+                        class="gen-icon"
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                        /></svg
+                      >In review</span
+                    >
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2><a class="gen-link gen-focusable" href="head.html">Head</a></h2>
+          <p>
+            The page or section header: breadcrumb, title, description, status,
+            and actions.
+          </p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <header class="gen-head gen-head--wash" style="padding: 12px 16px">
+              <h4 class="gen-head__title">Review request</h4>
+            </header>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2>
+            <a class="gen-link gen-focusable" href="split-button.html"
+              >Split button</a
+            >
+          </h2>
+          <p>One primary action with a menu of related actions.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div class="gen-split" role="group" aria-label="Create request">
+              <button class="gen-btn gen-btn--primary gen-focusable">
+                Create request</button
+              ><button
+                class="gen-btn gen-btn--primary gen-focusable"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-label="More options for Create request"
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2>
+            <a class="gen-link gen-focusable" href="action-menu.html"
+              >Action menu</a
+            >
+          </h2>
+          <p>A menu of actions for one object, opened from a trigger.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <ul
+              class="gen-menu"
+              role="menu"
+              aria-label="Preview"
+              style="min-inline-size: 0"
+            >
+              <li role="none">
+                <button class="gen-menu__item" role="menuitem" tabindex="-1">
+                  <span class="gen-menu__icon" aria-hidden="true"
+                    ><svg
+                      class="gen-icon"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5"
+                      /></svg></span
+                  ><span class="gen-menu__label">Open request</span
+                  ><span class="gen-menu__hint gen-mono">Enter</span>
+                </button>
+              </li>
+              <li role="none">
+                <button class="gen-menu__item" role="menuitem" tabindex="-1">
+                  <span class="gen-menu__icon" aria-hidden="true"
+                    ><svg
+                      class="gen-icon"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="M9 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M6 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 9 18q.62 0 1.21-.06A6 6 0 0 1 9.6 17L9 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 3 13a1 1 0 0 1 1-1h5.6q.27-.54.66-1zm10.5 8a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0-7c.28 0 .5.22.5.5V14h1.5a.5.5 0 0 1 0 1H15v1.5a.5.5 0 0 1-1 0V15h-1.5a.5.5 0 0 1 0-1H14v-1.5c0-.28.22-.5.5-.5"
+                      /></svg></span
+                  ><span class="gen-menu__label">Assign reviewer</span
+                  ><span class="gen-menu__hint gen-mono">A</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2>
+            <a class="gen-link gen-focusable" href="filter-pills.html"
+              >Filters and tables</a
+            >
+          </h2>
+          <p>Search, applied filters, and a containerless table.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div class="gen-pills">
+              <span class="gen-pill gen-pill--applied"
+                ><span class="gen-pill__edit"
+                  ><span class="gen-pill__field">Status:</span>
+                  <span>Open</span></span
+                ><span class="gen-pill__close"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    /></svg></span></span
+              ><span class="gen-pill"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 2.5a.5.5 0 0 1 .5.5v4.5H13a.5.5 0 0 1 0 1H8.5V13a.5.5 0 0 1-1 0V8.5H3a.5.5 0 0 1 0-1h4.5V3a.5.5 0 0 1 .5-.5"
+                  /></svg
+                >Add filter</span
+              >
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2><a class="gen-link gen-focusable" href="flag.html">Flag</a></h2>
+          <p>A status marker with an icon, a label, and a color.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div class="gen-pills">
+              <span class="gen-flag gen-flag--success"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                  /></svg
+                ><span class="gen-flag__label">Approved</span></span
+              ><span class="gen-flag gen-flag--info"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                  /></svg
+                ><span class="gen-flag__label">In review</span></span
+              ><span class="gen-flag gen-flag--warning"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span class="gen-flag__label">Needs changes</span></span
+              ><span class="gen-flag gen-flag--danger"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span class="gen-flag__label">Failed</span></span
+              >
+            </div>
+          </div>
+        </article>
+        <article class="mk-card">
+          <h2><a class="gen-link gen-focusable" href="toast.html">Toast</a></h2>
+          <p>A short message about a result, with an optional action.</p>
+          <div class="mk-preview" aria-hidden="true" inert>
+            <div class="gen-toast gen-toast--success" role="status">
+              <span class="gen-toast__icon" aria-hidden="true"
+                ><svg
+                  class="gen-icon"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                  /></svg
+              ></span>
+              <div>
+                <p class="gen-toast__title">Request approved</p>
+                <p class="gen-toast__text">REQ-1042 moved to Approved.</p>
+              </div>
+              <button
+                class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                aria-label="Close notification"
+                data-close-toast
+              >
+                <svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+    <script src="mockups.js"></script>
+  </body>
+</html>
