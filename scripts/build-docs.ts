@@ -257,6 +257,7 @@ function indexPage(p: PageDef, list: Section[]) {
       sec.body
         .replace(/^#+ .*$/gm, " ")
         .replace(/[|>#]/g, " ")
+        .replace(/(^|\s)[-*]{1,3}(?=\s)/g, " ")
         .replace(/\s+/g, " "),
     ).trim();
     searchIndex.push({

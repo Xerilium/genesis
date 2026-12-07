@@ -2672,3 +2672,10 @@ details:not([open]) > .gen-doc-nav__h .gen-icon {
 .gen-doc-play[data-playground="flag"] .gen-doc-stage--play > * {
   zoom: 1.8;
 }
+
+.gen-doc-states {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+}
+.gen-doc-states:has(.gen-toast) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
