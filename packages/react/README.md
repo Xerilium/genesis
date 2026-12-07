@@ -1,0 +1,91 @@
+# @xerilium/genesis-react
+
+Genesis React components plus the CSS they render: foundations, light and dark themes, and `gen-*` component classes.
+
+## Install
+
+```sh
+pnpm add @xerilium/genesis-react react react-dom
+```
+
+```tsx
+import "@xerilium/genesis-react/css";
+import { Button } from "@xerilium/genesis-react";
+```
+
+Set the mode on any ancestor, usually `<html>`:
+
+```html
+<html data-gen-mode="light"></html>
+<!-- or "dark" -->
+```
+
+Geist Sans and Geist Mono ship inside the CSS. No network fonts.
+
+## CSS only
+
+`@xerilium/genesis-react/css` works without React. Write the `gen-*` markup shown below and the same styles apply.
+
+```html
+<button class="gen-btn gen-btn--primary gen-focusable">
+  <span class="gen-btn__label">Save</span>
+</button>
+```
+
+## Public contract
+
+Three things are stable: `--gen-*` values, `gen-*` classes, and component props. Everything else is internal.
+
+### Foundations values
+
+Names follow `--gen-{group}-{name}`. Groups: `color`, `font`, `space`, `size`, `shape`, `motion`, `gradient`. Role values (`--gen-color-surface-*`, `--gen-color-text-*`, `--gen-color-border-*`, `--gen-color-status-*`) change with `data-gen-mode`. Components read role values only.
+
+### Components
+
+| Component                           | Key props                                                                                                                                                                                                          | Classes                                                                                                            |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `Button`                            | `importance` primary, secondary, tertiary; `intent` default, danger; `intelligence` none, contextual, hero; `size` small, medium, large, hero; `presentation` default, icon; `icon`, `iconEnd`, `busy`, `disabled` | `gen-btn`, `--primary`, `--subtle`, `--danger`, `--ctx`, `--hero`, `--compact`, `--lg`, `--xl`, `--icon`, `--flux` |
+| `SplitButton`                       | `importance`, `size`, `onClick`, `menu`, `menuLabel`, `disabled`, `open`, `defaultOpen`, `onOpenChange`                                                                                                            | `gen-split`                                                                                                        |
+| `Input`, `TextField`                | `state` default, warning, error; `mono`; `intelligence` none, contextual; TextField adds `label`, `help`                                                                                                           | `gen-field`, `gen-input`, `--mono`, `--ctx`                                                                        |
+| `Menu`, `MenuItem`, `MenuSeparator` | Menu: `label`, `trigger`, `glass`, `open`, `defaultOpen`, `onOpenChange`; MenuItem: `onSelect`, `icon`, `shortcut`, `danger`, `disabled`, `checked`                                                                | `gen-menu-host`, `gen-menu`, `--glass`, `gen-menu__item`                                                           |
+| `Toast`                             | `status` neutral, success, info, warning, danger; `title`, `actions`, `onDismiss`, `duration`                                                                                                                      | `gen-toast`, `--success`, `--info`, `--warning`, `--danger`                                                        |
+| `FilterPill`                        | Toggle: `pressed`, `count`, `disabled`. Applied: `field`, `onRemove`, `onEdit`                                                                                                                                     | `gen-pill`, `--applied`                                                                                            |
+| `List`, `ListRow`                   | `title`, `href` or `onClick`, `meta`, `trailing`, `selected`, `disabled`, `intelligence`, `state` default, loading, error                                                                                          | `gen-list`, `gen-row`, `--ai`, `--error`, `--loading`                                                              |
+| `Icon`                              | `path`, `size` 16, 20, 24                                                                                                                                                                                          | `gen-icon`                                                                                                         |
+
+State helper classes `is-hover`, `is-active`, `is-focus`, `is-selected`, and `is-disabled` render a state for reference images.
+
+### Accessibility
+
+- Actions use a 2px neutral focus ring at a 2px offset, shown on `:focus-visible` only.
+- `disabled` and `busy` Buttons stay focusable and set `aria-disabled` and `aria-busy`.
+- Icon-only Buttons require `aria-label`.
+- Menu: `aria-haspopup`, `aria-expanded`, `aria-controls` on the trigger; ArrowUp, ArrowDown, Home, End, Escape, and Tab behave as the menu pattern defines; focus returns to the trigger on close.
+- Toast uses `role="alert"` for danger and `role="status"` otherwise; auto-dismiss pauses on hover and focus.
+- Reduced motion, coarse pointers (44px targets), and forced colors are handled in CSS.
+
+### Menu trigger
+
+`Menu` passes the wiring to your trigger:
+
+```tsx
+<Menu label="Actions" trigger={(p) => <Button {...p}>Actions</Button>}>
+  <MenuItem onSelect={open}>Open</MenuItem>
+  <MenuItem danger onSelect={remove}>
+    Delete
+  </MenuItem>
+</Menu>
+```
+
+## Build
+
+```sh
+pnpm -F @xerilium/genesis-react build   # dist/index.js, dist/index.d.ts, dist/genesis.css, dist/genesis.standalone.css
+pnpm -F @xerilium/genesis-react test
+```
+
+`dist/genesis.standalone.css` embeds the fonts and ships as a release asset.
+
+## License
+
+Apache-2.0. See `THIRD_PARTY_NOTICES.md` for icon and font licenses.

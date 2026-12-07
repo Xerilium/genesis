@@ -1,0 +1,469 @@
+/* Button */
+/* ---------- Buttons ---------- */
+/*
+  Pure CSS, no images. Importance sets --fill, intelligence sets --edge and border width.
+  Size ramp: Small 32, Medium 40, Large 48, Hero 56 (provisional).
+*/
+.gen-btn {
+  --h: var(--gen-size-medium);
+  --pad: var(--gen-space-3);
+  --icon: 20px;
+  --bw: 1px;
+  --fill: var(--gen-btn-secondary-fill);
+  --edge: var(--gen-btn-secondary-edge);
+  --fg: var(--gen-color-text-primary);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gen-space-icon-gap);
+  block-size: var(--h);
+  padding-inline: calc(var(--pad) - var(--bw) + 1px);
+  border: var(--bw) solid transparent;
+  border-radius: var(--gen-shape-radius-md);
+  background:
+    var(--fill) padding-box,
+    var(--edge) border-box;
+  color: var(--fg);
+  font: inherit;
+  font-weight: var(--gen-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--gen-motion-duration-immediate)
+      var(--gen-motion-easing-in-out),
+    color var(--gen-motion-duration-immediate) var(--gen-motion-easing-in-out),
+    box-shadow var(--gen-motion-duration-small) var(--gen-motion-easing-in-out),
+    filter var(--gen-motion-duration-immediate) var(--gen-motion-easing-in-out);
+}
+
+.gen-btn > .gen-btn__label {
+  position: relative;
+  z-index: 1;
+}
+
+.gen-btn .gen-icon {
+  inline-size: var(--icon);
+  block-size: var(--icon);
+}
+
+/* Sizes */
+.gen-btn--compact {
+  --h: var(--gen-size-small);
+  --pad: var(--gen-space-3);
+  --icon: 16px;
+}
+
+.gen-btn--lg {
+  --h: var(--gen-size-large);
+  --pad: var(--gen-space-5);
+  --icon: 24px;
+}
+
+.gen-btn--xl {
+  --h: var(--gen-size-hero);
+  --pad: var(--gen-space-6);
+  --icon: 24px;
+  font-size: var(--gen-font-size-body-large);
+}
+
+/* Secondary states: brighter surface, brighter edge */
+.gen-btn:hover,
+.gen-btn.is-hover {
+  --fill: var(--gen-btn-secondary-fill-hover);
+  --edge: linear-gradient(
+    var(--gen-color-border-hover),
+    var(--gen-color-border-hover)
+  );
+}
+
+.gen-btn:active,
+.gen-btn.is-active {
+  --fill: var(--gen-btn-secondary-fill-active);
+}
+
+/* Primary: fill gradient, 1px border in the same gradient */
+.gen-btn--primary {
+  --fill: var(--gen-gradient-fill);
+  --edge: var(--gen-gradient-fill);
+  --fg: var(--gen-color-text-on-fill);
+}
+
+.gen-btn--primary:hover,
+.gen-btn--primary.is-hover {
+  --fill: var(--gen-gradient-fill);
+  --edge: var(--gen-gradient-fill);
+  filter: brightness(1.14) saturate(1.05);
+}
+
+.gen-btn--primary:active,
+.gen-btn--primary.is-active {
+  --fill: var(--gen-gradient-fill);
+  filter: brightness(0.86);
+}
+
+/* Tertiary: text and icon only */
+.gen-btn--subtle {
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
+}
+
+.gen-btn--subtle:hover,
+.gen-btn--subtle.is-hover {
+  --fill: linear-gradient(var(--gen-wash-hover), var(--gen-wash-hover));
+  --edge: linear-gradient(transparent, transparent);
+}
+
+.gen-btn--subtle:active,
+.gen-btn--subtle.is-active {
+  --fill: linear-gradient(var(--gen-wash-active), var(--gen-wash-active));
+}
+
+/* Destructive intent: independent of importance and never intelligent */
+.gen-btn--danger {
+  --fill: linear-gradient(
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 7%,
+      var(--gen-btn-secondary-bg)
+    ),
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 7%,
+      var(--gen-btn-secondary-bg)
+    )
+  );
+  --edge: linear-gradient(
+    var(--gen-color-status-danger-border),
+    var(--gen-color-status-danger-border)
+  );
+  --fg: var(--gen-color-status-danger-foreground);
+}
+
+.gen-btn--danger:hover,
+.gen-btn--danger.is-hover {
+  --fill: linear-gradient(
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 16%,
+      var(--gen-btn-secondary-bg)
+    ),
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 16%,
+      var(--gen-btn-secondary-bg)
+    )
+  );
+  --edge: linear-gradient(
+    var(--gen-color-status-danger-foreground),
+    var(--gen-color-status-danger-foreground)
+  );
+}
+
+.gen-btn--danger:active,
+.gen-btn--danger.is-active {
+  --fill: linear-gradient(
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 24%,
+      var(--gen-btn-secondary-bg)
+    ),
+    color-mix(
+      in srgb,
+      var(--gen-color-status-danger-border) 24%,
+      var(--gen-btn-secondary-bg)
+    )
+  );
+}
+
+.gen-btn--danger.gen-btn--primary {
+  --fill: linear-gradient(
+    var(--gen-btn-danger-fill),
+    var(--gen-btn-danger-fill)
+  );
+  --edge: linear-gradient(
+    var(--gen-btn-danger-fill),
+    var(--gen-btn-danger-fill)
+  );
+  --fg: #ffffff;
+}
+
+.gen-btn--danger.gen-btn--primary:hover,
+.gen-btn--danger.gen-btn--primary.is-hover {
+  --fill: linear-gradient(
+    var(--gen-btn-danger-fill-hover),
+    var(--gen-btn-danger-fill-hover)
+  );
+  --edge: linear-gradient(
+    var(--gen-btn-danger-fill-hover),
+    var(--gen-btn-danger-fill-hover)
+  );
+  filter: none;
+}
+
+.gen-btn--danger.gen-btn--primary:active,
+.gen-btn--danger.gen-btn--primary.is-active {
+  --fill: linear-gradient(
+    var(--gen-btn-danger-fill-active),
+    var(--gen-btn-danger-fill-active)
+  );
+  --edge: linear-gradient(
+    var(--gen-btn-danger-fill-active),
+    var(--gen-btn-danger-fill-active)
+  );
+  filter: none;
+}
+
+.gen-btn--danger.gen-btn--subtle {
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
+}
+
+.gen-btn--danger.gen-btn--subtle:hover,
+.gen-btn--danger.gen-btn--subtle.is-hover {
+  --fill: linear-gradient(
+    color-mix(in srgb, var(--gen-color-status-danger-border) 14%, transparent),
+    color-mix(in srgb, var(--gen-color-status-danger-border) 14%, transparent)
+  );
+  --edge: linear-gradient(transparent, transparent);
+}
+
+/* Contextual: the same fill with a 2px gradient rim (cyan top-left, magenta bottom-right) */
+.gen-btn--ctx,
+.gen-btn--hero {
+  --bw: 2px;
+  --edge: var(--gen-gradient-rim);
+}
+
+.gen-btn--ctx:hover,
+.gen-btn--ctx.is-hover,
+.gen-btn--hero:hover,
+.gen-btn--hero.is-hover {
+  --edge: var(--gen-gradient-rim);
+}
+
+/* Hero: Contextual + inner glow + outer halo */
+.gen-btn--hero {
+  box-shadow:
+    -3px -2px 8px rgb(var(--gen-halo-start) / var(--gen-halo-alpha)),
+    3px 2px 8px rgb(var(--gen-halo-end) / var(--gen-halo-alpha)),
+    0 0 6px rgb(var(--gen-halo-mid) / calc(var(--gen-halo-alpha) + 0.1));
+}
+
+.gen-btn--hero:hover,
+.gen-btn--hero.is-hover {
+  box-shadow:
+    -3px -2px 10px
+      rgb(var(--gen-halo-start) / calc(var(--gen-halo-alpha) + 0.12)),
+    3px 2px 10px rgb(var(--gen-halo-end) / calc(var(--gen-halo-alpha) + 0.12)),
+    0 0 8px rgb(var(--gen-halo-mid) / calc(var(--gen-halo-alpha) + 0.2));
+}
+
+.gen-btn__glow {
+  display: none;
+}
+
+.gen-btn--hero > .gen-btn__glow {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.gen-btn__glow > i {
+  position: absolute;
+  inset: -4px;
+  filter: blur(8px);
+  opacity: 1;
+}
+
+.gen-btn__glow > i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 8px;
+  background: linear-gradient(
+    to bottom right,
+    rgb(var(--gen-halo-start)),
+    rgb(var(--gen-halo-mid)) 50%,
+    rgb(var(--gen-halo-end))
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+/* Secondary glow runs at about 40% so the surface stays quiet */
+.gen-btn--hero:not(.gen-btn--primary) > .gen-btn__glow > i {
+  opacity: 0.4;
+}
+
+/* Focus never carries a halo */
+.gen-btn--hero:focus-visible,
+.gen-btn--hero.is-focus {
+  box-shadow: none;
+}
+
+.gen-btn--subtle.gen-btn--ctx,
+.gen-btn--subtle.gen-btn--hero,
+.gen-btn--subtle.gen-btn--ctx:hover,
+.gen-btn--subtle.gen-btn--hero:hover {
+  --bw: 1px;
+  --edge: linear-gradient(transparent, transparent);
+  box-shadow: none;
+}
+
+/* Disabled: recessed, with no gradient, glow, or motion */
+.gen-btn[aria-disabled="true"],
+.gen-btn:disabled {
+  --fill: linear-gradient(
+    var(--gen-color-surface-sunken),
+    var(--gen-color-surface-sunken)
+  );
+  --edge: linear-gradient(
+    var(--gen-color-border-subtle),
+    var(--gen-color-border-subtle)
+  );
+  --fg: var(--gen-color-text-disabled);
+  --bw: 1px;
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+.gen-btn--subtle[aria-disabled="true"] {
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
+}
+
+.gen-btn[aria-disabled="true"] > .gen-btn__glow,
+.gen-btn:disabled > .gen-btn__glow {
+  display: none;
+}
+
+.gen-btn[aria-busy="true"] {
+  cursor: progress;
+}
+
+.gen-btn--icon {
+  inline-size: var(--h);
+  padding-inline: 0;
+}
+
+.gen-btn[aria-expanded="true"] > .gen-icon:last-child {
+  transform: rotate(180deg);
+}
+
+.gen-btn[aria-expanded="true"] {
+  --fill: var(--gen-btn-secondary-fill-active);
+}
+
+.gen-btn--primary[aria-expanded="true"] {
+  --fill: var(--gen-gradient-fill);
+  filter: brightness(0.86);
+}
+
+.gen-btn[aria-busy="true"]:hover {
+  --fill: var(--gen-btn-secondary-fill);
+}
+
+.gen-btn--primary[aria-busy="true"]:hover {
+  filter: none;
+}
+
+.gen-btn[aria-busy="true"] > .gen-btn__label {
+  visibility: hidden;
+}
+
+.gen-spinner--over {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(50% - 8px);
+  inset-inline-start: calc(50% - 8px);
+}
+
+/* Flux: intelligent work in progress. Soft currents drift inside the control; the fill stays intact. */
+@keyframes gen-flux {
+  0% {
+    background-position:
+      0% 30%,
+      100% 70%;
+  }
+
+  50% {
+    background-position:
+      60% 80%,
+      30% 20%;
+  }
+
+  100% {
+    background-position:
+      0% 30%,
+      100% 70%;
+  }
+}
+
+.gen-btn--flux[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 60% 120% at 50% 50%,
+      rgb(var(--gen-halo-start) / 0.28),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 120% at 50% 50%,
+      rgb(var(--gen-halo-end) / 0.26),
+      transparent 70%
+    );
+  background-size: 220% 220%;
+  animation: gen-flux 9s var(--gen-motion-easing-in-out) infinite;
+}
+
+/* Forced colors: drop decorative fills and keep real borders */
+@media (forced-colors: active) {
+  .gen-btn {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+    box-shadow: none;
+  }
+
+  .gen-btn__glow {
+    display: none !important;
+  }
+}
+
+/* Primary hero keeps its label above 4.5:1 under the glow */
+.gen-btn--hero.gen-btn--primary > .gen-btn__glow > i {
+  opacity: 0.85;
+}
+
+/* Coarse pointers: 44px targets */
+@media (pointer: coarse) {
+  .gen-btn--compact {
+    min-block-size: 44px;
+  }
+
+  .gen-btn--compact.gen-btn--icon {
+    min-inline-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .gen-btn--ctx,
+  .gen-btn--hero {
+    border-color: Highlight;
+  }
+}

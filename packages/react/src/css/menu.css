@@ -1,0 +1,139 @@
+/* Menu */
+.gen-menu {
+  z-index: var(--gen-shape-layers-dropdown);
+  min-inline-size: 224px;
+  margin: var(--gen-space-2) 0 0;
+  padding: var(--gen-space-1);
+  list-style: none;
+  border-radius: var(--gen-shape-radius-md);
+  animation: gen-enter var(--gen-motion-duration-standard)
+    var(--gen-motion-easing-out);
+}
+
+.gen-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-3);
+  inline-size: 100%;
+  min-block-size: var(--gen-size-small);
+  padding-inline: var(--gen-space-3);
+  border: 0;
+  border-radius: var(--gen-shape-radius-sm);
+  background: transparent;
+  color: var(--gen-color-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  position: relative;
+  transition: background-color var(--gen-motion-duration-immediate)
+    var(--gen-motion-easing-in-out);
+}
+
+.gen-menu__item:hover,
+.gen-menu__item.is-hover {
+  background: var(--gen-wash-hover);
+}
+
+.gen-menu__item:active,
+.gen-menu__item.is-active {
+  background: var(--gen-wash-active);
+}
+
+/* Keyboard highlight is a tint plus the neutral ring; it never implies commitment */
+.gen-menu__item:focus-visible,
+.gen-menu__item.is-focus {
+  outline: var(--gen-shape-focus-width) solid var(--gen-color-border-focus);
+  outline-offset: 0;
+  background: var(--gen-wash-hover);
+}
+
+.gen-menu__item[aria-disabled="true"] {
+  color: var(--gen-color-text-disabled);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+.gen-menu__item--danger {
+  color: var(--gen-color-status-danger-foreground);
+}
+
+.gen-menu__icon {
+  display: inline-flex;
+  inline-size: 20px;
+  block-size: 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--gen-color-text-secondary);
+  flex: none;
+}
+
+.gen-menu__icon .gen-icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.gen-menu__item[aria-checked="true"] .gen-menu__icon {
+  color: var(--gen-color-brand-foreground);
+}
+
+.gen-menu__item--danger .gen-menu__icon {
+  color: inherit;
+}
+
+.gen-menu__item[aria-disabled="true"] .gen-menu__icon {
+  color: inherit;
+}
+
+.gen-menu__sub {
+  display: inline-flex;
+  color: var(--gen-color-text-secondary);
+}
+
+.gen-menu__label {
+  flex: 1;
+}
+
+/* Keyboard hints render as small keycaps in Geist Mono */
+.gen-menu__hint {
+  min-inline-size: 20px;
+  padding-inline: var(--gen-space-1);
+  font-family: var(--gen-font-family-data);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+  border: var(--gen-shape-stroke-hairline) solid var(--gen-color-border-default);
+  border-block-end-width: 2px;
+  border-radius: var(--gen-shape-radius-sm);
+  background: var(--gen-color-surface-sunken);
+  color: var(--gen-color-text-secondary);
+  text-align: center;
+}
+
+.gen-menu__item[aria-disabled="true"] .gen-menu__hint {
+  border-color: var(--gen-color-border-subtle);
+  color: var(--gen-color-text-disabled);
+}
+
+.gen-menu__sep {
+  block-size: 1px;
+  margin: var(--gen-space-2) 0;
+  background: var(--gen-color-border-default);
+}
+
+.gen-menu__heading {
+  padding: var(--gen-space-2) var(--gen-space-3);
+  color: var(--gen-color-text-secondary);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+  font-weight: var(--gen-font-weight-medium);
+}
+
+.gen-menu__item[aria-checked="true"] {
+  font-weight: var(--gen-font-weight-medium);
+}
+
+/* Coarse pointers: 44px targets */
+@media (pointer: coarse) {
+  .gen-menu__item {
+    min-block-size: 44px;
+  }
+}

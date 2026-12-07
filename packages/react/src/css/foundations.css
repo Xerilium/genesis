@@ -1,0 +1,361 @@
+/* ---------- Foundations: ramps ---------- */
+:root {
+  --gen-color-neutral-0: #ffffff;
+  --gen-color-neutral-50: #f6f8fb;
+  --gen-color-neutral-100: #eef1f6;
+  --gen-color-neutral-150: #e3e8f0;
+  --gen-color-neutral-200: #d2d9e4;
+  --gen-color-neutral-300: #b3bccb;
+  --gen-color-neutral-400: #7a8599;
+  --gen-color-neutral-500: #5e6a7e;
+  --gen-color-neutral-600: #515c70;
+  --gen-color-neutral-700: #3b4455;
+  --gen-color-neutral-800: #272e3c;
+  --gen-color-neutral-850: #1c222e;
+  --gen-color-neutral-900: #131822;
+  --gen-color-neutral-950: #0b0f17;
+  --gen-color-neutral-1000: #05070b;
+
+  /* Referential accents: perimeters, halos, and Flux only; never under text */
+  --gen-color-accent-cyan: #00c8ff;
+  --gen-color-accent-blue: #3b7bff;
+  --gen-color-accent-violet: #7a4dff;
+  --gen-color-accent-orchid: #c64dff;
+
+  /* Text-bearing fill stops: white text passes 4.5:1 at every point */
+  --gen-color-fill-start: #0069ce;
+  --gen-color-fill-mid: #4146d9;
+  --gen-color-fill-end: #822ac2;
+
+  --gen-color-brand-10: #f0f6ff;
+  --gen-color-brand-20: #e0ecff;
+  --gen-color-brand-30: #c2dbff;
+  --gen-color-brand-40: #8fbaff;
+  --gen-color-brand-50: #5c9bff;
+  --gen-color-brand-60: #3b7bff;
+  --gen-color-brand-70: #1f6fe6;
+  --gen-color-brand-80: #0069ce;
+  --gen-color-brand-90: #0057a8;
+  --gen-color-brand-100: #004585;
+  --gen-color-brand-110: #003463;
+  --gen-color-brand-120: #0d2038;
+
+  --gen-color-violet-30: #d9ccfd;
+  --gen-color-violet-50: #a78bfa;
+  --gen-color-violet-60: #7a4dff;
+  --gen-color-violet-70: #822ac2;
+
+  /* Information is a muted slate blue, never cyan */
+  --gen-color-info-foreground-light: #3a5a80;
+  --gen-color-info-foreground-dark: #a3badb;
+  --gen-color-info-background-light: #e8eef6;
+  --gen-color-info-background-dark: #172235;
+  --gen-color-info-border-light: #5b7ba3;
+  --gen-color-info-border-dark: #6f8db5;
+
+  /* ---------- Foundations: type, space, shape, motion ---------- */
+  --gen-font-family-text:
+    "Geist Variable", "Geist", system-ui, "Segoe UI", Roboto, sans-serif;
+  --gen-font-family-data:
+    "Geist Mono Variable", "Geist Mono", ui-monospace, "Cascadia Code",
+    "SF Mono", Menlo, Consolas, monospace;
+  --gen-font-weight-display: 200;
+  --gen-font-weight-heading: 300;
+  --gen-font-weight-regular: 400;
+  --gen-font-weight-medium: 500;
+  --gen-font-weight-strong: 600;
+  --gen-font-size-caption: 0.75rem;
+  --gen-font-size-body: 0.875rem;
+  --gen-font-size-body-large: 1rem;
+  --gen-font-size-title-3: 1.25rem;
+  --gen-font-size-title-1: 1.75rem;
+  --gen-font-line-caption: 1rem;
+  --gen-font-line-body: 1.25rem;
+  --gen-font-line-body-large: 1.5rem;
+  --gen-font-line-title-3: 1.75rem;
+  --gen-font-line-title-1: 2.25rem;
+
+  --gen-space-0-5: 2px;
+  --gen-space-1: 4px;
+  --gen-space-2: 8px;
+  --gen-space-3: 12px;
+  --gen-space-4: 16px;
+  --gen-space-5: 20px;
+  --gen-space-6: 24px;
+  --gen-space-8: 32px;
+  --gen-space-10: 40px;
+  --gen-space-12: 48px;
+  --gen-space-16: 64px;
+
+  /* Size ramp: density is separate; Medium is the default step */
+  --gen-size-small: 32px;
+  --gen-size-medium: 40px;
+  --gen-size-large: 48px;
+  --gen-size-hero: 56px;
+  --gen-space-icon-gap: var(--gen-space-2);
+
+  /* Local value: list row height */
+  --gen-size-row: 56px;
+
+  --gen-shape-radius-none: 0;
+  --gen-shape-radius-sm: 2px;
+  --gen-shape-radius-md: 4px;
+  --gen-shape-radius-xl: 8px;
+  --gen-shape-radius-full: 9999px;
+  --gen-shape-stroke-hairline: 1px;
+  --gen-shape-stroke-strong: 2px;
+  --gen-shape-focus-width: 2px;
+  --gen-shape-focus-offset: 2px;
+
+  /* Motion: shared durations and easing */
+  --gen-motion-duration-immediate: 100ms;
+  --gen-motion-duration-small: 150ms;
+  --gen-motion-duration-standard: 200ms;
+  --gen-motion-duration-expand: 250ms;
+  --gen-motion-duration-large: 300ms;
+  --gen-motion-duration-loop: 2000ms;
+  --gen-motion-easing-out: cubic-bezier(0, 0, 0.2, 1);
+  --gen-motion-easing-in: cubic-bezier(0.4, 0, 1, 1);
+  --gen-motion-easing-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --gen-motion-easing-linear: linear;
+
+  --gen-shape-layers-dropdown: 300;
+  --gen-shape-layers-toast: 700;
+  --gen-shape-tier-blur: blur(16px) saturate(1.4);
+
+  /* Actions fill gradient: text-bearing, also used by selection controls and progress */
+  --gen-gradient-fill: linear-gradient(
+    90deg,
+    var(--gen-color-fill-start),
+    var(--gen-color-fill-mid) 50%,
+    var(--gen-color-fill-end)
+  );
+  --gen-gradient-fill-v: linear-gradient(
+    180deg,
+    var(--gen-color-fill-start),
+    var(--gen-color-fill-mid) 50%,
+    var(--gen-color-fill-end)
+  );
+  /* Intelligence halo tints */
+  --gen-halo-start: 0, 205, 255;
+  --gen-halo-mid: 125, 130, 255;
+  --gen-halo-end: 230, 80, 255;
+}
+
+/* ---------- Foundations: light role values ---------- */
+:root,
+[data-gen-mode="light"] {
+  color-scheme: light;
+  --gen-color-surface-canvas: var(--gen-color-neutral-50);
+  --gen-color-surface-base: var(--gen-color-neutral-0);
+  --gen-color-surface-raised: var(--gen-color-neutral-0);
+  --gen-color-surface-sunken: var(--gen-color-neutral-100);
+  --gen-color-surface-overlay: var(--gen-color-neutral-0);
+  --gen-color-surface-inverse: var(--gen-color-neutral-900);
+
+  --gen-color-text-primary: var(--gen-color-neutral-950);
+  --gen-color-text-secondary: var(--gen-color-neutral-600);
+  --gen-color-text-tertiary: var(--gen-color-neutral-500);
+  --gen-color-text-disabled: var(--gen-color-neutral-400);
+  --gen-color-text-inverse: var(--gen-color-neutral-0);
+  --gen-color-text-link: var(--gen-color-brand-80);
+  --gen-color-text-link-visited: #6b2a9e;
+  --gen-color-text-on-fill: #ffffff;
+
+  --gen-color-border-subtle: var(--gen-color-neutral-150);
+  --gen-color-border-default: var(--gen-color-neutral-200);
+  --gen-color-border-strong: var(--gen-color-neutral-400);
+  --gen-color-border-hover: var(--gen-color-neutral-600);
+  /* Neutral high-contrast focus color */
+  --gen-color-border-focus: var(--gen-color-neutral-950);
+
+  --gen-color-brand-foreground: var(--gen-color-brand-80);
+  --gen-color-brand-foreground-hover: var(--gen-color-brand-90);
+  --gen-color-brand-foreground-pressed: var(--gen-color-brand-100);
+  --gen-color-brand-tint: var(--gen-color-brand-10);
+
+  --gen-color-status-success-foreground: #137a4b;
+  --gen-color-status-success-background: #e6f5ee;
+  --gen-color-status-success-border: #2e9c6a;
+  --gen-color-status-warning-foreground: #8a5a00;
+  --gen-color-status-warning-background: #fff3db;
+  --gen-color-status-warning-border: #b87a00;
+  --gen-color-status-danger-foreground: #c4263a;
+  --gen-color-status-danger-background: #fde8eb;
+  --gen-color-status-danger-border: #d9596b;
+  --gen-color-status-info-foreground: var(--gen-color-info-foreground-light);
+  --gen-color-status-info-background: var(--gen-color-info-background-light);
+  --gen-color-status-info-border: var(--gen-color-info-border-light);
+  --gen-color-status-neutral-foreground: var(--gen-color-neutral-600);
+  --gen-color-status-neutral-background: var(--gen-color-neutral-100);
+  --gen-color-status-neutral-border: var(--gen-color-neutral-400);
+
+  --gen-color-ai-tint: rgb(0 105 206 / 5%);
+  --gen-color-surface-scrim: color-mix(
+    in srgb,
+    var(--gen-color-neutral-950) 40%,
+    transparent
+  );
+
+  --gen-shape-elevation-1: 0 1px 2px rgb(11 15 23 / 8%);
+  --gen-shape-elevation-2: 0 4px 12px rgb(11 15 23 / 12%);
+  --gen-shape-elevation-3: 0 8px 24px rgb(11 15 23 / 16%);
+  --gen-shape-tier-highlight: transparent;
+  --gen-shape-tier-edge: var(--gen-color-border-default);
+  --gen-shape-tier-glass: color-mix(
+    in srgb,
+    var(--gen-color-surface-overlay) 86%,
+    transparent
+  );
+
+  /* Contextual and Hero share one rim: cyan top-left, blue-violet mid, magenta bottom-right */
+  --gen-gradient-rim: linear-gradient(
+    to bottom right,
+    #00b4e6,
+    #6b63ff 50%,
+    #c93cf0
+  );
+  --gen-halo-alpha: 0.28;
+
+  /* Action fills */
+  --gen-btn-secondary-bg: #ffffff;
+  --gen-btn-secondary-fill: linear-gradient(
+    var(--gen-color-neutral-0),
+    var(--gen-color-neutral-0)
+  );
+  --gen-btn-secondary-fill-hover: linear-gradient(
+    var(--gen-color-neutral-100),
+    var(--gen-color-neutral-100)
+  );
+  --gen-btn-secondary-fill-active: linear-gradient(
+    var(--gen-color-neutral-150),
+    var(--gen-color-neutral-150)
+  );
+  --gen-btn-secondary-edge: linear-gradient(
+    var(--gen-color-neutral-400),
+    var(--gen-color-neutral-400)
+  );
+  --gen-btn-danger-fill: #b5233a;
+  --gen-btn-danger-fill-hover: #c42a43;
+  --gen-btn-danger-fill-active: #9b1c30;
+
+  /* Local values: hover, press, selection washes (neutral and cool) */
+  --gen-wash-hover: rgb(11 15 23 / 5%);
+  --gen-wash-active: rgb(11 15 23 / 9%);
+  --gen-tint-selected: rgb(0 105 206 / 9%);
+  --gen-tint-selected-hover: rgb(0 105 206 / 13%);
+  --gen-indicator-selected: var(--gen-color-brand-80);
+  --gen-shimmer: linear-gradient(
+    90deg,
+    var(--gen-color-border-default) 0%,
+    var(--gen-color-border-subtle) 50%,
+    var(--gen-color-border-default) 100%
+  );
+  --gen-input-fill: var(--gen-color-neutral-0);
+  --gen-input-fill-disabled: #e9edf3;
+  --gen-input-border: var(--gen-color-neutral-400);
+  --gen-input-border-hover: var(--gen-color-neutral-600);
+  --gen-input-tint-ctx: rgb(0 105 206 / 4%);
+}
+
+/* ---------- Foundations: dark role values ---------- */
+[data-gen-mode="dark"] {
+  color-scheme: dark;
+  --gen-color-surface-canvas: var(--gen-color-neutral-950);
+  --gen-color-surface-base: var(--gen-color-neutral-900);
+  --gen-color-surface-raised: var(--gen-color-neutral-850);
+  --gen-color-surface-sunken: var(--gen-color-neutral-1000);
+  --gen-color-surface-overlay: var(--gen-color-neutral-800);
+  --gen-color-surface-inverse: var(--gen-color-neutral-50);
+
+  --gen-color-text-primary: var(--gen-color-neutral-50);
+  --gen-color-text-secondary: var(--gen-color-neutral-200);
+  --gen-color-text-tertiary: var(--gen-color-neutral-300);
+  --gen-color-text-disabled: var(--gen-color-neutral-400);
+  --gen-color-text-inverse: var(--gen-color-neutral-950);
+  --gen-color-text-link: var(--gen-color-brand-40);
+  --gen-color-text-link-visited: #c4a8ff;
+  --gen-color-text-on-fill: #ffffff;
+
+  --gen-color-border-subtle: var(--gen-color-neutral-800);
+  --gen-color-border-default: var(--gen-color-neutral-700);
+  --gen-color-border-strong: var(--gen-color-neutral-400);
+  --gen-color-border-hover: var(--gen-color-neutral-300);
+  --gen-color-border-focus: var(--gen-color-neutral-50);
+
+  --gen-color-brand-foreground: var(--gen-color-brand-40);
+  --gen-color-brand-foreground-hover: var(--gen-color-brand-30);
+  --gen-color-brand-foreground-pressed: var(--gen-color-brand-20);
+  --gen-color-brand-tint: var(--gen-color-brand-120);
+
+  --gen-color-status-success-foreground: #3dd68c;
+  --gen-color-status-success-background: #0f2a20;
+  --gen-color-status-success-border: #2e9c6a;
+  --gen-color-status-warning-foreground: #ffb547;
+  --gen-color-status-warning-background: #33260a;
+  --gen-color-status-warning-border: #b87a00;
+  --gen-color-status-danger-foreground: #ff6b7a;
+  --gen-color-status-danger-background: #3a1319;
+  --gen-color-status-danger-border: #d9596b;
+  --gen-color-status-info-foreground: var(--gen-color-info-foreground-dark);
+  --gen-color-status-info-background: var(--gen-color-info-background-dark);
+  --gen-color-status-info-border: var(--gen-color-info-border-dark);
+  --gen-color-status-neutral-foreground: var(--gen-color-neutral-200);
+  --gen-color-status-neutral-background: var(--gen-color-neutral-850);
+  --gen-color-status-neutral-border: var(--gen-color-neutral-400);
+
+  --gen-color-ai-tint: rgb(92 155 255 / 7%);
+  --gen-color-surface-scrim: color-mix(
+    in srgb,
+    var(--gen-color-neutral-1000) 60%,
+    transparent
+  );
+
+  --gen-shape-elevation-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --gen-shape-elevation-2: 0 6px 16px rgb(0 0 0 / 45%);
+  --gen-shape-elevation-3: 0 10px 28px rgb(0 0 0 / 50%);
+  --gen-shape-tier-highlight: rgb(255 255 255 / 6%);
+  --gen-shape-tier-edge: var(--gen-color-neutral-700);
+  --gen-shape-tier-glass: color-mix(
+    in srgb,
+    var(--gen-color-surface-overlay) 82%,
+    transparent
+  );
+
+  --gen-gradient-rim: linear-gradient(
+    to bottom right,
+    #6eebff,
+    #9696ff 50%,
+    #ff8cff
+  );
+  --gen-halo-alpha: 0.35;
+
+  --gen-btn-secondary-bg: #111826;
+  --gen-btn-secondary-fill: linear-gradient(#111826, #111826);
+  --gen-btn-secondary-fill-hover: linear-gradient(#1a2233, #1a2233);
+  --gen-btn-secondary-fill-active: linear-gradient(#0a0f19, #0a0f19);
+  --gen-btn-secondary-edge: linear-gradient(
+    rgb(255 255 255 / 32%),
+    rgb(255 255 255 / 32%)
+  );
+  --gen-btn-danger-fill: #b5233a;
+  --gen-btn-danger-fill-hover: #c93049;
+  --gen-btn-danger-fill-active: #8f1a2c;
+
+  --gen-wash-hover: rgb(255 255 255 / 6%);
+  --gen-wash-active: rgb(255 255 255 / 11%);
+  --gen-tint-selected: rgb(92 155 255 / 14%);
+  --gen-tint-selected-hover: rgb(92 155 255 / 19%);
+  --gen-indicator-selected: var(--gen-color-brand-40);
+  --gen-shimmer: linear-gradient(
+    90deg,
+    var(--gen-color-neutral-800) 0%,
+    var(--gen-color-neutral-700) 50%,
+    var(--gen-color-neutral-800) 100%
+  );
+  --gen-input-fill: #0e1420;
+  --gen-input-fill-disabled: #171d29;
+  --gen-input-border: var(--gen-color-neutral-400);
+  --gen-input-border-hover: var(--gen-color-neutral-300);
+  --gen-input-tint-ctx: rgb(92 155 255 / 6%);
+}
