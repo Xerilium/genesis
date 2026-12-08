@@ -58,7 +58,7 @@ const cfg: Record<string, Cfg> = {
     file: "direction-actions.md",
     hero: () =>
       hero(
-        `<div class="gen-doc-herostage__row">${R.button.render({ importance: "primary", intent: "standard", intelligence: "hero", size: "large", presentation: "icon-text", state: "resting" })}${R.button.render({ importance: "secondary", intent: "standard", intelligence: "none", size: "large", presentation: "text", state: "resting" })}${R.button.render({ importance: "tertiary", intent: "standard", intelligence: "none", size: "large", presentation: "text", state: "resting" })}${R.button.render({ importance: "secondary", intent: "destructive", intelligence: "none", size: "large", presentation: "icon-text", state: "resting" })}</div>`,
+        `<div class="gen-doc-herostage__row">${R.button.render({ importance: "primary", intent: "default", intelligence: "hero", size: "large", presentation: "default", withIcon: true, state: "resting" })}${R.button.render({ importance: "secondary", intent: "default", intelligence: "none", size: "large", presentation: "default", state: "resting" })}${R.button.render({ importance: "tertiary", intent: "default", intelligence: "none", size: "large", presentation: "default", state: "resting" })}${R.button.render({ importance: "secondary", intent: "danger", intelligence: "none", size: "large", presentation: "default", withIcon: true, state: "resting" })}</div>`,
       ),
     pg: ["button"],
     states: [
@@ -82,10 +82,11 @@ const cfg: Record<string, Cfg> = {
         title: "Destructive stays plain",
         do: R.button.render({
           importance: "primary",
-          intent: "destructive",
+          intent: "danger",
           intelligence: "none",
           size: "medium",
-          presentation: "icon-text",
+          presentation: "default",
+          withIcon: true,
           state: "resting",
         }),
         dont: '<button class="gen-btn gen-btn--primary gen-btn--danger gen-btn--hero gen-focusable"><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Delete request</span></button>',
@@ -122,7 +123,7 @@ const cfg: Record<string, Cfg> = {
     file: "direction-inputs.md",
     hero: () =>
       hero(
-        `<div class="gen-doc-herostage__col">${uniq(R.input.render({ state: "filled", validation: "none", intelligence: "contextual", format: "text" }), "h1")}${uniq(R.input.render({ state: "filled", validation: "error", intelligence: "none", format: "text" }), "h2")}</div>`,
+        `<div class="gen-doc-herostage__col">${uniq(R.input.render({ state: "filled", validation: "default", intelligence: "contextual", format: "text" }), "h1")}${uniq(R.input.render({ state: "filled", validation: "error", intelligence: "none", format: "text" }), "h2")}</div>`,
       ),
     pg: ["input"],
     states: [
@@ -238,9 +239,9 @@ const cfg: Record<string, Cfg> = {
     file: "direction-feedback.md",
     hero: () =>
       hero(
-        `<div class="gen-doc-herostage__col">${R.toast.render({ kind: "success", action: "none" })}${R.toast.render({ kind: "warning", action: "one" })}${R.toast.render({ kind: "ai", action: "none" })}</div>`,
+        `<div class="gen-doc-herostage__col">${R.toast.render({ kind: "success", action: "none" })}${R.toast.render({ kind: "warning", action: "one" })}${R.toast.render({ kind: "info", action: "none" })}</div>`,
       ),
-    pg: ["flag", "toast"],
+    pg: ["toast"],
     states: [
       ["flag", "kind", "Flag kinds"],
       ["toast", "kind", "Toast kinds"],
@@ -352,7 +353,7 @@ const cfg: Record<string, Cfg> = {
     file: "direction-intelligence.md",
     hero: () =>
       hero(
-        `<div class="gen-doc-herostage__col"><div class="gen-doc-herostage__row">${R.flag.render({ kind: "ai", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "standard", intelligence: "hero", size: "large", presentation: "text", state: "resting" })}${R.button.render({ importance: "secondary", intent: "standard", intelligence: "contextual", size: "large", presentation: "text", state: "resting" })}</div>${uniq(R.input.render({ state: "filled", validation: "none", intelligence: "contextual", format: "text" }), "ih")}</div>`,
+        `<div class="gen-doc-herostage__col"><div class="gen-doc-herostage__row">${R.flag.render({ kind: "ai", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "hero", size: "large", presentation: "default", state: "resting" })}${R.button.render({ importance: "secondary", intent: "default", intelligence: "contextual", size: "large", presentation: "default", state: "resting" })}</div>${uniq(R.input.render({ state: "filled", validation: "default", intelligence: "contextual", format: "text" }), "ih")}</div>`,
       ),
     pg: ["button"],
     states: [
@@ -459,16 +460,16 @@ function related(ids: string[], pages: PageDef[]): string {
   const prev: Record<string, string> = {
     actions: R.button.render({
       importance: "primary",
-      intent: "standard",
+      intent: "default",
       intelligence: "none",
       size: "small",
-      presentation: "text",
+      presentation: "default",
       state: "resting",
     }),
     inputs: uniq(
       R.input.render({
         state: "resting",
-        validation: "none",
+        validation: "default",
         intelligence: "none",
         format: "text",
       }),

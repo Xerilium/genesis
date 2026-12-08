@@ -436,24 +436,24 @@ if (cluster) {
     $('[data-live="button"]', cluster).innerHTML =
       playgrounds.button.render({
         importance: "primary",
-        intent: "standard",
+        intent: "default",
         intelligence: intel,
         size: "medium",
-        presentation: "text",
-        state: prog ? "progress" : "resting",
+        presentation: "default",
+        state: prog ? "busy" : "resting",
       }) +
       playgrounds.button.render({
         importance: "secondary",
-        intent: "standard",
+        intent: "default",
         intelligence: intel,
         size: "medium",
-        presentation: "text",
+        presentation: "default",
         state: "resting",
       });
     $('[data-live="input"]', cluster).innerHTML = playgrounds.input
       .render({
         state: "filled",
-        validation: "none",
+        validation: "default",
         intelligence: intel,
         format: "text",
       })
@@ -607,24 +607,24 @@ if (geoViz) {
         ? '<span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable"><span class="gen-pill__field">Status:</span> <span>Open</span></button></span><span class="gen-hint">Full radius is for radios, toggles, and filter pills. Buttons and fields keep 4px.</span>'
         : playgrounds.button.render({
             importance: "primary",
-            intent: "standard",
+            intent: "default",
             intelligence: "none",
             size: "medium",
-            presentation: "text",
+            presentation: "default",
             state: "resting",
           }) +
           playgrounds.button.render({
             importance: "secondary",
-            intent: "standard",
+            intent: "default",
             intelligence: "none",
             size: "medium",
-            presentation: "text",
+            presentation: "default",
             state: "resting",
           }) +
           playgrounds.input
             .render({
               state: "resting",
-              validation: "none",
+              validation: "default",
               intelligence: "none",
               format: "text",
             })

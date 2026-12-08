@@ -16,7 +16,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Geist Sans and Geist Mono
 
-The mockups load Geist Sans and Geist Mono as variable fonts from the `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` packages (<https://github.com/vercel/geist-font>), served by jsDelivr. No font files are copied into this repository.
+The mockups load Geist Sans and Geist Mono as variable fonts from the `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` packages (<https://github.com/vercel/geist-font>), served from the site's own `css/fonts` folder by the hosted stylesheet. No third-party host serves them.
 
 Copyright (c) 2023 Vercel, in collaboration with basement.studio
 

@@ -1,6 +1,6 @@
 /*
   Genesis design-language site.
-  Chrome and documentation layout only. Components come from ../mockups/mockups.css.
+  Chrome and documentation layout only. Components come from the hosted css/latest/genesis.css and assets/preview.css.
   Everything reads role values (--gen-*), so light and dark follow data-gen-mode.
 */
 
@@ -296,7 +296,7 @@ body {
 }
 .gen-doc-nav__count {
   font-size: 11px;
-  opacity: 0.7;
+  color: var(--gen-color-text-secondary);
 }
 .gen-doc-nav__h .gen-icon {
   transition: transform var(--gen-motion-duration-small)
@@ -1885,7 +1885,7 @@ details:not([open]) > .gen-doc-nav__h .gen-icon {
   line-height: 1.5;
 }
 .gen-doc-type__name span {
-  opacity: 0.8;
+  color: var(--gen-color-text-secondary);
 }
 .gen-doc-type__sample {
   overflow-wrap: anywhere;

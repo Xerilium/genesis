@@ -16,11 +16,14 @@ import {
   firstOf,
   R,
 } from "./docs/lib.ts";
+import { writePreviewCss } from "./docs/preview-css.ts";
 import type { Section } from "./docs/lib.ts";
 import type { PageDef } from "./docs/types.ts";
 import { foundationBody } from "./docs/foundations.ts";
 import { componentBody } from "./docs/components.ts";
 import { ICON, SVG } from "./docs/icons.ts";
+
+writePreviewCss();
 
 /* ---------- Page model ---------- */
 const pages: PageDef[] = [
@@ -208,10 +211,8 @@ function layout(o: Layout): string {
 <meta name="description" content="${esc(o.desc)}" />
 <meta name="color-scheme" content="dark light" />
 <script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist@5.2.8/index.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.2.8/index.css" />
-<link rel="stylesheet" href="${root}mockups/mockups.css" />
+<link rel="stylesheet" href="${root}css/latest/genesis.min.css" />
+<link rel="stylesheet" href="${root}assets/preview.css" />
 <link rel="stylesheet" href="${root}assets/site.css" />
 </head>
 <body>
@@ -429,10 +430,10 @@ const philosophy = (
   const btn = (importance: string, intel: string) =>
     R.button.render({
       importance,
-      intent: "standard",
+      intent: "default",
       intelligence: intel,
       size: "small",
-      presentation: "text",
+      presentation: "default",
       state: "resting",
     });
   const fnd = [
@@ -477,7 +478,7 @@ const philosophy = (
       R.input
         .render({
           state: "resting",
-          validation: "none",
+          validation: "default",
           intelligence: "none",
           format: "text",
         })

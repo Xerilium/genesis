@@ -1,6 +1,6 @@
 /*
   Genesis live demos.
-  Each playground renders real gen-* markup from mockups.css.
+  Each playground renders real gen-* markup that the hosted stylesheet styles.
   The build uses this module to render the first state; the browser uses it to update.
 */
 
@@ -75,10 +75,10 @@ const button = {
       id: "intent",
       label: "Intent",
       options: [
-        ["standard", "Standard"],
-        ["destructive", "Destructive"],
+        ["default", "Default"],
+        ["danger", "Danger"],
       ],
-      value: "standard",
+      value: "default",
     },
     {
       id: "intelligence",
@@ -97,6 +97,7 @@ const button = {
         ["small", "Small"],
         ["medium", "Medium"],
         ["large", "Large"],
+        ["hero", "Hero"],
       ],
       value: "medium",
     },
@@ -104,11 +105,10 @@ const button = {
       id: "presentation",
       label: "Presentation",
       options: [
-        ["text", "Text"],
-        ["icon-text", "Icon and text"],
+        ["default", "Default"],
         ["icon", "Icon only"],
       ],
-      value: "text",
+      value: "default",
     },
     {
       id: "state",
@@ -118,7 +118,7 @@ const button = {
         ["hover", "Hover"],
         ["active", "Active"],
         ["focus", "Focus-visible"],
-        ["progress", "In progress"],
+        ["busy", "Busy"],
         ["disabled", "Disabled"],
       ],
       value: "resting",
@@ -126,7 +126,7 @@ const button = {
   ],
   disabled(s) {
     const d = {};
-    if (s.intent === "destructive")
+    if (s.intent === "danger")
       d.intelligence = "Destructive actions carry no intelligence treatment.";
     else if (s.importance === "tertiary")
       d.intelligence =
@@ -135,38 +135,39 @@ const button = {
   },
   normalize(s) {
     const n = { ...s };
-    if (n.intent === "destructive" || n.importance === "tertiary")
+    if (n.intent === "danger" || n.importance === "tertiary")
       n.intelligence = "none";
     return n;
   },
   render(s) {
     s = this.normalize(s);
-    const flux = s.state === "progress" && s.intelligence !== "none";
+    const flux = s.state === "busy" && s.intelligence !== "none";
     const c = cls(
       "gen-btn",
       s.importance === "primary" && "gen-btn--primary",
       s.importance === "tertiary" && "gen-btn--subtle",
-      s.intent === "destructive" && "gen-btn--danger",
+      s.intent === "danger" && "gen-btn--danger",
       s.intelligence === "contextual" && "gen-btn--ctx",
       s.intelligence === "hero" && "gen-btn--hero",
       flux && "gen-btn--flux",
       s.presentation === "icon" && "gen-btn--icon",
       s.size === "small" && "gen-btn--compact",
       s.size === "large" && "gen-btn--lg",
+      s.size === "hero" && "gen-btn--xl",
       stateClass[s.state],
       "gen-focusable",
     );
     const attrs = cls(
       s.state === "disabled" && 'aria-disabled="true"',
-      s.state === "progress" && 'aria-busy="true"',
+      s.state === "busy" && 'aria-busy="true"',
       s.presentation === "icon" &&
-        `aria-label="${s.intent === "destructive" ? "Delete request" : "Add request"}"`,
+        `aria-label="${s.intent === "danger" ? "Delete request" : "Add request"}"`,
     );
-    const ic = icon(s.intent === "destructive" ? "trash" : "plus", 16);
+    const ic = icon(s.intent === "danger" ? "trash" : "plus", 16);
     const word =
-      s.state === "progress"
+      s.state === "busy"
         ? "Saving"
-        : s.intent === "destructive"
+        : s.intent === "danger"
           ? "Delete request"
           : s.intelligence === "none"
             ? "New request"
@@ -177,15 +178,11 @@ const button = {
         : "";
     const label = `<span class="gen-btn__label">${word}</span>`;
     const spin =
-      s.state === "progress"
+      s.state === "busy"
         ? '<span class="gen-spinner gen-spinner--over" aria-hidden="true"></span>'
         : "";
     const inner =
-      s.presentation === "icon"
-        ? ic
-        : s.presentation === "icon-text"
-          ? ic + label
-          : label;
+      s.presentation === "icon" ? ic : s.withIcon ? ic + label : label;
     return `<button class="${c}"${attrs ? " " + attrs : ""}>${glow}${inner}${spin}</button>`;
   },
 };
@@ -211,12 +208,11 @@ const input = {
       id: "validation",
       label: "Validation",
       options: [
-        ["none", "None"],
-        ["success", "Success"],
+        ["default", "Default"],
         ["warning", "Warning"],
         ["error", "Error"],
       ],
-      value: "none",
+      value: "default",
     },
     {
       id: "intelligence",
@@ -244,7 +240,8 @@ const input = {
   },
   normalize(s) {
     const n = { ...s };
-    if (n.state === "disabled" || n.state === "readonly") n.validation = "none";
+    if (n.state === "disabled" || n.state === "readonly")
+      n.validation = "default";
     return n;
   },
   render(s) {
@@ -252,7 +249,7 @@ const input = {
     const mono = s.format === "mono";
     const filled =
       (s.state !== "resting" && s.state !== "hover" && s.state !== "focus") ||
-      s.validation !== "none" ||
+      s.validation !== "default" ||
       s.intelligence === "contextual";
     const value = mono
       ? "REQ-1042"
@@ -273,27 +270,22 @@ const input = {
       s.state === "disabled" && "disabled",
       s.validation === "error" && 'aria-invalid="true"',
       s.validation === "warning" && 'data-state="warning"',
-      s.validation !== "none" && 'aria-describedby="pg-input-msg"',
+      s.validation !== "default" && 'aria-describedby="pg-input-help"',
     );
-    const msgs = {
-      success: ["success", "success", "Connection verified."],
-      warning: ["warning", "warning", "Logs older than 1 day are deleted."],
-      error: ["danger", "danger", "Enter a valid email address."],
-    };
-    const m = msgs[s.validation];
-    const msg = m
-      ? `<span class="gen-msg gen-msg--${m[0]}" id="pg-input-msg">${icon(m[1], 16)}<span>${m[2]}</span></span>`
+    const help = {
+      warning: "Logs older than 1 day are deleted.",
+      error: "Enter a valid email address.",
+    }[s.validation];
+    const msg = help
+      ? `<span class="gen-field__help" id="pg-input-help">${help}</span>`
       : "";
-    const sug =
-      s.intelligence === "contextual"
-        ? '<span class="gen-suggest"><span>Suggested from the request.</span><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"><span class="gen-btn__label">Accept</span></button><button class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable"><span class="gen-btn__label">Dismiss</span></button></span>'
-        : "";
-    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}${sug}</div>`;
+    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}</div>`;
   },
 };
 
-/* ---------- Flag ---------- */
-const flag = {
+/* ---------- Flag ----------
+   Static reference only. The hosted stylesheet has no flag yet, so it gets no playground. */
+export const flag = {
   title: "Flag",
   controls: [
     {
@@ -308,26 +300,7 @@ const flag = {
       ],
       value: "info",
     },
-    {
-      id: "size",
-      label: "Size",
-      options: [
-        ["default", "Default"],
-        ["compact", "Compact"],
-      ],
-      value: "default",
-    },
-    {
-      id: "emphasis",
-      label: "Emphasis",
-      options: [
-        ["default", "Default"],
-        ["quiet", "Quiet"],
-      ],
-      value: "default",
-    },
   ],
-  disabled: () => ({}),
   render(s) {
     const words = {
       success: "Approved",
@@ -354,11 +327,11 @@ const toast = {
       id: "kind",
       label: "Kind",
       options: [
+        ["neutral", "Neutral"],
         ["success", "Success"],
         ["info", "Information"],
         ["warning", "Warning"],
-        ["danger", "Failure"],
-        ["ai", "Intelligence"],
+        ["danger", "Danger"],
       ],
       value: "success",
     },
@@ -379,14 +352,14 @@ const toast = {
       info: ["Review started", "REQ-1042 is with the reviewer."],
       warning: ["Review due soon", "3 requests are due in 2 hours."],
       danger: ["Approval failed", "REQ-1042 could not be approved."],
-      ai: ["Agent finished", "Summarized 3 files in 12 seconds."],
+      neutral: ["Draft saved", "REQ-1042 changes are saved."],
     }[s.kind];
     const act =
       s.action === "one"
         ? `<div class="gen-toast__actions"><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">${s.kind === "danger" ? "Retry" : "View"}</span></button></div>`
         : "";
     const close = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="Close notification" data-close-toast>${icon("close", 16)}</button>`;
-    return `<div class="gen-toast gen-toast--${s.kind}" role="status"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}</div>`;
+    return `<div class="gen-toast${s.kind === "neutral" ? "" : ` gen-toast--${s.kind}`}" role="${s.kind === "danger" ? "alert" : "status"}"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind === "neutral" ? "info" : s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}</div>`;
   },
 };
 
@@ -398,12 +371,13 @@ const row = {
       id: "state",
       label: "State",
       options: [
-        ["resting", "Resting"],
+        ["default", "Default"],
         ["hover", "Hover"],
         ["focus", "Focus-visible"],
+        ["loading", "Loading"],
         ["error", "Error"],
       ],
-      value: "resting",
+      value: "default",
     },
     {
       id: "intelligence",
@@ -415,34 +389,48 @@ const row = {
       value: "none",
     },
     {
-      id: "status",
-      label: "Status",
+      id: "selected",
+      label: "Selection",
       options: [
-        ["info", "In review"],
-        ["success", "Approved"],
-        ["warning", "Needs changes"],
+        ["no", "Not selected"],
+        ["yes", "Selected"],
       ],
-      value: "info",
+      value: "no",
     },
   ],
-  disabled: () => ({}),
+  disabled(s) {
+    return s.state === "loading"
+      ? { selected: "A loading row has no selection." }
+      : {};
+  },
+  normalize(s) {
+    const n = { ...s };
+    if (n.state === "loading") n.selected = "no";
+    return n;
+  },
   render(s) {
-    const words = {
-      info: "In review",
-      success: "Approved",
-      warning: "Needs changes",
-    };
+    s = this.normalize(s);
+    const selected = s.selected === "yes";
     const c = cls(
       "gen-row",
+      selected && "is-selected",
       s.intelligence === "contextual" && "gen-row--ai",
       s.state === "error" && "gen-row--error",
+      s.state === "loading" && "gen-row--loading",
       stateClass[s.state],
     );
-    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#">Review request<span class="gen-sr"> REQ-1042</span></a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><span class="gen-flag gen-flag--${s.status}">${icon(s.status, 16)}${words[s.status]}</span><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li></ul>`;
+    if (s.state === "loading")
+      return `<ul class="gen-list"><li><div class="${c}" aria-busy="true"><span class="gen-row__check"></span><div class="gen-row__main"><span class="gen-skeleton" style="inline-size: 40%"></span><span class="gen-skeleton" style="inline-size: 24%"></span></div><span class="gen-sr">Loading</span></div></li></ul>`;
+    const check = selected
+      ? icon("success", 16)
+      : s.state === "error"
+        ? icon("danger", 16)
+        : "";
+    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true">${check}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${selected ? ' aria-current="true"' : ""}>Review request${selected ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li></ul>`;
   },
 };
 
-export const playgrounds = { button, input, flag, toast, row };
+export const playgrounds = { button, input, toast, row };
 
 export function defaults(pg) {
   const s = {};

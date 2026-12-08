@@ -8,6 +8,7 @@ import MarkdownIt from "markdown-it";
 import { parse } from "node-html-parser";
 import {
   playgrounds,
+  flag,
   defaults,
   format,
   highlight,
@@ -32,7 +33,7 @@ export const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export { playgrounds, defaults, format, highlight };
-export const R = playgrounds as any;
+export const R = { ...playgrounds, flag } as any;
 
 /* ---------- Markdown ---------- */
 export const md = new MarkdownIt({ html: true });
@@ -261,10 +262,11 @@ export const anatomies: Record<string, Anat> = {
     html: () =>
       R.button.render({
         importance: "primary",
-        intent: "standard",
+        intent: "default",
         intelligence: "hero",
         size: "medium",
-        presentation: "icon-text",
+        presentation: "default",
+        withIcon: true,
         state: "resting",
       }),
     parts: [
@@ -315,8 +317,7 @@ export const anatomies: Record<string, Anat> = {
   },
   row: {
     title: "List row",
-    html: () =>
-      R.row.render({ state: "resting", intelligence: "none", status: "info" }),
+    html: () => R.row.render({ state: "default", intelligence: "none" }),
     parts: [
       ["Row", ".gen-row"],
       ["Selection", ".gen-row__check"],
