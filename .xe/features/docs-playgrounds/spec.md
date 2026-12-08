@@ -59,7 +59,7 @@ Product Engineer needs the demo's markup so that a chosen variant becomes code i
 
 - **FR:code.view** (P1): Playground MUST show the formatted markup of the current state
   - **FR:code.view.toggle** (P2): Playground MUST open and close the code block from a button that sets `aria-expanded`
-  - **FR:code.view.highlight** (P3): Playground MUST highlight the markup by token
+  - **FR:code.view.highlight** (P3): Playground MUST highlight the markup by syntax
 - **FR:code.copy** (P1): Playground MUST copy the markup to the clipboard from a button
   - **FR:code.copy.status** (P2): Playground MUST confirm the copy to screen readers
   - **FR:code.copy.fallback** (P3): Playground MUST fall back to a legacy copy when the clipboard API is unavailable
