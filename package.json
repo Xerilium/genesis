@@ -17,7 +17,12 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "docs:build": "node --experimental-strip-types --no-warnings scripts/build-docs.ts",
-    "lint": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\""
+    "docs:css": "pnpm -F @xerilium/genesis-react build:css:site docs/css --skip-existing",
+    "docs:build": "pnpm docs:css && node --experimental-strip-types --no-warnings scripts/build-docs.ts",
+    "lint": "pnpm lint:md && pnpm -r --if-present lint",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\"",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build",
+    "test": "pnpm -r --if-present test"
   }
 }
