@@ -23,7 +23,7 @@ Let a reader change a component's options and see the real result. A playground 
 Product Designer needs to change a component's options and see it update so that the right variant is clear before any code is written.
 
 - **FR:play.@attr** (P1): Interface: `data-playground="<name>"` on a page element, with one form of controls, one stage, and one code block
-- **FR:play.set** (P1): Site MUST offer a playground for Button, Input, Flag, Toast, and List row
+- **FR:play.set** (P1): Site MUST offer a playground for Button, Input, Toast, and List row
   > - @req FR:react/components.set
 - **FR:play.input** (P1): Control — one radio group per option, with one choice selected
 - **FR:play.render** (P1): Playground MUST render the stage from real `gen-*` markup that the hosted stylesheet styles
@@ -41,10 +41,9 @@ Product Designer needs controls that match the component's props so that a demo 
   - **FR:controls.button.names** (P2): Button playground MUST use the same option names as the component props
 - **FR:controls.field** (P2): Input playground MUST offer state, validation, intelligence, and format
   > - @req FR:react/components.field
-- **FR:controls.flag** (P3): Flag playground MUST offer kind, size, and emphasis
 - **FR:controls.toast** (P2): Toast playground MUST offer kind and action
   > - @req FR:react/components.toast
-- **FR:controls.row** (P2): List row playground MUST offer state, intelligence, and status
+- **FR:controls.row** (P2): List row playground MUST offer state, intelligence, and selection
   > - @req FR:react/components.list
 - **FR:controls.state** (P2): Playground MUST show hover, active, and focus through the reference state classes
   > - @req FR:react/css.states

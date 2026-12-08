@@ -92,7 +92,7 @@ Product Engineer needs light and dark modes so that every person reads the produ
 
 - **FR:modes.@attr** (P1): Interface: `data-gen-mode` attribute on any element
   > - @req FR:design-system/contract.mode
-- **FR:modes.input** (P1): Mode (string) — `light` or `dark`
+- **FR:modes.input** (P1): Mode (string) — `light`, `dark`, `contrast`, or `auto`
 - **FR:modes.scope** (P1): Stylesheet MUST apply a mode to the element that carries the attribute and its descendants
   > - @req FR:design-themes/mode.scope
 - **FR:modes.switch** (P1): Stylesheet MUST switch every role value with the attribute and no reload
@@ -185,6 +185,9 @@ Product Engineer needs each release to carry its CSS in every form so that a pro
 - **FR:release.site** (P1): Release MUST produce the hosted CSS folders for the docs site
   > - @req FR:design-system/values.generate
 - **FR:release.site.@cli** (P2): Interface: `build:css:site <dir>` writes `<dir>/<MAJOR.MINOR>/`, `<dir>/<MAJOR>/`, `<dir>/latest/`, and `<dir>/fonts/`
+  - **FR:release.site.immutable** (P1): `build:css:site` MUST fail when `<dir>/<MAJOR.MINOR>/` exists
+    > - @req FR:compat.immutable.hosted
+  - **FR:release.site.skip** (P2): `build:css:site --skip-existing` MUST leave every folder unchanged and succeed when `<dir>/<MAJOR.MINOR>/` exists
 
 ## Data Model
 

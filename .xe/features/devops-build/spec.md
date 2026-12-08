@@ -26,6 +26,7 @@ Product Engineer needs every pull request and every push to `main` checked autom
 - **FR:ci.gates** (P1): CI workflow MUST run these gates on every run
   - **FR:ci.gates.lint** (P1): CI workflow MUST lint all Markdown
   - **FR:ci.gates.format** (P1): CI workflow MUST check formatting without writing changes
+  - **FR:ci.gates.typecheck** (P1): CI workflow MUST type-check every package that has a typecheck script
   - **FR:ci.gates.build** (P1): CI workflow MUST build every package that has a build script
   - **FR:ci.gates.test** (P1): CI workflow MUST run the tests of every package that has a test script
 - **FR:ci.gates.skip** (P2): CI workflow MUST skip a package gate when the package defines no script for it
