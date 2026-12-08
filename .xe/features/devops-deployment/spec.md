@@ -26,7 +26,9 @@ Product Engineer needs the docs site deployed on every merge to `main` so that r
   > - @req FR:devops-runner/pool.labels
 - **FR:pages.gate** (P1): Pages workflow MUST deploy only a commit whose CI check passed
   > - @req FR:devops-build/ci.check
-- **FR:pages.build** (P1): Pages workflow MUST run `pnpm build:docs` before it uploads the site
+- **FR:pages.build** (P1): Pages workflow MUST run `pnpm docs:build` before it uploads the site
+  - **FR:pages.build.css** (P1): `pnpm docs:build` MUST build the hosted CSS for a version only when its `css/<MAJOR.MINOR>` folder is missing
+    > - @req FR:docs-site/css.versions.immutable
   - **FR:pages.build.fail** (P1): Pages workflow MUST stop and deploy nothing when the build fails
 - **FR:pages.artifact** (P1): Pages workflow MUST upload the `docs/` folder as the site artifact
 - **FR:pages.deploy** (P1): Pages workflow MUST deploy the artifact with `actions/deploy-pages` to the `github-pages` environment
