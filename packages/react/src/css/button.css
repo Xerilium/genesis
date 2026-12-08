@@ -379,7 +379,8 @@
 }
 
 .gen-btn[aria-busy="true"] > .gen-btn__label {
-  visibility: hidden;
+  /* Transparent, not hidden: the label keeps the button's accessible name */
+  color: transparent;
 }
 
 .gen-spinner--over {
