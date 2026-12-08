@@ -15,7 +15,9 @@
   "scripts": {
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "lint": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\"",
+    "lint": "pnpm lint:md && pnpm -r --if-present lint",
+    "lint:md": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\"",
+    "typecheck": "pnpm -r --if-present typecheck",
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test"
   }

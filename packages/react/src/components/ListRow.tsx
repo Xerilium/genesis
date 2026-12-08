@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 import { RowCheckIcon } from "./icons";
 import { cx } from "./cx";
 
-export interface ListProps extends HTMLAttributes<HTMLUListElement> {}
+export type ListProps = HTMLAttributes<HTMLUListElement>;
 
 export function List({ className, ...rest }: ListProps) {
   return <ul {...rest} className={cx("gen-list", className)} />;

@@ -1,6 +1,6 @@
 # @xerilium/genesis-react
 
-Genesis React components plus the CSS they render: foundations, light and dark themes, and `gen-*` component classes.
+Genesis React components plus the CSS they render: foundations, light, dark, contrast, and auto modes, and `gen-*` component classes.
 
 ## Install
 
@@ -17,10 +17,23 @@ Set the mode on any ancestor, usually `<html>`:
 
 ```html
 <html data-gen-mode="light"></html>
-<!-- or "dark" -->
+<!-- or "dark", "contrast", or "auto" -->
 ```
 
+`auto` follows the system: contrast for prefers more contrast, dark for prefers dark, light otherwise.
+
 Geist Sans and Geist Mono ship inside the CSS. No network fonts.
+
+## Hosted CSS
+
+Link the stylesheet with no package. Pin `css/<MAJOR.MINOR>` for an unchanging file; `css/<MAJOR>` takes fixes and additions with no breaking change; `css/latest` can break.
+
+```html
+<link
+  rel="stylesheet"
+  href="https://xerilium.github.io/genesis/css/0.1/genesis.min.css"
+/>
+```
 
 ## CSS only
 

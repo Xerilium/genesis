@@ -144,7 +144,8 @@
 
 /* ---------- Foundations: light role values ---------- */
 :root,
-[data-gen-mode="light"] {
+[data-gen-mode="light"],
+[data-gen-mode="auto"] {
   color-scheme: light;
   --gen-color-surface-canvas: var(--gen-color-neutral-50);
   --gen-color-surface-base: var(--gen-color-neutral-0);
@@ -358,4 +359,288 @@
   --gen-input-border: var(--gen-color-neutral-400);
   --gen-input-border-hover: var(--gen-color-neutral-300);
   --gen-input-tint-ctx: rgb(92 155 255 / 6%);
+}
+
+/* ---------- Foundations: contrast role values ---------- */
+[data-gen-mode="contrast"] {
+  color-scheme: dark;
+  --gen-color-surface-canvas: #000000;
+  --gen-color-surface-base: #000000;
+  --gen-color-surface-raised: #000000;
+  --gen-color-surface-sunken: #000000;
+  --gen-color-surface-overlay: #000000;
+  --gen-color-surface-inverse: #ffffff;
+
+  --gen-color-text-primary: #ffffff;
+  --gen-color-text-secondary: #e6e6e6;
+  --gen-color-text-tertiary: #cccccc;
+  --gen-color-text-disabled: #8c8c8c;
+  --gen-color-text-inverse: #000000;
+  --gen-color-text-link: #7fb2ff;
+  --gen-color-text-link-visited: #c4a8ff;
+  --gen-color-text-on-fill: #000000;
+
+  --gen-color-border-subtle: #b3b3b3;
+  --gen-color-border-default: #ffffff;
+  --gen-color-border-strong: #ffffff;
+  --gen-color-border-hover: #ffffff;
+  --gen-color-border-focus: #ffd400;
+
+  --gen-color-brand-foreground: #7fb2ff;
+  --gen-color-brand-foreground-hover: #8db5ff;
+  --gen-color-brand-foreground-pressed: #a3c4ff;
+  --gen-color-brand-tint: #000000;
+
+  --gen-color-status-success-foreground: #5cffa8;
+  --gen-color-status-success-background: #000000;
+  --gen-color-status-success-border: #5cffa8;
+  --gen-color-status-warning-foreground: #ffd166;
+  --gen-color-status-warning-background: #000000;
+  --gen-color-status-warning-border: #ffd166;
+  --gen-color-status-danger-foreground: #ff8a94;
+  --gen-color-status-danger-background: #000000;
+  --gen-color-status-danger-border: #ff8a94;
+  --gen-color-status-info-foreground: #6fe6f5;
+  --gen-color-status-info-background: #000000;
+  --gen-color-status-info-border: #6fe6f5;
+  --gen-color-status-neutral-foreground: #e6e6e6;
+  --gen-color-status-neutral-background: #000000;
+  --gen-color-status-neutral-border: #ffffff;
+
+  --gen-color-ai-tint: #000000;
+  --gen-color-surface-scrim: rgb(0 0 0 / 80%);
+
+  /* No shadows; 2px borders on every control */
+  --gen-shape-elevation-1: none;
+  --gen-shape-elevation-2: none;
+  --gen-shape-elevation-3: none;
+  --gen-shape-stroke-hairline: 2px;
+  --gen-shape-tier-highlight: transparent;
+  --gen-shape-tier-edge: #ffffff;
+  --gen-shape-tier-glass: #000000;
+
+  /* Solid fills and strokes: no gradients, no glow */
+  --gen-gradient-fill: linear-gradient(#ffffff, #ffffff);
+  --gen-gradient-fill-v: linear-gradient(#ffffff, #ffffff);
+  --gen-gradient-rim: linear-gradient(#ffffff, #ffffff);
+  --gen-halo-alpha: 0;
+
+  --gen-btn-secondary-bg: #000000;
+  --gen-btn-secondary-fill: linear-gradient(#000000, #000000);
+  --gen-btn-secondary-fill-hover: linear-gradient(#262626, #262626);
+  --gen-btn-secondary-fill-active: linear-gradient(#404040, #404040);
+  --gen-btn-secondary-edge: linear-gradient(#ffffff, #ffffff);
+  --gen-btn-danger-fill: #ff8a94;
+  --gen-btn-danger-fill-hover: #ffa3ab;
+  --gen-btn-danger-fill-active: #ff6b78;
+
+  --gen-wash-hover: rgb(255 255 255 / 16%);
+  --gen-wash-active: rgb(255 255 255 / 28%);
+  --gen-tint-selected: rgb(127 178 255 / 24%);
+  --gen-tint-selected-hover: rgb(127 178 255 / 32%);
+  --gen-indicator-selected: #7fb2ff;
+  --gen-shimmer: linear-gradient(90deg, #333333 0%, #666666 50%, #333333 100%);
+  --gen-input-fill: #000000;
+  --gen-input-fill-disabled: #000000;
+  --gen-input-border: #ffffff;
+  --gen-input-border-hover: #ffffff;
+  --gen-input-tint-ctx: #000000;
+}
+
+/* ---------- Foundations: auto mode ----------
+   Order: contrast (prefers more contrast), then dark, then light.
+   Keep these bodies identical to the dark and contrast blocks; a test checks it. */
+@media (prefers-color-scheme: dark) {
+  [data-gen-mode="auto"] {
+    color-scheme: dark;
+    --gen-color-surface-canvas: var(--gen-color-neutral-950);
+    --gen-color-surface-base: var(--gen-color-neutral-900);
+    --gen-color-surface-raised: var(--gen-color-neutral-850);
+    --gen-color-surface-sunken: var(--gen-color-neutral-1000);
+    --gen-color-surface-overlay: var(--gen-color-neutral-800);
+    --gen-color-surface-inverse: var(--gen-color-neutral-50);
+
+    --gen-color-text-primary: var(--gen-color-neutral-50);
+    --gen-color-text-secondary: var(--gen-color-neutral-200);
+    --gen-color-text-tertiary: var(--gen-color-neutral-300);
+    --gen-color-text-disabled: var(--gen-color-neutral-400);
+    --gen-color-text-inverse: var(--gen-color-neutral-950);
+    --gen-color-text-link: var(--gen-color-brand-40);
+    --gen-color-text-link-visited: #c4a8ff;
+    --gen-color-text-on-fill: #ffffff;
+
+    --gen-color-border-subtle: var(--gen-color-neutral-800);
+    --gen-color-border-default: var(--gen-color-neutral-700);
+    --gen-color-border-strong: var(--gen-color-neutral-400);
+    --gen-color-border-hover: var(--gen-color-neutral-300);
+    --gen-color-border-focus: var(--gen-color-neutral-50);
+
+    --gen-color-brand-foreground: var(--gen-color-brand-40);
+    --gen-color-brand-foreground-hover: var(--gen-color-brand-30);
+    --gen-color-brand-foreground-pressed: var(--gen-color-brand-20);
+    --gen-color-brand-tint: var(--gen-color-brand-120);
+
+    --gen-color-status-success-foreground: #3dd68c;
+    --gen-color-status-success-background: #0f2a20;
+    --gen-color-status-success-border: #2e9c6a;
+    --gen-color-status-warning-foreground: #ffb547;
+    --gen-color-status-warning-background: #33260a;
+    --gen-color-status-warning-border: #b87a00;
+    --gen-color-status-danger-foreground: #ff6b7a;
+    --gen-color-status-danger-background: #3a1319;
+    --gen-color-status-danger-border: #d9596b;
+    --gen-color-status-info-foreground: var(--gen-color-info-foreground-dark);
+    --gen-color-status-info-background: var(--gen-color-info-background-dark);
+    --gen-color-status-info-border: var(--gen-color-info-border-dark);
+    --gen-color-status-neutral-foreground: var(--gen-color-neutral-200);
+    --gen-color-status-neutral-background: var(--gen-color-neutral-850);
+    --gen-color-status-neutral-border: var(--gen-color-neutral-400);
+
+    --gen-color-ai-tint: rgb(92 155 255 / 7%);
+    --gen-color-surface-scrim: color-mix(
+      in srgb,
+      var(--gen-color-neutral-1000) 60%,
+      transparent
+    );
+
+    --gen-shape-elevation-1: 0 1px 2px rgb(0 0 0 / 30%);
+    --gen-shape-elevation-2: 0 6px 16px rgb(0 0 0 / 45%);
+    --gen-shape-elevation-3: 0 10px 28px rgb(0 0 0 / 50%);
+    --gen-shape-tier-highlight: rgb(255 255 255 / 6%);
+    --gen-shape-tier-edge: var(--gen-color-neutral-700);
+    --gen-shape-tier-glass: color-mix(
+      in srgb,
+      var(--gen-color-surface-overlay) 82%,
+      transparent
+    );
+
+    --gen-gradient-rim: linear-gradient(
+      to bottom right,
+      #6eebff,
+      #9696ff 50%,
+      #ff8cff
+    );
+    --gen-halo-alpha: 0.35;
+
+    --gen-btn-secondary-bg: #111826;
+    --gen-btn-secondary-fill: linear-gradient(#111826, #111826);
+    --gen-btn-secondary-fill-hover: linear-gradient(#1a2233, #1a2233);
+    --gen-btn-secondary-fill-active: linear-gradient(#0a0f19, #0a0f19);
+    --gen-btn-secondary-edge: linear-gradient(
+      rgb(255 255 255 / 32%),
+      rgb(255 255 255 / 32%)
+    );
+    --gen-btn-danger-fill: #b5233a;
+    --gen-btn-danger-fill-hover: #c93049;
+    --gen-btn-danger-fill-active: #8f1a2c;
+
+    --gen-wash-hover: rgb(255 255 255 / 6%);
+    --gen-wash-active: rgb(255 255 255 / 11%);
+    --gen-tint-selected: rgb(92 155 255 / 14%);
+    --gen-tint-selected-hover: rgb(92 155 255 / 19%);
+    --gen-indicator-selected: var(--gen-color-brand-40);
+    --gen-shimmer: linear-gradient(
+      90deg,
+      var(--gen-color-neutral-800) 0%,
+      var(--gen-color-neutral-700) 50%,
+      var(--gen-color-neutral-800) 100%
+    );
+    --gen-input-fill: #0e1420;
+    --gen-input-fill-disabled: #171d29;
+    --gen-input-border: var(--gen-color-neutral-400);
+    --gen-input-border-hover: var(--gen-color-neutral-300);
+    --gen-input-tint-ctx: rgb(92 155 255 / 6%);
+  }
+}
+
+@media (prefers-contrast: more) {
+  [data-gen-mode="auto"] {
+    color-scheme: dark;
+    --gen-color-surface-canvas: #000000;
+    --gen-color-surface-base: #000000;
+    --gen-color-surface-raised: #000000;
+    --gen-color-surface-sunken: #000000;
+    --gen-color-surface-overlay: #000000;
+    --gen-color-surface-inverse: #ffffff;
+
+    --gen-color-text-primary: #ffffff;
+    --gen-color-text-secondary: #e6e6e6;
+    --gen-color-text-tertiary: #cccccc;
+    --gen-color-text-disabled: #8c8c8c;
+    --gen-color-text-inverse: #000000;
+    --gen-color-text-link: #7fb2ff;
+    --gen-color-text-link-visited: #c4a8ff;
+    --gen-color-text-on-fill: #000000;
+
+    --gen-color-border-subtle: #b3b3b3;
+    --gen-color-border-default: #ffffff;
+    --gen-color-border-strong: #ffffff;
+    --gen-color-border-hover: #ffffff;
+    --gen-color-border-focus: #ffd400;
+
+    --gen-color-brand-foreground: #7fb2ff;
+    --gen-color-brand-foreground-hover: #8db5ff;
+    --gen-color-brand-foreground-pressed: #a3c4ff;
+    --gen-color-brand-tint: #000000;
+
+    --gen-color-status-success-foreground: #5cffa8;
+    --gen-color-status-success-background: #000000;
+    --gen-color-status-success-border: #5cffa8;
+    --gen-color-status-warning-foreground: #ffd166;
+    --gen-color-status-warning-background: #000000;
+    --gen-color-status-warning-border: #ffd166;
+    --gen-color-status-danger-foreground: #ff8a94;
+    --gen-color-status-danger-background: #000000;
+    --gen-color-status-danger-border: #ff8a94;
+    --gen-color-status-info-foreground: #6fe6f5;
+    --gen-color-status-info-background: #000000;
+    --gen-color-status-info-border: #6fe6f5;
+    --gen-color-status-neutral-foreground: #e6e6e6;
+    --gen-color-status-neutral-background: #000000;
+    --gen-color-status-neutral-border: #ffffff;
+
+    --gen-color-ai-tint: #000000;
+    --gen-color-surface-scrim: rgb(0 0 0 / 80%);
+
+    /* No shadows; 2px borders on every control */
+    --gen-shape-elevation-1: none;
+    --gen-shape-elevation-2: none;
+    --gen-shape-elevation-3: none;
+    --gen-shape-stroke-hairline: 2px;
+    --gen-shape-tier-highlight: transparent;
+    --gen-shape-tier-edge: #ffffff;
+    --gen-shape-tier-glass: #000000;
+
+    /* Solid fills and strokes: no gradients, no glow */
+    --gen-gradient-fill: linear-gradient(#ffffff, #ffffff);
+    --gen-gradient-fill-v: linear-gradient(#ffffff, #ffffff);
+    --gen-gradient-rim: linear-gradient(#ffffff, #ffffff);
+    --gen-halo-alpha: 0;
+
+    --gen-btn-secondary-bg: #000000;
+    --gen-btn-secondary-fill: linear-gradient(#000000, #000000);
+    --gen-btn-secondary-fill-hover: linear-gradient(#262626, #262626);
+    --gen-btn-secondary-fill-active: linear-gradient(#404040, #404040);
+    --gen-btn-secondary-edge: linear-gradient(#ffffff, #ffffff);
+    --gen-btn-danger-fill: #ff8a94;
+    --gen-btn-danger-fill-hover: #ffa3ab;
+    --gen-btn-danger-fill-active: #ff6b78;
+
+    --gen-wash-hover: rgb(255 255 255 / 16%);
+    --gen-wash-active: rgb(255 255 255 / 28%);
+    --gen-tint-selected: rgb(127 178 255 / 24%);
+    --gen-tint-selected-hover: rgb(127 178 255 / 32%);
+    --gen-indicator-selected: #7fb2ff;
+    --gen-shimmer: linear-gradient(
+      90deg,
+      #333333 0%,
+      #666666 50%,
+      #333333 100%
+    );
+    --gen-input-fill: #000000;
+    --gen-input-fill-disabled: #000000;
+    --gen-input-border: #ffffff;
+    --gen-input-border-hover: #ffffff;
+    --gen-input-tint-ctx: #000000;
+  }
 }
