@@ -82,11 +82,11 @@
   background: var(--gen-wash-active);
 }
 
-/* Additive focus ring, drawn inside so stacked rows never overlap */
+/* Shared 2px ring at a 2px offset; additive, never replaces the hover wash */
 .gen-row:has(.gen-row__title:focus-visible),
 .gen-row.is-focus {
   outline: var(--gen-shape-focus-width) solid var(--gen-color-border-focus);
-  outline-offset: calc(-1 * var(--gen-shape-focus-width));
+  outline-offset: var(--gen-shape-focus-offset);
 }
 
 /* Selected: restrained cool tint, a leading indicator, and a check */

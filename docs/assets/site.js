@@ -728,10 +728,10 @@ if (motionViz) {
     amp: 1,
   });
   const levels = {
-    compact: { count: 2, alpha: 0.55, amp: 0.5, speed: 0.8 },
-    action: { count: 3, alpha: 0.5, amp: 0.7, speed: 0.9 },
-    surface: { count: 5, alpha: 0.5, amp: 1, speed: 1 },
-    hero: { count: 8, alpha: 0.6, amp: 1.25, speed: 1.1 },
+    compact: { level: "ambient", count: 2, alpha: 0.55, amp: 0.5, speed: 0.8 },
+    action: { level: "living", count: 3, alpha: 0.5, amp: 0.7, speed: 0.9 },
+    surface: { level: "living", count: 5, alpha: 0.5, amp: 1, speed: 1 },
+    hero: { level: "living", count: 8, alpha: 0.6, amp: 1.25, speed: 1.1 },
   };
   motionViz.addEventListener(
     "change",

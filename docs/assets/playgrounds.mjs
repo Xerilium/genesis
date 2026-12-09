@@ -353,6 +353,7 @@ const toast = {
       warning: ["Review due soon", "3 requests are due in 2 hours."],
       danger: ["Approval failed", "REQ-1042 could not be approved."],
       neutral: ["Draft saved", "REQ-1042 changes are saved."],
+      ai: ["Summary ready", "A summary of REQ-1042 is ready to review."],
     }[s.kind];
     const act =
       s.action === "one"

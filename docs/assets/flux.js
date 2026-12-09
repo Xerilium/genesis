@@ -2,6 +2,9 @@
   Flux: procedural ribbons of living computational energy.
   Independent currents change shape, direction, density, speed, and luminosity.
   Respects prefers-reduced-motion (one still frame) and pauses while offscreen.
+  Levels share one motion contract:
+    living   procedural ribbons with independent, evolving currents
+    ambient  slow gradient drift; chosen on constrained devices or by option
 */
 const STOPS = ["#00c8ff", "#3b7bff", "#7a4dff", "#c64dff"];
 const seed = (n) => {
@@ -17,8 +20,14 @@ export function startFlux(canvas, options = {}) {
     scale: 0.4,
     speed: 1,
     amp: 1,
+    level: "auto",
     ...options,
   };
+  const constrained = () =>
+    (navigator.hardwareConcurrency ?? 8) <= 2 ||
+    (navigator.deviceMemory ?? 8) <= 2;
+  const ambient = () =>
+    cfg.level === "ambient" || (cfg.level === "auto" && constrained());
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let w = 0;
   let h = 0;
@@ -65,6 +74,22 @@ export function startFlux(canvas, options = {}) {
       document.documentElement.getAttribute("data-gen-mode") === "light";
     ctx.clearRect(0, 0, w, h);
     ctx.globalCompositeOperation = light ? "source-over" : "lighter";
+    // Light surfaces need more pigment to read; dark surfaces add light.
+    const gain = light ? 1.7 : 1;
+    if (ambient()) {
+      const g = ctx.createLinearGradient(
+        w * (0.5 + 0.5 * Math.sin(time * 0.05 * cfg.speed)),
+        0,
+        w * (1.5 + 0.5 * Math.cos(time * 0.04 * cfg.speed)),
+        h,
+      );
+      STOPS.forEach((c, i) => g.addColorStop(i / 3, c));
+      ctx.fillStyle = g;
+      ctx.globalAlpha = Math.min(1, cfg.alpha * 0.45 * gain);
+      ctx.fillRect(0, h * 0.25, w, h * 0.5);
+      ctx.globalAlpha = 1;
+      return;
+    }
     const N = 40;
     for (let i = 0; i < Math.min(cfg.count, ribbons.length); i++) {
       const r = ribbons[i];
@@ -89,7 +114,7 @@ export function startFlux(canvas, options = {}) {
       for (let s = 0; s < 4; s++) g.addColorStop(s / 3, STOPS[(s + r.rot) % 4]);
       ctx.fillStyle = g;
       ctx.globalAlpha =
-        cfg.alpha *
+        Math.min(1, cfg.alpha * gain) *
         r.al *
         (0.7 + 0.3 * Math.sin(time * 0.17 * cfg.speed + r.p[1]));
       ctx.beginPath();

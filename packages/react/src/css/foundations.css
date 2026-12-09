@@ -205,7 +205,7 @@
   --gen-shape-tier-edge: var(--gen-color-border-default);
   --gen-shape-tier-glass: color-mix(
     in srgb,
-    var(--gen-color-surface-overlay) 86%,
+    var(--gen-color-surface-overlay) 78%,
     transparent
   );
 
@@ -216,7 +216,7 @@
     #6b63ff 50%,
     #c93cf0
   );
-  --gen-halo-alpha: 0.28;
+  --gen-halo-alpha: 0.42;
 
   /* Action fills */
   --gen-btn-secondary-bg: #ffffff;
@@ -319,7 +319,7 @@
   --gen-shape-tier-edge: var(--gen-color-neutral-700);
   --gen-shape-tier-glass: color-mix(
     in srgb,
-    var(--gen-color-surface-overlay) 82%,
+    var(--gen-color-surface-overlay) 74%,
     transparent
   );
 
@@ -510,7 +510,7 @@
     --gen-shape-tier-edge: var(--gen-color-neutral-700);
     --gen-shape-tier-glass: color-mix(
       in srgb,
-      var(--gen-color-surface-overlay) 82%,
+      var(--gen-color-surface-overlay) 74%,
       transparent
     );
 

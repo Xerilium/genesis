@@ -2838,3 +2838,21 @@ details:not([open]) > .gen-doc-nav__h .gen-icon {
 .gen-doc-related__a {
   block-size: 100%;
 }
+
+/* Heading accent line: a short rule below the heading, never behind text */
+.gen-doc-sech .gen-doc-h2::after,
+.gen-doc-head .gen-doc-display:not(.gen-doc-display--hero)::after {
+  content: "";
+  display: block;
+  inline-size: 48px;
+  block-size: 2px;
+  margin-block-start: var(--gen-space-4);
+  background: var(--doc-rim);
+  border-radius: 1px;
+}
+@media (forced-colors: active) {
+  .gen-doc-sech .gen-doc-h2::after,
+  .gen-doc-head .gen-doc-display::after {
+    background: CanvasText;
+  }
+}
