@@ -24,6 +24,8 @@ Tell the Genesis design language as a story in a browser, back it with reference
 Product Designer needs a home that walks through the design language so that the vision, the look, and the way to adopt it land in one scroll.
 
 - **FR:story.@web** (P1): Interface: The site root `index.html`, one scrolling page of chapters
+- **FR:story.hero** (P1): Home MUST open with a full-height hero that states the design language in one line
+  - **FR:story.hero.links** (P1): Hero MUST link to the first chapter and to the reference pages
 - **FR:story.chapters** (P1): Home MUST present these chapters in order: Vision, Color, Type, Geometry, Layering, Motion, Intelligence, Components, and Adopt
   - **FR:story.chapters.vision** (P1): Vision chapter MUST state the vision and the design principles
     > - @req FR:design-system/scope.interfaces.principles
@@ -35,7 +37,7 @@ Product Designer needs a home that walks through the design language so that the
   - **FR:story.chapters.components** (P1): Components chapter MUST show live components together in one realistic workflow
   - **FR:story.chapters.adopt** (P1): Adopt chapter MUST show the stylesheet link, the React import, and the mode switch
     - **FR:story.chapters.adopt.copy** (P1): Adopt chapter MUST put a copy button on each snippet
-- **FR:story.setpiece** (P1): Each chapter MUST fill the viewport width with one visual set piece before any text block
+- **FR:story.setpiece** (P1): Each chapter MUST hold one visual set piece that fills the viewport width
   - **FR:story.setpiece.words** (P2): Each chapter MUST hold no more than 60 words of running text
 - **FR:story.depth** (P1): Each chapter MUST link to the reference page that holds its detail
 - **FR:story.rail** (P2): Home MUST show a chapter rail that marks the chapter in view and jumps to any chapter

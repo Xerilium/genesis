@@ -316,6 +316,103 @@ for (const path of pagePaths) {
   await page.close();
 }
 
+// Home story: chapters, rail, pause, live embeds, copy, reduced motion.
+{
+  const page = await context.newPage();
+  track(page);
+  await page.goto(`${base}/`, { waitUntil: "networkidle" });
+  const chapters = await page.locator("[data-ch]").count();
+  ok(chapters === 9, `home: expected 9 chapters, found ${chapters}`);
+  ok(
+    (await page.locator(".st-rail__a").count()) === chapters,
+    "home: rail does not link every chapter",
+  );
+  const noLink = await page
+    .locator("[data-ch]")
+    .evaluateAll(
+      (els) => els.filter((e) => !e.querySelector(".st-ch__go a[href]")).length,
+    );
+  ok(noLink === 0, `home: ${noLink} chapter(s) without a reference link`);
+  const words = await page
+    .locator("[data-ch]")
+    .evaluateAll((els) =>
+      els.map((e) =>
+        Math.max(
+          ...Array.from(e.querySelectorAll(".st-ch__head p, .st-ch__lede")).map(
+            (p) => (p.textContent ?? "").trim().split(/\s+/).length,
+          ),
+        ),
+      ),
+    );
+  ok(
+    words.every((n) => n <= 60),
+    "home: a chapter holds more than 60 words of text",
+  );
+  const pause = page.locator("[data-pause]");
+  await pause.click();
+  ok(
+    (await pause.getAttribute("aria-pressed")) === "true",
+    "home: pause did not set aria-pressed",
+  );
+  await pause.click();
+  // Intelligence embed: switch state, then axe the section in both modes.
+  await page.locator('input[name="st-state"][value="working"]').check();
+  ok(
+    (await page.locator("#intelligence [aria-busy=true]").count()) > 0,
+    "home: working state shows no busy action",
+  );
+  await page.locator('input[name="st-intel"][value="none"]').check();
+  await page.locator('input[name="st-theme"][value="light"]').check();
+  await page.locator('input[name="st-material"][value="solid"]').check();
+  await page.locator('input[name="st-flux"][value="ambient"]').check();
+  for (const mode of ["dark", "light"] as const) {
+    await setMode(page, mode);
+    await page.waitForTimeout(150);
+    await axe(page, null, `home after embed changes ${mode}`);
+  }
+  // Workflow: select a request and approve it.
+  await page.locator('input[name="st-intel"][value="contextual"]').check();
+  await page.locator("[data-req-list] .gen-row__title").nth(1).click();
+  ok(
+    (await page.locator("[data-req-id]").textContent())?.trim() === "REQ-1041",
+    "home: selecting a request did not update the detail",
+  );
+  await page.locator(".st-win__detail .gen-btn").first().click();
+  ok(
+    /approved/i.test(
+      (await page.locator("[data-req-toast]").textContent()) ?? "",
+    ),
+    "home: approve shows no toast",
+  );
+  // Copy button reports to a status region.
+  await page.locator("[data-copy=cd-css]").click();
+  await page.waitForTimeout(150);
+  ok(
+    (await page.locator('[role="status"].gen-sr').allTextContents()).some((t) =>
+      /copied/i.test(t),
+    ),
+    "home: copy shows no confirmation",
+  );
+  // Reduced motion: no infinite animation anywhere on the page.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload({ waitUntil: "networkidle" });
+  const moving = await page.evaluate(
+    () =>
+      document
+        .getAnimations()
+        .filter(
+          (a) =>
+            a.effect?.getComputedTiming().iterations === Infinity &&
+            (a.effect?.getComputedTiming().duration as number) > 1,
+        ).length,
+  );
+  ok(
+    moving === 0,
+    `home: ${moving} infinite animation(s) under reduced motion`,
+  );
+  await page.close();
+}
+
 ok(
   external.size === 0,
   `requests to third-party hosts: ${[...external].join(", ")}`,
