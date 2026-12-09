@@ -43,7 +43,7 @@
 .gen-menu__item:focus-visible,
 .gen-menu__item.is-focus {
   outline: var(--gen-shape-focus-width) solid var(--gen-color-border-focus);
-  outline-offset: 0;
+  outline-offset: var(--gen-shape-focus-offset);
   background: var(--gen-wash-hover);
 }
 
