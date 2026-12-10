@@ -49,8 +49,9 @@ Product Engineer needs to throw a structured error so that every failure carries
     - **FR:error.lookup.bundled-fallback.non-string** (P1): `AppError` MUST use the English template when the localizer returns a value that is not a string
     - **FR:error.lookup.bundled-fallback.warn** (P1): `AppError` MUST log a warning on the fallback path
   - **FR:error.lookup.canonical-partition** (P1): `AppError` MUST decide whether a code is formatted from the English template, never the localized one
-  - **FR:error.lookup.placeholder-soft-fail** (P1): `AppError` MUST log a warning and use the English template when the localized template drops an English placeholder
-    - **FR:error.lookup.placeholder-soft-fail.throw** (P1): `AppError` MUST throw only when the caller params are absent or incomplete
+  - **FR:error.lookup.placeholder-soft-fail** (P1): `AppError` MUST use the English template when the localized template uses a placeholder that the params lack
+    - **FR:error.lookup.placeholder-soft-fail.warn** (P1): `AppError` MUST log a warning on that fallback
+    - **FR:error.lookup.placeholder-soft-fail.throw** (P1): `AppError` MUST throw only when the params are absent or incomplete for the English template
 - **FR:error.mitigation** (P1): `AppError` MUST resolve its `mitigation` for a registered code from the catalog
   - **FR:error.mitigation.external** (P1): `ExternalError` MUST carry no mitigation
   - **FR:error.mitigation.i18n-first** (P1): `AppError` MUST resolve the mitigation through the localizer first, with the key `{code}_mitigation`
@@ -98,12 +99,12 @@ Product Engineer needs a boundary that catches errors nothing else handled so th
 - **FR:$app-error** (P1): **`AppError`** — Structured error for codes that the registry owns
   - `code` (string) — Stable code that names the failing condition
   - `message` (string) — Readable description, from the catalog with params filled in
-  - `mitigation` (string?) — Markdown next steps for a registered code; undefined for `ExternalError`
+  - `mitigation` (string?) — Next steps for a registered code; undefined for `ExternalError`
   - `source` (string?) — Origin of the error; a logger MAY set it once
   - `correlationId` (string?) — Stable identifier from the originating service; a boundary MAY set it once after construction
   - `exception` (unknown?) — Original caught value
   - `innerError` (@req FR:$app-error?) — Nested cause for chained errors
-  - `detail` (string?) — Text for display only; never logged
+  - `detail` (string?) — Text for display only; the default logger omits it
     > - @req FR:error.detail
 
 - **FR:$external-error** (P1): **`ExternalError`** — An error from an external system; extends `AppError`

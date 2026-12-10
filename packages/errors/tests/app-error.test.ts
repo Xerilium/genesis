@@ -211,6 +211,7 @@ describe("localizer", () => {
   });
 
   // @req FR:error-handling/error.lookup.placeholder-soft-fail
+  // @req FR:error-handling/error.lookup.placeholder-soft-fail.warn
   it("uses the English template and warns when a localized placeholder is renamed", () => {
     const logger = makeLogger();
     configureErrors({

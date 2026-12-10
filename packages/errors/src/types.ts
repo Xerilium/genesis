@@ -10,7 +10,7 @@ export interface RegisteredErrorCodes {}
 /** @req FR:error-handling/error.typed.open */
 export type ErrorCode = [keyof RegisteredErrorCodes] extends [never]
   ? string
-  : keyof RegisteredErrorCodes & string;
+  : (keyof RegisteredErrorCodes & string) | "ErrorUnhandled";
 
 export type FormattedErrorCode = [keyof RegisteredErrorCodes] extends [never]
   ? string

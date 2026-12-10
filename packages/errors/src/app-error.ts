@@ -115,6 +115,7 @@ const isSet = (value: unknown): boolean =>
 
 /**
  * @req FR:error-handling/error.lookup.placeholder-soft-fail
+ * @req FR:error-handling/error.lookup.placeholder-soft-fail.warn
  * @req FR:error-handling/error.lookup.placeholder-soft-fail.throw
  */
 function interpolate(
