@@ -5,7 +5,7 @@ import { TestContext } from '../test/test-context.js';
 import { BrowserEnvironment, ConfigExtension, ConfigSlots, type UserSettings } from './index.js';
 
 const YEAR = 2030;
-const ACCOUNT_ID = 'oid-1.tid-1';
+const ACCOUNT_ID = 'acct-1';
 const STORAGE_KEY = `genesis.settings.user.${ACCOUNT_ID}`;
 
 /** One record that the capture logger saw. */

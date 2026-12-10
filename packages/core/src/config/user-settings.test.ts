@@ -12,7 +12,7 @@ import {
 } from './index.js';
 
 const YEAR = 2030;
-const ACCOUNT_ID = 'oid-1.tid-1';
+const ACCOUNT_ID = 'acct-1';
 const STORAGE_KEY = `genesis.settings.user.${ACCOUNT_ID}`;
 
 /** One record that the capture logger saw. */
@@ -205,7 +205,7 @@ describe('UserSettings.hydrate', () => {
     settings.hydrate(ACCOUNT_ID);
     expect(settings.load()['theme']).toBe('dark');
 
-    const OTHER_ID = 'oid-2.tid-2';
+    const OTHER_ID = 'acct-2';
     localStorage.setItem(
       `genesis.settings.user.${OTHER_ID}`,
       JSON.stringify({ v: 1, settings: { lang: 'fr' } }),
@@ -764,7 +764,7 @@ describe('UserSettings observable traces', () => {
     expect(record?.data).toEqual({ key: '*', shape: 'boolean', value: true });
   });
 
-  // A stored number may be a cost figure, an account number, or a resource
+  // A stored number may be a figure, an account number, or a resource
   // ordinal — no key earns an exception.
   /**
    * @req FR:config-settings/user-write.observable.payload
@@ -815,18 +815,18 @@ describe('UserSettings observable traces', () => {
   /**
    * Every one of these is a legitimate enum-LOOKING
    * token — short, letter-bearing, no punctuation the shape test rejects — and
-   * every one is a customer resource identifier lifted from the customer's own
+   * every one is a user-named resource identifier lifted from the user's own
    * data. A value-shape guard alone cannot tell them apart from `dark`;
-   * only the KEY knows whether the vocabulary is ours or the customer's. These
+   * only the KEY knows whether the vocabulary is ours or the user's. These
    * MUST be suppressed on a key nobody allow-listed.
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['rg-acme-prod'],
-    ['vm-payroll-01'],
-    ['acme-finance'],
-    ['Acme.Prod.Sub'],
-    ['stacmepayroll'],
+    ['team-alpha-prod'],
+    ['host-alpha-01'],
+    ['alpha-finance'],
+    ['Alpha.Prod.Sub'],
+    ['stalphateam'],
   ])('set() trace suppresses identifier-shaped value %s on a non-allow-listed key', (value) => {
     settings.set('app.resume.state', value);
     const record = captured.find(
@@ -850,7 +850,7 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['https://acme.data.example.net/Resource'],
+    ['https://alpha.data.example.net/Resource'],
     ['finance.lead@acme.example'],
     ['remind me why we changed this last quarter'],
     ['11112222-3333-4444-8555-666677778888'],
@@ -877,7 +877,7 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.key
    * @req FR:config-settings/user-write.observable.payload
    */
-  it.each([['rg-acme-prod'], ['vm-sql-01']])(
+  it.each([['team-alpha-prod'], ['host-beta-01']])(
     'set() sends neither the real key nor the value for an unlisted setting holding %s',
     (value) => {
       settings.set('resources.defaultScope', value);
@@ -955,28 +955,28 @@ describe('UserSettings observable traces', () => {
   });
 
   /**
-   * A saved view state written under a key that embeds a resource host: a JSON
+   * A saved state written under a key that embeds a resource host: a JSON
    * blob of filters and columns. Asserts the value never travels and the key's
    * host never reaches the logger, whatever shape the host takes.
    *
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['https://acme.data.example.net', 'acme.data.example.net'],
-    ['https://acme.data.example.org', 'acme.data.example.org'],
+    ['https://alpha.data.example.net', 'alpha.data.example.net'],
+    ['https://alpha.data.example.org', 'alpha.data.example.org'],
     ['https://acme.internal', 'acme.internal'],
-  ])('never leaks the saved view state or its host-keyed setting name (%s)', (hostUri, host) => {
+  ])('never leaks the saved state or its host-keyed setting name (%s)', (hostUri, host) => {
     const viewState = JSON.stringify({
-      filters: [{ column: 'ResourceGroupName', values: ['rg-acme-prod'] }],
-      columns: ['SubAccountName'],
+      filters: [{ column: 'ColumnA', values: ['team-alpha-prod'] }],
+      columns: ['ColumnB'],
     });
     settings.set(`app.resume.${hostUri}`, viewState);
     const record = captured.find(
       (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
     );
     const emitted = JSON.stringify(record);
-    expect(emitted).not.toContain('rg-acme-prod');
-    expect(emitted).not.toContain('ResourceGroupName');
+    expect(emitted).not.toContain('team-alpha-prod');
+    expect(emitted).not.toContain('ColumnA');
     expect(emitted).not.toContain(host);
     expect(record?.data).toEqual({
       key: 'app.resume.*',
@@ -1011,13 +1011,13 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-delete.observable.payload
    */
   // The regression this guard exists for: a view auto-saves per resource under
-  // `app.resume.{host}`, so the raw key carried the customer's resource host
+  // `app.resume.{host}`, so the raw key carried the user's resource host
   // to telemetry on every save — a resource-level identifier that must not leave.
   /**
    * @req FR:config-settings/user-write.observable.key
    */
   it('does not send the resource host embedded in a per-resource key', () => {
-    const host = 'https://acme-prod.west.data.example.net';
+    const host = 'https://alpha-prod.data.example.test';
     settings.set(`app.resume.${host}`, '{"state":"packed"}');
     const record = captured.find(
       (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
@@ -1027,7 +1027,7 @@ describe('UserSettings observable traces', () => {
       shape: 'string',
       length: '{"state":"packed"}'.length,
     });
-    expect(JSON.stringify(record)).not.toContain('acme-prod');
+    expect(JSON.stringify(record)).not.toContain('alpha-prod');
     expect(JSON.stringify(record)).not.toContain('data.example.net');
   });
 
@@ -1037,7 +1037,7 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.key.family
    */
   it('reduces a per-resource workspace key to its family', () => {
-    const host = 'https://acme-prod.west.data.example.net';
+    const host = 'https://alpha-prod.data.example.test';
     settings.set(`workspace.${host}`, '{"s":[],"p":"P1M"}');
     const record = captured.find(
       (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
@@ -1047,7 +1047,7 @@ describe('UserSettings observable traces', () => {
       shape: 'string',
       length: '{"s":[],"p":"P1M"}'.length,
     });
-    expect(JSON.stringify(record)).not.toContain('acme-prod');
+    expect(JSON.stringify(record)).not.toContain('alpha-prod');
   });
 
   /**
@@ -1071,11 +1071,11 @@ describe('UserSettings observable traces', () => {
    */
   it.each([
     ['app.resume.https://c.data.example.net', 'app.resume.*'],
-    ['app.resume.acme.west.data.example.net', 'app.resume.*'],
+    ['app.resume.alpha.data.example.test', 'app.resume.*'],
     ['app.resume', 'app.resume.*'],
     ['pins.11111111-2222-3333-4444-555555555555.order', '*'],
     ['app.user@acme.example.alias', '*'],
-    ['resources.rg-acme-prod', '*'],
+    ['resources.team-alpha-prod', '*'],
     ['https://leading.example.com', '*'],
   ])('reduces %s to %s', (key, expected) => {
     settings.set(key, true);
@@ -1090,7 +1090,7 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.key
    */
   it('reduces the key on the delete trace too', () => {
-    const key = 'app.resume.https://acme-prod.west.data.example.net';
+    const key = 'app.resume.https://alpha-prod.data.example.test';
     settings.set(key, 'x');
     captured.length = 0;
     settings.delete(key);
@@ -1098,7 +1098,7 @@ describe('UserSettings observable traces', () => {
       (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
     );
     expect(record?.data).toEqual({ key: 'app.resume.*', value: undefined });
-    expect(JSON.stringify(record)).not.toContain('acme-prod');
+    expect(JSON.stringify(record)).not.toContain('alpha-prod');
   });
 
   /**

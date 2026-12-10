@@ -103,7 +103,7 @@ export class Querystring {
         const rawKey = eqIdx === -1 ? part : part.slice(0, eqIdx);
         // A malformed percent-sequence (e.g. `?bad=%E0%A4`) throws URIError out
         // of decodeURIComponent. Swallowing it per-token isolates the damage to
-        // that one query param rather than wedging SPA boot via Config.load().
+        // that one query param rather than blocking app start-up via Config.load().
         let key: string;
         try {
           key = decodeURIComponent(rawKey.replace(/\+/g, ' ')).toLowerCase();
@@ -128,7 +128,7 @@ export class Querystring {
     }
 
     // Mirror PERSISTABLE URL params into per-tab sessionStorage so they survive
-    // in-tab SPA navigation (Link components drop `search` after the
+    // in-tab navigation (links drop `search` after the
     // first hop). Clear sentinel (`?key=`) deletes the stored entry; set
     // values overwrite it; bare flags (`?key`) are not persisted because
     // boolean flag-as-storage round-trip is ambiguous (we'd store "true"
@@ -168,7 +168,7 @@ export class Querystring {
        * Reason: this runs during boot — above every error boundary and outside the
        * bootstrap try/catch — so an escaping throw blanks the page. The
        * mirror is only a convenience: the URL overlay below is independent of storage,
-       * so the override still applies to this load; it just won't survive in-tab SPA
+       * so the override still applies to this load; it just won't survive in-tab
        * navigation. Not logged because logging is configured after `Config.load()`,
        * so nothing here has a provider to reach yet.
        * Action: swallow; continue with the URL-derived values.
@@ -263,7 +263,7 @@ export class Querystring {
    *
    * Walking the provider stack (rather than trusting one remembered
    * `#liveOverrides` reference) matters because `Config.load` can be called again
-   * with an entirely different set of dictionaries — a preview harness that
+   * with an entirely different set of dictionaries — a test harness that
    * snapshots the resolved config and restores it later, for instance, bakes
    * the override's value into a plain dict that carries no memory of where it
    * came from. `#liveOverrides` then points at a dictionary a read no longer
@@ -293,7 +293,7 @@ export class Querystring {
     // is unreachable. Delete from `#liveOverrides` AND from the topmost currently
     // loaded provider that still holds the key — not just the remembered
     // `#liveOverrides` reference, so a `Config.load` call between `load()`
-    // and this clear (e.g. a preview harness swapping the stack) can't leave the
+    // and this clear (e.g. a test harness swapping the stack) can't leave the
     // key shadowed by a dict this loop no longer touches. `Config.removeTopmost`
     // walks from the END of the array (highest priority) and stops at the FIRST
     // match: that is the one occurrence a read currently resolves to, and the only
@@ -308,7 +308,7 @@ export class Querystring {
     // Guarded on `#liveOverrides` actually holding the key: without this guard,
     // a tab with no `?key=…` override at all still walks the stack and deletes
     // the key from whichever provider happens to hold it topmost — a static
-    // default, a browser-locale value, anything — even though there is no
+    // default, a locale value, anything — even though there is no
     // override to clear. `#liveOverrides` is the one record of what this session
     // actually has as a live querystring override, so it is the right gate even
     // though the delete below no longer targets it directly in every case (see

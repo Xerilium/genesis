@@ -638,6 +638,13 @@ describe('querystring', () => {
     expect(qs['debugpanel']).toBe(true);
   });
 
+  /** @req FR:config-settings/querystring.persist.sealed */
+  it('lets a lower provider seal a key against the URL', () => {
+    setSearch('app.mode=hacked');
+    config.load([{ '$app.mode': 'locked' }, query.load()]);
+    expect(config.get('app.mode')).toBe('locked');
+  });
+
   /**
    * @req FR:config-settings/querystring.persist.sealed.no-filter
    */
@@ -693,7 +700,7 @@ describe('querystring', () => {
 
   // A privacy-mode browser (ITP, Firefox strict, embedded webview, enterprise
   // policy) throws on the FIRST write regardless of usage, and `query.load()`
-  // runs at module scope during boot — above every ErrorBoundary — so an
+  // runs at module scope during boot — above every error boundary — so an
   // escaping throw blanks the app on any config-carrying deep link.
   /**
    * @req FR:config-settings/querystring.persist.error

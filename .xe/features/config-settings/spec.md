@@ -76,6 +76,7 @@ Product Engineer needs the URL to override settings so that a person tests a set
 - **FR:querystring.clear-override** (P3): Interface: `Querystring.clearOverride(key)` — delete a key's stored override
   - **FR:querystring.clear-override.normalize** (P3): Querystring MUST lowercase the key to match the stored key
   - **FR:querystring.clear-override.live** (P2): Querystring MUST remove the key from the topmost loaded provider that holds it
+    - Config offers `removeTopmost(key)` for this walk, because it owns the provider stack.
     - Lower layers then show again.
   - **FR:querystring.clear-override.error** (P2): Querystring MUST swallow a storage failure and still clear the live layer
 

@@ -39,7 +39,6 @@ describe('ConfigExtension', () => {
 
   /**
    * @req FR:config-settings/context.config
-   * @req NFR:config-settings/config.state
    */
   it('gives each Context its own state', () => {
     const first = TestContext.create({ year: YEAR, extensions: [new ConfigExtension()] });
@@ -129,6 +128,15 @@ describe('ConfigExtension', () => {
 });
 
 describe('config package', () => {
+  /** @req NFR:config-settings/config.state */
+  it('holds no module-level mutable binding', () => {
+    const dir = 'src/config';
+    const files = fs.readdirSync(dir).filter((f) => f.endsWith('.ts') && !f.endsWith('.test.ts'));
+    for (const file of files) {
+      expect(fs.readFileSync(`${dir}/${file}`, 'utf8'), file).not.toMatch(/^(let|var) /m);
+    }
+  });
+
   /** @req NFR:config-settings/config.deps */
   it('has no runtime dependency', () => {
     const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));

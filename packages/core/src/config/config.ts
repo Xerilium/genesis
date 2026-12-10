@@ -6,6 +6,7 @@ const hasOwn = Object.prototype.hasOwnProperty;
  * The layered settings store. Providers are flat dicts, lowest priority first.
  * A key with a `$` prefix is sealed: no higher layer can override it.
  *
+ * @req FR:config-settings/read.@function
  * @req FR:config-settings/read.input
  * @req FR:config-settings/read.native-storage
  * @req FR:config-settings/read.output

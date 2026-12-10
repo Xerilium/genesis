@@ -6,11 +6,10 @@ import type { ConfigEnvironment, ConfigLogger, Dict, Value } from './types.js';
 const SCHEMA_VERSION = 1;
 
 /**
-/**
  * Shape gate applied to an allow-listed value, behind the list rather than
  * instead of it: a short enum-like token holding at least one letter — no
  * whitespace, no scheme/host punctuation, no sentence-length payloads, and never
- * an all-digit or long pure-hex string (which is what a cost/account number or a
+ * an all-digit or long pure-hex string (which is what a figure or account number or a
  * dashless GUID looks like). Matches `dark`, `fr`, `en-US`, `Telemetry`.
  *
  * Second layer, not the guarantee: it catches a listed setting handed something
@@ -42,7 +41,7 @@ export interface UserSettingsOptions {
    * traces as `*` — the fact that a setting changed, and nothing about which one.
    *
    * An allow-list rather than a shape test because a shape test can only reject
-   * what it recognizes, and a customer identifier does not have to look like
+   * what it recognizes, and a user-named identifier does not have to look like
    * one. Opt-in inverts the failure: a setting nobody listed is a missing row in
    * a report, not a leak. Default none.
    *
@@ -50,7 +49,7 @@ export interface UserSettingsOptions {
    */
   traceableKeys?: readonly string[];
   /**
-   * Key families whose trailing segments name a customer resource rather than a
+   * Key families whose trailing segments name a user-named resource rather than a
    * setting. Traced as `{prefix}.*` — enough to know WHICH setting changed and to
    * group by it, with nothing left identifying WHOSE.
    *
@@ -65,7 +64,7 @@ export interface UserSettingsOptions {
   /**
    * Settings whose VALUE may travel with the key. A strict subset of
    * `traceableKeys`: bounded enums and booleans, which describe a choice the
-   * product offers rather than anything the customer named. Leave out any
+   * product offers rather than anything a user named. Leave out any
    * setting that holds a serialized blob, and any numeric setting (a number can
    * never be proven innocent of being a figure). Default none.
    *
@@ -227,12 +226,12 @@ export class UserSettings {
     // Trace BEFORE mutating so the change is recorded even if the in-memory
     // write or any downstream listener throws.
     //
-    // The KEY is reduced first — a key family can carry a customer resource
+    // The KEY is reduced first — a key family can carry a user-named resource
     // name (`#telemetryKey`) — and the SHAPE always travels regardless of key:
     // shape is what the preference-change telemetry is actually asking about
     // (which settings do users change, and are they setting a flag, picking
     // from a list, or pasting something long) and it answers that without
-    // carrying a value that, for a saved view, is the customer's own
+    // carrying a value that, for a saved state, is the user's own
     // filters, columns, and resource names. The value rides along only when
     // `#telemetryValue` clears both the key allow-list and the shape test.
     /**
@@ -413,8 +412,7 @@ export class UserSettings {
   /**
    * The value to trace with `key`, or `undefined` to trace the key alone.
    *
-   * A number NEVER travels under any key: a stored number may be a cost figure, an
-   * account number, or a resource ordinal, and none of those is worth an
+   * A number NEVER travels under any key: a stored number may be a figure, an account number, or a resource ordinal, and none of those is worth an
    * exception. A boolean always travels — one bit cannot encode an identifier.
    *
    * This is the LAST point a setting value passes through before it leaves the
