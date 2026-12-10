@@ -4,14 +4,9 @@
   },
   "traceability": {
     "paths": {
-      "code": ["packages/*/src/", ".xe/standards/"],
-      "exclude": [
-        "**/node_modules/**",
-        "**/dist/**",
-        "**/build/**",
-        "**/.git/**",
-        "**/coverage/**"
-      ]
+      "code": ["packages/*/src/", "tools/", "eslint.config.js", ".xe/standards/"],
+      "test": ["packages/*/src/**/*.test.ts", "packages/*/test/**", "tools/**/*.test.*"],
+      "exclude": ["**/node_modules/**", "**/dist/**", "**/build/**", "**/.git/**", "**/coverage/**"]
     }
   }
 }
