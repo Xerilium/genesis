@@ -604,6 +604,7 @@ export class Format {
     // A clock that has not moved (or has moved backwards — a device clock correction
     // mid-session) reads as zero rather than blank or negative.
     // @req FR:i18n/format.elapsed.floor
+    // @req FR:i18n/format.elapsed.now
     const step =
       ELAPSED_UNITS.find((candidate) => elapsed >= candidate.ms) ?? ELAPSED_UNITS.at(-1)!;
     const value = Math.max(0, Math.floor(elapsed / step.ms));

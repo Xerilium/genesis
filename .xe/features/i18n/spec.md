@@ -138,6 +138,7 @@ Product Engineer needs compact, locale-correct values so that every surface form
 #### Elapsed time and clock time
 
 - **FR:format.elapsed** (P2): Format MUST render the time since a date as one narrow unit of the region
+  - **FR:format.elapsed.now** (P2): Format MUST measure to `now`, or to the Context clock when `now` is unset
   - **FR:format.elapsed.units** (P2): Format MUST pick the largest whole unit from seconds up to weeks
   - **FR:format.elapsed.floor** (P2): Format MUST render a zero or negative elapsed time as zero
 - **FR:format.time** (P2): Format MUST render a clock time in the time pattern of the region

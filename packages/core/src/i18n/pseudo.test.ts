@@ -50,7 +50,7 @@ describe('pseudoPloc', () => {
 
   /** @req FR:i18n/strings.pseudoloc.expand */
   it('expands every string to at least 140% of its source length to reveal layout breakage', () => {
-    for (const source of ['Sign in', 'A', 'Cost management and optimization']) {
+    for (const source of ['Sign in', 'A', 'Welcome to the dashboard overview']) {
       expect(process(source).length).toBeGreaterThanOrEqual(Math.ceil(source.length * 1.4));
     }
   });
