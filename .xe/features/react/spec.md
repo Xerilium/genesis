@@ -184,7 +184,7 @@ Product Engineer needs each release to carry its CSS in every form so that a pro
 - **FR:release.asset** (P2): Release MUST attach `genesis.css` with embedded fonts to the GitHub release for the version
 - **FR:release.site** (P1): Release MUST produce the hosted CSS folders for the docs site
   > - @req FR:design-system/values.generate
-- **FR:release.site.@cli** (P2): Interface: `build:css:site <dir>` writes `<dir>/<MAJOR.MINOR>/`, `<dir>/<MAJOR>/`, `<dir>/latest/`, and `<dir>/fonts/`
+- **FR:release.site.@script** (P2): Interface: `build:css:site <dir>` writes `<dir>/<MAJOR.MINOR>/`, `<dir>/<MAJOR>/`, `<dir>/latest/`, and `<dir>/fonts/`
   - **FR:release.site.immutable** (P1): `build:css:site` MUST fail when `<dir>/<MAJOR.MINOR>/` exists
     > - @req FR:compat.immutable.hosted
   - **FR:release.site.skip** (P2): `build:css:site --skip-existing` MUST leave every folder unchanged and succeed when `<dir>/<MAJOR.MINOR>/` exists

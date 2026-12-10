@@ -19,7 +19,7 @@ Get an engineer's machine ready to build, test, and ship this repo with one comm
 
 Product Engineer needs the repo prerequisites installed with one command so that the build, test, and release tooling runs on any machine.
 
-- **FR:init.@cli** (P1): Interface: `pnpm init:repo`, a TypeScript script at `scripts/init.ts`
+- **FR:init.@script** (P1): Interface: `pnpm init:repo`, a TypeScript script at `scripts/init.ts`
 - **FR:init.input** (P2):
   - Upgrade (boolean) – Default: false; upgrades tools that are already present
   - DryRun (boolean) – Default: false; previews actions without changing the machine

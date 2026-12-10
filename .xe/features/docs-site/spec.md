@@ -40,7 +40,7 @@ Product Designer needs a site that shows foundations, components, and guidance s
 
 Product Engineer needs one build command so that the site folder always matches its sources.
 
-- **FR:build.@cli** (P1): Interface: `pnpm docs:build`
+- **FR:build.@script** (P1): Interface: `pnpm docs:build`
 - **FR:build.input** (P1): Page definitions and design-language sections in the repository
 - **FR:build.generate** (P1): Build script MUST generate every page and the search index from its sources
 - **FR:build.search** (P2): Build script MUST list each section of each page in the search index with its title, group, address, and text
