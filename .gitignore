@@ -9,3 +9,6 @@ dist/
 # Catalyst
 .xe/runs/
 .claude/settings.local.json
+
+# Hosted CSS: built by pnpm docs:css; only the release workflow commits it (git add -f)
+docs/css/

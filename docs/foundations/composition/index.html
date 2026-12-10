@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en" data-gen-mode="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Composition | Genesis design language</title>
+<meta name="description" content="Containerless by default. Contained by purpose." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../../css/latest/genesis.min.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
+<span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 2a.5.5 0 0 1 .43.75A5 5 0 0 0 15.25 9.07a.5.5 0 0 1 .75.43A6.5 6.5 0 1 1 8.5 2m-.9 1.13a5.5 5.5 0 1 0 5.27 8.99A6 6 0 0 1 7.6 3.13"/></svg></span><span class="gen-doc-ico-sun"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5m0 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m6.5-2.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5M8.5 13a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zM3 8a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1A.5.5 0 0 1 3 8"/></svg></span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><details class="gen-doc-nav__group" open><summary class="gen-doc-nav__h gen-focusable"><span>Foundations</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/" aria-current="page">Composition</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Components</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Resources</span><span class="gen-doc-nav__count gen-mono">03</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></details></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc" data-viz="composition"><header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Foundations</p><h1 class="gen-doc-display">Composition</h1><p class="gen-doc-lede">Containerless by default. Contained by purpose.</p></header>
+<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="patterns"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">01</p><h2 class="gen-doc-h2" id="patterns">Layout patterns</h2></div>
+<fieldset class="gen-doc-seg" aria-label="Layout pattern"><legend class="gen-sr">Layout pattern</legend><label><input type="radio" name="pat" value="Single column" /><span>Single column</span></label><label><input type="radio" name="pat" value="Multi-column" /><span>Multi-column</span></label><label><input type="radio" name="pat" value="Master-detail" checked /><span>Master-detail</span></label><label><input type="radio" name="pat" value="Modular" /><span>Modular</span></label></fieldset>
+<div class="gen-doc-pat" id="pat-stage"><div class="gen-doc-pat__p" data-pat="Single column" hidden><div class="gen-doc-wf gen-doc-wf--single"><div class="gen-head gen-head--section"><div class="gen-head__row"><h4 class="gen-head__title">Configure request</h4></div></div><div class="gen-field"><span class="gen-field__label">Name</span><span class="gen-input gen-doc-fakein"></span></div><div class="gen-field"><span class="gen-field__label">Owner</span><span class="gen-input gen-doc-fakein"></span></div><div class="gen-field"><span class="gen-field__label">Due date</span><span class="gen-input gen-doc-fakein"></span></div><div class="gen-doc-wf__act"><button class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">New request</span></button></div></div><p class="gen-doc-cap">Use for sequential content and focused tasks.</p></div><div class="gen-doc-pat__p" data-pat="Multi-column" hidden><div class="gen-doc-wf gen-doc-wf--cols"><div><span class="gen-mono">Open</span><p class="gen-doc-wf__big">12</p></div><div><span class="gen-mono">In review</span><p class="gen-doc-wf__big">7</p></div><div><span class="gen-mono">Approved</span><p class="gen-doc-wf__big">31</p></div></div><p class="gen-doc-cap">Use for related content that benefits from simultaneous visibility.</p></div><div class="gen-doc-pat__p" data-pat="Master-detail"><div class="gen-doc-wf gen-doc-wf--md"><div><ul class="gen-list"><li><div class="gen-row"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><span class="gen-row__title">Review request</span><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span></span></div></div></li><li><div class="gen-row"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><span class="gen-row__title">Review request</span><span class="gen-row__meta"><span class="gen-mono">REQ-1043</span></span></div></div></li><li><div class="gen-row"><span class="gen-row__check" aria-hidden="true"></span><div class="gen-row__main"><span class="gen-row__title">Review request</span><span class="gen-row__meta"><span class="gen-mono">REQ-1044</span></span></div></div></li></ul></div><div class="gen-doc-wf__detail"><div class="gen-head gen-head--section"><div class="gen-head__row"><h4 class="gen-head__title">REQ-1042</h4></div></div><p>Check the summary, add comments, and approve or return the request.</p></div></div><p class="gen-doc-cap">Use when users need to browse and inspect related resources.</p></div><div class="gen-doc-pat__p" data-pat="Modular" hidden><div class="gen-doc-wf gen-doc-wf--mod"><div class="gen-doc-wf__mod"><span class="gen-mono">Queue</span><span class="gen-doc-wf__line"></span><span class="gen-doc-wf__line gen-doc-wf__line--s"></span></div><div class="gen-doc-wf__mod"><span class="gen-mono">Activity</span><span class="gen-doc-wf__line"></span><span class="gen-doc-wf__line gen-doc-wf__line--s"></span></div><div class="gen-doc-wf__mod"><span class="gen-mono">Owners</span><span class="gen-doc-wf__line"></span><span class="gen-doc-wf__line gen-doc-wf__line--s"></span></div><div class="gen-doc-wf__mod"><span class="gen-mono">Health</span><span class="gen-doc-wf__line"></span><span class="gen-doc-wf__line gen-doc-wf__line--s"></span></div></div><p class="gen-doc-cap">Use when users work with independently composable regions.</p></div></div></section>
+<section class="gen-doc-block" aria-labelledby="rulers"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">02</p><h2 class="gen-doc-h2" id="rulers">Spacing hierarchy</h2><p class="gen-doc-cap">Related elements sit together. Independent sections get room of their own.</p></div><div class="gen-doc-rulers"><div class="gen-doc-ruler"><span class="gen-mono gen-doc-ruler__n">Micro</span><div class="gen-doc-ruler__v"><div class="gen-doc-ruler__pair" title="4px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:4px"><span class="gen-mono">4</span></span><span class="gen-doc-ruler__b"></span></div><div class="gen-doc-ruler__pair" title="8px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:8px"><span class="gen-mono">8</span></span><span class="gen-doc-ruler__b"></span></div><div class="gen-doc-ruler__pair" title="12px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:12px"><span class="gen-mono">12</span></span><span class="gen-doc-ruler__b"></span></div></div></div><div class="gen-doc-ruler"><span class="gen-mono gen-doc-ruler__n">Component</span><div class="gen-doc-ruler__v"><div class="gen-doc-ruler__pair" title="16px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:16px"><span class="gen-mono">16</span></span><span class="gen-doc-ruler__b"></span></div><div class="gen-doc-ruler__pair" title="24px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:24px"><span class="gen-mono">24</span></span><span class="gen-doc-ruler__b"></span></div></div></div><div class="gen-doc-ruler"><span class="gen-mono gen-doc-ruler__n">Group</span><div class="gen-doc-ruler__v"><div class="gen-doc-ruler__pair" title="32px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:32px"><span class="gen-mono">32</span></span><span class="gen-doc-ruler__b"></span></div><div class="gen-doc-ruler__pair" title="48px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:48px"><span class="gen-mono">48</span></span><span class="gen-doc-ruler__b"></span></div></div></div><div class="gen-doc-ruler"><span class="gen-mono gen-doc-ruler__n">Section</span><div class="gen-doc-ruler__v"><div class="gen-doc-ruler__pair" title="64px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:64px"><span class="gen-mono">64</span></span><span class="gen-doc-ruler__b"></span></div><div class="gen-doc-ruler__pair" title="96px"><span class="gen-doc-ruler__b"></span><span class="gen-doc-ruler__gap" style="inline-size:96px"><span class="gen-mono">96</span></span><span class="gen-doc-ruler__b"></span></div></div></div></div></section>
+<section class="gen-doc-block" aria-labelledby="sep"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">03</p><h2 class="gen-doc-h2" id="sep">Visual separation</h2><p class="gen-doc-cap">Use the least intrusive treatment that establishes a clear boundary, in this order.</p></div><ol class="gen-doc-seps" role="list"><li><span class="gen-mono gen-doc-seps__n">1</span><div class="gen-doc-sep gen-doc-sep--space"><span></span><span></span></div><span class="gen-doc-seps__t">Spacing and proximity</span></li><li><span class="gen-mono gen-doc-seps__n">2</span><div class="gen-doc-sep gen-doc-sep--align"><span></span><span></span></div><span class="gen-doc-seps__t">Alignment</span></li><li><span class="gen-mono gen-doc-seps__n">3</span><div class="gen-doc-sep gen-doc-sep--tone"><span></span><span></span></div><span class="gen-doc-seps__t">Tonal separation</span></li><li><span class="gen-mono gen-doc-seps__n">4</span><div class="gen-doc-sep gen-doc-sep--elev"><span></span><span></span></div><span class="gen-doc-seps__t">Elevation</span></li><li><span class="gen-mono gen-doc-seps__n">5</span><div class="gen-doc-sep gen-doc-sep--hair"><span></span><span></span></div><span class="gen-doc-seps__t">Hairline dividers</span></li><li><span class="gen-mono gen-doc-seps__n">6</span><div class="gen-doc-sep gen-doc-sep--border"><span></span><span></span></div><span class="gen-doc-seps__t">Explicit borders</span></li></ol></section>
+<section class="gen-doc-block" aria-labelledby="guide"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">Reference</p><h2 class="gen-doc-h2" id="guide">Guidance</h2><p class="gen-doc-cap">The written direction, one topic at a time.</p></div><div class="gen-doc-accs"><details class="gen-doc-acc"><summary class="gen-focusable"><span>Principles</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>Use spacing to establish relationships.</li>
+<li>Use alignment to establish structure.</li>
+<li>Use containers to establish independent functional boundaries.</li>
+<li>Use elevation to establish spatial separation.</li>
+<li>Use typography to establish information hierarchy.</li>
+</ul>
+<p>Containerless by default. Contained by purpose.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Page hierarchy</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Organize pages in a predictable sequence:</p>
+<ol>
+<li>Location and breadcrumbs.</li>
+<li>Page title and supporting description.</li>
+<li>Page commands and primary actions.</li>
+<li>Section navigation, where applicable.</li>
+<li>Primary content.</li>
+<li>Supporting content.</li>
+</ol>
+<p>Place actions at the scope they affect: page, section, or item.</p>
+<p>Avoid unnecessary page headers, nested navigation, and repeated titles.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Headings</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>Use Geist Sans.</li>
+<li>Use lightweight typography for page and section headings.</li>
+<li>Left-align headings.</li>
+<li>Use sentence case.</li>
+<li>Use size, weight, and spacing to establish hierarchy.</li>
+</ul>
+<p>The signature heading accent is optional.</p>
+<ul>
+<li>Place the accent line to the right of the heading.</li>
+<li>Keep the line horizontal.</li>
+<li>Fade toward the upper-right with a subtle 5-degree bias.</li>
+<li>Use selectively. Do not repeat at every heading level.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Spacing</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Use the established 4px grid and spacing ramp.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Scale</th>
+<th>Values</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Micro</td>
+<td>4–12px</td>
+<td>Within components</td>
+</tr>
+<tr>
+<td>Component</td>
+<td>16–24px</td>
+<td>Between related elements</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>32–48px</td>
+<td>Between content groups</td>
+</tr>
+<tr>
+<td>Section</td>
+<td>64–96px</td>
+<td>Between independent regions</td>
+</tr>
+</tbody>
+</table></div><p>Use proximity to communicate relationships.</p>
+<p>Related elements must be closer together than unrelated elements.
+Do not compensate for insufficient spacing with borders or containers.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Alignment</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>Align related headings, controls, and content.</li>
+<li>Maintain consistent page margins and column gutters.</li>
+<li>Align content to shared edges.</li>
+<li>Right-align comparable numerical values.</li>
+<li>Preserve alignment across responsive layouts.</li>
+<li>Avoid decorative offsets and angled structural elements.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Containment</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Use open sections for ordinary content.</p>
+<p>Introduce containers when a region:</p>
+<ul>
+<li>Can move independently.</li>
+<li>Can be reordered or resized.</li>
+<li>Functions as an independent module.</li>
+<li>Requires a distinct interaction boundary.</li>
+<li>Requires spatial separation from surrounding content.</li>
+</ul>
+<p>A heading and related content do not justify a container.</p>
+<p>Avoid nested containers and interfaces composed entirely of cards.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Visual separation</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Use the least intrusive treatment that establishes a clear boundary.</p>
+<p>Prefer, in order:</p>
+<ol>
+<li>Spacing and proximity.</li>
+<li>Alignment.</li>
+<li>Tonal separation.</li>
+<li>Elevation.</li>
+<li>Hairline dividers.</li>
+<li>Explicit borders.</li>
+</ol>
+<p>Borders remain appropriate for interactive controls, functional boundaries, and accessibility.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Layout patterns</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<h4 id="single-column">Single column</h4>
+<p>Use for sequential content and focused tasks.</p>
+<ul>
+<li>Forms.</li>
+<li>Configuration.</li>
+<li>Documentation.</li>
+<li>Guided workflows.</li>
+</ul>
+<p>Maintain a readable content width.
+Avoid stretching controls across unnecessarily wide surfaces.</p>
+<h4 id="multi-column">Multi-column</h4>
+<p>Use for related content that benefits from simultaneous visibility.</p>
+<ul>
+<li>Metrics and comparisons.</li>
+<li>Parallel information groups.</li>
+<li>Independent modules.</li>
+</ul>
+<p>Maintain consistent gutters and alignment.
+Do not introduce containers solely to establish columns.</p>
+<h4 id="master-detail">Master-detail</h4>
+<p>Use when users need to browse and inspect related resources.</p>
+<ul>
+<li>Resource management.</li>
+<li>Message lists.</li>
+<li>Review queues.</li>
+<li>Configuration catalogs.</li>
+</ul>
+<p>Preserve selection and context while displaying details.</p>
+<p>Use a docked detail region when sufficient space is available.
+Use a separate view or overlay when space is limited.</p>
+<h4 id="modular">Modular</h4>
+<p>Use when users work with independently composable regions.</p>
+<ul>
+<li>Configurable workspaces.</li>
+<li>Dashboards.</li>
+<li>Monitoring experiences.</li>
+</ul>
+<p>Containers are appropriate when modules can move, resize, or function independently.</p>
+<p>Apply the Layering specification.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Responsive composition</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Adapt structure to available space, not device categories alone.</p>
+<ul>
+<li>Reduce columns when content no longer fits comfortably.</li>
+<li>Reflow content in logical reading order.</li>
+<li>Collapse navigation when necessary.</li>
+<li>Condense commands from icon + text to icon-only where appropriate.</li>
+<li>Move secondary commands into overflow.</li>
+<li>Preserve access to primary actions and essential information.</li>
+<li>Avoid unnecessary horizontal scrolling.</li>
+</ul>
+<p>Do not scale the entire interface proportionally.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Density</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Density changes dimensions and spacing, not visual styling.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Density</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compact</td>
+<td>Information-dense technical workflows</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>General application experiences</td>
+</tr>
+<tr>
+<td>Comfortable</td>
+<td>Touch interaction and spacious layouts</td>
+</tr>
+</tbody>
+</table></div><p>Apply the established component sizing ramps.</p>
+<ul>
+<li>Preserve typography hierarchy.</li>
+<li>Preserve semantic colors and interaction states.</li>
+<li>Preserve component identity.</li>
+<li>Maintain accessible interaction targets.</li>
+<li>Do not associate density with action importance or intelligence.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Commands and actions</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Place commands near the content they affect.</p>
+<ul>
+<li>Page commands affect the page or resource.</li>
+<li>Section commands affect a functional region.</li>
+<li>Item commands affect an individual resource.</li>
+</ul>
+<p>Use borderless tertiary commands by default.</p>
+<p>Primary actions remain visually prominent where appropriate.
+Group related commands through spacing and proximity.</p>
+<p>Avoid repeating the same action at multiple levels unless necessary.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Intelligence placement</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Integrate intelligence into the existing layout.</p>
+<h4 id="none">None</h4>
+<p>Use standard composition without intelligence-specific styling.</p>
+<h4 id="contextual">Contextual</h4>
+<ul>
+<li>Place assistance near the affected content.</li>
+<li>Preserve the surrounding layout and hierarchy.</li>
+<li>Avoid dedicated containers when inline assistance is sufficient.</li>
+</ul>
+<h4 id="hero">Hero</h4>
+<ul>
+<li>Establish a deliberate focal point.</li>
+<li>Provide sufficient surrounding negative space.</li>
+<li>Keep intervention controls visible and accessible.</li>
+<li>Avoid competing hero treatments within the same visual region.</li>
+</ul>
+<p>Intelligence does not inherently require a separate panel, larger radius, or higher elevation.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Surfaces and elevation</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Apply the Layering specification.</p>
+<ul>
+<li>L0 Resting for ordinary content.</li>
+<li>L1 Raised for regions requiring additional spatial separation.</li>
+<li>L2 Floating for overlapping experiences.</li>
+<li>Solid material by default.</li>
+<li>Glass only when transparency preserves useful context.</li>
+</ul>
+<p>Material, elevation, and intelligence remain independent.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Accessibility</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>WCAG 2.2 AA across themes and layout configurations.</li>
+<li>Preserve logical reading order and keyboard focus order.</li>
+<li>Support content reflow and text resizing.</li>
+<li>Maintain accessible interaction targets.</li>
+<li>Do not obscure essential content or focused controls.</li>
+<li>Preserve meaningful relationships across responsive layouts.</li>
+<li>Respect reduced-motion preferences.</li>
+</ul>
+</div></details></div></section>
+</article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/motion/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">Motion and Flux</span></a><a class="gen-focusable gen-doc-pn__next" href="../../components/actions/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">Actions</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list"><li><a class="gen-focusable" href="#patterns">Layout patterns</a></li><li><a class="gen-focusable" href="#rulers">Spacing</a></li><li><a class="gen-focusable" href="#sep">Separation</a></li><li><a class="gen-focusable" href="#guide">Guidance</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js"></script>
+</body>
+</html>
