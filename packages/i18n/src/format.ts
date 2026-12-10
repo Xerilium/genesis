@@ -22,7 +22,9 @@ const SOURCE = "i18n";
 
 // Resolution cache, keyed by the RAW configured value so a changed setting re-resolves.
 // Formatters run on every render, and canonicalizing a tag each time is pure overhead.
-let resolved: { configured: string; region: string } | undefined;
+// A value seen before never logs again. The cap bounds a hostile stream of distinct values.
+const MAX_CACHED_REGIONS = 32;
+const resolved = new Map<string, string>();
 
 /**
  * @req FR:i18n/format.@function.region
@@ -32,9 +34,12 @@ let resolved: { configured: string; region: string } | undefined;
 export function getRegion(): string {
   const configured = getConfigReader().get(REGION_KEY);
   if (!configured) return DEFAULT_REGION;
-  if (resolved?.configured === configured) return resolved.region;
-  resolved = { configured, region: canonicalize(configured) };
-  return resolved.region;
+  const cached = resolved.get(configured);
+  if (cached !== undefined) return cached;
+  const region = canonicalize(configured);
+  if (resolved.size >= MAX_CACHED_REGIONS) resolved.clear();
+  resolved.set(configured, region);
+  return region;
 }
 
 // @req FR:i18n/format.region.fallback
@@ -74,7 +79,7 @@ function canonicalize(configured: string): string {
 
 /** @internal Test-only: drop the memoized region so a test can re-resolve after changing config. */
 export function _resetRegionCacheForTests(): void {
-  resolved = undefined;
+  resolved.clear();
 }
 
 interface DateRange {

@@ -1,11 +1,11 @@
-/** Reads the product's settings. A config package satisfies this shape without an import. */
+/** Reads the product's settings. A product adapts its config reader to this shape. */
 export interface ConfigReader {
   get(key: string): string | undefined;
   isEnabled(key: string): boolean;
   getNumber(key: string): number | undefined;
 }
 
-/** Receives the warnings i18n raises. A logging package satisfies this shape without an import. */
+/** Receives the warnings i18n raises. A product adapts its logger to this shape. */
 export interface I18nLogger {
   warn(source: string, code: string, context?: Record<string, unknown>): void;
 }

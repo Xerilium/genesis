@@ -26,7 +26,7 @@
 
 ## Config and logging reach i18n through two small ports
 
-**Decision**: `configureI18n` takes a `ConfigReader` and an `I18nLogger`. Both are structural types. Config-settings and logging satisfy them without an import.
+**Decision**: `configureI18n` takes a `ConfigReader` and an `I18nLogger`. Both are structural types. A product adapts its config reader and logger to them.
 
 **Date**: 2026-12-09
 

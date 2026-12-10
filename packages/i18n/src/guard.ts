@@ -50,6 +50,7 @@ function strip(src: string): string {
     while (j < n) {
       const ch = src[j];
       if (ch === "\\") {
+        if (src[j + 1] === "\n") out += "\n";
         j += 2;
         continue;
       }
@@ -179,8 +180,8 @@ function strip(src: string): string {
  * @req FR:i18n/guard.literals.regex
  * @req FR:i18n/guard.literals.prose
  * @req FR:i18n/guard.literals.template
- * @req FR:i18n/format.enforced
- * @req FR:i18n/format.enforced.explicit-locale
+ * @req FR:i18n/guard.enforced
+ * @req FR:i18n/guard.enforced.explicit-locale
  */
 export function findLocaleBypasses(source: string): LocaleBypass[] {
   const code = strip(source);

@@ -28,6 +28,14 @@ describe("findLocaleBypasses interface", () => {
   });
 
   // @req FR:i18n/guard.output
+  it("keeps line numbers true after a line continuation in a template", () => {
+    const source = "const t = `a\\\nb`;\nconst x = d.toLocaleString();";
+    expect(findLocaleBypasses(source)).toEqual([
+      { kind: "implicit-to-locale", line: 3 },
+    ]);
+  });
+
+  // @req FR:i18n/guard.output
   it("keeps line numbers true after multi-line comments and templates", () => {
     const source = [
       "/* one",
@@ -170,8 +178,8 @@ describe("shipped source", () => {
     });
   }
 
-  // @req FR:i18n/format.enforced
-  // @req FR:i18n/format.enforced.explicit-locale
+  // @req FR:i18n/guard.enforced
+  // @req FR:i18n/guard.enforced.explicit-locale
   it("has no locale-implicit formatting outside the formatters", () => {
     // `format.ts` owns the `Intl` calls every other surface routes through.
     const offenders = sources(__dirname)

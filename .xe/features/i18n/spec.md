@@ -79,7 +79,7 @@ Product Engineer needs UI strings resolved by key so that feature code carries n
   - **FR:strings.pseudoloc.expand** (P2): `qps-ploc` MUST pad each string to at least 140% of its translatable length with non-Latin-script characters
     - **FR:strings.pseudoloc.expand.length** (P2): `qps-ploc` MUST measure translatable length as the source length minus interpolation placeholders
   - **FR:strings.pseudoloc.delimit** (P2): `qps-ploc` MUST wrap each string in a leading `[` and trailing `]`
-  - **FR:strings.pseudoloc.placeholders** (P2): `qps-ploc` MUST pass `{{name}}` interpolation placeholders through unaltered
+  - **FR:strings.pseudoloc.placeholders** (P2): `qps-ploc` MUST pass `{{name}}` and `{name}` interpolation placeholders through unaltered
   - **FR:strings.pseudoloc.markup** (P2): `qps-ploc` MUST leave component-tag markers (`<tag>`, `</tag>`, `<tag/>`, `<0/>`) verbatim and map the copy around and inside them
 
 ### FR:format: Globalization formatters
@@ -229,10 +229,10 @@ Product Engineer needs a source check for locale-implicit formatting so that a s
   - **FR:guard.literals.regex** (P2): `findLocaleBypasses` MUST read a `/` after a keyword such as `return` as a regular-expression start
   - **FR:guard.literals.prose** (P2): `findLocaleBypasses` MUST treat an unterminated quote as JSX prose, never as a string
   - **FR:guard.literals.template** (P2): `findLocaleBypasses` MUST scan `${ ... }` interpolations in a template literal as code
-- **FR:format.enforced** (P2): A shipped surface MUST format dates, numbers, currencies, and percentages through this feature's formatters, never direct `Intl`
+- **FR:guard.enforced** (P2): A shipped surface MUST format dates, numbers, currencies, and percentages through this feature's formatters, never direct `Intl`
   > - @req FR:guard.intl
   > - @req FR:guard.to-locale
-  - **FR:format.enforced.explicit-locale** (P2): A shipped surface that uses an unwrapped `Intl` API (`Collator`, `DisplayNames`) MUST pass an explicit `getRegion()` or `getLanguage()`
+  - **FR:guard.enforced.explicit-locale** (P2): A shipped surface that uses an unwrapped `Intl` API (`Collator`, `DisplayNames`) MUST pass an explicit `getRegion()` or `getLanguage()`
     > - @req FR:guard.explicit
 
 ## Data Model

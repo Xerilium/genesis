@@ -106,6 +106,31 @@ describe("region warnings", () => {
   });
 
   // @req FR:i18n/format.region.fallback.log
+  it("does not log a value again after the setting returns to it", () => {
+    const { logger, warnings } = recordingLogger();
+    loadConfig({ "i18n.region": "en_US" }, logger);
+    getRegion();
+    loadConfig({ "i18n.region": "de-DE" }, logger);
+    getRegion();
+    loadConfig({ "i18n.region": "en_US" }, logger);
+    getRegion();
+    expect(warnings).toHaveLength(1);
+  });
+
+  // @req FR:i18n/format.region.fallback.log
+  it("bounds the values it remembers", () => {
+    const { logger, warnings } = recordingLogger();
+    for (let i = 0; i < 40; i++) {
+      loadConfig({ "i18n.region": `bad_${i}` }, logger);
+      getRegion();
+    }
+    expect(warnings).toHaveLength(40);
+    loadConfig({ "i18n.region": "bad_39" }, logger);
+    getRegion();
+    expect(warnings).toHaveLength(40);
+  });
+
+  // @req FR:i18n/format.region.fallback.log
   it("logs nothing for a valid region", () => {
     const { logger, warnings } = recordingLogger();
     loadConfig({ "i18n.region": "de-DE" }, logger);
