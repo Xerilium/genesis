@@ -492,3 +492,92 @@ export function highlight(code) {
       '$1<span class="tk-a">$2</span>$3',
     );
 }
+
+/* ---------- Story embeds ---------- */
+const btn = (o) =>
+  button.render({
+    importance: "secondary",
+    intent: "default",
+    intelligence: "none",
+    size: "medium",
+    presentation: "default",
+    state: "resting",
+    ...o,
+  });
+const fld = (o, id) =>
+  input
+    .render({
+      state: "filled",
+      validation: "default",
+      intelligence: "none",
+      format: "text",
+      ...o,
+    })
+    .replace(/pg-input/g, id);
+
+const LEVELS = [
+  ["none", "None", "Quiet. Structure carries the meaning."],
+  ["contextual", "Contextual", "A rim of light marks help that is near."],
+  ["hero", "Hero", "A glow marks the one action that thinks for you."],
+];
+
+export const embeds = {
+  /* Intelligence: the three treatments on live components. state: resting | working */
+  intelligence: {
+    defaults: { state: "resting" },
+    render(s) {
+      const busy = s.state === "working";
+      return LEVELS.map(([lvl, name, note]) => {
+        const primary = btn({
+          importance:
+            lvl === "none"
+              ? "primary"
+              : lvl === "hero"
+                ? "primary"
+                : "secondary",
+          intelligence: lvl,
+          state: busy && lvl !== "none" ? "busy" : "resting",
+        });
+        const field = fld(
+          { intelligence: lvl === "hero" ? "contextual" : lvl },
+          `em-in-${lvl}`,
+        );
+        const rw = row.render({
+          state: "default",
+          intelligence: lvl === "none" ? "none" : "contextual",
+          selected: "no",
+        });
+        return `<div class="st-lvl st-lvl--${lvl}"><p class="st-lvl__n gen-mono">${name}</p><p class="st-lvl__d">${note}</p><div class="st-lvl__stage">${primary}${field}${rw}</div></div>`;
+      }).join("");
+    },
+  },
+  /* Workflow: components working together. intel: none | contextual */
+  workflow: {
+    defaults: { intel: "contextual" },
+    render(s) {
+      const ai = s.intel === "contextual";
+      const rows = [
+        ["REQ-1042", "Review quarterly access changes", "09:42", "info", true],
+        ["REQ-1041", "Approve vendor onboarding", "09:10", "warning", false],
+        [
+          "REQ-1038",
+          "Rotate shared credentials",
+          "Yesterday",
+          "success",
+          false,
+        ],
+        ["REQ-1033", "Archive stale workspaces", "Mon", "info", false],
+      ];
+      const list = rows
+        .map(
+          ([id, t, when, kind, sel], i) =>
+            `<li><div class="gen-row${sel ? " is-selected" : ""}${ai && i === 0 ? " gen-row--ai" : ""}" data-req="${id}" data-kind="${kind}"><span class="gen-row__check" aria-hidden="true">${sel ? icon("success", 16) : ""}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${sel ? ' aria-current="true"' : ""}>${t}${sel ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">${id}</span><span>Updated <time class="gen-mono">${when}</time></span></span></div></div></li>`,
+        )
+        .join("");
+      return `<div class="st-win__bar"><ol class="gen-head__crumbs"><li>Workspace</li><li aria-current="page">Requests</li></ol><div class="st-win__acts">${btn({ importance: "primary", size: "small" }).replace("New request", "New request")}${btn({ intelligence: ai ? "contextual" : "none", size: "small" }).replace(ai ? "Run analysis" : "New request", "Summarize")}</div></div>
+<div class="st-win__pills"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${icon("close", 16)}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Due today</span></button></div>
+<div class="st-win__body"><ul class="gen-list" data-req-list>${list}</ul><div class="st-win__detail" data-req-detail><p class="gen-mono st-win__id" data-req-id>REQ-1042</p><h3 class="st-win__t" data-req-title>Review quarterly access changes</h3><p class="st-win__flags" data-req-flag>${flag.render({ kind: "info", size: "default", emphasis: "default" })}</p>${fld({ state: "resting" }, "em-wf-in").replace("Name", "Comment").replace('value="Review quarterly access changes"', 'value="Looks good"')}<div class="st-win__acts">${btn({ importance: "primary", intelligence: "none" }).replace("New request", "Approve")}${btn({}).replace("New request", "Request changes")}</div></div></div>
+<div class="st-win__toast" data-req-toast aria-live="polite"></div>`;
+    },
+  },
+};

@@ -1,7 +1,7 @@
 ---
 id: docs-site
 title: Docs Site
-description: The Genesis GitHub Pages site: mockups, foundations, components, resources, and the hosted CSS layout
+description: The Genesis GitHub Pages site: a scrolling design-language story, reference pages, mockups, and hosted CSS
 dependencies:
   - design-foundations
   - design-inclusion
@@ -15,25 +15,58 @@ dependencies:
 
 ## Purpose
 
-Show the Genesis design language in a browser and host its CSS at stable addresses. The site is the public reference for the look and the one place products load the stylesheet from. It ends at the site; the package owns the stylesheet contents.
+Tell the Genesis design language as a story in a browser, back it with reference pages, and host its CSS at stable addresses. The site is the public home of the look and the one place products load the stylesheet from. It ends at the site; the package owns the stylesheet contents.
 
 ## Scenarios
 
+### FR:story: Design-language story
+
+Product Designer needs a home that walks through the design language so that the vision, the look, and the way to adopt it land in one scroll.
+
+- **FR:story.@web** (P1): Interface: The site root `index.html`, one scrolling page of chapters
+- **FR:story.hero** (P1): Home MUST open with a full-height hero that states the design language in one line
+  - **FR:story.hero.links** (P1): Hero MUST link to the first chapter and to the reference pages
+- **FR:story.chapters** (P1): Home MUST present these chapters in order: Vision, Color, Type, Geometry, Layering, Motion, Intelligence, Components, and Adopt
+  - **FR:story.chapters.vision** (P1): Vision chapter MUST state the vision and the design principles
+    > - @req FR:design-system/scope.interfaces.principles
+  - **FR:story.chapters.foundations** (P1): Foundation chapters MUST each show their foundation as a live visual
+    > - @req FR:design-foundations/color
+    - **FR:story.chapters.foundations.change** (P1): Foundation visual MUST respond to the reader
+  - **FR:story.chapters.flux** (P1): Motion chapter MUST show Flux at the Ambient and Living levels with a control to switch between them
+  - **FR:story.chapters.intelligence** (P1): Intelligence chapter MUST show the None, Contextual, and Hero treatments on live components with a control to switch between them
+  - **FR:story.chapters.components** (P1): Components chapter MUST show live components together in one realistic workflow
+  - **FR:story.chapters.adopt** (P1): Adopt chapter MUST show the stylesheet link, the React import, and the mode switch
+    - **FR:story.chapters.adopt.copy** (P1): Adopt chapter MUST put a copy button on each snippet
+- **FR:story.setpiece** (P1): Each chapter MUST hold one visual set piece that fills the viewport width
+  - **FR:story.setpiece.words** (P2): Each chapter MUST hold no more than 60 words of running text
+- **FR:story.depth** (P1): Each chapter MUST link to the reference page that holds its detail
+- **FR:story.rail** (P2): Home MUST show a chapter rail that marks the chapter in view and jumps to any chapter
+  - **FR:story.rail.keyboard** (P2): Chapter rail MUST work from the keyboard alone
+- **FR:story.pause** (P1): Home MUST let a person pause every animated visual from one button that sets `aria-pressed`
+  > - @req FR:design-inclusion/motion.auto
+- **FR:story.reveal** (P3): Chapters MUST reveal their content as they enter the viewport
+  - **FR:story.reveal.motion** (P2): Home MUST show every chapter fully and still under reduced motion
+    > - @req FR:design-inclusion/motion
+- **FR:story.live** (P1): Home MUST render its live components from the same `gen-*` markup and hosted stylesheet that products use
+  > - @req FR:react/css.markup
+- **FR:story.mode** (P1): Home MUST show every chapter in both light and dark mode
+- **FR:story.output** (P1): One page that reads top to bottom as the Genesis design language
+
 ### FR:pages: Site pages
 
-Product Designer needs a site that shows foundations, components, and guidance so that anyone can see and learn the Genesis look.
+Product Designer needs reference pages one click below the story so that any foundation, component, or guideline has a full home.
 
 - **FR:pages.@web** (P1): Interface: A static site on GitHub Pages, one `index.html` per page path
-- **FR:pages.groups** (P1): Site MUST group its pages as Foundations, Components, Resources, and Mockups
+- **FR:pages.groups** (P1): Site MUST group its reference pages as Foundations, Components, Resources, and Mockups
   - **FR:pages.groups.foundations** (P1): Site MUST give each foundations page its own path: `foundations/color`, `typography`, `geometry`, `layering`, `motion`, and `composition`
     > - @req FR:design-foundations/color
   - **FR:pages.groups.components** (P1): Site MUST give each component group its own path: `components/actions`, `inputs`, `navigation`, `feedback`, `data`, and `intelligence`
   - **FR:pages.groups.resources** (P2): Site MUST give each resource its own path: `resources/principles` and `resources/voice`
   - **FR:pages.groups.mockups** (P2): Site MUST host the static component mockups under `mockups/`, each with a light and a dark screenshot
-  - **FR:pages.groups.home** (P2): Site MUST open on a landing page that links to every group
-- **FR:pages.blurb** (P3): Each page MUST open with a one-sentence summary
-- **FR:pages.sequence** (P3): Each page MUST link to the previous and next page in its group order
-- **FR:pages.toc** (P3): Each page MUST list its own sections in an On this page list
+  - **FR:pages.groups.home** (P2): Site MUST open on the story home, which links to every group
+- **FR:pages.blurb** (P3): Each reference page MUST open with a one-sentence summary
+- **FR:pages.sequence** (P3): Each reference page MUST link to the previous and next page in its group order
+- **FR:pages.toc** (P3): Each reference page MUST list its own sections in an On this page list
 - **FR:pages.output** (P1): HTML pages, assets, and a search index in the site folder
 
 ### FR:build: Site build
@@ -52,13 +85,13 @@ Product Engineer needs one build command so that the site folder always matches 
 
 Product Designer needs to move around and search the site so that any foundation or component takes seconds to find.
 
-- **FR:browse.nav** (P1): Site MUST show one navigation list with every page, grouped, with the current page marked
+- **FR:browse.nav** (P1): Site MUST show one navigation list with every reference page, grouped, with the current page marked on every reference page
   - **FR:browse.nav.small** (P2): Site MUST collapse the navigation behind a menu button on small screens
 - **FR:browse.search** (P1): Site MUST open a search dialog from a button and from the Ctrl K shortcut
   - **FR:browse.search.results** (P1): Search dialog MUST list matches from the search index as a listbox
   - **FR:browse.search.keys** (P1): Search dialog MUST move with the arrow keys, open with Enter, and close with Escape
   - **FR:browse.search.status** (P2): Search dialog MUST announce its result state to screen readers
-- **FR:browse.mode** (P1): Site MUST let a person switch between light and dark mode
+- **FR:browse.mode** (P1): Site MUST let a person switch between light and dark mode on every page
   > - @req FR:design-themes/mode.choose
   - **FR:browse.mode.remember** (P2): Site MUST remember the chosen mode
     > - @req FR:design-themes/mode.choose.remember
@@ -75,6 +108,7 @@ Product Designer needs to move around and search the site so that any foundation
 - **FR:browse.fonts** (P2): Site MUST load fonts from its own hosted folder and no third-party host
   > - @req FR:react/fonts.network
 - **FR:browse.responsive** (P2): Site MUST show every page without clipped content at widths from 320px up
+  - **FR:browse.responsive.story** (P2): Home MUST keep each set piece whole and readable at 390px wide
 
 ### FR:deploy: Pages deploy
 
@@ -124,6 +158,7 @@ None
 
 - Site MUST be static files with no server code
 - Site MUST NOT load a third-party script or font host at runtime
+- Site MUST NOT hold any reference image in its folder
   > - @req FR:react/fonts.network
 
 ## External Dependencies

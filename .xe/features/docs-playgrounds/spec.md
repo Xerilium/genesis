@@ -1,7 +1,7 @@
 ---
 id: docs-playgrounds
 title: Docs Playgrounds
-description: Live component demos on the docs site: controls, rendered gen-* markup, code view, copy, and mode flip
+description: Live component demos on the docs site: playgrounds on reference pages and live embeds in the home story
 dependencies:
   - design-inclusion
   - docs-site
@@ -14,7 +14,7 @@ dependencies:
 
 ## Purpose
 
-Let a reader change a component's options and see the real result. A playground shows the same `gen-*` markup that products use, so what a reader sees is what a product gets. It ends at the demo; the site owns the page around it.
+Let a reader change a component's options and see the real result, on a reference page and inside the home story. Every demo shows the same `gen-*` markup that products use, so what a reader sees is what a product gets. It ends at the demo; the site owns the page around it.
 
 ## Scenarios
 
@@ -31,6 +31,26 @@ Product Designer needs to change a component's options and see it update so that
 - **FR:play.update** (P1): Playground MUST update the stage and the code on each change of a control
 - **FR:play.first** (P2): Build MUST render the first state into the page
 - **FR:play.output** (P1): Stage — the component in the chosen state, with the markup beside it
+
+### FR:embed: Live embeds
+
+Product Designer needs live components inside the design-language story so that each idea shows on the real thing without leaving the page.
+
+- **FR:embed.@attr** (P1): Interface: `data-embed="<name>"` on a story element, with the markup rendered into it
+- **FR:embed.render** (P1): Embed MUST render from the same module and the same `gen-*` markup as a playground
+  > - @req FR:react/css.markup
+- **FR:embed.first** (P2): Build MUST render each embed's first state into the page
+- **FR:embed.control** (P1): Embed MAY offer one control group that changes the embed in place
+  - **FR:embed.control.names** (P1): Each embed control MUST have a legend that names it
+    > - @req FR:design-inclusion/reader
+  - **FR:embed.control.keyboard** (P1): Embed control MUST work from the keyboard alone
+    > - @req FR:design-inclusion/keyboard
+- **FR:embed.intelligence** (P1): Embeds MUST show the None, Contextual, and Hero treatments
+  > - @req FR:react/components.set
+- **FR:embed.mode** (P2): Embed MUST follow the page mode
+- **FR:embed.motion** (P2): Embed MUST stop animated states under reduced motion
+  > - @req FR:design-inclusion/motion
+- **FR:embed.output** (P1): Live component in the story, in the chosen state
 
 ### FR:controls: Controls
 

@@ -414,59 +414,6 @@ if (dlg && dlg.showModal) {
     $$(".gen-doc-search__k").forEach((k) => (k.textContent = "⌘K"));
 }
 
-/* ---------- Landing: hero Flux and live cluster ---------- */
-const heroFlux = $('[data-flux="hero"]');
-if (heroFlux)
-  startFlux(heroFlux, {
-    count: 6,
-    alpha: 0.5,
-    scale: 0.28,
-    speed: 0.7,
-    amp: 1,
-  });
-const miniFlux = $('[data-flux="mini"]');
-if (miniFlux)
-  startFlux(miniFlux, { count: 4, alpha: 0.6, scale: 0.5, speed: 0.8 });
-const cluster = $("[data-cluster]");
-if (cluster) {
-  const render = () => {
-    const lvl = checked("cl-int", cluster);
-    const intel = lvl === "none" ? "none" : "contextual";
-    const prog = lvl === "active";
-    $('[data-live="button"]', cluster).innerHTML =
-      playgrounds.button.render({
-        importance: "primary",
-        intent: "default",
-        intelligence: intel,
-        size: "medium",
-        presentation: "default",
-        state: prog ? "busy" : "resting",
-      }) +
-      playgrounds.button.render({
-        importance: "secondary",
-        intent: "default",
-        intelligence: intel,
-        size: "medium",
-        presentation: "default",
-        state: "resting",
-      });
-    $('[data-live="input"]', cluster).innerHTML = playgrounds.input
-      .render({
-        state: "filled",
-        validation: "default",
-        intelligence: intel,
-        format: "text",
-      })
-      .replace(/pg-input/g, "cl-input");
-    $('[data-live="toast"]', cluster).innerHTML = playgrounds.toast.render({
-      kind: lvl === "none" ? "info" : "ai",
-      action: "none",
-    });
-  };
-  cluster.addEventListener("change", render);
-  render();
-}
-
 /* ---------- Color ---------- */
 function toHex(v) {
   v = (v || "").trim();
