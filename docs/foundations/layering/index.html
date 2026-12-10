@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" data-gen-mode="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Layering | Genesis design language</title>
+<meta name="description" content="Material and elevation are independent. Solid is the default; glass appears only where content genuinely overlaps." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../../css/latest/genesis.min.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
+<span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 2a.5.5 0 0 1 .43.75A5 5 0 0 0 15.25 9.07a.5.5 0 0 1 .75.43A6.5 6.5 0 1 1 8.5 2m-.9 1.13a5.5 5.5 0 1 0 5.27 8.99A6 6 0 0 1 7.6 3.13"/></svg></span><span class="gen-doc-ico-sun"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5m0 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m6.5-2.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5M8.5 13a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zM3 8a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1A.5.5 0 0 1 3 8"/></svg></span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><details class="gen-doc-nav__group" open><summary class="gen-doc-nav__h gen-focusable"><span>Foundations</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/" aria-current="page">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Components</span><span class="gen-doc-nav__count gen-mono">13</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/list-row/">List row</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/head/">Head</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/split-button/">Split button</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/action-menu/">Action menu</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/filter-pills/">Filter pills</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/flag/">Flag</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/toast/">Toast</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Resources</span><span class="gen-doc-nav__count gen-mono">03</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></details></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc" data-viz="layering"><header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Foundations</p><h1 class="gen-doc-display">Layering</h1><p class="gen-doc-lede">Material and elevation are independent. Solid is the default; glass appears only where content genuinely overlaps.</p></header>
+<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="stack"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">01</p><h2 class="gen-doc-h2" id="stack">Material and elevation</h2><p class="gen-doc-cap">Two independent dimensions. Pick one of each.</p></div>
+<div class="gen-doc-lay__ctl"><fieldset class="gen-doc-seg" aria-label="Material"><legend class="gen-sr">Material</legend><label><input type="radio" name="lay-m" value="solid" /><span>Solid</span></label><label><input type="radio" name="lay-m" value="glass" checked /><span>Glass</span></label></fieldset><fieldset class="gen-doc-seg" aria-label="Elevation"><legend class="gen-sr">Elevation</legend><label><input type="radio" name="lay-e" value="0" /><span>L0 Resting</span></label><label><input type="radio" name="lay-e" value="1" /><span>L1 Raised</span></label><label><input type="radio" name="lay-e" value="2" checked /><span>L2 Floating</span></label></fieldset></div>
+<div class="gen-doc-lay__stage gen-doc-lay__stage--big" id="lay-stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__float" id="lay-float"><ul class="gen-menu gen-menu--glass" id="lay-menu" role="menu" aria-label="Request actions"><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="0"><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5" ></path></svg></span><span class="gen-menu__label">Open request</span><span class="gen-menu__hint gen-mono">Enter</span></button></li><li role="none"><button class="gen-menu__item is-hover" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M9 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8M6 6a3 3 0 1 1 6 0 3 3 0 0 1-6 0m-2 5a2 2 0 0 0-2 2c0 1.7.83 2.97 2.13 3.8A9 9 0 0 0 9 18q.62 0 1.21-.06A6 6 0 0 1 9.6 17L9 17a8 8 0 0 1-4.33-1.05A3.4 3.4 0 0 1 3 13a1 1 0 0 1 1-1h5.6q.27-.54.66-1zm10.5 8a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9m0-7c.28 0 .5.22.5.5V14h1.5a.5.5 0 0 1 0 1H15v1.5a.5.5 0 0 1-1 0V15h-1.5a.5.5 0 0 1 0-1H14v-1.5c0-.28.22-.5.5-.5" ></path></svg></span><span class="gen-menu__label">Assign reviewer</span><span class="gen-menu__hint gen-mono">A</span></button></li><li role="none"><button class="gen-menu__item is-focus" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M7 7H5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2h1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm8-5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm-4 1a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" ></path></svg></span><span class="gen-menu__label">Duplicate</span><span class="gen-menu__hint gen-mono">D</span></button></li><li role="none"><button class="gen-menu__item is-active" role="menuitem" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M8 6a.5.5 0 0 1 .09 1H6a3 3 0 0 0-.2 6H8a.5.5 0 0 1 .09 1H6a4 4 0 0 1-.22-8H8m6 0a4 4 0 0 1 .22 8H12a.5.5 0 0 1-.09-1H14a3 3 0 0 0 .2-6H12a.5.5 0 0 1-.09-1H14M6 9.5h8a.5.5 0 0 1 .09 1H6a.5.5 0 0 1-.09-1zh8z" ></path></svg></span><span class="gen-menu__label">Copy link</span><span class="gen-menu__hint gen-mono">L</span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" aria-haspopup="menu" aria-expanded="false" tabindex="-1" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M4.5 3A2.5 2.5 0 0 0 2 5.5v9A2.5 2.5 0 0 0 4.5 17h5.1q-.24-.48-.4-1H4.5A1.5 1.5 0 0 1 3 14.5V8h4.09c.4 0 .78-.16 1.06-.44L9.7 6h5.79c.83 0 1.5.67 1.5 1.5v2.1q.54.27 1 .66V7.5A2.5 2.5 0 0 0 15.5 5H9.7L8.23 3.51A1.8 1.8 0 0 0 6.98 3zM3 5.5C3 4.67 3.67 4 4.5 4h2.48q.32 0 .53.22L8.8 5.5 7.44 6.85a.5.5 0 0 1-.35.15H3zM14.5 10a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9m2.35 4.85a.5.5 0 0 0 .15-.35.5.5 0 0 0-.15-.35l-2-2a.5.5 0 0 0-.7.7L15.29 14H12.5a.5.5 0 0 0 0 1h2.8l-1.15 1.15a.5.5 0 0 0 .7.7z" ></path></svg></span><span class="gen-menu__label">Move to</span><span class="gen-menu__sub" aria-hidden="true" ><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M5.65 3.15a.5.5 0 0 0 0 .7L9.79 8l-4.14 4.15a.5.5 0 0 0 .7.7l4.5-4.5a.5.5 0 0 0 0-.7l-4.5-4.5a.5.5 0 0 0-.7 0" ></path></svg></span></button></li><li role="none"><button class="gen-menu__item" role="menuitem" tabindex="-1" aria-disabled="true" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M15.5 17a.5.5 0 0 1 .09 1H4.5a.5.5 0 0 1-.09-1H15.5M10 2a.5.5 0 0 1 .5.41V14.3l3.64-3.65a.5.5 0 0 1 .64-.06l.07.06c.17.17.2.44.06.63l-.06.07-4.5 4.5a.5.5 0 0 1-.25.14L10 16a.5.5 0 0 1-.4-.2l-4.46-4.45a.5.5 0 0 1 .64-.76l.07.06 3.65 3.64V2.5c0-.27.22-.5.5-.5" ></path></svg></span><span class="gen-menu__label">Export summary</span></button></li><li role="separator" class="gen-menu__sep"></li><li role="none"><ul role="group" aria-labelledby="lay-prio-light" style="margin: 0; padding: 0; list-style: none" ><li role="presentation" class="gen-menu__heading" id="lay-prio-light" > Priority </li><li role="none"><button class="gen-menu__item" role="menuitemradio" tabindex="-1" aria-checked="true" ><span class="gen-menu__icon" aria-hidden="true" ><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false" ><path d="M7.03 13.9 3.56 10a.75.75 0 0 0-1.12 1l4 4.5c.29.32.79.34 1.09.03l10.5-10.5a.75.75 0 0 0-1.06-1.06z" ></path></svg></span><span class="gen-menu__label">High</span></button></li><li role="none"><button class="gen-menu__item" role="menuitemradio" tabindex="-1" aria-checked="false" ><span class="gen-menu__icon" aria-hidden="true"></span><span class="gen-menu__label">Normal</span></button></li></ul></div></div></section>
+<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="matrix"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">02</p><h2 class="gen-doc-h2" id="matrix">Every combination</h2><p class="gen-doc-cap">A solid surface can float. A glass surface can float. Neither material defines an elevation.</p></div><ul class="gen-doc-lay__matrix" role="list"><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--solid" style="box-shadow:none"><span class="gen-mono">Solid</span><span class="gen-mono">L0</span></div></div></li><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--solid" style="box-shadow:var(--gen-shape-elevation-1)"><span class="gen-mono">Solid</span><span class="gen-mono">L1</span></div></div></li><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--solid" style="box-shadow:var(--gen-shape-elevation-2)"><span class="gen-mono">Solid</span><span class="gen-mono">L2</span></div></div></li><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--glass" style="box-shadow:none"><span class="gen-mono">Glass</span><span class="gen-mono">L0</span></div></div></li><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--glass" style="box-shadow:var(--gen-shape-elevation-1)"><span class="gen-mono">Glass</span><span class="gen-mono">L1</span></div></div></li><li><div class="gen-doc-lay__stage"><div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div><div class="gen-doc-lay__tile gen-doc-lay__tile--glass" style="box-shadow:var(--gen-shape-elevation-2)"><span class="gen-mono">Glass</span><span class="gen-mono">L2</span></div></div></li></ul></section>
+<section class="gen-doc-block" aria-labelledby="guide"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">Reference</p><h2 class="gen-doc-h2" id="guide">Guidance</h2><p class="gen-doc-cap">The written direction, one topic at a time.</p></div><div class="gen-doc-accs"><details class="gen-doc-acc"><summary class="gen-focusable"><span>Philosophy</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Layering establishes functional depth, preserves context, and directs attention.</p>
+<ul>
+<li>Containerless by default.</li>
+<li>Introduce surfaces when content requires an independent functional boundary.</li>
+<li>Introduce elevation when spatial separation is necessary.</li>
+<li>Use transparency only when preserving underlying context provides value.</li>
+<li>Avoid decorative layering, unnecessary borders, and competing surfaces.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Independent dimensions</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Material, elevation, and intelligence are independent and composable.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Dimension</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Surface (material)</td>
+<td>Solid, Glass</td>
+</tr>
+<tr>
+<td>Elevation</td>
+<td>L0 Resting, L1 Raised, L2 Floating</td>
+</tr>
+<tr>
+<td>Intelligence</td>
+<td>None, Contextual, Hero</td>
+</tr>
+</tbody>
+</table></div><p>Material does not determine elevation.
+Elevation does not determine importance or intelligence.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Surfaces (materials)</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<h4 id="solid">Solid</h4>
+<p>Opaque, stable, and readable.</p>
+<ul>
+<li>Default material for content, panels, controls, and overlays.</li>
+<li>Use subtle tonal separation to establish surface boundaries.</li>
+<li>No decorative transparency or illumination.</li>
+</ul>
+<h4 id="glass">Glass</h4>
+<p>Translucent material for functional overlap.</p>
+<ul>
+<li>Preserve meaningful awareness of underlying content.</li>
+<li>Use controlled backdrop blur, tint, and opacity.</li>
+<li>Maintain readable foreground content regardless of the backdrop.</li>
+<li>Provide an opaque alternative when transparency is unsuitable.</li>
+<li>No iridescent gradients or intelligence-style glow by default.</li>
+</ul>
+<p>Glass is justified by overlap, not elevation.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Elevation</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Level</th>
+<th>Name</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>Resting</td>
+<td>Integrated surface; no shadow</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>Raised</td>
+<td>Subtle tonal separation and shallow shadow</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>Floating</td>
+<td>Defined shadow, separation, and occlusion</td>
+</tr>
+</tbody>
+</table></div><ul>
+<li>Communicate depth through tonal separation, shadows, and subtle edge lighting.</li>
+<li>Use physically plausible, restrained shadows.</li>
+<li>Pair shadows with subtle hairline boundaries where needed.</li>
+<li>Adapt shadow and tonal treatments for light and dark modes.</li>
+<li>Do not use glow to communicate ordinary elevation.</li>
+<li>Elevation levels do not dictate implementation stacking order.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Layering patterns</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Pattern</th>
+<th>Elevation</th>
+<th>Default material</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In-flow panel</td>
+<td>L0 or L1</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Docked drawer</td>
+<td>L0 or L1</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Overlay drawer</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Dialog</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Menu</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Popover</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Tooltip</td>
+<td>L2</td>
+<td>Solid</td>
+</tr>
+<tr>
+<td>Floating toolbar</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+<tr>
+<td>Command palette</td>
+<td>L2</td>
+<td>Solid or Glass</td>
+</tr>
+</tbody>
+</table></div><p>Glass remains optional wherever listed.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Panels</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Panels establish independently composable functional regions.</p>
+<ul>
+<li>Prefer open, containerless sections for ordinary content.</li>
+<li>Use containers for independently movable, interactive, or composable regions.</li>
+<li>Use spacing and tonal separation before introducing borders.</li>
+<li>Avoid nested cards and unnecessary elevation.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Dialogs</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Dialogs provide focused interaction requiring temporary separation from surrounding content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid material by default.</li>
+<li>4px radius; 8px only for exceptional large surfaces.</li>
+<li>Clear heading, concise content, and relevant actions.</li>
+<li>Modal dialogs use a restrained backdrop to establish focus.</li>
+<li>Destructive confirmation follows the Actions specification.</li>
+<li>Avoid unnecessary confirmation dialogs.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Drawers</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Drawers provide contextual content or tasks alongside the main experience.</p>
+<h4 id="docked">Docked</h4>
+<ul>
+<li>Integrated into the layout.</li>
+<li>L0 Resting or L1 Raised.</li>
+<li>Solid material.</li>
+<li>0px radius for edge-to-edge surfaces.</li>
+</ul>
+<h4 id="overlay">Overlay</h4>
+<ul>
+<li>Floats above existing content.</li>
+<li>L2 Floating.</li>
+<li>Solid material by default.</li>
+<li>Subtle shadow establishes separation.</li>
+<li>Backdrop only when interaction with underlying content must be blocked.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Menus</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Menus provide anchored access to related actions or destinations.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid by default; Glass where context is valuable.</li>
+<li>4px container radius.</li>
+<li>2px item radius.</li>
+<li>No resting borders on individual items.</li>
+<li>Restrained hover and selection treatments.</li>
+<li>Group items through spacing and proximity.</li>
+<li>Use dividers selectively.</li>
+<li>Apply Actions and Navigation specifications.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Popovers</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Popovers provide anchored interactive content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>4px radius.</li>
+<li>Maintain a clear spatial relationship with the trigger.</li>
+<li>Support compact forms, filter editors, and contextual information.</li>
+<li>Avoid blocking unrelated interaction unnecessarily.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Tooltips</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Tooltips provide brief, supplementary information.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid material.</li>
+<li>2px radius.</li>
+<li>Compact typography and spacing.</li>
+<li>No interactive content.</li>
+<li>No intelligence treatment or decorative illumination.</li>
+<li>Accessible through pointer hover and keyboard focus.</li>
+</ul>
+<p>Use popovers for content requiring interaction.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Floating toolbars</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Floating toolbars provide contextual commands near affected content.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>4px radius.</li>
+<li>Borderless tertiary commands by default.</li>
+<li>Icon + text or icon-only presentation as appropriate.</li>
+<li>Group commands through spacing and proximity.</li>
+<li>Preserve awareness of the underlying content.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Command palettes</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Command palettes provide quick access to actions and destinations.</p>
+<ul>
+<li>L2 Floating elevation.</li>
+<li>Solid or functional Glass.</li>
+<li>Search follows Inputs &amp; selection.</li>
+<li>Results use restrained selection and keyboard-highlight treatments.</li>
+<li>Keyboard shortcuts use Geist Mono.</li>
+<li>Apply Navigation and Actions specifications.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Backdrops</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Backdrops establish separation between modal experiences and underlying content.</p>
+<ul>
+<li>Neutral, desaturated dimming.</li>
+<li>Preserve context without competing with the foreground.</li>
+<li>Optional restrained blur where justified.</li>
+<li>No decorative gradients, color washes, or glow.</li>
+<li>Non-modal overlays do not require backdrops by default.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Geometry</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Apply the established Foundations radius system.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Radius</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0px</td>
+<td>Structural regions, docked panels, edge-to-edge drawers</td>
+</tr>
+<tr>
+<td>2px</td>
+<td>Tooltips, menu items, compact controls</td>
+</tr>
+<tr>
+<td>4px</td>
+<td>Menus, popovers, dialogs, floating toolbars</td>
+</tr>
+<tr>
+<td>8px</td>
+<td>Exceptional large floating surfaces</td>
+</tr>
+</tbody>
+</table></div><p>Elevation and material do not independently change radius.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Intelligence</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Intelligence may layer onto any surface or elevation level. Treatments are defined in <a href="../../components/intelligence/">Intelligence</a>.</p>
+<ul>
+<li>None: Standard surface treatment.</li>
+<li>Contextual: Gradient perimeter.</li>
+<li>Hero: Gradient perimeter, inner glow, and halo.</li>
+<li>Flux: Active intelligent operations only.</li>
+</ul>
+<p>Ordinary glass and elevated surfaces must not resemble intelligence.</p>
+<p>Preserve semantic feedback, action importance, and independent focus treatments.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Motion</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Motion reinforces spatial relationships.</p>
+<ul>
+<li>Overlays enter and exit in relation to their origin.</li>
+<li>Drawers move from their associated edge.</li>
+<li>Menus and popovers preserve their relationship to their trigger.</li>
+<li>Avoid excessive movement, elastic transitions, and decorative animation.</li>
+<li>Provide reduced-motion alternatives.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Accessibility</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>WCAG 2.2 AA across both themes.</li>
+<li>Validate glass contrast against variable underlying content.</li>
+<li>Provide opaque and forced-colors alternatives where needed.</li>
+<li>Preserve visible, additive keyboard focus.</li>
+<li>Manage focus appropriately when overlays open and close.</li>
+<li>Contain focus within modal experiences.</li>
+<li>Restore focus to the originating control where appropriate.</li>
+<li>Support predictable keyboard dismissal.</li>
+<li>Prevent unintended interaction with content behind modal overlays.</li>
+<li>Ensure tooltips and overlays do not obscure essential focused content.</li>
+<li>Respect reduced-motion preferences.</li>
+</ul>
+</div></details></div></section>
+</article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/geometry/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">Geometry</span></a><a class="gen-focusable gen-doc-pn__next" href="../../foundations/motion/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">Motion and Flux</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list"><li><a class="gen-focusable" href="#stack">Material and elevation</a></li><li><a class="gen-focusable" href="#matrix">Combinations</a></li><li><a class="gen-focusable" href="#guide">Guidance</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

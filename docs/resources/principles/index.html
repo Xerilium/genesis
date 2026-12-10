@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-gen-mode="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design principles | Genesis design language</title>
+<meta name="description" content="The ideas behind every decision." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../../css/latest/genesis.min.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
+<span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 2a.5.5 0 0 1 .43.75A5 5 0 0 0 15.25 9.07a.5.5 0 0 1 .75.43A6.5 6.5 0 1 1 8.5 2m-.9 1.13a5.5 5.5 0 1 0 5.27 8.99A6 6 0 0 1 7.6 3.13"/></svg></span><span class="gen-doc-ico-sun"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5m0 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m6.5-2.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5M8.5 13a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zM3 8a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1A.5.5 0 0 1 3 8"/></svg></span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Foundations</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Components</span><span class="gen-doc-nav__count gen-mono">13</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/list-row/">List row</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/head/">Head</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/split-button/">Split button</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/action-menu/">Action menu</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/filter-pills/">Filter pills</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/flag/">Flag</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/toast/">Toast</a></li></ul></details><details class="gen-doc-nav__group" open><summary class="gen-doc-nav__h gen-focusable"><span>Resources</span><span class="gen-doc-nav__count gen-mono">03</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/" aria-current="page">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></details></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc"><header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Resources</p><h1 class="gen-doc-display">Design principles</h1><p class="gen-doc-lede">The ideas behind every decision.</p></header><section class="gen-doc-block"><ol class="gen-doc-principles" role="list"><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">01</span><h3>Intelligence is infrastructure</h3><p>AI is integral to the product experience, not a separate feature or novelty.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">02</span><h3>Controlled energy</h3><p>Interfaces have character at rest and come alive through meaningful interaction and activity.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">03</span><h3>Engineered precision</h3><p>Geometry, typography, spacing, and alignment feel deliberate and exact.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">04</span><h3>Purposeful restraint</h3><p>Reduce visual noise, not visual energy.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">05</span><h3>Depth over decoration</h3><p>Establish hierarchy through surfaces, elevation, contrast, and light.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">06</span><h3>Containerless by default</h3><p>Use spacing to establish relationships. Introduce containers only when they serve a purpose.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">07</span><h3>Human agency</h3><p>People understand what the system is doing, can intervene, and approve consequential actions.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">08</span><h3>Accessibility is the floor</h3><p>Every theme, material, interaction, and state must meet WCAG 2.2 AA.</p></li><li class="gen-doc-principle"><span class="gen-mono gen-doc-principle__n">09</span><h3>Consistency everywhere</h3><p>UI, CLI, MCP, and API share one voice, vocabulary, and message model.</p></li></ol></section><section class="gen-doc-block"><h2 class="gen-doc-h2">In depth</h2><div class="gen-doc-accs"><details class="gen-doc-acc"><summary class="gen-focusable"><span>Vision</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Genesis is the design system for Xerilium's next generation of intelligent products.</p>
+<p>It sits at the intersection of professional software, futuristic technology, and premium industrial design. It should feel like software designed for 2035, not contemporary enterprise software dressed in futuristic effects.</p>
+<p>The experience should feel alive, intelligent, precise, and sophisticated.</p>
+<p>Professional through structure.
+Premium through materials.
+Futuristic through behavior.</p>
+<p>Genesis draws inspiration from cyberpunk's technological ambition, not its entertainment aesthetic. It avoids gaming interfaces, fictional HUDs, and decorative futurism.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Engineering foundation</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Genesis uses Fluent 2 as its base design language, including its semantic roles, color ramps, and accessibility patterns. The Microsoft Writing Style Guide is the base for content.</p>
+<p>Fluent UI is the starting component library for reuse and time to market. Genesis may diverge from it, or adopt another library, to meet design, speed, or performance goals while keeping the Microsoft-aligned feel.</p>
+<p>Fluent is the foundation, not the aesthetic ceiling. Genesis extends it to meet the 2035 vision, and borrows from Material, Carbon, and others where they align.</p>
+<p>Genesis establishes its own identity through typography, geometry, spacing, materials, color, luminosity, and motion.</p>
+<p>The design system is alive: Its interaction breathes, and the system itself renews. It lives five years and is revisited in 2031 with a new ten-year vision.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Customization</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Genesis is the Xerilium design system, shared for others to use and change.</p>
+<p>Every aspect is customizable: type, color, space, shape, elevation, materials, intelligence treatments, and motion.</p>
+<p>One theme file overrides the base by value name. Every entry is optional. Anything the file omits keeps the Genesis value.</p>
+<p>Customization never lowers the accessibility floor. Every theme is validated.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Avoid</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<ul>
+<li>Gaming aesthetics and fictional HUDs.</li>
+<li>Decorative sci-fi geometry.</li>
+<li>Angled navigation or structural lines.</li>
+<li>Eclipse, orbital, or planetary interface decorations.</li>
+<li>Glowing objects with no functional purpose.</li>
+<li>Decorative background light beams or ambient color blobs.</li>
+<li>Excessive glass and transparency.</li>
+<li>Iridescent plastic-like surfaces.</li>
+<li>Unnecessary cards and nested containers.</li>
+<li>Heavy borders and excessive dividers.</li>
+<li>Large radii and pill-shaped buttons, fields, and status indicators.</li>
+<li>Muted, generic enterprise aesthetics.</li>
+<li>Excessive neon or widespread glow.</li>
+<li>Gradients on large content areas.</li>
+<li>Futuristic novelty typefaces.</li>
+<li>Generic AI sparkles and magic metaphors.</li>
+<li>Motion without meaning.</li>
+<li>Meaning communicated through color, glow, or shadow alone.</li>
+<li>Raw color or size values in consuming applications.</li>
+</ul>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Acceptance criteria</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Genesis should be:</p>
+<ul>
+<li>Unmistakably futuristic without resembling a game.</li>
+<li>Professional enough for demanding enterprise environments.</li>
+<li>Premium without unnecessary ornamentation.</li>
+<li>Vibrant without being obnoxious.</li>
+<li>Intelligent without advertising intelligence everywhere.</li>
+<li>Alive without being distracting.</li>
+<li>Spacious without wasting valuable screen real estate.</li>
+<li>Distinctive without depending on branding.</li>
+<li>Consistent across light and dark modes.</li>
+<li>Accessible without aesthetic compromise.</li>
+</ul>
+<p>If removing gradients and glow makes Genesis look generic, the underlying design needs further refinement.</p>
+<p>If adding intelligence makes Genesis look like a gaming interface, the treatment needs further restraint.</p>
+<p>The objective is not software that looks like it has AI.</p>
+<p>The objective is software that feels intelligent.</p>
+</div></details></div></section></article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../components/toast/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">Toast</span></a><a class="gen-focusable gen-doc-pn__next" href="../../resources/voice/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">Voice</span></a></nav>
+</main>
+
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js"></script>
+</body>
+</html>
