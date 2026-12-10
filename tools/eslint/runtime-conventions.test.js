@@ -45,6 +45,31 @@ describe('runtime pattern lint rules', () => {
   });
 
   // @req FR:runtime-conventions/lint.state.literal
+  // @req FR:runtime-conventions/lint.state.collection
+  it.each([
+    'const items = [] as string[];\nexport class A {}',
+    'export const registry = {} satisfies Record<string, string>;',
+    'const cache = new globalThis.Map<string, string>();\nexport class A {}',
+    'const cache = new Set<string>() as Set<string>;\nexport class A {}',
+  ])('reports state behind a type assertion or a global: %s', async (code) => {
+    expect(await findings(code)).not.toEqual([]);
+  });
+
+  // @req FR:runtime-conventions/lint.loose.list
+  it.each([
+    'function load() {}\nexport { load };',
+    'const load = () => 1;\nexport { load as run };',
+    'export {};',
+  ])('reports an export list: %s', async (code) => {
+    expect(await findings(code)).not.toEqual([]);
+  });
+
+  // @req FR:runtime-conventions/lint.loose.list
+  it('accepts a re-export from another module', async () => {
+    expect(await findings("export { Genesis } from './genesis.js';")).toEqual([]);
+  });
+
+  // @req FR:runtime-conventions/lint.state.literal
   it.each([
     ['array', 'const items = [];\nexport class A {}'],
     ['exported array', 'export const items = [];'],

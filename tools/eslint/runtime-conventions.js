@@ -13,6 +13,41 @@ const RESET = 'Do not export a reset for tests. Build a fresh Context in each te
 const LOOSE =
   'Do not export a loose function. Use a class, a static method of a named class, or a namespace object.';
 
+/** A module-level declarator, plain or exported. */
+const DECLARATOR = [
+  'Program > VariableDeclaration > VariableDeclarator',
+  'Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator',
+];
+
+/** The value of a declarator: the init itself, or the init under a TS `as` or `satisfies`. */
+const INIT = ['init', 'init.expression'];
+
+/** A collection built by `new Map()` or by `new globalThis.Map()`. */
+const COLLECTION_CALLEES = [`callee.name=${COLLECTIONS}`, `callee.property.name=${COLLECTIONS}`];
+
+const stateSelectors = [
+  ...DECLARATOR.flatMap((declarator) =>
+    INIT.flatMap((init) =>
+      COLLECTION_CALLEES.map((callee) => ({
+        selector: `${declarator}[${init}.type='NewExpression'][${init}.${callee}]`,
+        message: `Module-level Map or Set. ${STATE}`,
+      })),
+    ),
+  ),
+  ...DECLARATOR.flatMap((declarator) =>
+    INIT.flatMap((init) => [
+      {
+        selector: `${declarator}[${init}.type='ArrayExpression'][${init}.elements.length=0]`,
+        message: `Module-level empty array. ${STATE}`,
+      },
+      {
+        selector: `${declarator}[${init}.type='ObjectExpression'][${init}.properties.length=0]`,
+        message: `Module-level empty object. ${STATE}`,
+      },
+    ]),
+  ),
+];
+
 export default [
   {
     selector: "Program > VariableDeclaration[kind='let']",
@@ -26,34 +61,7 @@ export default [
     selector: "Program > ExportNamedDeclaration > VariableDeclaration[kind!='const']",
     message: `Exported \`let\` or \`var\`. ${STATE}`,
   },
-  {
-    selector: `Program > VariableDeclaration > VariableDeclarator[init.type='NewExpression'][init.callee.name=${COLLECTIONS}]`,
-    message: `Module-level Map or Set. ${STATE}`,
-  },
-  {
-    selector: `Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[init.type='NewExpression'][init.callee.name=${COLLECTIONS}]`,
-    message: `Module-level Map or Set. ${STATE}`,
-  },
-  {
-    selector:
-      "Program > VariableDeclaration > VariableDeclarator[init.type='ArrayExpression'][init.elements.length=0]",
-    message: `Module-level empty array. ${STATE}`,
-  },
-  {
-    selector:
-      "Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[init.type='ArrayExpression'][init.elements.length=0]",
-    message: `Module-level empty array. ${STATE}`,
-  },
-  {
-    selector:
-      "Program > VariableDeclaration > VariableDeclarator[init.type='ObjectExpression'][init.properties.length=0]",
-    message: `Module-level empty object. ${STATE}`,
-  },
-  {
-    selector:
-      "Program > ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[init.type='ObjectExpression'][init.properties.length=0]",
-    message: `Module-level empty object. ${STATE}`,
-  },
+  ...stateSelectors,
   {
     selector: `ExportNamedDeclaration > FunctionDeclaration[id.name=${RESET_NAME}]`,
     message: RESET,
@@ -94,5 +102,10 @@ export default [
     selector:
       'ExportNamedDeclaration > VariableDeclaration > VariableDeclarator[init.type=/^(ArrowFunctionExpression|FunctionExpression)$/]',
     message: LOOSE,
+  },
+  {
+    selector: 'ExportNamedDeclaration[source=null][declaration=null]',
+    message:
+      'Export at the declaration, not from a list. A list can export a loose function without a visible `export function`.',
   },
 ];

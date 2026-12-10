@@ -103,6 +103,7 @@ Product Engineer needs lint rules for the pattern so that a violation fails befo
   - **FR:lint.state.literal** (P2): Lint MUST report an empty array or empty object literal bound at module level
 - **FR:lint.reset** (P1): Lint MUST report as an error an export or a class member with a `_reset` prefix
 - **FR:lint.loose** (P1): Lint MUST report as an error an exported function declaration or an exported function value
+  - **FR:lint.loose.list** (P2): Lint MUST report an export list of local names
   - **FR:lint.loose.namespace** (P2): Lint MUST accept an exported object whose members are functions
 - **FR:lint.console** (P1): Lint MUST report `console` use in shipped source as an error
   - **FR:lint.console.exclusions** (P2): Lint MUST allow `console` in tests, scripts, and the console log provider
