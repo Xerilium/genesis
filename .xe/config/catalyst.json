@@ -4,7 +4,8 @@
   },
   "traceability": {
     "paths": {
-      "code": ["packages/*/src/"]
+      "code": ["packages/*/src/", "tools/", "eslint.config.js"],
+      "test": ["packages/*/src/**/*.test.ts", "packages/*/test/**", "tools/**/*.test.*"]
     }
   }
 }
