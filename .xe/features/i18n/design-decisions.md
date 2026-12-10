@@ -108,7 +108,7 @@
 
 **Date**: 2026-12-09
 
-**Why**: Counting digits instead of characters removes the special case. Every currency renders at its true precision, the output is monotonic, and the marker tracks the real minor unit.
+**Why**: Counting digits, not characters, removes the special case. Every currency renders at its true precision, the output is monotonic, and the marker tracks the real minor unit.
 
 **Rejected**:
 

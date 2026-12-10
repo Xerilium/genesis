@@ -1,0 +1,61 @@
+{
+  "name": "@xerilium/genesis-i18n",
+  "version": "0.0.0",
+  "description": "Genesis i18n: string catalogs, language and region resolution, pseudo-locales, and compact locale-aware formatters",
+  "license": "Apache-2.0",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xerilium/genesis.git",
+    "directory": "packages/i18n"
+  },
+  "homepage": "https://github.com/Xerilium/genesis/tree/main/packages/i18n#readme",
+  "bugs": "https://github.com/Xerilium/genesis/issues",
+  "keywords": [
+    "i18n",
+    "localization",
+    "pseudo-localization",
+    "intl",
+    "genesis"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./guard": {
+      "types": "./dist/guard.d.ts",
+      "import": "./dist/guard.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "pnpm clean && tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "i18next": "^26.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.11"
+  }
+}
