@@ -37,6 +37,7 @@ Product Engineer needs to throw a structured error so that every failure carries
 - **FR:error.typed** (P1): `AppError` MUST type its code and params from the `RegisteredErrorCodes` interface that content packages extend
   - **FR:error.typed.open** (P2): `AppError` MUST accept any string code while no package extends `RegisteredErrorCodes`
 - **FR:error.catalog** (P1): `AppError` MUST read its message and next step from the configured catalog
+  > - @req FR:error-registry/compose.lookup
   - **FR:error.catalog.default** (P1): `AppError` MUST ship a built-in catalog that holds the `ErrorUnhandled` code
   - **FR:error.catalog.builtin-fallback** (P1): `AppError` MUST read a built-in code from the built-in catalog when the configured catalog lacks it
 - **FR:error.lookup** (P1): `AppError` MUST derive its `message` from the catalog template, with params filled in
@@ -62,6 +63,7 @@ Product Engineer needs to throw a structured error so that every failure carries
     - A raw external message in `detail` may hold user data
 - **FR:error.unregistered** (P1): `AppError` MUST throw a "code not registered" error for a code that no catalog holds
 - **FR:error.logger** (P2): `AppError` MUST send fallback warnings to the configured logger
+  > - @req FR:logging/log.@function.warn
   - **FR:error.logger.default** (P2): `AppError` MUST send warnings to the console when no logger is configured
 - **FR:error.reset** (P3): `configureErrors` MUST restore every default when called with no argument
 

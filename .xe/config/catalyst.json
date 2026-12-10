@@ -1,5 +1,11 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": ["packages/*/src/"],
+      "test": ["packages/*/tests/**"]
+    }
   }
 }
