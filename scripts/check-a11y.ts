@@ -73,7 +73,24 @@ const track = (page: Page) =>
       external.add(u.host);
   });
 
+/** Waits for finite animations and transitions, so axe reads final colors. */
+const settle = (page: Page) =>
+  page.evaluate(async () => {
+    // A transition starts on the first style pass after a change, so poll frame by frame.
+    const finite = () =>
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity);
+    for (let i = 0; i < 30; i++) {
+      await new Promise((done) => requestAnimationFrame(() => done(null)));
+      const running = finite();
+      if (!running.length) return;
+      await Promise.all(running.map((a) => a.finished.catch(() => undefined)));
+    }
+  });
+
 async function axe(page: Page, selector: string | null, label: string) {
+  await settle(page);
   await page.addScriptTag({ path: AXE }).catch(() => {});
   const result = await page.evaluate(async (sel) => {
     // @ts-expect-error axe is injected
@@ -112,6 +129,13 @@ const pagePaths = [
   "components/feedback/",
   "components/data/",
   "components/intelligence/",
+  "components/list-row/",
+  "components/head/",
+  "components/split-button/",
+  "components/action-menu/",
+  "components/filter-pills/",
+  "components/flag/",
+  "components/toast/",
   "resources/principles/",
   "resources/voice/",
 ];
@@ -119,7 +143,9 @@ const pagePaths = [
 let playgroundsRun = 0;
 let statesRun = 0;
 
-for (const path of pagePaths) {
+for (const path of pagePaths.filter(
+  (p) => !process.env.A11Y_PAGE || p === process.env.A11Y_PAGE,
+)) {
   const page = await context.newPage();
   track(page);
   await page.goto(`${base}/${path}`, { waitUntil: "networkidle" });
@@ -169,6 +195,8 @@ for (const path of pagePaths) {
           ),
         })),
       );
+    // Entrance animations would leave text half faded when axe reads it.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     for (const theme of ["light", "dark"] as const) {
       await pg.locator(`input[name="${key}-theme"][value="${theme}"]`).check();
       for (const c of controls) {
@@ -194,6 +222,7 @@ for (const path of pagePaths) {
       }
     }
     await pg.locator(`input[name="${key}-theme"][value="auto"]`).check();
+    await page.emulateMedia({ reducedMotion: "no-preference" });
 
     // Keyboard: arrow keys move a radio group and update the stage.
     const first = controls[0]!;
@@ -312,6 +341,37 @@ for (const path of pagePaths) {
   ok(
     !/gen-btn--hero|gen-btn--ctx/.test(html),
     "blocked: ruled-out option not rendered neutral",
+  );
+  await page.close();
+}
+
+// Blocked values: an applied pill rules out two states and explains why.
+{
+  const page = await context.newPage();
+  track(page);
+  await page.goto(`${base}/components/filter-pills/`, {
+    waitUntil: "networkidle",
+  });
+  const pg = page.locator('[data-playground="pill"]');
+  await pg.locator('input[name="pill-state"][value="pressed"]').check();
+  await pg.locator('input[name="pill-form"][value="applied"]').check();
+  const blocked = await pg
+    .locator(
+      'input[name="pill-state"][value="pressed"], input[name="pill-state"][value="disabled"]',
+    )
+    .evaluateAll((is) => is.every((i) => (i as HTMLInputElement).disabled));
+  const open = await pg
+    .locator('input[name="pill-state"][value="hover"]')
+    .isEnabled();
+  const note = (
+    await pg.locator('fieldset[data-control="state"] [data-note]').textContent()
+  )?.trim();
+  const html = await pg.locator("[data-stage]").innerHTML();
+  ok(blocked && open, "blocked: applied pill did not block two states only");
+  ok(Boolean(note), "blocked: no reason beside the blocked pill states");
+  ok(
+    html.includes("gen-pill--applied") && !html.includes("aria-pressed"),
+    "blocked: pressed not rendered neutral for an applied pill",
   );
   await page.close();
 }

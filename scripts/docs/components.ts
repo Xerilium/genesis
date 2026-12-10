@@ -22,32 +22,13 @@ import {
   R,
 } from "./lib.ts";
 import type { Section } from "./lib.ts";
-import type { PageDef } from "./types.ts";
+import type { Cfg, PageDef, Pair } from "./types.ts";
+import { board } from "./board.ts";
 import { ICON } from "./icons.ts";
 
 const css = readFileSync(join(DOCS, "mockups/mockups.css"), "utf8");
 const uniq = (html: string, s: string) =>
   html.replace(/pg-input/g, `${s}-input`);
-
-interface Pair {
-  title: string;
-  do: string;
-  dont: string;
-  dc: string;
-  nc: string;
-}
-interface Cfg {
-  file: string;
-  hero: () => string;
-  pg: string[];
-  states: [string, string, string, Record<string, string>?][];
-  embeds: [string, string][];
-  anat: string[];
-  pairs: Pair[];
-  keys: [string, string][];
-  classes: string[];
-  related: string[];
-}
 
 const btn = (cls: string, label: string, extra = "") =>
   `<button class="gen-btn ${cls} gen-focusable"${extra}><span class="gen-btn__label">${label}</span></button>`;
@@ -243,7 +224,7 @@ const cfg: Record<string, Cfg> = {
       ),
     pg: ["toast"],
     states: [
-      ["flag", "kind", "Flag kinds"],
+      ["flag", "status", "Flag statuses"],
       ["toast", "kind", "Toast kinds"],
     ],
     embeds: [
@@ -257,7 +238,7 @@ const cfg: Record<string, Cfg> = {
       {
         title: "Pair color with a label",
         do: R.flag.render({
-          kind: "success",
+          status: "success",
           size: "default",
           emphasis: "default",
         }),
@@ -315,7 +296,7 @@ const cfg: Record<string, Cfg> = {
     pairs: [
       {
         title: "Label every status",
-        do: `<span class="gen-mono">REQ-1042</span>${R.flag.render({ kind: "warning", size: "default", emphasis: "default" })}`,
+        do: `<span class="gen-mono">REQ-1042</span>${R.flag.render({ status: "warning", size: "default", emphasis: "default" })}`,
         dont: '<span class="gen-mono">REQ-1042</span><span style="display:inline-block;inline-size:12px;block-size:12px;border-radius:50%;background:var(--gen-color-status-warning-foreground)"></span>',
         dc: "Show status with an icon and a plain label.",
         nc: "Never communicate data or status through color alone.",
@@ -353,7 +334,7 @@ const cfg: Record<string, Cfg> = {
     file: "direction-intelligence.md",
     hero: () =>
       hero(
-        `<div class="gen-doc-herostage__col"><div class="gen-doc-herostage__row">${R.flag.render({ kind: "ai", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "hero", size: "large", presentation: "default", state: "resting" })}${R.button.render({ importance: "secondary", intent: "default", intelligence: "contextual", size: "large", presentation: "default", state: "resting" })}</div>${uniq(R.input.render({ state: "filled", validation: "default", intelligence: "contextual", format: "text" }), "ih")}</div>`,
+        `<div class="gen-doc-herostage__col"><div class="gen-doc-herostage__row">${R.flag.render({ status: "intelligence", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "hero", size: "large", presentation: "default", state: "resting" })}${R.button.render({ importance: "secondary", intent: "default", intelligence: "contextual", size: "large", presentation: "default", state: "resting" })}</div>${uniq(R.input.render({ state: "filled", validation: "default", intelligence: "contextual", format: "text" }), "ih")}</div>`,
       ),
     pg: ["button"],
     states: [
@@ -381,8 +362,8 @@ const cfg: Record<string, Cfg> = {
       },
       {
         title: "Intelligence is not meaning",
-        do: `${R.flag.render({ kind: "warning", size: "default", emphasis: "default" })}`,
-        dont: `${R.flag.render({ kind: "ai", size: "default", emphasis: "default" })}`,
+        do: `${R.flag.render({ status: "warning", size: "default", emphasis: "default" })}`,
+        dont: `${R.flag.render({ status: "intelligence", size: "default", emphasis: "default" })}`,
         dc: "Warnings use the warning role with an icon and label.",
         nc: "An intelligence treatment carries no status meaning on its own.",
       },
@@ -415,6 +396,7 @@ const cfg: Record<string, Cfg> = {
     related: ["actions", "inputs", "feedback"],
   },
 };
+Object.assign(cfg, board);
 
 function classRef(cfgClasses: string[]): string {
   const found = new Set<string>();
@@ -427,13 +409,17 @@ function classRef(cfgClasses: string[]): string {
   return `<ul class="gen-doc-classes" role="list">${list.map((c) => `<li><code>.${esc(c)}</code></li>`).join("")}</ul>`;
 }
 
-function a11yTable(file: string): string {
-  const sec = sections(file).find((s) => s.title === "Accessibility");
-  if (!sec) return "";
-  const rows = sec.body
-    .split("\n")
-    .filter((l) => /^- /.test(l))
-    .map((l) => plain(l.replace(/^- /, "")))
+function a11yTable(c: Cfg): string {
+  const lines =
+    c.a11y ??
+    sections(c.file!)
+      .find((s) => s.title === "Accessibility")
+      ?.body.split("\n")
+      .filter((l) => /^- /.test(l))
+      .map((l) => plain(l.replace(/^- /, ""))) ??
+    [];
+  if (!lines.length) return "";
+  const rows = lines
     .map((t) => {
       const tag = /contrast|\d(\.\d)?:1/i.test(t)
         ? "Contrast"
@@ -479,16 +465,35 @@ function related(ids: string[], pages: PageDef[]): string {
       '<ol class="gen-head__crumbs"><li>Workspace</li><li>Requests</li><li aria-current="page">REQ-1042</li></ol>',
     feedback: ["success", "warning"]
       .map((k) =>
-        R.flag.render({ kind: k, size: "compact", emphasis: "default" }),
+        R.flag.render({ status: k, size: "compact", emphasis: "default" }),
       )
       .join(""),
-    data: `<span class="gen-mono">REQ-1042</span>${R.flag.render({ kind: "info", size: "compact", emphasis: "default" })}`,
+    data: `<span class="gen-mono">REQ-1042</span>${R.flag.render({ status: "info", size: "compact", emphasis: "default" })}`,
     intelligence: R.flag.render({
-      kind: "ai",
+      status: "intelligence",
       size: "compact",
       emphasis: "default",
     }),
     composition: '<span class="gen-doc-mini-comp"><i></i><i></i><i></i></span>',
+    /* A related card is one link: its preview holds no link or button. */
+    "list-row": `<span class="gen-mono">REQ-1042</span>${R.flag.render({ status: "info", size: "compact", emphasis: "default" })}`,
+    head: '<ol class="gen-head__crumbs"><li>Workspace</li><li>Requests</li><li aria-current="page">REQ-1042</li></ol>',
+    "split-button":
+      '<span class="gen-split"><span class="gen-btn gen-btn--primary gen-btn--compact"><span class="gen-btn__label">Create</span></span></span>',
+    "action-menu":
+      '<span class="gen-btn gen-btn--compact"><span class="gen-btn__label">Actions</span></span>',
+    "filter-pills":
+      '<span class="gen-pill gen-pill--applied"><span class="gen-pill__edit"><span class="gen-pill__field">Status:</span> <span>Open</span></span></span>',
+    flag: R.flag.render({
+      status: "success",
+      size: "default",
+      emphasis: "default",
+    }),
+    toast: R.flag.render({
+      status: "danger",
+      size: "default",
+      emphasis: "default",
+    }),
   };
   return `<ul class="gen-doc-related" role="list">${ids
     .map((id) => pages.find((p) => p.id === id)!)
@@ -504,7 +509,9 @@ export function componentBody(
   pages: PageDef[],
 ): { body: string; toc: [string, string][]; src: Section[] } {
   const c = cfg[p.id];
-  const src = sections(c.file);
+  const src: Section[] = c.file
+    ? sections(c.file)
+    : (c.guide ?? []).map(([title, body]) => ({ title, body }));
   const tabs: [string, string][] = [
     ["playground", "Playground"],
     ["variants", "Variants"],
@@ -531,7 +538,7 @@ export function componentBody(
         `<tr><th scope="row"><kbd class="gen-mono gen-doc-kbd">${esc(k)}</kbd></th><td>${esc(d)}</td></tr>`,
     )
     .join("");
-  const a11yTab = `<div class="gen-doc-block"><h3 class="gen-doc-h3">Keyboard</h3><div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="gen-doc-a11y"><thead><tr><th scope="col">Key</th><th scope="col">Behavior</th></tr></thead><tbody>${keyRows}</tbody></table></div></div><div class="gen-doc-block"><h3 class="gen-doc-h3">Requirements</h3>${a11yTable(c.file)}</div>`;
+  const a11yTab = `<div class="gen-doc-block"><h3 class="gen-doc-h3">Keyboard</h3><div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="gen-doc-a11y"><thead><tr><th scope="col">Key</th><th scope="col">Behavior</th></tr></thead><tbody>${keyRows}</tbody></table></div></div><div class="gen-doc-block"><h3 class="gen-doc-h3">Requirements</h3>${a11yTable(c)}</div>`;
   const first = c.pg[0] ? R[c.pg[0]] : null;
   const sample = first
     ? first.render(

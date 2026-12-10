@@ -21,6 +21,7 @@ import type { Section } from "./docs/lib.ts";
 import type { PageDef } from "./docs/types.ts";
 import { foundationBody } from "./docs/foundations.ts";
 import { componentBody } from "./docs/components.ts";
+import { boardPages } from "./docs/board.ts";
 import { ICON, SVG } from "./docs/icons.ts";
 
 writePreviewCss();
@@ -134,6 +135,7 @@ const pages: PageDef[] = [
       "Three levels of presence: None, Contextual, Hero. The label, not the treatment, tells people what an action does.",
     kind: "component",
   },
+  ...boardPages,
   {
     group: "Resources",
     id: "principles",
@@ -495,7 +497,7 @@ const philosophy = (
       byId.feedback,
       ["success", "warning", "danger"]
         .map((k) =>
-          R.flag.render({ kind: k, size: "compact", emphasis: "default" }),
+          R.flag.render({ status: k, size: "compact", emphasis: "default" }),
         )
         .join(""),
     ),
@@ -503,13 +505,16 @@ const philosophy = (
       "",
       byId.data,
       `<span class="gen-mono">REQ-1042</span>` +
-        R.flag.render({ kind: "info", size: "default", emphasis: "default" }),
+        R.flag.render({ status: "info", size: "default", emphasis: "default" }),
     ),
     card(
       "b-full",
       byId.intelligence,
-      R.flag.render({ kind: "ai", size: "default", emphasis: "default" }) +
-        btn("secondary", "contextual"),
+      R.flag.render({
+        status: "intelligence",
+        size: "default",
+        emphasis: "default",
+      }) + btn("secondary", "contextual"),
     ),
   ].join("");
   const body = `<article class="gen-doc gen-doc--home">

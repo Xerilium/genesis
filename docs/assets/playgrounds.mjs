@@ -37,6 +37,22 @@ const P = {
     16,
     "M4.5 1A1.5 1.5 0 0 0 3 2.5v11A1.5 1.5 0 0 0 4.5 15h7a1.5 1.5 0 0 0 1.5-1.5V5.7a1.5 1.5 0 0 0-.44-1.06L9.36 1.44A1.5 1.5 0 0 0 8.3 1zM4 2.5a.5.5 0 0 1 .5-.5H8v2.5A1.5 1.5 0 0 0 9.5 6H12v7.5a.5.5 0 0 1-.5.5h-7a.5.5 0 0 1-.5-.5z",
   ],
+  pending: [
+    16,
+    "M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2",
+  ],
+  chevron: [
+    16,
+    "M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7",
+  ],
+  open: [
+    20,
+    "M6 4a2 2 0 0 0-2 2v8c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2v-2.5a.5.5 0 0 1 1 0V14a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h2.5a.5.5 0 0 1 0 1zm5-.5c0-.28.22-.5.5-.5h5c.28 0 .5.22.5.5v5a.5.5 0 0 1-1 0V4.7l-4.15 4.15a.5.5 0 0 1-.7-.7L15.29 4H11.5a.5.5 0 0 1-.5-.5",
+  ],
+  copy: [
+    20,
+    "M7 7H5a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2h1a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2zm8-5a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zm-4 1a2 2 0 0 0-2 2v6c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z",
+  ],
   close: [
     16,
     "m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z",
@@ -283,39 +299,351 @@ const input = {
   },
 };
 
-/* ---------- Flag ----------
-   Static reference only. The hosted stylesheet has no flag yet, so it gets no playground. */
-export const flag = {
+/* ---------- Flag ---------- */
+const flag = {
   title: "Flag",
   controls: [
     {
-      id: "kind",
-      label: "Kind",
+      id: "status",
+      label: "Status",
       options: [
+        ["neutral", "Neutral"],
         ["success", "Success"],
         ["info", "Information"],
         ["warning", "Warning"],
-        ["danger", "Failure"],
-        ["ai", "Intelligence"],
+        ["danger", "Danger"],
+        ["intelligence", "Intelligence"],
       ],
       value: "info",
     },
+    {
+      id: "size",
+      label: "Size",
+      options: [
+        ["default", "Default"],
+        ["compact", "Compact"],
+      ],
+      value: "default",
+    },
+    {
+      id: "emphasis",
+      label: "Emphasis",
+      options: [
+        ["default", "Default"],
+        ["quiet", "Quiet"],
+      ],
+      value: "default",
+    },
   ],
+  disabled(s) {
+    return s.status === "intelligence"
+      ? { emphasis: "Intelligence provenance always keeps its edge." }
+      : {};
+  },
+  normalize(s) {
+    const n = { ...s };
+    if (n.status === "intelligence") n.emphasis = "default";
+    return n;
+  },
   render(s) {
+    s = this.normalize(s);
     const words = {
+      neutral: "Pending",
       success: "Approved",
       info: "In review",
       warning: "Needs changes",
       danger: "Rejected",
-      ai: "Generated draft",
+      intelligence: "Generated draft",
     };
+    const icons = { neutral: "pending", intelligence: "ai" };
     const c = cls(
       "gen-flag",
-      `gen-flag--${s.kind}`,
+      s.status !== "neutral" &&
+        `gen-flag--${s.status === "intelligence" ? "ai" : s.status}`,
       s.size === "compact" && "gen-flag--compact",
       s.emphasis === "quiet" && "gen-flag--quiet",
     );
-    return `<span class="${c}">${icon(s.kind, 16)}<span class="gen-flag__label">${words[s.kind]}</span></span>`;
+    return `<span class="${c}">${icon(icons[s.status] || s.status, 16)}<span class="gen-flag__label">${words[s.status]}</span></span>`;
+  },
+};
+
+/* ---------- Split button ---------- */
+const menuItems = (state) => {
+  const item = (label, ic, hint, extra = "", attrs = "") =>
+    `<li role="none"><button type="button" class="gen-menu__item${extra}" role="menuitem" tabindex="-1"${attrs}><span class="gen-menu__icon" aria-hidden="true">${ic ? icon(ic, 20) : ""}</span><span class="gen-menu__label">${label}</span>${hint ? `<span class="gen-menu__hint gen-mono">${hint}</span>` : ""}</button></li>`;
+  const stateCls = { hover: " is-hover", focus: " is-focus" }[state] || "";
+  return (
+    item("Open request", "open", "Enter", stateCls) +
+    item("Duplicate", "copy", "D") +
+    item(
+      'Archive<span class="gen-sr">, unavailable until the request closes</span>',
+      "",
+      "",
+      "",
+      ' aria-disabled="true"',
+    ) +
+    '<li role="separator" class="gen-menu__sep"></li>' +
+    item("Delete request", "trash", "", " gen-menu__item--danger")
+  );
+};
+const split = {
+  title: "Split button",
+  controls: [
+    {
+      id: "importance",
+      label: "Importance",
+      options: [
+        ["primary", "Primary"],
+        ["secondary", "Secondary"],
+      ],
+      value: "primary",
+    },
+    {
+      id: "size",
+      label: "Size",
+      options: [
+        ["small", "Small"],
+        ["medium", "Medium"],
+        ["large", "Large"],
+      ],
+      value: "medium",
+    },
+    {
+      id: "state",
+      label: "State",
+      options: [
+        ["resting", "Resting"],
+        ["hover", "Hover"],
+        ["focus", "Focus-visible"],
+        ["open", "Menu open"],
+        ["disabled", "Disabled"],
+      ],
+      value: "resting",
+    },
+  ],
+  disabled: () => ({}),
+  render(s) {
+    const base = (extra) =>
+      cls(
+        "gen-btn",
+        s.importance === "primary" && "gen-btn--primary",
+        s.size === "small" && "gen-btn--compact",
+        s.size === "large" && "gen-btn--lg",
+        extra,
+        "gen-focusable",
+      );
+    const st = stateClass[s.state];
+    const off = s.state === "disabled" ? ' aria-disabled="true"' : "";
+    const open = s.state === "open";
+    return `<div class="gen-split" role="group"><button type="button" class="${base(st)}"${off}><span class="gen-btn__label">Create request</span></button><button type="button" class="${base(`${st || ""} gen-btn--icon`)}" aria-haspopup="menu" aria-expanded="${open}" aria-label="More options"${off}>${icon("chevron", 16)}</button>${open ? `<ul class="gen-menu" role="menu" aria-label="More options">${menuItems("")}</ul>` : ""}</div>`;
+  },
+};
+
+/* ---------- Action menu ---------- */
+const menu = {
+  title: "Action menu",
+  controls: [
+    {
+      id: "open",
+      label: "Menu",
+      options: [
+        ["closed", "Closed"],
+        ["open", "Open"],
+      ],
+      value: "open",
+    },
+    {
+      id: "material",
+      label: "Material",
+      options: [
+        ["solid", "Solid"],
+        ["glass", "Glass"],
+      ],
+      value: "solid",
+    },
+    {
+      id: "item",
+      label: "Item state",
+      options: [
+        ["resting", "Resting"],
+        ["hover", "Hover"],
+        ["focus", "Focus-visible"],
+      ],
+      value: "resting",
+    },
+  ],
+  disabled(s) {
+    return s.open === "closed"
+      ? {
+          material: "A closed menu has no surface.",
+          item: "A closed menu has no items.",
+        }
+      : {};
+  },
+  normalize(s) {
+    const n = { ...s };
+    if (n.open === "closed") {
+      n.material = "solid";
+      n.item = "resting";
+    }
+    return n;
+  },
+  render(s) {
+    s = this.normalize(s);
+    const open = s.open === "open";
+    return `<div class="gen-menu-host"><button type="button" class="gen-btn gen-focusable" aria-haspopup="menu" aria-expanded="${open}"${open ? ' aria-controls="pg-menu"' : ""}><span class="gen-btn__label">Actions</span>${icon("chevron", 16)}</button>${open ? `<ul class="gen-menu${s.material === "glass" ? " gen-menu--glass" : ""}" id="pg-menu" role="menu" aria-label="Request actions">${menuItems(s.item)}</ul>` : ""}</div>`;
+  },
+};
+
+/* ---------- Filter pill ---------- */
+const pill = {
+  title: "Filter pill",
+  controls: [
+    {
+      id: "form",
+      label: "Form",
+      options: [
+        ["toggle", "Toggle"],
+        ["applied", "Applied"],
+      ],
+      value: "toggle",
+    },
+    {
+      id: "state",
+      label: "State",
+      options: [
+        ["resting", "Resting"],
+        ["hover", "Hover"],
+        ["active", "Active"],
+        ["focus", "Focus-visible"],
+        ["pressed", "Pressed"],
+        ["disabled", "Disabled"],
+      ],
+      value: "resting",
+    },
+    {
+      id: "count",
+      label: "Count",
+      options: [
+        ["no", "None"],
+        ["yes", "Shown"],
+      ],
+      value: "no",
+    },
+  ],
+  disabled(s) {
+    const d = {};
+    if (s.form === "applied") {
+      d.count = "An applied pill shows its value, not a count.";
+      d.state = {
+        note: "An applied pill has no pressed or disabled state.",
+        values: ["pressed", "disabled"],
+      };
+    }
+    return d;
+  },
+  normalize(s) {
+    const n = { ...s };
+    if (n.form === "applied") {
+      n.count = "no";
+      if (n.state === "pressed" || n.state === "disabled") n.state = "resting";
+    }
+    return n;
+  },
+  render(s) {
+    s = this.normalize(s);
+    if (s.form === "applied") {
+      const c = cls("gen-pill gen-pill--applied", stateClass[s.state]);
+      return `<span class="${c}"><button type="button" class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button type="button" class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${icon("close", 16)}</button></span>`;
+    }
+    const c = cls("gen-pill", stateClass[s.state], "gen-focusable");
+    const count =
+      s.count === "yes" ? '<span class="gen-pill__count">12</span>' : "";
+    return `<button type="button" class="${c}" aria-pressed="${s.state === "pressed"}"${s.state === "disabled" ? ' aria-disabled="true"' : ""}>Assigned to me${count}</button>`;
+  },
+};
+
+/* ---------- Head ---------- */
+const head = {
+  title: "Head",
+  controls: [
+    {
+      id: "variant",
+      label: "Variant",
+      options: [
+        ["page", "Page"],
+        ["section", "Section"],
+      ],
+      value: "page",
+    },
+    {
+      id: "intelligence",
+      label: "Intelligence",
+      options: [
+        ["none", "None"],
+        ["contextual", "Contextual"],
+      ],
+      value: "none",
+    },
+    {
+      id: "state",
+      label: "State",
+      options: [
+        ["default", "Default"],
+        ["loading", "Loading"],
+        ["error", "Error"],
+      ],
+      value: "default",
+    },
+  ],
+  disabled(s) {
+    return s.variant === "section"
+      ? { intelligence: "A section head has no wash." }
+      : {};
+  },
+  normalize(s) {
+    const n = { ...s };
+    if (n.variant === "section") n.intelligence = "none";
+    return n;
+  },
+  render(s) {
+    s = this.normalize(s);
+    const section = s.variant === "section";
+    const c = cls(
+      "gen-head",
+      section && "gen-head--section",
+      s.intelligence === "contextual" && "gen-head--wash",
+      s.state === "error" && "gen-head--error",
+    );
+    if (s.state === "loading")
+      return `<header class="${c}" aria-busy="true"><span class="gen-skeleton" style="inline-size: 96px"></span><span class="gen-skeleton" style="inline-size: 40%; block-size: 24px"></span><span class="gen-skeleton" style="inline-size: 64%"></span><span class="gen-sr">Loading request</span></header>`;
+    const ai = s.intelligence === "contextual";
+    const tag = section ? "h2" : "h1";
+    const crumbs = section
+      ? ""
+      : '<nav aria-label="Breadcrumb"><ol class="gen-head__crumbs"><li><a class="gen-link gen-focusable" href="#">Workspace</a></li><li><a class="gen-link gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol></nav>';
+    const title = section
+      ? "Open requests"
+      : ai
+        ? "Draft summary"
+        : "Review request";
+    const actions = section
+      ? '<a class="gen-link gen-focusable" href="#">View all</a>'
+      : `<button type="button" class="gen-btn gen-focusable"><span class="gen-btn__label">${ai ? "Edit" : "Share"}</span></button><button type="button" class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">${ai ? "Accept draft" : "Approve"}</span></button>`;
+    const alert =
+      s.state === "error"
+        ? `<div class="gen-alert" role="alert">${icon("danger", 16)}<span>Approval failed. Retry the request.</span></div>`
+        : "";
+    const desc =
+      section || ai
+        ? ""
+        : '<p class="gen-head__desc">Check the summary, add comments, and approve or return the request.</p>';
+    const meta = section
+      ? ""
+      : ai
+        ? `<div class="gen-head__meta"><span class="gen-flag gen-flag--ai">${icon("ai", 16)}<span class="gen-flag__label">Generated draft</span></span><span>Written from 3 sources</span></div>`
+        : `<div class="gen-head__meta"><span class="gen-mono">REQ-1042</span><span class="gen-flag gen-flag--info">${icon("info", 16)}<span class="gen-flag__label">In review</span></span><span>Updated <time class="gen-mono">09:42</time></span></div>`;
+    return `<header class="${c}">${crumbs}<div class="gen-head__row"><${tag} class="gen-head__title">${title}</${tag}><div class="gen-head__actions">${actions}</div></div>${alert}${desc}${meta}</header>`;
   },
 };
 
@@ -431,7 +759,17 @@ const row = {
   },
 };
 
-export const playgrounds = { button, input, toast, row };
+export const playgrounds = {
+  button,
+  split,
+  menu,
+  input,
+  toast,
+  pill,
+  flag,
+  head,
+  row,
+};
 
 export function defaults(pg) {
   const s = {};
@@ -492,3 +830,9 @@ export function highlight(code) {
       '$1<span class="tk-a">$2</span>$3',
     );
 }
+
+/* A ruled-out control is a note string (whole group) or { note, values } (some choices). */
+export const isBlocked = (off, value) =>
+  Boolean(off) && (typeof off === "string" || off.values.includes(value));
+export const noteOf = (off) =>
+  !off ? "" : typeof off === "string" ? off : off.note;

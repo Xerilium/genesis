@@ -39,7 +39,7 @@ Product Engineer needs to install one package and import its components and CSS 
 
 Product Engineer needs typed components so that every product builds the same controls without writing CSS.
 
-- **FR:components.set** (P1): Package MUST export Button, SplitButton, Input, TextField, Menu, MenuItem, MenuSeparator, Toast, FilterPill, List, ListRow, and Icon
+- **FR:components.set** (P1): Package MUST export Button, SplitButton, Input, TextField, Menu, MenuItem, MenuSeparator, Toast, FilterPill, Flag, Head, List, ListRow, and Icon
 - **FR:components.classes** (P1): Each component MUST render the `gen-*` classes that its props select
   > - @req FR:design-foundations/shape
 - **FR:components.passthrough** (P2): Each component MUST pass through the native attributes of its root element
@@ -65,6 +65,18 @@ Product Engineer needs typed components so that every product builds the same co
   - **FR:components.menu.trigger** (P1): Menu MUST pass the trigger wiring to the `trigger` render function
 - **FR:components.toast** (P1): Toast MUST accept `status` as `neutral` (default), `success`, `info`, `warning`, or `danger`, plus `title`, `actions`, `onDismiss`, `duration`, and `dismissLabel`
 - **FR:components.pill** (P2): FilterPill MUST accept toggle props `pressed`, `count`, and `disabled`, or applied props `field`, `onRemove`, `onEdit`, `editLabel`, and `removeLabel`
+- **FR:components.flag** (P2): Flag MUST accept these props
+  - **FR:components.flag.status** (P2): Flag MUST accept `status` as `neutral` (default), `success`, `info`, `warning`, `danger`, or `intelligence`
+  - **FR:components.flag.size** (P2): Flag MUST accept `size` as `default` or `compact`
+  - **FR:components.flag.emphasis** (P2): Flag MUST accept `emphasis` as `default` or `quiet`
+  - **FR:components.flag.icon** (P3): Flag MUST accept `icon` to replace the icon of its status
+  - **FR:components.flag.static** (P2): Flag MUST render a non-interactive element with an icon and a text label
+- **FR:components.head** (P2): Head MUST accept `title`, `level`, `variant`, `breadcrumb`, `actions`, `description`, `meta`, `intelligence`, `state`, `error`, `loadingLabel`, and `breadcrumbLabel`
+  - **FR:components.head.variant** (P2): Head MUST accept `variant` as `page` (default) or `section`
+  - **FR:components.head.intelligence** (P2): Head MUST accept `intelligence` as `none` (default) or `contextual`
+  - **FR:components.head.state** (P2): Head MUST accept `state` as `default`, `loading`, or `error`
+  - **FR:components.head.breadcrumb** (P2): Head MUST render `breadcrumb` as links with the last item as the current page
+  - **FR:components.head.level** (P2): Head MUST render its title as a heading at `level`, 1 by default for a page head and 2 for a section head
 - **FR:components.list** (P2): List and ListRow MUST accept `title`, `href`, `onClick`, `meta`, `trailing`, `selected`, `disabled`, `intelligence`, `state`, `selectedLabel`, `loadingLabel`, and `leading`
   - **FR:components.list.state** (P2): ListRow MUST accept `state` as `default`, `loading`, or `error`
   - **FR:components.list.element** (P2): ListRow MUST render a link when `href` is set and a button when only `onClick` is set
@@ -136,6 +148,9 @@ Product Engineer needs components that meet the access rules so that every perso
   - **FR:access.pill.names** (P2): Applied FilterPill MUST name its edit and remove buttons with the field
 - **FR:access.field** (P1): TextField MUST link the label, and the help text through `aria-describedby`
   - **FR:access.field.error** (P1): Input MUST set `aria-invalid` when `state` is `error`
+- **FR:access.flag** (P2): Flag MUST carry its meaning in its icon and label, never in color alone
+  > - @req FR:design-inclusion/wcag.color
+- **FR:access.head** (P2): Head MUST name its breadcrumb navigation, mark the current page with `aria-current="page"`, set `aria-busy` while loading, and announce an error with role `alert`
 - **FR:access.row** (P2): ListRow MUST announce a selected row and a loading row to screen readers
 - **FR:access.motion** (P1): Stylesheet MUST remove nonessential movement under reduced motion and keep static states
   > - @req FR:design-inclusion/motion

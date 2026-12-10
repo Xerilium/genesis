@@ -1,0 +1,98 @@
+/* ---------- Status flag ---------- */
+/* Flags are status, not controls: 2px radius, no border, tinted surface, icon lead, no pointer */
+.gen-flag {
+  --flag-fg: var(--gen-color-status-neutral-foreground);
+  --flag-bg: var(--gen-color-status-neutral-background);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gen-space-1);
+  min-block-size: 24px;
+  max-inline-size: 100%;
+  padding-inline: var(--gen-space-1) var(--gen-space-2);
+  border: var(--gen-shape-stroke-hairline) solid transparent;
+  border-radius: var(--gen-shape-radius-sm);
+  background: var(--flag-bg);
+  color: var(--flag-fg);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+  font-weight: var(--gen-font-weight-medium);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+.gen-flag--success {
+  --flag-fg: var(--gen-color-status-success-foreground);
+  --flag-bg: var(--gen-color-status-success-background);
+}
+
+.gen-flag--warning {
+  --flag-fg: var(--gen-color-status-warning-foreground);
+  --flag-bg: var(--gen-color-status-warning-background);
+}
+
+.gen-flag--danger {
+  --flag-fg: var(--gen-color-status-danger-foreground);
+  --flag-bg: var(--gen-color-status-danger-background);
+}
+
+.gen-flag--info {
+  --flag-fg: var(--gen-color-status-info-foreground);
+  --flag-bg: var(--gen-color-status-info-background);
+}
+
+/* Intelligence provenance: contextual treatment, independent of semantic status */
+.gen-flag--ai {
+  --flag-fg: var(--gen-color-text-primary);
+  background:
+    linear-gradient(var(--gen-color-ai-tint), var(--gen-color-ai-tint))
+      padding-box,
+    linear-gradient(
+        var(--gen-color-surface-canvas),
+        var(--gen-color-surface-canvas)
+      )
+      padding-box,
+    var(--gen-gradient-rim) border-box;
+}
+
+.gen-flag--compact {
+  min-block-size: 20px;
+  padding-inline: var(--gen-space-1);
+}
+
+/* Quiet: semantic icon and text without a background */
+.gen-flag--quiet {
+  --flag-bg: transparent;
+  padding-inline: 0;
+}
+
+.gen-flag--loading {
+  inline-size: 72px;
+  background: var(--gen-color-surface-sunken);
+}
+
+.gen-flag__label {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status in rows and tables is icon plus text: quiet, no pill or fill */
+.gen-row .gen-flag:not(.gen-flag--ai),
+.gen-table .gen-flag:not(.gen-flag--ai) {
+  --flag-bg: transparent;
+  padding-inline: 0;
+  color: var(--gen-color-text-primary);
+}
+
+.gen-row .gen-flag:not(.gen-flag--ai) .gen-icon,
+.gen-table .gen-flag:not(.gen-flag--ai) .gen-icon {
+  color: var(--flag-fg);
+}
+
+/* Forced colors: the gradient edge vanishes, so draw a real border */
+@media (forced-colors: active) {
+  .gen-flag--ai {
+    border-color: Highlight;
+  }
+}

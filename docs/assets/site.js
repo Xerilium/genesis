@@ -1,5 +1,11 @@
 /* Genesis site behavior: live demos, tabs, visualizers, search. */
-import { playgrounds, format, highlight } from "./playgrounds.mjs";
+import {
+  playgrounds,
+  format,
+  highlight,
+  isBlocked,
+  noteOf,
+} from "./playgrounds.mjs";
 import { startFlux } from "./flux.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -41,9 +47,11 @@ $$("[data-playground]").forEach((el) => {
     pg.controls.forEach((c) => {
       const set = $(`[data-control="${c.id}"]`, form);
       const note = $("[data-note]", set);
-      $$("input", set).forEach((i) => (i.disabled = Boolean(off[c.id])));
+      $$("input", set).forEach(
+        (i) => (i.disabled = isBlocked(off[c.id], i.value)),
+      );
       note.hidden = !off[c.id];
-      note.textContent = off[c.id] || "";
+      note.textContent = noteOf(off[c.id]);
     });
     const html = pg.render(s);
     stage.innerHTML = html;

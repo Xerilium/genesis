@@ -24,3 +24,7 @@ export { List, ListRow } from "./components/ListRow";
 export type { ListProps, ListRowProps } from "./components/ListRow";
 export { Icon } from "./components/Icon";
 export type { IconProps } from "./components/Icon";
+export { Flag } from "./components/Flag";
+export type { FlagProps, FlagStatus } from "./components/Flag";
+export { Head } from "./components/Head";
+export type { HeadProps, HeadCrumb } from "./components/Head";

@@ -28,6 +28,12 @@ Product Designer needs a site that shows foundations, components, and guidance s
   - **FR:pages.groups.foundations** (P1): Site MUST give each foundations page its own path: `foundations/color`, `typography`, `geometry`, `layering`, `motion`, and `composition`
     > - @req FR:design-foundations/color
   - **FR:pages.groups.components** (P1): Site MUST give each component group its own path: `components/actions`, `inputs`, `navigation`, `feedback`, `data`, and `intelligence`
+  - **FR:pages.groups.board** (P1): Site MUST give each board component its own page under `components/`: `list-row`, `head`, `split-button`, `action-menu`, `filter-pills`, `flag`, and `toast`
+    > - @req FR:react/components.set
+    - **FR:pages.groups.board.sections** (P1): Each board component page MUST hold a live playground, a states row, variants, anatomy, do and don't pairs, accessibility notes, and code
+    - **FR:pages.groups.board.classes** (P1): Each board component page MUST show only `gen-*` markup that the hosted stylesheet styles
+      > - @req FR:react/css.markup
+    - **FR:pages.groups.board.nav** (P2): Site MUST list each board component page in the Components navigation group
   - **FR:pages.groups.resources** (P2): Site MUST give each resource its own path: `resources/principles` and `resources/voice`
   - **FR:pages.groups.mockups** (P2): Site MUST host the static component mockups under `mockups/`, each with a light and a dark screenshot
   - **FR:pages.groups.home** (P2): Site MUST open on a landing page that links to every group

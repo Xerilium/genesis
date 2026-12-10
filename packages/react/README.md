@@ -63,6 +63,8 @@ Names follow `--gen-{group}-{name}`. Groups: `color`, `font`, `space`, `size`, `
 | `Menu`, `MenuItem`, `MenuSeparator` | Menu: `label`, `trigger`, `glass`, `open`, `defaultOpen`, `onOpenChange`; MenuItem: `onSelect`, `icon`, `shortcut`, `danger`, `disabled`, `checked`                                                                | `gen-menu-host`, `gen-menu`, `--glass`, `gen-menu__item`                                                           |
 | `Toast`                             | `status` neutral, success, info, warning, danger; `title`, `actions`, `onDismiss`, `duration`                                                                                                                      | `gen-toast`, `--success`, `--info`, `--warning`, `--danger`                                                        |
 | `FilterPill`                        | Toggle: `pressed`, `count`, `disabled`. Applied: `field`, `onRemove`, `onEdit`                                                                                                                                     | `gen-pill`, `--applied`                                                                                            |
+| `Flag`                              | `status` neutral, success, info, warning, danger, intelligence; `size` default, compact; `emphasis` default, quiet; `icon`                                                                                         | `gen-flag`, `--success`, `--info`, `--warning`, `--danger`, `--ai`, `--compact`, `--quiet`                         |
+| `Head`                              | `title`, `level`, `variant` page, section; `breadcrumb`, `actions`, `description`, `meta`, `intelligence`, `state` default, loading, error; `error`                                                                | `gen-head`, `--section`, `--wash`, `--error`, `gen-alert`                                                          |
 | `List`, `ListRow`                   | `title`, `href` or `onClick`, `meta`, `trailing`, `selected`, `disabled`, `intelligence`, `state` default, loading, error                                                                                          | `gen-list`, `gen-row`, `--ai`, `--error`, `--loading`                                                              |
 | `Icon`                              | `path`, `size` 16, 20, 24                                                                                                                                                                                          | `gen-icon`                                                                                                         |
 
@@ -74,6 +76,8 @@ State helper classes `is-hover`, `is-active`, `is-focus`, `is-selected`, and `is
 - `disabled` and `busy` Buttons stay focusable and set `aria-disabled` and `aria-busy`.
 - Icon-only Buttons require `aria-label`.
 - Menu: `aria-haspopup`, `aria-expanded`, `aria-controls` on the trigger; ArrowUp, ArrowDown, Home, End, Escape, and Tab behave as the menu pattern defines; focus returns to the trigger on close.
+- Flag carries its meaning in its icon and label; it is not interactive.
+- Head names its breadcrumb, marks the current page with `aria-current="page"`, sets `aria-busy` while loading, and announces an error with `role="alert"`.
 - Toast uses `role="alert"` for danger and `role="status"` otherwise; auto-dismiss pauses on hover and focus.
 - Reduced motion, coarse pointers (44px targets), and forced colors are handled in CSS.
 

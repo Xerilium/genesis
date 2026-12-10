@@ -23,7 +23,7 @@ Let a reader change a component's options and see the real result. A playground 
 Product Designer needs to change a component's options and see it update so that the right variant is clear before any code is written.
 
 - **FR:play.@attr** (P1): Interface: `data-playground="<name>"` on a page element, with one form of controls, one stage, and one code block
-- **FR:play.set** (P1): Site MUST offer a playground for Button, Input, Toast, and List row
+- **FR:play.set** (P1): Site MUST offer a playground for Button, Split button, Action menu, Input, Toast, Filter pill, Flag, Head, and List row
   > - @req FR:react/components.set
 - **FR:play.input** (P1): Control — one radio group per option, with one choice selected
 - **FR:play.render** (P1): Playground MUST render the stage from real `gen-*` markup that the hosted stylesheet styles
@@ -45,6 +45,16 @@ Product Designer needs controls that match the component's props so that a demo 
   > - @req FR:react/components.toast
 - **FR:controls.row** (P2): List row playground MUST offer state, intelligence, and selection
   > - @req FR:react/components.list
+- **FR:controls.split** (P2): Split button playground MUST offer importance, size, and state
+  > - @req FR:react/components.split
+- **FR:controls.menu** (P2): Action menu playground MUST offer open, material, and item state
+  > - @req FR:react/components.menu
+- **FR:controls.pill** (P2): Filter pill playground MUST offer form, state, and count
+  > - @req FR:react/components.pill
+- **FR:controls.flag** (P2): Flag playground MUST offer status, size, and emphasis
+  > - @req FR:react/components.flag
+- **FR:controls.head** (P2): Head playground MUST offer variant, intelligence, and state
+  > - @req FR:react/components.head
 - **FR:controls.state** (P2): Playground MUST show hover, active, and focus through the reference state classes
   > - @req FR:react/css.states
 - **FR:controls.blocked** (P1): Playground MUST disable a choice that the current options rule out

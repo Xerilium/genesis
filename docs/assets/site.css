@@ -2856,3 +2856,19 @@ details:not([open]) > .gen-doc-nav__h .gen-icon {
     background: CanvasText;
   }
 }
+
+/* ---------- Board component pages ---------- */
+.gen-doc-stage:has(.gen-split > .gen-menu) {
+  min-block-size: 280px;
+  align-items: flex-start;
+  overflow: visible;
+}
+.gen-doc-states:has(.gen-head),
+.gen-doc-states:has(.gen-list) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.gen-doc-herostage .gen-menu,
+.gen-doc-stage .gen-menu {
+  min-inline-size: 0;
+  inline-size: min(256px, calc(100vw - 112px));
+}
