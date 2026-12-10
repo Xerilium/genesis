@@ -98,6 +98,38 @@ gantt
 
 A wave holds features that do not depend on each other. A wave starts after the waves it depends on finish. A check mark links a feature to its spec.
 
+### Milestones
+
+A milestone is a release. Each milestone holds features and the open PRs that deliver them. Milestones ship in order.
+
+#### 0.1: Internal release
+
+_Outcome: Reactor and Stack consume Genesis from one package and one hosted stylesheet._
+
+- Package `@xerilium/genesis-react`: foundations, `gen-*` component CSS, and typed React components.
+- Hosted CSS at `css/<MAJOR.MINOR>/genesis.css`, with `css/0/` and `css/latest/`.
+- The docs site, published to GitHub Pages. The site stays under autonomous rework.
+- Seven component mockups, each with a docs page and playground: list row, head, split button, action menu, filter pills, flag, and toast.
+- Out: Runtime packages, which 0.2 owns. Components beyond the seven, which 0.3 owns.
+
+#### 0.2: Foundation code
+
+_Outcome: Genesis runtime packages are exact copies of proven code from the source codebase, with product specifics removed._
+
+- Features: config-settings, logging, error-registry, error-handling, and the other foundational code found in the source codebase, such as i18n and URL safety.
+- Copy the latest state of each feature from the source codebase. Copy exactly, then remove product-specific names, keys, and behavior. Do not rewrite.
+- Pull requests written from the blueprint are replaced by these copies.
+- One pattern for every runtime package: classes grouped by namespace, with no loose exported functions. A spec records the pattern as `runtime-conventions`, and every package follows it.
+- Out: Product-specific code, such as auth and analytics tied to one product.
+
+#### 0.3: Product components
+
+_Outcome: Genesis holds the components Reactor needs._
+
+- Components copied from the source codebase and generalized to `gen-*` classes and `--gen-*` values.
+- Each component has a spec entry, a docs page, a playground, and tests.
+- Reactor confirms the list before work starts.
+
 ### Phase 1: UI
 
 _Strategic intent: Define the visual design system, content standards, and runtime._
@@ -111,6 +143,9 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 - ✅ [design-system](./design-system/spec.md) (Large) — Shared visual contract: Values, brand assets, and the consumer contract.
 - **config-settings** (Medium) — App configuration and feature flags.
   - Scope: In: Ordered provider pipeline of flat key/value layers, typed reads, querystring overrides. Out: Any one product's settings.
+  - Dependencies: None
+- **runtime-conventions** (Small) — One class and namespace pattern for runtime packages.
+  - Scope: In: Class and namespace layout, naming, exports, and the ban on loose functions. Out: Any one package's behavior.
   - Dependencies: None
 
 #### Wave 1.2: Design parts and logging
