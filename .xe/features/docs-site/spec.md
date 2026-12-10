@@ -116,7 +116,7 @@ Product Engineer needs the site to deploy from the repository so that a merge pu
 
 - **FR:deploy.@workflow** (P1): Interface: GitHub Actions workflow `pages`
 - **FR:deploy.trigger** (P1): Workflow MUST run on a push to the default branch that changes the site folder or the workflow
-  - **FR:deploy.trigger.preview** (P1): Workflow MUST also run on a push to the branch `feat/component-mockups` until its pull request merges, so reviewers see the site before merge
+  - **FR:deploy.trigger.preview** (P1): Workflow MUST also run on a push to the branch `feat/component-mockups` until its pull request merges
   - **FR:deploy.trigger.branches** (P1): Workflow MUST NOT run on a push to any other branch
   - **FR:deploy.trigger.manual** (P2): Workflow MUST also run on manual dispatch
 - **FR:deploy.publish** (P1): Workflow MUST publish the site folder as the Pages artifact
