@@ -117,7 +117,7 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 
 - ✅ [design-foundations](./design-foundations/spec.md) (Large) — Color, type, space, shape, elevation, icon, and gradient values.
 - ✅ [design-content](./design-content/spec.md) (Medium) — Voice, terms, message wording, and strings for every interface.
-- **logging** (Medium) — One Logger with pluggable providers.
+- ✅ [logging](./logging/spec.md) (Medium) — One Logger with pluggable providers.
   - Scope: In: Severity logs, structured telemetry, buffer, redaction, providers, consent level. Out: Any one product's events.
   - Dependencies: config-settings
 
