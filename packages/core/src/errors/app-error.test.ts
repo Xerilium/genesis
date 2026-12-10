@@ -58,9 +58,9 @@ describe('AppError.create (canonical factory)', () => {
   // @req FR:error-handling/error.detail
   it('stores optional display-only detail', () => {
     const err = AppError.create(errors, 'UnhandledError', {
-      detail: "Semantic error: SEM0100: Failed to resolve column named 'MyCol'",
+      detail: "Query error: column 'Total' not found",
     });
-    expect(err.detail).toBe("Semantic error: SEM0100: Failed to resolve column named 'MyCol'");
+    expect(err.detail).toBe("Query error: column 'Total' not found");
   });
 
   // @req FR:error-handling/error.detail
@@ -472,7 +472,11 @@ describe('AppError mitigation resolution', () => {
   // @req FR:error-handling/$external-error
   // @req FR:error-handling/error.mitigation.external
   it('ExternalError never carries a mitigation', () => {
-    const err = new ExternalError('E65001', 'The caller has not granted consent.', 'Upstream');
+    const err = new ExternalError(
+      'E1001',
+      'The caller is not allowed to read this item.',
+      'Upstream',
+    );
     expect(err.mitigation).toBeUndefined();
   });
 });
@@ -482,9 +486,13 @@ describe('ExternalError', () => {
   // @req FR:error-handling/$external-error
   // @req FR:error-handling/error.lookup.external
   it('carries the external system code, message, and source as-is', () => {
-    const err = new ExternalError('E65001', 'The caller has not granted consent.', 'Upstream');
-    expect(err.code).toBe('E65001');
-    expect(err.message).toBe('The caller has not granted consent.');
+    const err = new ExternalError(
+      'E1001',
+      'The caller is not allowed to read this item.',
+      'Upstream',
+    );
+    expect(err.code).toBe('E1001');
+    expect(err.message).toBe('The caller is not allowed to read this item.');
     expect(err.source).toBe('Upstream');
   });
 

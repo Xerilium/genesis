@@ -164,16 +164,22 @@ describe('Core registry', () => {
       entries: entries.map((e) => e.metadata),
       sourceCodes: loadWorkspaceSourceCodes(),
     });
-    // An entry whose owning area has no source folder yet cannot be referenced:
-    // the area lands in a later change. It counts as an orphan once the folder exists.
+    // These areas raise their codes in a later change. Until their source folder
+    // exists, their codes cannot be referenced. Each code counts as an orphan the
+    // moment its folder lands, so this list never hides a finished area.
+    const PENDING_AREAS = ['i18n', 'config'];
     const sourceSrc = path.join(PACKAGE_ROOT, 'src');
-    const ownerLanded = (code: string): boolean => {
+    const pending = (code: string): boolean => {
       const area = entries
         .find((e) => e.metadata.code === code)
         ?.metadata.source?.replace(/^feature:/, '');
-      return !area || fs.existsSync(path.join(sourceSrc, area));
+      return (
+        area !== undefined &&
+        PENDING_AREAS.includes(area) &&
+        !fs.existsSync(path.join(sourceSrc, area))
+      );
     };
-    const orphans = all.filter((i) => i.rule === 'orphan' && ownerLanded(i.code));
+    const orphans = all.filter((i) => i.rule === 'orphan' && !pending(i.code));
     if (orphans.length > 0) {
       const lines = orphans.map((i) => `  [${i.rule}] ${i.message}`).join('\n');
       throw new Error(`Registry orphans failed:\n${lines}`);

@@ -97,7 +97,7 @@ function resolveMitigation(errors: ErrorRegistry, code: ErrorCode): string | und
   // us, regardless of the fact that AppError's own `interpolate` (above) must never
   // touch mitigation text — a mitigation body legitimately contains literal
   // `{{like-this}}` markers or `$t(...)`-shaped substrings (e.g. remediation steps
-  // quoting a template placeholder back at the reader, or a KQL snippet that happens
+  // quoting a template placeholder back at the reader, or a query snippet that happens
   // to contain that syntax). i18next's installed default already leaves an unresolved
   // `{{var}}` untouched (`interpolation.skipOnVariables` defaults to `true`) — passed
   // explicitly here so behavior doesn't silently change on an i18next upgrade that

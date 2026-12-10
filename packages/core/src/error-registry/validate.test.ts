@@ -122,6 +122,15 @@ describe('extractSourceCodes', () => {
    * @req FR:error-registry/validate.input
    * @req FR:error-registry/validate.input.forms
    */
+  it('extracts codes from an `errors()` accessor call', () => {
+    const codes = extractSourceCodes(`return this.#errors().create('WidgetOffline');`);
+    expect(codes.has('WidgetOffline')).toBe(true);
+  });
+
+  /**
+   * @req FR:error-registry/validate.input
+   * @req FR:error-registry/validate.input.forms
+   */
   it('extracts codes from a registry read straight off the Context', () => {
     const codes = extractSourceCodes(`context.get(ErrorSlots.registry).create('WidgetOffline');`);
     expect(codes.has('WidgetOffline')).toBe(true);

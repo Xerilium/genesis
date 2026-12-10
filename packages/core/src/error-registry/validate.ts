@@ -21,12 +21,13 @@ const APP_ERROR_POSITIONAL = /new\s+AppError\s*\(\s*(?:[\w.]+\s*,\s*)?['"]([A-Z]
 // Matches `AppError.create(errors, 'Code', ...)` — the static factory call form.
 const APP_ERROR_CREATE =
   /\bAppError\.create\s*(?:<[^>]+>)?\s*\(\s*(?:[\w.]+\s*,\s*)?['"]([A-Z][A-Za-z0-9]*)['"]/g;
-// Matches `errors.create('Code', ...)`, `registry.create('Code', ...)`, and
+// Matches `errors.create('Code', ...)`, `registry.create('Code', ...)`,
+// `errors().create('Code', ...)` (an accessor named `errors`), and
 // `context.get(ErrorSlots.registry).create('Code', ...)` — the registry factory
 // call form. Limited to these receivers so `Logger.create('Source')` never reads
 // as a code.
 const REGISTRY_CREATE =
-  /(?:\b(?:errors|registry)|ErrorSlots\.registry\))\s*\.create\s*(?:<[^>]+>)?\s*\(\s*['"]([A-Z][A-Za-z0-9]*)['"]/g;
+  /(?:\b(?:errors|registry)(?:\(\))?|ErrorSlots\.registry\))\s*\.create\s*(?:<[^>]+>)?\s*\(\s*['"]([A-Z][A-Za-z0-9]*)['"]/g;
 // Matches `ErrorCodes.X` and any other `*ErrorCodes.X` accessor — covers
 // per-feature constant unions if any future feature defines its own subset
 // alongside the generated `ErrorCodes`.
