@@ -1,0 +1,23 @@
+{
+  "CatalogLoadFailed": "Could not load the localized strings for your language.",
+  "CatalogLoadFailed_mitigation": "1. Reload the page; the catalog fetch may have been transient.\n2. Confirm the device is online and the browser can reach the site's static assets.\n3. If a corporate proxy or browser extension is blocking JSON asset fetches, allow them.",
+  "CatalogLoadFailed_description": "The browser could not fetch or parse the string catalog for the active language. The page falls back to the next candidate language (or English) so it still renders.",
+  "CatalogMissing": "Showing English because no catalog is available for your language.",
+  "CatalogMissing_mitigation": "No user action is required. If your language should be supported, tell support its name so they can look into the missing translations.",
+  "CatalogMissing_description": "No string catalog is available for the active language and none of the fallback candidates resolved either. The page renders in English.",
+  "I18nInitFailed": "Could not start the localization layer.",
+  "I18nInitFailed_mitigation": "1. Reload the page; the retry usually succeeds.\n2. If it keeps happening, tell support your browser's language setting so they can check that language's translations.",
+  "I18nInitFailed_description": "The i18next initialization threw before completing, so the localization layer could not start with the requested configuration. The app retries with a bare English-only instance so the page still mounts.",
+  "MissingKey": "A string is missing from the localization catalog.",
+  "MissingKey_mitigation": "1. Reload the page; if the issue persists, the catalog is genuinely missing the entry.\n2. Contact support and include the key name shown in the page so it can be added in a future release.",
+  "MissingKey_description": "A part of the page requested a translated string that was not present in the active language's catalog. The raw key was rendered instead.",
+  "RegionInvalid": "Using the default regional format because the configured region is not a valid locale.",
+  "RegionInvalid_mitigation": "Pick a region again in the app settings, or correct the `i18n.region` value in the URL. `en_US` is the common mistake — the separator is a hyphen, not an underscore.",
+  "RegionInvalid_description": "The `i18n.region` setting is not a structurally valid BCP-47 language tag, so dates, numbers, and currencies render in the default region instead.",
+  "UnhandledError": "Something went wrong.",
+  "UnhandledError_mitigation": "1. Reload the page and try again.\n2. If it keeps happening, contact support and send the code, correlation ID, and inner errors that the page shows.",
+  "UnhandledError_description": "A part of the page failed in a way the app did not expect. The page may not work correctly until it is reloaded. This is shown when the failure has no more specific known cause.",
+  "UserSettingsPersistFailed": "Could not save your settings.",
+  "UserSettingsPersistFailed_mitigation": "1. Clear unused site data for this site in browser settings.\n2. Disable browser extensions or privacy modes that block local storage.\n3. Switch to a different browser profile that allows site storage.\n4. Reload the page. The setting will revert to its previous value until storage is available.",
+  "UserSettingsPersistFailed_description": "The browser could not persist a user setting to local storage. Local storage may be full, blocked by a privacy setting, or unavailable in the current browsing context (e.g., private browsing with strict storage limits)."
+}

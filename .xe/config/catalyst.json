@@ -1,5 +1,16 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": ["packages/*/src/", "tools/", "eslint.config.js"],
+      "test": [
+        "packages/*/src/**/*.test.ts",
+        "packages/*/src/**/*.test.tsx",
+        "packages/*/test/**",
+        "tools/**/*.test.*"
+      ]
+    }
   }
 }
