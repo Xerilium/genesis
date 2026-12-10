@@ -66,13 +66,14 @@ export function Head({
   if (state === "loading") {
     return (
       <header {...rest} className={cls} aria-busy="true">
-        <span className="gen-skeleton" style={{ inlineSize: "96px" }} />
-        <span
-          className="gen-skeleton"
-          style={{ inlineSize: "40%", blockSize: "24px" }}
-        />
-        <span className="gen-skeleton" style={{ inlineSize: "64%" }} />
-        <span className="gen-sr">{loadingLabel}</span>
+        <span className="gen-skeleton gen-head__skeleton--eyebrow" />
+        <span className="gen-skeleton gen-head__skeleton--title" />
+        <span className="gen-skeleton gen-head__skeleton--text" />
+        {createElement(
+          `h${level ?? (section ? 2 : 1)}`,
+          { className: "gen-sr" },
+          loadingLabel,
+        )}
       </header>
     );
   }

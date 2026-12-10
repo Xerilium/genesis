@@ -616,7 +616,7 @@ const head = {
       s.state === "error" && "gen-head--error",
     );
     if (s.state === "loading")
-      return `<header class="${c}" aria-busy="true"><span class="gen-skeleton" style="inline-size: 96px"></span><span class="gen-skeleton" style="inline-size: 40%; block-size: 24px"></span><span class="gen-skeleton" style="inline-size: 64%"></span><span class="gen-sr">Loading request</span></header>`;
+      return `<header class="${c}" aria-busy="true"><span class="gen-skeleton gen-head__skeleton--eyebrow"></span><span class="gen-skeleton gen-head__skeleton--title"></span><span class="gen-skeleton gen-head__skeleton--text"></span><${section ? "h2" : "h1"} class="gen-sr">Loading</${section ? "h2" : "h1"}></header>`;
     const ai = s.intelligence === "contextual";
     const tag = section ? "h2" : "h1";
     const crumbs = section

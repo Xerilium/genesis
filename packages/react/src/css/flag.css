@@ -66,11 +66,6 @@
   padding-inline: 0;
 }
 
-.gen-flag--loading {
-  inline-size: 72px;
-  background: var(--gen-color-surface-sunken);
-}
-
 .gen-flag__label {
   min-inline-size: 0;
   overflow: hidden;

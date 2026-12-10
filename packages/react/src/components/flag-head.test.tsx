@@ -44,6 +44,17 @@ describe("Flag", () => {
     );
   });
 
+  // @req FR:react/components.flag.emphasis
+  it("keeps the edge of an intelligence flag when quiet is set", () => {
+    const { container } = render(
+      <Flag status="intelligence" emphasis="quiet">
+        Generated draft
+      </Flag>,
+    );
+    expect(container.firstElementChild).toHaveClass("gen-flag--ai");
+    expect(container.firstElementChild).not.toHaveClass("gen-flag--quiet");
+  });
+
   // @req FR:react/components.flag.icon
   it("replaces the icon", () => {
     const { container } = render(
@@ -134,8 +145,9 @@ describe("Head", () => {
     expect(container.querySelectorAll(".gen-skeleton").length).toBeGreaterThan(
       0,
     );
-    expect(screen.getByText("Loading request")).toHaveClass("gen-sr");
-    expect(screen.queryByRole("heading")).toBeNull();
+    const spoken = screen.getByRole("heading", { name: "Loading request" });
+    expect(spoken).toHaveClass("gen-sr");
+    expect(screen.queryByText("Hidden")).toBeNull();
   });
 
   // @req FR:react/components.head.state

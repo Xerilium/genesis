@@ -113,3 +113,17 @@
 .gen-head--section .gen-head__row {
   align-items: center;
 }
+
+/* Loading placeholders keep the shape of the eyebrow, title, and text */
+.gen-head__skeleton--eyebrow {
+  inline-size: 96px;
+}
+
+.gen-head__skeleton--title {
+  inline-size: 40%;
+  block-size: var(--gen-space-6);
+}
+
+.gen-head__skeleton--text {
+  inline-size: 64%;
+}

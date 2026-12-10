@@ -44,7 +44,8 @@ export function Flag({
         status !== "neutral" &&
           `gen-flag--${status === "intelligence" ? "ai" : status}`,
         size === "compact" && "gen-flag--compact",
-        emphasis === "quiet" && "gen-flag--quiet",
+        // Intelligence provenance always keeps its edge.
+        emphasis === "quiet" && status !== "intelligence" && "gen-flag--quiet",
         className,
       )}
     >
