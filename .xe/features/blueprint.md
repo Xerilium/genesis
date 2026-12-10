@@ -109,7 +109,7 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 #### Wave 1.1: Roots
 
 - ✅ [design-system](./design-system/spec.md) (Large) — Shared visual contract: Values, brand assets, and the consumer contract.
-- **config-settings** (Medium) — App configuration and feature flags.
+- ✅ [config-settings](./config-settings/spec.md) (Medium) — App configuration and feature flags.
   - Scope: In: Ordered provider pipeline of flat key/value layers, typed reads, querystring overrides. Out: Any one product's settings.
   - Dependencies: None
 
