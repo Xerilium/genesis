@@ -102,7 +102,7 @@ export class Querystring {
         const eqIdx = part.indexOf('=');
         const rawKey = eqIdx === -1 ? part : part.slice(0, eqIdx);
         // A malformed percent-sequence (e.g. `?bad=%E0%A4`) throws URIError out
-        // of decodeURIComponent. Swallowing it per-token isolates the damage to
+        // of decodeURIComponent. Swallowing it per-part isolates the damage to
         // that one query param rather than blocking app start-up via Config.load().
         let key: string;
         try {

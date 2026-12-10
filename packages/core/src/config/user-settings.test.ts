@@ -814,7 +814,7 @@ describe('UserSettings observable traces', () => {
 
   /**
    * Every one of these is a legitimate enum-LOOKING
-   * token — short, letter-bearing, no punctuation the shape test rejects — and
+   * value — short, letter-bearing, no punctuation the shape test rejects — and
    * every one is a user-named resource identifier lifted from the user's own
    * data. A value-shape guard alone cannot tell them apart from `dark`;
    * only the KEY knows whether the vocabulary is ours or the user's. These
@@ -857,7 +857,7 @@ describe('UserSettings observable traces', () => {
     // Dashless 32-char GUID: hex, letter-bearing, short enough to slip past a
     // naive length cap — the pure-hex guard must still suppress it.
     ['deadbeefdeadbeefdeadbeefdeadbeef'],
-    // 16-char pure-hex token (below the 24-char length cap).
+    // 16-char pure-hex value (below the 24-char length cap).
     ['feedface12345678'],
   ])('set() trace suppresses off-shape value %s even on an allow-listed key', (value) => {
     settings.set('ui.theme', value);
@@ -870,7 +870,7 @@ describe('UserSettings observable traces', () => {
 
   /**
    * The shape gate alone could never have covered this: a resource group or VM
-   * name is a short punctuation-free token holding a letter, which is exactly
+   * name is a short punctuation-free value holding a letter, which is exactly
    * what an enum value looks like. Only membership tells them apart, so a
    * setting nobody listed sends neither its name nor its value.
    *

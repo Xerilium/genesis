@@ -7,7 +7,7 @@ const SCHEMA_VERSION = 1;
 
 /**
  * Shape gate applied to an allow-listed value, behind the list rather than
- * instead of it: a short enum-like token holding at least one letter — no
+ * instead of it: a short enum-like value holding at least one letter — no
  * whitespace, no scheme/host punctuation, no sentence-length payloads, and never
  * an all-digit or long pure-hex string (which is what a figure or account number or a
  * dashless GUID looks like). Matches `dark`, `fr`, `en-US`, `Telemetry`.
