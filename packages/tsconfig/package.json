@@ -1,0 +1,18 @@
+{
+  "name": "@xerilium/genesis-tsconfig",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Shared TypeScript config presets for the Genesis monorepo.",
+  "files": [
+    "base.json",
+    "browser.json",
+    "react.json",
+    "node.json"
+  ],
+  "exports": {
+    "./base.json": "./base.json",
+    "./browser.json": "./browser.json",
+    "./react.json": "./react.json",
+    "./node.json": "./node.json"
+  }
+}
