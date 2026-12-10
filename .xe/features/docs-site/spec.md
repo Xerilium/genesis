@@ -44,7 +44,7 @@ Product Engineer needs one build command so that the site folder always matches 
 - **FR:build.input** (P1): Page definitions and design-language sections in the repository
 - **FR:build.generate** (P1): Build script MUST generate every page and the search index from its sources
 - **FR:build.search** (P2): Build script MUST list each section of each page in the search index with its title, group, address, and text
-- **FR:build.nojekyll** (P2): Site folder MUST hold a `.nojekyll` file
+- **FR:build.nojekyll** (P2): Build script MUST write a `.nojekyll` file to the site folder
 - **FR:build.sync** (P1): Build script MUST produce the same output from the same sources
 - **FR:build.output** (P1): Site folder — pages, assets, search index, and hosted CSS
 
@@ -76,20 +76,6 @@ Product Designer needs to move around and search the site so that any foundation
   > - @req FR:react/fonts.network
 - **FR:browse.responsive** (P2): Site MUST show every page without clipped content at widths from 320px up
 
-### FR:deploy: Pages deploy
-
-Product Engineer needs the site to deploy from the repository so that a merge publishes it.
-
-- **FR:deploy.@workflow** (P1): Interface: GitHub Actions workflow `pages`
-- **FR:deploy.trigger** (P1): Workflow MUST run on a push to the default branch that changes the site folder or the workflow
-  - **FR:deploy.trigger.preview** (P1): Workflow MUST also run on a push to the branch `feat/component-mockups` until its pull request merges
-  - **FR:deploy.trigger.branches** (P1): Workflow MUST NOT run on a push to any other branch
-  - **FR:deploy.trigger.manual** (P2): Workflow MUST also run on manual dispatch
-- **FR:deploy.publish** (P1): Workflow MUST publish the site folder as the Pages artifact
-  - **FR:deploy.publish.css** (P1): Workflow MUST publish the hosted CSS folders with the site
-- **FR:deploy.serial** (P2): Workflow MUST cancel a run that a newer run replaces
-- **FR:deploy.permissions** (P1): Workflow MUST request only read access to contents and write access to Pages and the identity service
-
 ### FR:css: Hosted CSS
 
 Product Engineer needs the stylesheet at stable addresses so that a product loads Genesis with one link and no package.
@@ -104,14 +90,10 @@ Product Engineer needs the stylesheet at stable addresses so that a product load
   > - @req FR:react/compat.moving.major
 - **FR:css.latest** (P1): Site MUST hold `css/latest` as a copy of the newest release
   > - @req FR:react/compat.moving.latest
-- **FR:css.refresh** (P1): Release MUST replace the `css/<MAJOR>` and `css/latest` folders whole
+- **FR:css.refresh** (P1): Release workflow MUST replace the `css/<MAJOR>` and `css/latest` folders whole
 - **FR:css.fonts** (P1): Site MUST hold every font file in one shared folder `css/fonts`
   - **FR:css.fonts.url** (P1): Each stylesheet MUST point to its fonts by a relative URL that resolves to `css/fonts` from any version folder
   - **FR:css.fonts.names** (P2): Font file names MUST carry a content hash
-  - **FR:css.fonts.cache** (P3): Consumers MAY cache a font file for the life of its name
-- **FR:css.consume** (P1): Consumer MUST pin `css/<MAJOR.MINOR>` to get an unchanging stylesheet
-  - **FR:css.consume.major** (P2): Consumer SHOULD link `css/<MAJOR>` to get fixes and additions with no breaking change
-  - **FR:css.consume.latest** (P3): Consumer MUST NOT link `css/latest` where a breaking change is unacceptable
 - **FR:css.contents** (P1): Hosted stylesheet MUST match the `./css` stylesheet of the same package version, with fonts by URL
   > - @req FR:react/package.@css
 - **FR:css.output** (P1): Stylesheet — one link in the consumer's page
@@ -128,5 +110,6 @@ None
 
 ## External Dependencies
 
-- GitHub Pages and the `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages` actions
-- `markdown-it` and `node-html-parser` (build)
+- **GitHub Pages** — hosts the static site
+- **`markdown-it`** — renders Markdown at build time
+- **`node-html-parser`** — reads mockup HTML at build time

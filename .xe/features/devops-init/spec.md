@@ -21,21 +21,20 @@ Product Engineer needs the repo prerequisites installed with one command so that
 
 - **FR:init.@script** (P1): Interface: `pnpm init:repo`, a TypeScript script at `scripts/init.ts`
 - **FR:init.input** (P2):
-  - Upgrade (boolean) – Default: false; upgrades tools that are already present
   - DryRun (boolean) – Default: false; previews actions without changing the machine
 - **FR:init.node** (P1): Script MUST install Node.js 22 when it is missing
 - **FR:init.pnpm** (P1): Script MUST activate pnpm through Corepack at the version the repo pins
 - **FR:init.gh** (P1): Script MUST install the GitHub CLI (`gh`) when it is missing
 - **FR:init.deps** (P2): Script MUST install workspace dependencies with `pnpm install --frozen-lockfile`
-- **FR:init.upgrade** (P2): Script MUST skip a tool that is already present unless the `Upgrade` input is true
+- **FR:init.upgrade** (P2): Script MUST upgrade each present tool that is older than the version the repo requires
 - **FR:init.idempotent** (P1): Script MUST make no change and raise no error when re-run after every tool is present
 - **FR:init.detect** (P1): Script MUST check each tool before the install decision
   - **FR:init.detect.after** (P1): Script MUST check each tool again after any install
   - **FR:init.detect.failed** (P1): Script MUST report `Failed` when the tool is still absent after install
-- **FR:init.output** (P1): Per-tool status summary, printed at the end of every run
-  - **FR:init.output.states** (P1): Summary MUST report each tool as `Installed`, `Upgraded`, `Already installed`, `Would install`, or `Failed`
-  - **FR:init.output.failed** (P1): Summary MUST carry the error reason for each `Failed` tool
+- **FR:init.report** (P1): Script MUST report each tool as `Installed`, `Upgraded`, `Already installed`, `Would install`, or `Failed`
+  - **FR:init.report.failed** (P1): Script MUST carry the error reason for each `Failed` tool
 - **FR:init.exit** (P2): Script MUST exit non-zero when any tool reports `Failed`
+- **FR:init.output** (P1): Status summary (string) — one line per tool, printed at the end of every run
 
 ### Non-functional Requirements
 

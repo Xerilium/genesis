@@ -29,6 +29,7 @@ Product Engineer needs every pull request and every push to `main` checked autom
   - **FR:ci.gates.typecheck** (P1): CI workflow MUST type-check every package that has a typecheck script
   - **FR:ci.gates.build** (P1): CI workflow MUST build every package that has a build script
   - **FR:ci.gates.test** (P1): CI workflow MUST run the tests of every package that has a test script
+  - **FR:ci.gates.spec** (P1): CI workflow MUST run `npx catalyst check` and fail on any finding
 - **FR:ci.gates.skip** (P2): CI workflow MUST skip a package gate when the package defines no script for it
 - **FR:ci.timeout** (P2): CI workflow MUST bound every job to 15 minutes or less
 - **FR:ci.permissions** (P1): CI workflow MUST request read-only repository permission
@@ -57,7 +58,6 @@ Product Engineer needs every build to carry one semver version so that anyone ca
 
 - **FR:version.source** (P1): Package manifest MUST hold the package version in its `version` field
 - **FR:version.semver** (P1): Package manifest version MUST be valid semantic versioning
-  - Maintainers raise the major version for a breaking change (removing or renaming a `--gen-*` property, a `gen-*` class, or a public prop), the minor version for an added value, class, or prop, and the patch version for a fix that changes no public name. A person decides this, so it is guidance and not a requirement.
 - **FR:version.stamp** (P2): Package build script MUST write the version into the package build output
 - **FR:version.tag** (P1): Release workflow MUST tag each release `v` followed by the package version
 - **FR:version.check** (P1): CI workflow MUST fail when a package version is not valid semver
