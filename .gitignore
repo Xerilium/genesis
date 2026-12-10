@@ -10,3 +10,4 @@ coverage/
 # Catalyst
 .xe/runs/
 .claude/settings.local.json
+coverage/
