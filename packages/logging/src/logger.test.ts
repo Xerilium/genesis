@@ -84,12 +84,12 @@ describe("Logger", () => {
    * @req FR:logging/$log-record
    * @req FR:logging/log.output
    */
-  it("timestamp is ISO-8601 with millisecond precision", () => {
+  it("timestamp is ISO-8601 with sub-millisecond precision", () => {
     const cap = captureProvider();
     init({ providers: [cap] });
     Logger.create("S").debug("Act");
     expect(cap.records[0]!.timestamp).toMatch(
-      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{6}Z$/,
     );
   });
 

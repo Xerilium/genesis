@@ -10,12 +10,16 @@ Spec: [`.xe/features/logging/spec.md`](../../.xe/features/logging/spec.md).
 import {
   Logger,
   consoleProvider,
+  isTelemetryEnabled,
   readLoggingLevel,
 } from "@xerilium/genesis-logging";
 
 // At startup. `Config` comes from the config package.
 const level = readLoggingLevel(Config); // reads `logging.level`
-Logger.init({ providers: level === "None" ? [] : [consoleProvider()] });
+const providers = [consoleProvider()];
+// Add a sink provider only when `isTelemetryEnabled(level)` is true.
+// A sink for `Logs` keeps `debug`, `warning`, and `error` records only.
+Logger.init({ providers });
 
 // In a component.
 const logger = Logger.create("Checkout");

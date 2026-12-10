@@ -17,8 +17,7 @@ export interface RedactionRule {
 const registeredRules: RedactionRule[] = [];
 
 /**
- * Adds a rule that every later `redact()` call
- * applies. Use it for identifiers with a stable, domain-specific shape (for
+ * Adds a rule that every later `redact()` call applies. Use it for identifiers with a stable, domain-specific shape (for
  * example a service host suffix). Keep patterns linear-time: they run over
  * every string of every record.
  *
@@ -47,33 +46,10 @@ export function _resetRedactionRulesForTests(): void {
 const GUID_RE =
   /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 
-// Begins with a consuming alternation rather than a lookbehind, because Safari
-// 16.0–16.3 lacks lookbehind, and for a cost reason: a local part has no fixed prefix at all, so on a long run
-// with no `@` this consumed the whole run at every offset — the dominant cost of
-// `redactString` on such a string (~0.7 s for 32 KB without the guard). Blocking a start INSIDE a local-part run costs no match: an
-// attempt at offset i already backtracks through every shorter local part, so if
-// i fails, i+1 over the same run cannot succeed — for a FRESH scan.
-//
-// That argument does not extend to a scan RESUMED after a match: a global regex
-// continues at the end of the previous match, and when the character there is
-// itself a valid local-part character (`.`, `-`, `_`, `+`, `%`), no boundary
-// exists at that position, so the resumed scan cannot start there OR anywhere
-// later in the same run. A single `.replace(EMAIL_RE, ...)` pass therefore
-// cannot recover: the engine, unable to start at that character, keeps
-// advancing until it reaches the NEXT `@` — which belongs to a DIFFERENT
-// address further down the run — and matches from there, greedily absorbing
-// everything between (the skipped address's local part becomes part of the
-// wrongly-matched one's domain). Re-running the SAME whole-string pass changes
-// nothing: the malformed match is stable, so a naive "repeat until the string
-// stops changing" loop exits after one address, leaving every one after the
-// second untouched in place — closes a run of two (the second match starts
-// fresh against a literal `{email}` token's own boundary character, not the
-// skipped local part) but not three or more. `redactEmails` below instead
-// finds and replaces ONE match at a time, each time re-anchoring the search to
-// the START of what is left after the previous match — `^` in `EMAIL_RE` binds
-// to that fresh start, not the resumed offset within the original string — so
-// every address in the run gets its own attempt at a boundary regardless of
-// how many precede it.
+// The pattern starts with a consuming boundary group, not a lookbehind, so a
+// scan cannot start inside a run of local-part characters. That keeps long
+// input linear. A global replace cannot resume safely after a match, so
+// `redactEmails` replaces one match at a time and restarts on the rest.
 // @req FR:logging/logger.redact.rules.email
 const EMAIL_RE =
   /(^|[^A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/;

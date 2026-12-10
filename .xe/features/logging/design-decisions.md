@@ -22,7 +22,7 @@
 
 ## Each sink has its own package
 
-**Decision**: Logging owns the rules that every provider shares: registry, buffer, and the `no-console` exclusion for provider sources. A sink that needs a vendor SDK ships in its own package and loads the SDK on first use.
+**Decision**: Logging owns the rules that every provider shares: registry, buffer, and the rule that only provider modules call `console`. A sink that needs a vendor SDK ships in its own package and loads the SDK on first use.
 
 **Rejected**: Vendor sinks inside logging, which binds provider-wide behavior to one vendor and adds a runtime dependency.
 

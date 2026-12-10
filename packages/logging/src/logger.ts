@@ -71,7 +71,12 @@ function mergeErrorData(
 
 // @req FR:logging/logger.timestamp
 function now(): string {
-  return new Date(performance.timeOrigin + performance.now()).toISOString();
+  const instant = performance.timeOrigin + performance.now();
+  const ms = Math.floor(instant);
+  const micros = Math.floor((instant - ms) * 1000);
+  return new Date(ms)
+    .toISOString()
+    .replace("Z", `${String(micros).padStart(3, "0")}Z`);
 }
 
 /**
