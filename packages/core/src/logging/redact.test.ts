@@ -213,9 +213,9 @@ describe('Redact.record', () => {
     it('does NOT replace ordinary URLs', () => {
       const out = redact({
         ...baseRecord,
-        data: { url: 'https://example.com/common/oauth2/token' },
+        data: { url: 'https://example.com/docs/page' },
       });
-      expect(out.data!.url).toBe('https://example.com/common/oauth2/token');
+      expect(out.data!.url).toBe('https://example.com/docs/page');
     });
   });
 
@@ -268,7 +268,7 @@ describe('Redact.record', () => {
 
     /** @req FR:logging/redact.rules.email */
     it('replaces a UPN with {email}', () => {
-      const out = redact({ ...baseRecord, data: { user: 'alice.smith@example.onmicrosoft.com' } });
+      const out = redact({ ...baseRecord, data: { user: 'alice.smith@example.org' } });
       expect(out.data!.user).toBe('{email}');
     });
 

@@ -89,6 +89,7 @@ export class LogSession {
    */
   #persisted(store: KeyValueStore, key: string): string | undefined {
     try {
+      // A store that throws on any read is unavailable. Probe before the real read.
       store.getItem('');
       const id = store.getItem(key);
       if (id) return id;
