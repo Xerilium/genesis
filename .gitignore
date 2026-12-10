@@ -1,5 +1,6 @@
 node_modules/
 dist/
+coverage/
 .DS_Store
 *.log
 .env*
@@ -9,3 +10,4 @@ dist/
 # Catalyst
 .xe/runs/
 .claude/settings.local.json
+coverage/
