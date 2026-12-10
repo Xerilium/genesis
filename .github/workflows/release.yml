@@ -1,0 +1,104 @@
+name: Release
+
+# Manual only. A maintainer starts this after the release pull request merges.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: [self-hosted, linux, x64, xe]
+    timeout-minutes: 20
+    env:
+      PACKAGE: "@xerilium/genesis-react"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Require main
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Release runs on main only"; exit 1; }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      # Gates: every gate runs before the npm publish step.
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level high
+      - name: Audit development dependencies
+        continue-on-error: true
+        run: pnpm audit --dev
+      - name: Read version
+        id: version
+        run: echo "version=$(node -p "require('./packages/react/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Check blockers, changelog, tag, and npm
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          blockers=$(gh issue list --label "Release: Blocker" --state open --json number --jq length)
+          prs=$(gh pr list --label "Release: Blocker" --state open --json number --jq length)
+          [ "$blockers" = "0" ] && [ "$prs" = "0" ] || { echo "::error::Open Release: Blocker items remain"; exit 1; }
+          grep -q "^## \[\?$VERSION" packages/react/CHANGELOG.md || { echo "::error::CHANGELOG.md has no entry for $VERSION"; exit 1; }
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION" >/dev/null 2>&1; then echo "::error::Tag v$VERSION exists"; exit 1; fi
+          if npm view "$PACKAGE@$VERSION" version >/dev/null 2>&1; then echo "::error::$PACKAGE@$VERSION is on npm"; exit 1; fi
+
+      # Build the hosted CSS before publish. It fails when css/<MAJOR.MINOR> exists.
+      - name: Build site CSS
+        id: css
+        run: pnpm -F "$PACKAGE" build:css:site "$GITHUB_WORKSPACE/docs/css"
+
+      - name: Publish to npm
+        id: npm
+        working-directory: packages/react
+        run: pnpm publish --access public --provenance --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Create GitHub release
+        id: release
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          cp packages/react/dist/genesis.standalone.css genesis.css
+          gh release create "v$VERSION" genesis.css --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
+      # Hand the CSS to the Pages deploy: commit it to main. A push by the workflow credential does not start
+      # the pages workflow; the maintainer runs it by hand.
+      - name: Commit site CSS
+        id: commit
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/css
+          git commit -m "chore(release): Add hosted CSS for v$VERSION"
+          git push origin HEAD:main
+      - name: Summary
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          {
+            echo "Version: $VERSION"
+            echo "npm: https://www.npmjs.com/package/$PACKAGE/v/$VERSION"
+            echo "Release: ${{ github.server_url }}/${{ github.repository }}/releases/tag/v$VERSION"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Report completed and missing steps
+        if: failure()
+        run: |
+          {
+            echo "Completed and missing steps:"
+            echo "- Site CSS build: ${{ steps.css.outcome }}"
+            echo "- npm publish: ${{ steps.npm.outcome }}"
+            echo "- GitHub release: ${{ steps.release.outcome }}"
+            echo "- Site CSS commit: ${{ steps.commit.outcome }}"
+          } >> "$GITHUB_STEP_SUMMARY"

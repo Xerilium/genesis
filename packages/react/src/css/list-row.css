@@ -1,0 +1,160 @@
+/* List row */
+/* ---------- List row ---------- */
+/* Containerless: hairline dividers between rows, transparent resting background */
+.gen-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--gen-shape-radius-none);
+  background: transparent;
+}
+
+.gen-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-4);
+  min-block-size: var(--gen-size-row);
+  padding: var(--gen-space-3) var(--gen-space-4);
+  background: transparent;
+  border-block-end: var(--gen-shape-stroke-hairline) solid
+    var(--gen-color-border-subtle);
+  transition: background-color var(--gen-motion-duration-immediate)
+    var(--gen-motion-easing-in-out);
+}
+
+.gen-row::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 2px;
+  background: transparent;
+}
+
+.gen-row__main {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.gen-row__title {
+  color: var(--gen-color-text-primary);
+  font-weight: var(--gen-font-weight-medium);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The title link covers the whole row; trailing controls sit above it */
+.gen-row__title::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.gen-row__meta {
+  color: var(--gen-color-text-secondary);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+  display: flex;
+  gap: var(--gen-space-2);
+  flex-wrap: wrap;
+}
+
+.gen-row__trail {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-3);
+  flex: none;
+}
+
+.gen-row:hover,
+.gen-row.is-hover {
+  background: var(--gen-wash-hover);
+}
+
+.gen-row:has(.gen-row__title:active),
+.gen-row.is-active {
+  background: var(--gen-wash-active);
+}
+
+/* Shared 2px ring at a 2px offset; additive, never replaces the hover wash */
+.gen-row:has(.gen-row__title:focus-visible),
+.gen-row.is-focus {
+  outline: var(--gen-shape-focus-width) solid var(--gen-color-border-focus);
+  outline-offset: var(--gen-shape-focus-offset);
+}
+
+/* Selected: restrained cool tint, a leading indicator, and a check */
+.gen-row.is-selected {
+  background: var(--gen-tint-selected);
+}
+
+.gen-row.is-selected::before {
+  background: var(--gen-indicator-selected);
+}
+
+.gen-row__check {
+  display: inline-flex;
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--gen-color-brand-foreground);
+  font-weight: var(--gen-font-weight-strong);
+}
+
+.gen-row.is-disabled {
+  cursor: not-allowed;
+}
+
+.gen-row.is-disabled .gen-row__title,
+.gen-row.is-disabled .gen-row__meta {
+  color: var(--gen-color-text-disabled);
+  font-weight: var(--gen-font-weight-regular);
+  pointer-events: none;
+}
+
+.gen-row.is-disabled .gen-row__title::after {
+  content: none;
+}
+
+.gen-row--error {
+  background: var(--gen-color-status-danger-background);
+}
+
+.gen-row--error::before {
+  background: var(--gen-color-status-danger-border);
+}
+
+/* Contextual intelligence: 1px gradient perimeter, no halo */
+.gen-row--ai {
+  background:
+    linear-gradient(
+        var(--gen-color-surface-canvas),
+        var(--gen-color-surface-canvas)
+      )
+      padding-box,
+    var(--gen-gradient-rim) border-box;
+  border: var(--gen-shape-stroke-hairline) solid transparent;
+}
+
+.gen-row--loading .gen-skeleton + .gen-skeleton {
+  margin-block-start: var(--gen-space-1);
+}
+
+.gen-list {
+  position: relative;
+}
+
+button.gen-row__title {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--gen-font-weight-medium);
+  text-align: start;
+  cursor: pointer;
+}
