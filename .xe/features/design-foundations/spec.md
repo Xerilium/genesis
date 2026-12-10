@@ -120,7 +120,8 @@ Product Engineer needs one spacing grid and one set of size classes so that layo
 - **FR:space.max-width** (P3): Foundations MUST cap app content at 1280px and reading content at 680px
 - **FR:space.density** (P1): Foundations MUST define three densities by control height
   - compact 32, default 40, comfortable 48
-  - **FR:space.density.floor** (P1): Controls MUST be 40px or taller at Medium and Large sizes, and MAY be 32px at Small size in dense data views on fine pointers
+  - **FR:space.density.floor** (P1): Controls MUST be 40px or taller at Medium and Large sizes
+  - **FR:space.density.small** (P2): Controls MAY be 32px at Small size in dense data views on fine pointers
   - **FR:space.density.compact** (P2): Foundations MUST limit compact to dense data views on fine pointers
     - **FR:space.density.compact.coarse** (P2): Foundations MUST use default density in place of compact on coarse pointers
 - **FR:space.gap** (P1): Foundations MUST keep 12px or more between adjacent interactive targets
