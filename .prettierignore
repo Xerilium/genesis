@@ -1,3 +1,10 @@
 pnpm-lock.yaml
 .xe/runs/
 dist/
+docs/index.html
+docs/foundations/
+docs/components/
+docs/resources/
+docs/assets/search.json
+docs/css/
+docs/assets/preview.css
