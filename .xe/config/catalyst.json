@@ -1,5 +1,17 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": ["packages/*/src/", ".xe/standards/"],
+      "exclude": [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/build/**",
+        "**/.git/**",
+        "**/coverage/**"
+      ]
+    }
   }
 }

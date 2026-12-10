@@ -29,7 +29,6 @@ Product Engineer needs to register logging providers so that logs reach the sink
     - **FR:providers.buffer.flush.redact** (P1): `Logger.init` MUST redact each replayed record for every provider that does not declare `unredacted`
       > - @req FR:logger.redact.bypass
 - **FR:providers.isolate** (P1): Logger MUST still deliver a record to the remaining providers when one provider throws
-- **FR:providers.sink** (P2): Provider package MUST NOT load its sink SDK at import
 
 ### FR:console: Console provider
 
@@ -39,6 +38,8 @@ Product Engineer needs a console provider so that records can be read in the con
 - **FR:console.write** (P2): Console provider MUST write severities to `console.debug`, `console.warn`, and `console.error`, and all other records to `console.log`
 - **FR:console.unredacted** (P2): Console provider MUST declare `unredacted: true`
   > - @req FR:logger.redact.bypass
+- **FR:console.only** (P2): Logging package MUST call `console` only in provider modules
+  > - @req FR:logger.redact
 
 ### FR:level: Telemetry level
 
@@ -93,6 +94,8 @@ Product Engineer needs every record to carry a session ID and a user ID that no 
 - **FR:session.opaque** (P1): `getSession()` MUST derive each ID from a random source only
 - **FR:session.storage-fallback** (P1): `getSession()` MUST return one stable in-memory ID when a storage is missing or rejects writes
   - **FR:session.storage-fallback.warn-once** (P2): `getSession()` MUST log one warning for each storage on its first fallback
+- **FR:session.lazy** (P1): `getSession()` MUST create its warning Logger on first use, never at module load
+  > - @req FR:session.storage-fallback.warn-once
 
 ### FR:log: Severity logs
 
@@ -155,22 +158,17 @@ Product Engineer needs to track a long-running operation so that completion rate
 
 Product Engineer needs one instrumentation standard so that usage and reliability stay comparable across every surface.
 
-- **FR:instrument.source** (P1): Caller MUST create its Logger with a PascalCase source
-- **FR:instrument.action** (P1): Caller MUST name every action as a PascalCase verb or noun phrase
-- **FR:instrument.behavior** (P1): Caller MUST emit a `trace` for each user action that changes what the product shows or stores
-- **FR:instrument.operation** (P1): Caller MUST open a `start` handle for each operation that awaits a network round trip
-- **FR:instrument.terminal** (P1): Caller MUST end each `start` handle with `complete`, `fail`, or `cancel`
-- **FR:instrument.retry** (P2): Caller MUST emit a record for each retry of a transient failure, with the attempt number
-- **FR:instrument.redirect** (P1): Caller MUST emit an outcome that crosses a navigation as a `trace`, not as a `start` handle
-  - **FR:instrument.redirect.modifier** (P1): Caller MUST set an explicit `actionModifier` on that `trace`
-    > - @req FR:$log-options
-- **FR:instrument.payload** (P1): Caller MUST NOT put customer values, query text, host names, or identity claims in `data`
+- **FR:instrument.@markdown** (P1): Interface: `.xe/standards/logging.md`, the instrumentation rules for engineers and agents to apply
+- **FR:instrument.standard** (P1): Standard MUST hold the one copy of the rules for sources, actions, traces, operations, retries, redirects, payloads, and Logger ownership
   > - @req FR:logger.redact
+  > - @req FR:$log-options
+- **FR:instrument.source** (P1): Logging package MUST create each of its own Loggers with a PascalCase source
+- **FR:instrument.action** (P1): Logging package MUST name each of its own actions as a PascalCase verb or noun phrase
 
 ### Non-functional Requirements
 
 - **NFR:no-customer-data** (P1): A record MUST NOT contain customer data, query text, query results, host names, credentials, or resource identifiers
-  > - @req FR:instrument.payload
+  > - @req FR:instrument.standard
   > - @req FR:logger.redact
   - **NFR:no-customer-data.opaque-ids** (P1): `getSession()` MUST return IDs that no one derives from a name, email, or tenant
     > - @req FR:session.opaque
@@ -208,12 +206,7 @@ Product Engineer needs one instrumentation standard so that usage and reliabilit
 
 ## Architecture Constraints
 
-- **AC:no-console** (P2): Source under `packages/logging/src` MUST NOT call `console` outside `providers/`
-  > - @req FR:logger.redact
-- **AC:session-leaf** (P1): `session` MUST resolve `logger` only at call time, never at module scope
-  > - @req FR:session.storage-fallback.warn-once
-- **AC:logger-ownership** (P2): An object that logs MUST own its Logger, created with its own `source`
-  - **AC:logger-ownership.no-pass** (P2): Caller MUST NOT pass a Logger across an object boundary; it MAY pass a `start` handle for one ongoing operation
+None
 
 ## External Dependencies
 
