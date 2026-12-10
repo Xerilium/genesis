@@ -1,31 +1,34 @@
-import { getSession } from "./session.js";
-
-import { redact } from "./redact.js";
-import { getProviders, init } from "./registry.js";
+import type { Context } from '../context/context.js';
+import { Redact } from './redact.js';
+import type { LogRegistry } from './registry.js';
+import { LoggingSlots } from './slots.js';
 import type {
   ActionModifier,
+  LogError,
   LogOptions,
+  LogProvider,
   LogRecord,
   Logger as LoggerInstance,
   Operation,
   SerializedError,
-  LogError,
-} from "./types.js";
+} from './types.js';
 
 /**
  * @req FR:logging/logger.emit
- * @req FR:logging/logger.redact
- * @req FR:logging/logger.redact.bypass
+ * @req FR:logging/redact.record
+ * @req FR:logging/redact.bypass
  */
-function dispatch(record: LogRecord): void {
+function dispatch(providers: LogProvider[], record: LogRecord): void {
   let redacted: LogRecord | null = null;
-  for (const provider of getProviders()) {
-    const toEmit = provider.unredacted ? record : (redacted ??= redact(record));
+  for (const provider of providers) {
+    // @req FR:logging/logger.emit.accepts
+    if (provider.accepts && !provider.accepts(record)) continue;
+    const toEmit = provider.unredacted ? record : (redacted ??= Redact.record(record));
     // @req FR:logging/providers.isolate
     try {
       provider.emit(toEmit);
     } catch {
-      // Intentionally swallow — keeping a misbehaving provider from poisoning the rest.
+      // Intentionally swallow, so a misbehaving provider cannot poison the rest.
     }
   }
 }
@@ -40,29 +43,30 @@ function serializeError(err: LogError): SerializedError {
   if (err.source !== undefined) out.source = err.source;
   if (err.correlationId !== undefined) out.correlationId = err.correlationId;
   // @req FR:logging/log.error.inner
-  if (err.innerError !== undefined)
-    out.innerError = serializeError(err.innerError);
+  if (err.innerError !== undefined) out.innerError = serializeError(err.innerError);
   // The exception's own MESSAGE never ships to telemetry (may embed user/customer
-  // data); its constructor name is a safe, always-a-class-name correlation signal —
-  // the only cause signal at all when there's no innerError chain.
+  // data); its constructor name is a safe, always-a-class-name correlation signal,
+  // the only cause signal at all when there is no innerError chain.
   // @req FR:logging/log.error.exception-name
-  if (err.exception instanceof Error)
-    out.exceptionName = err.exception.constructor.name;
+  if (err.exception instanceof Error) out.exceptionName = err.exception.constructor.name;
   return out;
 }
 
 /**
- * A supplied LogError's serialized shape overrides any caller-supplied `error`
+ * A supplied error's serialized shape overrides any caller-supplied `error`
  * key. Only the handed error is stamped with `source`; a nested `innerError`
  * keeps whatever source it carried.
  * @req FR:logging/log.error
  */
 function mergeErrorData(
+  registry: LogRegistry,
   data: Record<string, unknown> | undefined,
   error: LogError | undefined,
   source: string,
 ): Record<string, unknown> | undefined {
   if (error === undefined) return data;
+  // @req FR:logging/log.error.logged
+  registry.markLogged(error);
   // @req FR:logging/log.error.source
   // @req FR:logging/log.error.source.keep-origin
   if (error.source === undefined) error.source = source;
@@ -71,12 +75,7 @@ function mergeErrorData(
 
 // @req FR:logging/logger.timestamp
 function now(): string {
-  const instant = performance.timeOrigin + performance.now();
-  const ms = Math.floor(instant);
-  const micros = Math.floor((instant - ms) * 1000);
-  return new Date(ms)
-    .toISOString()
-    .replace("Z", `${String(micros).padStart(3, "0")}Z`);
+  return new Date(performance.timeOrigin + performance.now()).toISOString();
 }
 
 /**
@@ -89,6 +88,7 @@ function now(): string {
  * @req FR:logging/start.output
  */
 function emit(
+  context: Context,
   source: string,
   action: string,
   actionModifier: ActionModifier,
@@ -97,7 +97,7 @@ function emit(
   options: LogOptions | undefined,
 ): void {
   // @req NFR:logging/no-customer-data.opaque-ids
-  const { sessionId, userId } = getSession();
+  const { sessionId, userId } = context.get(LoggingSlots.session).get();
   const record: LogRecord = {
     source,
     action,
@@ -108,7 +108,7 @@ function emit(
     duration: options?.duration ?? duration,
     ...(data !== undefined ? { data } : {}),
   };
-  dispatch(record);
+  dispatch(context.get(LoggingSlots.registry).getProviders(), record);
 }
 
 /**
@@ -121,90 +121,107 @@ function emit(
  * @req FR:logging/start.operation.complete
  */
 function makeOperation(
+  context: Context,
   source: string,
   action: string,
   initial: Record<string, unknown> | undefined,
 ): Operation {
+  const registry = context.get(LoggingSlots.registry);
   const accumulated: Record<string, unknown> = initial ? { ...initial } : {};
   const startMark = performance.now();
   // Initial 'start' record carries duration 0.
-  emit(source, action, "start", { ...accumulated }, 0, undefined);
+  emit(context, source, action, 'start', { ...accumulated }, 0, undefined);
 
   const emitWith = (
     modifier: ActionModifier,
     data: Record<string, unknown> | undefined,
     error?: LogError,
   ): void => {
-    // Caller-supplied raw data accumulates across the operation; the LogError
+    // Caller-supplied raw data accumulates across the operation; the error
     // envelope on `.fail` only attaches to the failing record so the error
     // does not leak into later `.trace`/`.complete` emits if the handle is
     // misused after fail.
     if (data) Object.assign(accumulated, data);
     emit(
+      context,
       source,
       action,
       modifier,
-      mergeErrorData({ ...accumulated }, error, source),
+      mergeErrorData(registry, { ...accumulated }, error, source),
       performance.now() - startMark,
       undefined,
     );
   };
 
   return {
-    trace: (data) => emitWith("mark", data),
-    cancel: (data) => emitWith("cancel", data),
-    fail: (error, data) => emitWith("fail", data, error),
-    complete: (data) => emitWith("complete", data),
+    trace: (data) => emitWith('mark', data),
+    cancel: (data) => emitWith('cancel', data),
+    fail: (error, data) => emitWith('fail', data, error),
+    complete: (data) => emitWith('complete', data),
   };
 }
 
 /**
- * @req FR:logging/logger.@function
+ * @req FR:logging/logger.@api
  * @req FR:logging/logger.input
  * @req FR:logging/logger.defaults
- * @req FR:logging/log.@function.debug
- * @req FR:logging/log.@function.warn
- * @req FR:logging/log.@function.error
+ * @req FR:logging/log.@api.debug
+ * @req FR:logging/log.@api.warn
+ * @req FR:logging/log.@api.error
  * @req FR:logging/log.input
- * @req FR:logging/log.severity
- * @req FR:logging/trace.@function
+ * @req FR:logging/log.severity-modifier
+ * @req FR:logging/trace.@api
  * @req FR:logging/trace.input
  * @req FR:logging/trace.modifier
- * @req FR:logging/start.@function
+ * @req FR:logging/start.@api
  * @req FR:logging/start.input
  * @req FR:logging/start.modifier
  */
-function create(source: string): LoggerInstance {
+function create(context: Context, source: string): LoggerInstance {
+  const registry = context.get(LoggingSlots.registry);
   const logger: LoggerInstance = {
-    debug: (action, data, options) =>
-      emit(source, action, "debug", data, 0, options),
+    debug: (action, data, options) => emit(context, source, action, 'debug', data, 0, options),
     warn: (action, error, data, options) =>
       emit(
+        context,
         source,
         action,
-        "warning",
-        mergeErrorData(data, error, source),
+        'warning',
+        mergeErrorData(registry, data, error, source),
         0,
         options,
       ),
     error: (action, error, data, options) =>
       emit(
+        context,
         source,
         action,
-        "error",
-        mergeErrorData(data, error, source),
+        'error',
+        mergeErrorData(registry, data, error, source),
         0,
         options,
       ),
-    trace: (action, data, options) =>
-      emit(source, action, "mark", data, 0, options),
-    start: (action, data) => makeOperation(source, action, data),
+    trace: (action, data, options) => emit(context, source, action, 'mark', data, 0, options),
+    start: (action, data) => makeOperation(context, source, action, data),
   };
   return Object.freeze(logger);
 }
 
-/** @req FR:logging/logger.@function */
+/**
+ * Creates Loggers and installs providers. Holds no state; the Context holds it.
+ * A Context built without the logging extension has no logging, and these
+ * functions throw the Context's missing-slot error.
+ */
 export const Logger = {
   create,
-  init,
+
+  /** @req FR:logging/providers.@api */
+  init(context: Context, options: { providers: LogProvider[] }): void {
+    context.get(LoggingSlots.registry).init(options);
+  },
+
+  /** @req FR:logging/logger.was-logged */
+  wasLogged(context: Context, error: LogError): boolean {
+    return context.get(LoggingSlots.registry).wasLogged(error);
+  },
 };

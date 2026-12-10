@@ -10,3 +10,4 @@ export type { KeyValueStore } from './context/key-value-store.js';
 export { MemoryStore } from './context/memory-store.js';
 export { Slot } from './context/slot.js';
 export { Slots } from './context/slots.js';
+export * from './logging/index.js';

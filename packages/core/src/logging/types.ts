@@ -1,15 +1,10 @@
-export type Severity = "debug" | "warning" | "error";
+export type Severity = 'debug' | 'warning' | 'error';
 
-export type ActionModifier =
-  | Severity
-  | "mark"
-  | "start"
-  | "cancel"
-  | "fail"
-  | "complete";
+export type ActionModifier = Severity | 'mark' | 'start' | 'cancel' | 'fail' | 'complete';
 
 /**
- * Error shape that Logger serializes. Any error with these fields qualifies.
+ * The error shape that a Logger serializes. Any error with these fields qualifies.
+ *
  * @req FR:logging/$log-error
  */
 export interface LogError {
@@ -19,17 +14,21 @@ export interface LogError {
   correlationId?: string;
   innerError?: LogError;
   exception?: unknown;
-  /** Display text. Logger never emits it. */
-  detail?: string;
 }
 
 /** @req FR:logging/log.error */
 export interface SerializedError {
   code: string;
   message: string;
+  /** @req FR:logging/log.error.source */
   source?: string;
   correlationId?: string;
   innerError?: SerializedError;
+  /**
+   * Support correlates a generic wrapper code against telemetry using this
+   * even when there is no `innerError` chain.
+   * @req FR:logging/log.error.exception-name
+   */
   exceptionName?: string;
 }
 
@@ -48,8 +47,10 @@ export interface LogRecord {
 /** @req FR:logging/$log-provider */
 export interface LogProvider {
   emit(record: LogRecord): void;
-  /** @req FR:logging/logger.redact.bypass */
+  /** @req FR:logging/redact.bypass */
   unredacted?: boolean;
+  /** @req FR:logging/logger.emit.accepts */
+  accepts?(record: LogRecord): boolean;
 }
 
 /** @req FR:logging/$log-options */
@@ -66,11 +67,7 @@ export interface Operation {
 }
 
 export interface Logger {
-  debug(
-    action: string,
-    data?: Record<string, unknown>,
-    options?: LogOptions,
-  ): void;
+  debug(action: string, data?: Record<string, unknown>, options?: LogOptions): void;
   warn(
     action: string,
     error?: LogError,
@@ -83,10 +80,6 @@ export interface Logger {
     data?: Record<string, unknown>,
     options?: LogOptions,
   ): void;
-  trace(
-    action: string,
-    data?: Record<string, unknown>,
-    options?: LogOptions,
-  ): void;
+  trace(action: string, data?: Record<string, unknown>, options?: LogOptions): void;
   start(action: string, data?: Record<string, unknown>): Operation;
 }

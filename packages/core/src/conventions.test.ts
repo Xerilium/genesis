@@ -111,11 +111,21 @@ describe('the runtime pattern in core', () => {
   // @req FR:runtime-conventions/pattern.names.types
   it('exposes one public name for each concept', () => {
     expect(Object.keys(core).sort()).toEqual([
+      'BufferProvider',
+      'ConsoleProvider',
       'Context',
       'ContextBuilder',
       'ContextError',
+      'Dangerously',
       'Genesis',
+      'Level',
+      'LogRegistry',
+      'LogSession',
+      'Logger',
+      'LoggingExtension',
+      'LoggingSlots',
       'MemoryStore',
+      'Redact',
       'Slot',
       'Slots',
       'SystemClock',
@@ -126,8 +136,15 @@ describe('the runtime pattern in core', () => {
   // @req FR:runtime-conventions/pattern.tests.reset
   it('exports only classes', () => {
     for (const [name, value] of Object.entries(core)) {
-      expect(String(value), name).toMatch(/^class\b/);
       expect(name).not.toMatch(/^_+reset/i);
+      // A namespace object holds only functions.
+      if (typeof value === 'object') {
+        for (const [member, fn] of Object.entries(value)) {
+          expect(typeof fn, `${name}.${member}`).toBe('function');
+        }
+        continue;
+      }
+      expect(String(value), name).toMatch(/^class\b/);
     }
   });
 

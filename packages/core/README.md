@@ -20,3 +20,13 @@ context.get(greeting); // 'hello'
 - In tests, build a fresh `Context` for each test. There is no reset function.
 
 See `.xe/features/runtime-conventions/spec.md` for the pattern every package follows.
+
+## Logging
+
+`src/logging` holds the Logger. Install `LoggingExtension`, then create a Logger for each component. See `.xe/features/logging/spec.md`.
+
+```ts
+const context = Genesis.create({ extensions: [new LoggingExtension()] });
+Logger.init(context, { providers: [new ConsoleProvider()] });
+Logger.create(context, 'Checkout').trace('OrderPlaced', { items: 3 });
+```
