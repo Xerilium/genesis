@@ -1,7 +1,7 @@
 {
   "extends": "@xerilium/genesis-tsconfig/base.json",
   "compilerOptions": {
-    "lib": ["ES2022"],
+    "lib": ["ES2022", "DOM"],
     "types": [],
     "outDir": "./dist",
     "rootDir": "./src"

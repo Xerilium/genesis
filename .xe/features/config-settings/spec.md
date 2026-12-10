@@ -1,8 +1,8 @@
 ---
 id: config-settings
 title: Config Settings
-description: Ordered provider pipeline of flat key/value layers with typed reads, feature flags, and querystring overrides
-dependencies: []
+description: Layered flat key/value settings with sealing, querystring and user providers, and Context wiring
+dependencies: [runtime-conventions]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -11,149 +11,199 @@ dependencies: []
 
 ## Purpose
 
-Give every Genesis runtime package and every product one way to read settings and feature flags. Layers of flat key/value pairs merge in a set order, and typed reads return a checked value. Ends at the mechanism; the settings of any one product belong to that product.
+Let any part of an app read settings and feature flags from one layered source, where a later layer overrides an earlier one unless a setting is sealed. What each setting means belongs to the feature that reads it.
 
 ## Scenarios
 
-### FR:create: Build a config
+### FR:load: Load the provider stack
 
-Product Engineer needs to build one config from ordered providers so that every setting has one winning value.
+Product Engineer needs to load an ordered stack of providers so that every setting is available before the first read.
 
-- **FR:create.@function** (P1): Interface: `createConfig(providers)` in `packages/config`, which returns a `GenConfig`
-- **FR:create.input** (P1): Providers (@req FR:$provider) — an array, in order from lowest to highest priority
-- **FR:create.order** (P1): Config MUST return the value from the last provider that defines the key
-- **FR:create.snapshot** (P2): Config MUST read each provider once at creation and keep that snapshot
-- **FR:create.keys** (P1): Config MUST reject a provider key that is not a valid key
-  - **FR:create.keys.format** (P1): A valid key MUST be dot-separated segments, each segment lowercase kebab-case that starts with a letter
-  - **FR:create.keys.error** (P1): Config MUST name the provider and the key in the error
-- **FR:create.values** (P1): Config MUST reject a provider value that is not a string, number, or boolean
-  - **FR:create.values.error** (P1): Config MUST name the provider and the key in the error
-- **FR:create.reload** (P2): Config MUST return a new `GenConfig` from `reload()` that reads every provider again
-  - **FR:create.reload.same** (P2): `reload()` MUST NOT change the `GenConfig` it is called on
-- **FR:create.output** (P1): Config (@req FR:$config) — read-only, with no way to set a value
+- **FR:load.@function** (P1): Interface: `Config.load(providers: Dict[])`
+- **FR:load.input** (P1): Providers (`Dict[]`) — flat dicts of `string`, `number`, or `boolean` values, lowest priority first; dates are ISO strings
+- **FR:load.stack** (P1): Config MUST replace the active provider stack with the given array on each call
+- **FR:load.normalize** (P1): Config MUST lowercase every key on load, in place
 
-### FR:read: Read typed values
+### FR:read: Read a setting
 
-Product Engineer needs to read a setting as a string, number, or boolean so that the code gets a checked value, never a guess.
+Product Engineer needs to read a setting as text, number, date, or flag so that a component changes behavior from one consistent source.
 
-- **FR:read.@function** (P1): Interface: `config.get(key)`, `config.has(key)`, `config.getString(key, default?)`, `config.getNumber(key, default?)`, and `config.getBoolean(key, default?)`
-- **FR:read.input** (P1):
-  - Key (string) — a valid key
-  - Default (string, number, or boolean) — optional; matches the read type
-- **FR:read.get** (P1): Config MUST return the raw value for a key, or `undefined` when no provider defines it
-- **FR:read.has** (P2): Config MUST report whether any provider defines a key
-- **FR:read.key** (P1): Config MUST reject a read of a key that is not a valid key
-- **FR:read.string** (P1): Config MUST return a number or boolean value as its text form from `getString`
-- **FR:read.number** (P1): Config MUST return a number value, or a string value that is a finite number, from `getNumber`
-  - **FR:read.number.invalid** (P1): Config MUST reject a value that is empty, not numeric, or not finite
-- **FR:read.boolean** (P1): Config MUST return a boolean value, or the string `true` or `false` in any letter case, from `getBoolean`
-  - **FR:read.boolean.invalid** (P1): Config MUST reject any other string and any number
-- **FR:read.default** (P2): Config MUST return the default when no provider defines the key
-  - **FR:read.default.present** (P2): Config MUST NOT use the default when a provider defines the key
-- **FR:read.missing** (P1): Config MUST reject a typed read of an undefined key when no default is set
-- **FR:read.output** (P1): The typed value (string, number, or boolean)
+- **FR:read.@function** (P1): Interface: `Config` methods
+  - **FR:read.@function.get** (P1): Interface: `get(key): string`
+  - **FR:read.@function.get-number** (P2): Interface: `getNumber(key): number`
+  - **FR:read.@function.get-date** (P2): Interface: `getDate(key): Date | undefined`
+  - **FR:read.@function.is-enabled** (P2): Interface: `isEnabled(key): boolean`
+  - **FR:read.@function.export** (P2): Interface: `export(): Array<{ key, value }>` — every effective pair, lowercased, sorted by key, with sealing applied
+  - **FR:read.@function.is-sealed** (P2): Interface: `isSealed(key): boolean`
+- **FR:read.input** (P1): Key (`string`) — the setting name
+- **FR:read.layering** (P1): Config MUST return the first sealed value, or else the last value, from the providers walked lowest to highest
+- **FR:read.sealed** (P1): Config MUST ignore a key in every higher provider when a provider seals it with a `$` prefix
+  - Sealing locks behavior. It is not a security control, and no setting may hold a secret.
+- **FR:read.normalize** (P1): Config MUST resolve keys without regard to letter case
+- **FR:read.native-storage** (P1): Config MUST keep each value in its native type and coerce only at read time
+- **FR:read.coerce** (P1): Config MUST coerce the resolved value by the method called
+  - `get` returns `String(raw)`
+  - `getNumber` passes a number through, parses a string, maps a boolean to `0` or `1`, and maps a non-finite result to `0`
+  - `getDate` parses a string and returns `undefined` for an invalid date
+  - `isEnabled` returns `true` only for `true` or the string `true` in any letter case
+- **FR:read.unknown** (P2): Config MUST return the zero value (`''`, `0`, `undefined`, `false`) for an unknown key and never throw
+- **FR:read.output** (P1): The resolved value, coerced to the method's return type
 
-### FR:flags: Read feature flags
+### FR:querystring: Querystring provider
 
-Product Engineer needs to check a feature flag so that unfinished or optional behavior turns on without a code change.
+Product Engineer needs the URL to override settings so that a person tests a setting in a running page without a deploy.
 
-- **FR:flags.@function** (P1): Interface: `config.isEnabled(flag)`
-- **FR:flags.input** (P1): Flag (string) — one lowercase kebab-case segment
-- **FR:flags.key** (P1): Config MUST read the flag from the key `flags.{flag}` with the rules of `getBoolean`
-- **FR:flags.default** (P1): Config MUST treat an undefined flag as off
-- **FR:flags.invalid** (P2): Config MUST reject a flag name that is not one valid segment
-- **FR:flags.output** (P1): Enabled state (boolean)
+- **FR:querystring.@function** (P2): Interface: `Querystring.load(): Record<string, string | boolean>`
+- **FR:querystring.parse** (P2): Querystring MUST parse the page search string into a flat dict, with a bare `?key` as boolean `true`
+- **FR:querystring.persist** (P2): Querystring MUST mirror persistable URL values into per-tab storage and return the stored values overlaid with the URL values
+  - **FR:querystring.persist.namespaced** (P2): Querystring MUST persist only a key that contains a `.` or that is on the opt-in list
+    - **FR:querystring.persist.namespaced.current-load** (P2): Querystring MUST still return every other URL key for the current load
+  - **FR:querystring.persist.opt-in** (P2): Querystring MUST take the opt-in list of bare keys that persist from its options, with none by default
+  - **FR:querystring.persist.transient** (P2): Querystring MUST NOT let a non-persistable key outlive the load that carried it
+  - **FR:querystring.persist.set** (P2): Querystring MUST store a non-empty `?key=value` of a persistable key and return it
+  - **FR:querystring.persist.clear** (P3): Querystring MUST treat `?key=` as a clear: delete the stored entry and omit the key
+  - **FR:querystring.persist.flag** (P3): Querystring MUST return a bare `?key` as `true`
+    - **FR:querystring.persist.flag.not-stored** (P3): Querystring MUST NOT persist a bare flag
+  - **FR:querystring.persist.sealed** (P2): A lower-priority static provider MUST seal each key that the URL must not override
+    - **FR:querystring.persist.sealed.no-filter** (P2): Querystring MUST NOT filter sealed keys
+      - Config owns sealing.
+  - **FR:querystring.persist.error** (P2): Querystring MUST swallow a storage failure and still return the URL values
+  - **FR:querystring.persist.encapsulated** (P2): Querystring MUST keep its storage layout private
+    - **FR:querystring.persist.encapsulated.no-write-api** (P2): Querystring MUST NOT offer an API that writes overrides
+- **FR:querystring.output** (P2): `Record<string, string | boolean>`, ready to pass to `Config.load`
+- **FR:querystring.overrides** (P3): Interface: `Querystring.overrides(): string[]` — the keys that this tab overrides
+  - **FR:querystring.overrides.error** (P2): Querystring MUST return the keys it collected when storage fails
+- **FR:querystring.clear-override** (P3): Interface: `Querystring.clearOverride(key)` — delete a key's stored override
+  - **FR:querystring.clear-override.normalize** (P3): Querystring MUST lowercase the key to match the stored key
+  - **FR:querystring.clear-override.live** (P2): Querystring MUST remove the key from the topmost loaded provider that holds it
+    - Lower layers then show again.
+  - **FR:querystring.clear-override.error** (P2): Querystring MUST swallow a storage failure and still clear the live layer
 
-### FR:object: Object provider
+### FR:domain: Provider by host
 
-Product Engineer needs to supply defaults and file contents as a provider so that a plain object becomes a layer.
+Product Engineer needs to pick settings by the host that serves the app so that one build serves many hosts.
 
-- **FR:object.@function** (P1): Interface: `objectProvider(name, values)`, which returns a provider
-- **FR:object.input** (P2):
-  - Name (string) — the provider name used in errors
-  - Values (flat object of string, number, or boolean) — one entry per key
-- **FR:object.copy** (P2): Provider MUST copy the values at creation
-- **FR:object.flat** (P1): Provider MUST reject a nested object or array as a value, with the same error as an invalid provider value
+- **FR:domain.@function** (P1): Interface: `DomainConfig.load(domains, host?, allowOverride?): Dict`
+- **FR:domain.input** (P1): Domain map keyed by host or first host label; host (default the page host); allow override (default `false`)
+- **FR:domain.override** (P1): DomainConfig MUST use the `config.domain` querystring value in place of the host when the caller allows it
+  - **FR:domain.override.dev-only** (P1): DomainConfig MUST ignore `config.domain` unless the caller allows it
+- **FR:domain.match** (P1): DomainConfig MUST match keys without regard to letter case
+  - **FR:domain.match.exact** (P1): DomainConfig MUST select the entry whose key equals the host
+  - **FR:domain.match.label** (P1): DomainConfig MUST select the entry whose key equals the first label of the host when no key equals the host
+  - **FR:domain.match.none** (P1): DomainConfig MUST return an empty dict when no entry matches
+- **FR:domain.output** (P1): Provider dict, ready to pass to `Config.load`
 
-### FR:env: Environment provider
+### FR:user-load: User settings provider
 
-Product Engineer needs to read settings from environment variables so that a deployment sets values without a code change.
+Product Engineer needs a per-user preference layer so that each person's choices stay private to them on a device.
 
-- **FR:env.@function** (P1): Interface: `envProvider(env, prefix?)`, which returns a provider
-- **FR:env.input** (P2):
-  - Env (object of string or undefined) — the variables to read; the caller passes them in
-  - Prefix (string) — optional; default `GEN_`
-- **FR:env.select** (P1): Provider MUST read only variables whose name starts with the prefix
-- **FR:env.key** (P1): Provider MUST map a variable name to a key
-  - **FR:env.key.prefix** (P1): Provider MUST drop the prefix
-  - **FR:env.key.case** (P1): Provider MUST use lowercase letters
-  - **FR:env.key.dot** (P1): Provider MUST turn `__` into `.`
-  - **FR:env.key.dash** (P1): Provider MUST turn `_` into `-`
-  - **FR:env.key.example** (P3): `GEN_LOGGING__LEVEL` maps to `logging.level`, and `GEN_ERROR_HANDLING__STRICT` maps to `error-handling.strict`
-- **FR:env.value** (P1): Provider MUST return every value as a string
-- **FR:env.unset** (P2): Provider MUST skip a variable whose value is `undefined`
+- **FR:user-load.@function** (P1): Interface: `UserSettings.load(defaults?: Dict): Dict`
+- **FR:user-load.@event** (P1): Interface: DOM event `genesis:user-settings-changed`, named by `UserSettings.changeEvent`
+- **FR:user-load.defaults** (P1): Defaults (`Dict`, optional) — the `$`-prefixed key names seal saved settings
+  - Omitting it keeps the current seals.
+- **FR:user-load.singleton** (P1): UserSettings MUST return the same dict instance on every call
+- **FR:user-load.output** (P1): The live dict, ready to pass to `Config.load`
+- **FR:user-load.identity** (P1): UserSettings MUST scope the store by account key
+- **FR:user-load.store** (P1): UserSettings MUST keep the store in the Context storage under the storage prefix plus the account key
+  - **FR:user-load.store.unscoped** (P1): UserSettings MUST keep an unscoped dict in memory only, before hydrate and after clear
+- **FR:user-load.hydrate** (P1): UserSettings MUST fill the live dict in place from the account store on `hydrate(accountKey)`
+  - **FR:user-load.hydrate.unreadable** (P1): UserSettings MUST log one warning, with no stored content, when the store cannot be read
+- **FR:user-load.seal** (P1): UserSettings MUST seal a saved setting that the defaults list with a `$` prefix
+- **FR:user-load.signout** (P1): UserSettings MUST clear the live dict in place and become unscoped on `clear()`
+- **FR:user-load.notify** (P1): UserSettings MUST dispatch the change event on every operation that mutates the live dict
+  - **FR:user-load.notify.silent** (P1): UserSettings MUST NOT dispatch the event when nothing changed
+  - **FR:user-load.notify.ordering** (P1): UserSettings MUST dispatch the event after the mutation
 
-### FR:query: Querystring provider
+### FR:user-write: Write a user setting
 
-Product Engineer needs to let a querystring override chosen settings so that a person tests a flag or level in a running page without a deploy.
+Product Engineer needs to save a preference so that it persists and applies at once.
 
-- **FR:query.@function** (P1): Interface: `queryProvider(search, allow, prefix?)`, which returns a provider
-- **FR:query.input** (P2):
-  - Search (string) — a querystring, with or without the leading `?`
-  - Allow (string[]) — the keys a querystring MAY set
-  - Prefix (string) — optional; default `gen.`
-- **FR:query.allow** (P1): Provider MUST return only keys in the allow list
-  - **FR:query.allow.ignore** (P1): Provider MUST ignore every other parameter without an error
-  - **FR:query.allow.keys** (P1): Provider MUST reject an allow-list entry that is not a valid key
-- **FR:query.key** (P1): Provider MUST map a parameter to a key by dropping the prefix
-  - **FR:query.key.example** (P3): With the default prefix, `?gen.logging.level=debug` sets `logging.level`
-- **FR:query.value** (P1): Provider MUST return every value as a string
-- **FR:query.last** (P3): Provider MUST use the last value of a repeated parameter
+- **FR:user-write.@function** (P1): Interface: `UserSettings.set(key, value: Value | Date)`
+- **FR:user-write.input** (P1): Key (`string`) and value (`string`, `number`, `boolean`, or `Date`)
+- **FR:user-write.date-coerce** (P1): UserSettings MUST store a `Date` as an ISO 8601 string
+- **FR:user-write.normalize** (P1): UserSettings MUST lowercase the key, also for keys it reads from storage
+- **FR:user-write.persist** (P1): UserSettings MUST write the store on each call
+- **FR:user-write.live** (P1): UserSettings MUST update the live dict on each write
+  - Config then resolves the value with no reload.
+- **FR:user-write.error** (P1): UserSettings MUST keep the in-memory value when the store write fails
+  - **FR:user-write.error.@event** (P1): Interface: DOM event `genesis:user-settings-persist-error`, named by `UserSettings.persistErrorEvent`
+  - **FR:user-write.error.log** (P1): UserSettings MUST log the failure through the injected logger
+  - **FR:user-write.error.silent** (P1): UserSettings MUST NOT throw the failure to the caller
+  - **FR:user-write.error.notify** (P1): UserSettings MUST dispatch the persist-error event
+- **FR:user-write.observable** (P2): UserSettings MUST trace `ChangeSetting` through the injected logger before it changes the dict
+  - **FR:user-write.observable.key** (P1): UserSettings MUST reduce a key to `*` unless it is on the injected traceable-key list
+    - **FR:user-write.observable.key.family** (P1): UserSettings MUST reduce a key under an injected opaque-tail prefix to `{prefix}.*`
+  - **FR:user-write.observable.payload** (P2): UserSettings MUST trace the reduced key and the value shape, and the value only as the next rules allow
+    - **FR:user-write.observable.payload.shape** (P2): UserSettings MUST trace the primitive type, and the length of a string
+    - **FR:user-write.observable.payload.value** (P2): UserSettings MUST trace a value only when it is a boolean or an enum-like string of a value-safe key
 
-### FR:error: Config errors
+### FR:user-delete: Delete a user setting
 
-Product Engineer needs one error type with a code so that code handles a failure by code, not by message text.
+Product Engineer needs to clear a preference so that lower layers apply again.
 
-- **FR:error.@function** (P1): Interface: `GenConfigError`, a subclass of `Error` with `code`, `key`, and `provider` fields
-- **FR:error.codes** (P1): Config MUST set `code` to one of `invalid-key`, `invalid-value`, `invalid-type`, or `missing`
-  - **FR:error.codes.key** (P1): Config MUST use `invalid-key` for a key that is not valid
-  - **FR:error.codes.value** (P1): Config MUST use `invalid-value` for a provider value that is not a string, number, or boolean
-  - **FR:error.codes.type** (P1): Config MUST use `invalid-type` for a value that does not convert to the read type
-  - **FR:error.codes.missing** (P1): Config MUST use `missing` for a typed read of an undefined key with no default
-- **FR:error.message** (P2): Config MUST write each message in two sentences
-  - **FR:error.message.what** (P2): The first sentence MUST say what happened
-  - **FR:error.message.next** (P2): The second sentence MUST say what to do, in the imperative
-- **FR:error.safe** (P1): Config MUST NOT put a value in an error message
-  - A value can be a secret. The message names the key only.
+- **FR:user-delete.@function** (P1): Interface: `UserSettings.delete(key)`
+- **FR:user-delete.normalize** (P1): UserSettings MUST lowercase the key
+- **FR:user-delete.live** (P1): UserSettings MUST remove the key from the live dict
+- **FR:user-delete.persist** (P1): UserSettings MUST remove the key from the store on the same call
+- **FR:user-delete.unknown** (P1): UserSettings MUST do nothing for an unknown key
+- **FR:user-delete.error** (P1): UserSettings MUST remove the key in memory when the store write fails
+  - **FR:user-delete.error.log** (P1): UserSettings MUST log the failure through the injected logger
+  - **FR:user-delete.error.silent** (P1): UserSettings MUST NOT throw the failure to the caller
+  - **FR:user-delete.error.notify** (P1): UserSettings MUST dispatch the persist-error event
+- **FR:user-delete.observable** (P2): UserSettings MUST trace `ChangeSetting` before it removes the key
+  - **FR:user-delete.observable.payload** (P2): UserSettings MUST trace the reduced key with `value: undefined`
+  - **FR:user-delete.observable.silent** (P2): UserSettings MUST NOT trace the delete of an unknown key
+
+### FR:context: Context wiring
+
+Product Engineer needs the config area on the Context so that classes read settings from one place and tests build their own.
+
+- **FR:context.extension** (P1): Interface: `ConfigExtension(options?)`, a Context extension
+- **FR:context.slots** (P1): ConfigExtension MUST register the slots of `ConfigSlots`, each built on first read
+  - **FR:context.config** (P1): `ConfigSlots.config` MUST hold one `Config` for each Context
+  - **FR:context.user-settings** (P1): `ConfigSlots.userSettings` MUST hold one `UserSettings` that reads the Context storage
+- **FR:context.options** (P2): ConfigExtension MUST accept the options for the page, the querystring storage prefix and opt-in keys, and the user settings
+  - Storage prefix, logger, error factory, traceable keys, opaque-tail keys, and value-safe keys
+- **FR:context.environment** (P1): ConfigExtension MUST take the page through a `ConfigEnvironment`
+  - **FR:context.environment.none** (P1): Querystring and UserSettings MUST do nothing with the page when none is registered
+  - `BrowserEnvironment` builds one from a window object that the caller passes in
+- **FR:context.logger** (P2): UserSettings MUST write only to the narrow `ConfigLogger` interface
+  - Config then depends on no logging code.
+
+### FR:schema: Schema and JSON app config (follow-up)
+
+Product Engineer needs one schema for every setting and for the JSON app config so that keys are typed and a typo fails the build.
+
+- **FR:schema.@json** (P3): Interface: a JSON schema file that declares each key
+- **FR:schema.key** (P3): Schema MUST give each key a type, a default, the layers that may write it, and a sealed flag
+- **FR:schema.accessors** (P3): Build MUST generate typed accessors from the schema
+- **FR:schema.app-config** (P3): Build MUST validate structured JSON app config against the schema, with settings referenced by typed key
+- **FR:schema.flat** (P3): Config MUST keep the flat dotted key as the runtime, URL, and user surface
 
 ### Non-functional Requirements
 
-- **NFR:config.deps** (P3): The `config` package MUST have no runtime dependencies
-- **NFR:config.neutral** (P2): The `config` package MUST NOT read a runtime global
-  - Globals include `process`, `window`, and `location`. The package runs in any JavaScript runtime.
-- **NFR:config.pure** (P2): Config MUST return the same result for the same providers, with no input from clock or randomness
+- **NFR:config.deps** (P2): The config area MUST have no runtime dependency
+- **NFR:config.state** (P1): The config area MUST hold no module-level mutable state
 
 ## Data Model
 
-- **FR:$value** (P1): **`GenConfigValue`** — One setting value.
-  - Type: `string | number | boolean`
-- **FR:$provider** (P1): **`GenConfigProvider`** — One layer source.
-  - `name` (string) — Non-empty; used in errors
-  - `read` (function) — Returns a flat object of `GenConfigValue` by key; called once for each `GenConfig`
-- **FR:$config** (P1): **`GenConfig`** — A read-only config built from providers.
-  - `get`, `has`, `getString`, `getNumber`, `getBoolean`, `isEnabled`, and `reload` are its only members
-  - Relationships: A `GenConfig` holds one snapshot of each `GenConfigProvider`.
+- **FR:$value** (P2): **`Value`** — One setting value: `string | number | boolean`.
+- **FR:$dict** (P2): **`Dict`** — One provider layer: `Record<string, Value>`.
+- **FR:$config-environment** (P2): **`ConfigEnvironment`** — What config reads from a page.
+  - `search` (string) — the URL search string
+  - `hostname` (string) — the serving host
+  - `session` (`SessionStore`) — per-tab store that lists its keys
+  - `dispatch` (function) — fires a DOM event by name
 
 ## Architecture Constraints
 
-- Decision: A provider is a name and a `read` function. Files, remote stores, and other sources are providers, so the core needs no I/O.
-- Decision: Keys are flat. Dots in a key group related settings by name only. Nested objects add merge rules and no value.
-- Decision: The querystring provider needs an allow list. A querystring comes from outside the product and MUST NOT set a key the product did not open.
-- Decision: The env provider takes the variables as an argument. The core never reads a global, so the same code runs in Node, a browser, and an edge runtime.
-- Decision: `reload()` returns a new `GenConfig`. A `GenConfig` never changes after creation, so a read is safe in any order.
-- Decision: Flags are booleans under `flags.`. One lookup path serves settings and flags.
-- Decision: Errors carry a code and a key, never a value. The shared message model belongs to `error-registry`, which sits above this feature.
+- Decision: Keys are flat. Dots group related settings by name only. Nested objects bring merge rules for arrays and objects, and let a URL or a user write structure, with no use case.
+- Decision: The flat settings and the JSON app config share one schema. The schema generates the typed accessors and validates the structure, so side lists of keys collapse into it. The schema tier is a follow-up, and the flat layer ships first.
+- Decision: Config reads the page through an injected `ConfigEnvironment`. Core reads no global, and a server runs the same code with no page.
+- Decision: Telemetry lists (traceable, opaque-tail, and value-safe keys) are injected, and default to none. A setting that nobody listed is a missing row in a report, not a leak.
+- Decision: The logger and the error factory are injected through narrow interfaces. Config does not import the logging or errors areas.
+- Decision: Sealing is a behavior lock, not security. A frontend holds no secret.
 
 ## External Dependencies
 
-None
+- `runtime-conventions` — Context, slots, and the storage service

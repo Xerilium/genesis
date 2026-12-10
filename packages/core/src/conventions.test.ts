@@ -111,14 +111,21 @@ describe('the runtime pattern in core', () => {
   // @req FR:runtime-conventions/pattern.names.types
   it('exposes one public name for each concept', () => {
     expect(Object.keys(core).sort()).toEqual([
+      'BrowserEnvironment',
+      'Config',
+      'ConfigExtension',
+      'ConfigSlots',
       'Context',
       'ContextBuilder',
       'ContextError',
+      'DomainConfig',
       'Genesis',
       'MemoryStore',
+      'Querystring',
       'Slot',
       'Slots',
       'SystemClock',
+      'UserSettings',
     ]);
   });
 
