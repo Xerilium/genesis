@@ -52,6 +52,18 @@ Product Engineer needs each package built the same way locally and in CI so that
 - **FR:build.ignore** (P2): `.gitignore` MUST exclude `dist/` folders
 - **FR:build.output** (P1): Package build (files) — written to that package's `dist/` folder
 
+### FR:docs: Build the docs site
+
+Product Engineer needs one build command so that the site folder always matches its sources.
+
+- **FR:docs.@script** (P1): Interface: `pnpm docs:build`
+- **FR:docs.input** (P1): Page definitions and design-language sections in the repository
+- **FR:docs.generate** (P1): Build script MUST generate every page and the search index from its sources
+  > - @req FR:docs-site/browse.search.index
+- **FR:docs.nojekyll** (P2): Build script MUST write a `.nojekyll` file to the site folder
+- **FR:docs.sync** (P1): Build script MUST produce the same output from the same sources
+- **FR:docs.output** (P1): Site folder — pages, assets, search index, and hosted CSS
+
 ### FR:version: Version every build
 
 Product Engineer needs every build to carry one semver version so that anyone can tell which release they run.

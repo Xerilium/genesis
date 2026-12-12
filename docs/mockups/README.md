@@ -4,7 +4,6 @@ Static HTML mockups for ten base components. Open `index.html` in a browser: no 
 
 - `mockups.css` holds the foundations (`--gen-*` values for light and dark) and every component rule
 - `mockups.js` holds the mode toggle and a few live interactions
-- `shots/` holds a light and a dark screenshot of each component page
 - Mode follows the `data-gen-mode` attribute; each page shows both modes side by side, and the page toggle changes only the page chrome
 - Compact controls grow to 44px under `pointer: coarse`, and `forced-colors` swaps gradient edges for system borders
 - Not covered: the high-contrast mode panel (`FR:color.contrast-mode`)
