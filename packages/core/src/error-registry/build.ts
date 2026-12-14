@@ -1,17 +1,21 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { CatalogGenerator } from './generate-catalog.js';
-import { CodesGenerator } from './generate-codes.js';
-import { LocalesGenerator } from './generate-locales.js';
-import { EntryParser } from './parse-entry.js';
+import fs from "node:fs";
+import path from "node:path";
+import { CatalogGenerator } from "./generate-catalog.js";
+import { CodesGenerator } from "./generate-codes.js";
+import { LocalesGenerator } from "./generate-locales.js";
+import { EntryParser } from "./parse-entry.js";
 
-export type { ErrorContent, ErrorEntry, ErrorMetadata } from './parse-entry.js';
-export { EntryParser } from './parse-entry.js';
-export { CodesGenerator } from './generate-codes.js';
-export { LocalesGenerator } from './generate-locales.js';
-export { CatalogGenerator, type ErrorCatalog, type CatalogEntry } from './generate-catalog.js';
-export type { Issue, ValidateInput } from './validate.js';
-export { RegistryValidator } from './validate.js';
+export type { ErrorContent, ErrorEntry, ErrorMetadata } from "./parse-entry.js";
+export { EntryParser } from "./parse-entry.js";
+export { CodesGenerator } from "./generate-codes.js";
+export { LocalesGenerator } from "./generate-locales.js";
+export {
+  CatalogGenerator,
+  type ErrorCatalog,
+  type CatalogEntry,
+} from "./generate-catalog.js";
+export type { Issue, ValidateInput } from "./validate.js";
+export { RegistryValidator } from "./validate.js";
 
 // @req FR:error-registry/build.input
 export interface BuildRegistryOptions {
@@ -31,23 +35,24 @@ export class RegistryBuilder {
    * @req FR:error-registry/build.invocation
    * @req FR:error-registry/build.drift
    * @req FR:error-registry/build.output
-   * @req FR:error-registry/build.output.missing
+   * @req FR:error-registry/build.missing
    */
   static build(options: BuildRegistryOptions): { count: number } {
-    const { packageName, augmentModule, codesDir, distDir, localesDir } = options;
+    const { packageName, augmentModule, codesDir, distDir, localesDir } =
+      options;
 
     const entries = RegistryBuilder.#loadEntries(codesDir);
 
     RegistryBuilder.#write(
-      path.join(distDir, 'codes.ts'),
+      path.join(distDir, "codes.ts"),
       CodesGenerator.generate(entries, { packageName, augmentModule }),
     );
     RegistryBuilder.#write(
-      path.join(distDir, 'codes.json'),
+      path.join(distDir, "codes.json"),
       CatalogGenerator.generate(packageName, entries),
     );
     RegistryBuilder.#write(
-      path.join(localesDir, 'errors.json'),
+      path.join(localesDir, "errors.json"),
       LocalesGenerator.generate(entries),
     );
 
@@ -58,9 +63,9 @@ export class RegistryBuilder {
     if (!fs.existsSync(codesDir)) return [];
     return fs
       .readdirSync(codesDir)
-      .filter((f) => f.endsWith('.md'))
+      .filter((f) => f.endsWith(".md"))
       .map((file) => {
-        const raw = fs.readFileSync(path.join(codesDir, file), 'utf-8');
+        const raw = fs.readFileSync(path.join(codesDir, file), "utf-8");
         return EntryParser.parseEntry(raw, file);
       });
   }

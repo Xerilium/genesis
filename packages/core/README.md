@@ -31,7 +31,11 @@ See `.xe/features/runtime-conventions/spec.md` for the pattern every package fol
 Declare each error code in `codes/{Code}.md`. `pnpm run build:codes` writes the typed module, the catalog, and `locales/en/errors.json`.
 
 ```ts
-import { ErrorRegistryExtension, ErrorSlots, Genesis } from '@xerilium/genesis-core';
+import {
+  ErrorRegistryExtension,
+  ErrorSlots,
+  Genesis,
+} from "@xerilium/genesis-core";
 
 const context = Genesis.create({
   extensions: [
@@ -43,7 +47,7 @@ const context = Genesis.create({
 });
 
 const errors = context.get(ErrorSlots.registry);
-throw errors.create('UnhandledError');
+throw errors.create("UnhandledError");
 ```
 
 - `ErrorRegistry` holds the codes of one `Context`. A package registers its own codes with `registerCodes` and `registerMitigations`.

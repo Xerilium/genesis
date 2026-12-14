@@ -1,7 +1,7 @@
-import type { Context } from '../context/context.js';
-import { AppError, type CreateRest } from '../errors/app-error.js';
-import { CatalogKeys } from './catalog-keys.js';
-import type { ErrorCode } from './registered-error-codes.js';
+import type { Context } from "../context/context.js";
+import { AppError, type CreateRest } from "../errors/app-error.js";
+import { CatalogKeys } from "./catalog-keys.js";
+import type { ErrorCode } from "./registered-error-codes.js";
 
 /**
  * The logger view that errors write to. Any logger with these two methods fits.
@@ -9,7 +9,11 @@ import type { ErrorCode } from './registered-error-codes.js';
  * @req FR:error-registry/$error-logger
  */
 export interface ErrorLogger {
-  warn(action: string, error: AppError | undefined, data?: Record<string, unknown>): void;
+  warn(
+    action: string,
+    error: AppError | undefined,
+    data?: Record<string, unknown>,
+  ): void;
   error(action: string, error: AppError): void;
 }
 
@@ -29,7 +33,7 @@ export interface ErrorTranslator {
  * The registry calls them on use, never at install, so the logging and locale
  * areas can read the registry back from the Context without a cycle.
  *
- * @req FR:error-registry/compose.collaborators
+ * @req FR:error-registry/compose.input
  */
 export interface ErrorRegistryOptions {
   /** Returns the logger for a source. Default: no logging. */
@@ -63,7 +67,7 @@ export class ErrorRegistry {
    * @req FR:error-registry/compose.duplicates
    */
   registerCodes(messages: Record<string, string>): void {
-    ErrorRegistry.#merge(this.#messages, messages, 'registerCodes');
+    ErrorRegistry.#merge(this.#messages, messages, "registerCodes");
   }
 
   /**
@@ -74,15 +78,21 @@ export class ErrorRegistry {
    * @req FR:error-registry/compose.duplicates.mitigations
    */
   registerMitigations(mitigations: Record<string, string>): void {
-    ErrorRegistry.#merge(this.#mitigations, mitigations, 'registerMitigations');
+    ErrorRegistry.#merge(this.#mitigations, mitigations, "registerMitigations");
   }
 
-  // @req FR:error-registry/compose.lookup
+  /**
+   * @req FR:error-registry/compose.@function.lookup
+   * @req FR:error-registry/compose.lookup
+   */
   lookupMessage(code: string): string | undefined {
     return this.#messages.get(code);
   }
 
-  // @req FR:error-registry/compose.lookup.mitigation
+  /**
+   * @req FR:error-registry/compose.@function.lookup
+   * @req FR:error-registry/compose.lookup.mitigation
+   */
   lookupMitigation(code: string): string | undefined {
     return this.#mitigations.get(code);
   }
@@ -117,7 +127,8 @@ export class ErrorRegistry {
   /**
    * The active locale, or `undefined` when none is configured.
    *
-   * @req FR:error-registry/compose.collaborators.lazy
+   * @req FR:error-registry/compose.@function.collaborators
+   * @req FR:error-registry/compose.lazy
    */
   translator(): ErrorTranslator | undefined {
     return this.options.translator?.(this.context);
@@ -126,7 +137,8 @@ export class ErrorRegistry {
   /**
    * The logger for a source. Quiet when no logger is configured.
    *
-   * @req FR:error-registry/compose.collaborators.lazy
+   * @req FR:error-registry/compose.@function.collaborators
+   * @req FR:error-registry/compose.lazy
    */
   logger(source: string): ErrorLogger {
     let logger = this.#loggers.get(source);

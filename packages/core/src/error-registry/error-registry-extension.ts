@@ -1,8 +1,8 @@
-import type { ContextBuilder } from '../context/context-builder.js';
-import type { ContextExtension } from '../context/context-extension.js';
-import { ErrorRegistry, type ErrorRegistryOptions } from './error-registry.js';
-import { ErrorSlots } from './error-slots.js';
-import coreCodes from './generated/codes.js';
+import type { ContextBuilder } from "../context/context-builder.js";
+import type { ContextExtension } from "../context/context-extension.js";
+import { ErrorRegistry, type ErrorRegistryOptions } from "./error-registry.js";
+import { ErrorSlots } from "./error-slots.js";
+import coreCodes from "./generated/codes.js";
 
 /**
  * Installs the error registry on a Context and registers the codes that core
@@ -12,7 +12,7 @@ import coreCodes from './generated/codes.js';
  * @req FR:error-registry/compose.auto-register.mitigations
  */
 export class ErrorRegistryExtension implements ContextExtension {
-  readonly name = 'error-registry';
+  readonly name = "error-registry";
 
   constructor(private readonly options: ErrorRegistryOptions = {}) {}
 

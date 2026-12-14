@@ -1,5 +1,5 @@
-import type { ErrorEntry } from './parse-entry.js';
-import { PLACEHOLDER_PATTERN_G } from './placeholder.js';
+import type { ErrorEntry } from "./parse-entry.js";
+import { PLACEHOLDER_PATTERN_G } from "./placeholder.js";
 
 const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/;
 
@@ -45,19 +45,21 @@ export class CodesGenerator {
    * Exported so callers that assert against `codes.ts`'s generated text (e.g.
    * the internalNotes-leak test) can compare against the same ESCAPED form this
    * function actually emits, rather than the raw source text.
+   *
+   * @req FR:error-registry/codes.escape
    */
   static escapeForJsStringLiteral(text: string): string {
     return text
-      .replace(/\\/g, '\\\\')
+      .replace(/\\/g, "\\\\")
       .replace(/'/g, "\\'")
-      .replace(/\n/g, '\\n')
-      .replace(/\r/g, '\\r')
-      .replace(/\u2028/g, '\\u2028')
-      .replace(/\u2029/g, '\\u2029');
+      .replace(/\n/g, "\\n")
+      .replace(/\r/g, "\\r")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
   }
 
   /**
-   * @req FR:error-registry/codes.@interface.target
+   * @req FR:error-registry/codes.target
    * @req FR:error-registry/codes.@union-type
    * @req FR:error-registry/codes.@union-type.simple
    * @req FR:error-registry/codes.@union-type.formatted
@@ -73,10 +75,15 @@ export class CodesGenerator {
    * @req FR:error-registry/codes.output
    * @req FR:error-registry/$error-code
    */
-  static generate(entries: ErrorEntry[], options: GenerateCodesOptions): string {
+  static generate(
+    entries: ErrorEntry[],
+    options: GenerateCodesOptions,
+  ): string {
     const { packageName } = options;
     if (!PASCAL_CASE.test(packageName)) {
-      throw new Error(`generateCodes: packageName "${packageName}" must be PascalCase`);
+      throw new Error(
+        `generateCodes: packageName "${packageName}" must be PascalCase`,
+      );
     }
 
     const header = `// GENERATED — DO NOT EDIT.
@@ -84,7 +91,9 @@ export class CodesGenerator {
 // Regenerate with the package's build script.
 `;
 
-    const sorted = [...entries].sort((a, b) => a.metadata.code.localeCompare(b.metadata.code));
+    const sorted = [...entries].sort((a, b) =>
+      a.metadata.code.localeCompare(b.metadata.code),
+    );
 
     const partitioned = sorted.map((e) => ({
       code: e.metadata.code,
@@ -105,40 +114,55 @@ export class CodesGenerator {
     const messagesConst = `${packageName}ErrorMessages`;
     const mitigationsConst = `${packageName}ErrorMitigations`;
 
-    const unionBody = allCodes.length === 0 ? 'never' : allCodes.map((c) => `'${c}'`).join(' | ');
+    const unionBody =
+      allCodes.length === 0
+        ? "never"
+        : allCodes.map((c) => `'${c}'`).join(" | ");
     const constBody =
-      allCodes.length === 0 ? '{}' : `{\n${allCodes.map((c) => `  ${c}: '${c}',`).join('\n')}\n}`;
+      allCodes.length === 0
+        ? "{}"
+        : `{\n${allCodes.map((c) => `  ${c}: '${c}',`).join("\n")}\n}`;
 
     const simpleUnionBody =
-      simple.length === 0 ? 'never' : simple.map((e) => `'${e.code}'`).join(' | ');
+      simple.length === 0
+        ? "never"
+        : simple.map((e) => `'${e.code}'`).join(" | ");
     const formattedUnionBody =
-      formatted.length === 0 ? 'never' : formatted.map((e) => `'${e.code}'`).join(' | ');
+      formatted.length === 0
+        ? "never"
+        : formatted.map((e) => `'${e.code}'`).join(" | ");
 
     const paramsBody =
       formatted.length === 0
-        ? '{}'
+        ? "{}"
         : `{\n${formatted
             .map(
               (e) =>
                 `  '${e.code}': {\n${e.placeholders
                   .map((p) => `    ${p}: string | number;`)
-                  .join('\n')}\n  };`,
+                  .join("\n")}\n  };`,
             )
-            .join('\n')}\n}`;
+            .join("\n")}\n}`;
 
     const messagesBody =
       allCodes.length === 0
-        ? '{}'
+        ? "{}"
         : `{\n${partitioned
-            .map((e) => `  ${e.code}: '${CodesGenerator.escapeForJsStringLiteral(e.message)}',`)
-            .join('\n')}\n}`;
+            .map(
+              (e) =>
+                `  ${e.code}: '${CodesGenerator.escapeForJsStringLiteral(e.message)}',`,
+            )
+            .join("\n")}\n}`;
 
     const mitigationsBody =
       allCodes.length === 0
-        ? '{}'
+        ? "{}"
         : `{\n${partitioned
-            .map((e) => `  ${e.code}: '${CodesGenerator.escapeForJsStringLiteral(e.mitigation)}',`)
-            .join('\n')}\n}`;
+            .map(
+              (e) =>
+                `  ${e.code}: '${CodesGenerator.escapeForJsStringLiteral(e.mitigation)}',`,
+            )
+            .join("\n")}\n}`;
 
     // Module augmentation block: extends the `RegisteredErrorCodes` interface in
     // `options.augmentModule` with every code in this package. Value type is `never` for simple
@@ -147,19 +171,21 @@ export class CodesGenerator {
     // `FormattedErrorCode` partitions into the codes whose value is not `never`.
     const augmentationEntries =
       allCodes.length === 0
-        ? ''
+        ? ""
         : partitioned
             .map((e) => {
               if (e.placeholders.length === 0) {
                 return `    ${e.code}: never;`;
               }
-              const props = e.placeholders.map((p) => `${p}: string | number`).join('; ');
+              const props = e.placeholders
+                .map((p) => `${p}: string | number`)
+                .join("; ");
               return `    ${e.code}: { ${props} };`;
             })
-            .join('\n');
+            .join("\n");
     const augmentationBlock =
       allCodes.length === 0
-        ? ''
+        ? ""
         : `declare module '${options.augmentModule}' {
   interface RegisteredErrorCodes {
 ${augmentationEntries}

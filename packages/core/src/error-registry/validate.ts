@@ -1,7 +1,7 @@
-import type { ErrorMetadata } from './parse-entry.js';
+import type { ErrorMetadata } from "./parse-entry.js";
 
 export interface Issue {
-  rule: 'coverage' | 'orphan';
+  rule: "coverage" | "orphan";
   code: string;
   message: string;
 }
@@ -11,13 +11,15 @@ export interface ValidateInput {
   sourceCodes: Set<string>;
 }
 
+/** @req FR:error-registry/validate.orphans.owned */
 function isOwned(entry: ErrorMetadata): boolean {
-  return entry.source === undefined || entry.source.startsWith('feature:');
+  return entry.source === undefined || entry.source.startsWith("feature:");
 }
 
 // Matches `new AppError(errors, 'Code', ...)` — the constructor call form. The
 // registry argument is optional so a bare `new AppError('Code')` reads too.
-const APP_ERROR_POSITIONAL = /new\s+AppError\s*\(\s*(?:[\w.]+\s*,\s*)?['"]([A-Z][A-Za-z0-9]*)['"]/g;
+const APP_ERROR_POSITIONAL =
+  /new\s+AppError\s*\(\s*(?:[\w.]+\s*,\s*)?['"]([A-Z][A-Za-z0-9]*)['"]/g;
 // Matches `AppError.create(errors, 'Code', ...)` — the static factory call form.
 const APP_ERROR_CREATE =
   /\bAppError\.create\s*(?:<[^>]+>)?\s*\(\s*(?:[\w.]+\s*,\s*)?['"]([A-Z][A-Za-z0-9]*)['"]/g;
@@ -37,14 +39,15 @@ const ERROR_CODES_ACCESS = /\b\w*ErrorCodes\.([A-Z][A-Za-z0-9]*)/g;
 // validator see codes that are only returned as string literals from helper
 // functions inside the same file — every code present in the constant is
 // reachable at runtime, even when callers reference it indirectly.
-const ERROR_CODES_DECLARATION = /^\s*([A-Z][A-Za-z0-9]*)\s*:\s*['"]([A-Z][A-Za-z0-9]*)['"]/gm;
+const ERROR_CODES_DECLARATION =
+  /^\s*([A-Z][A-Za-z0-9]*)\s*:\s*['"]([A-Z][A-Za-z0-9]*)['"]/gm;
 
 /** Checks the registry entries against the codes that source references. */
 export class RegistryValidator {
   /**
-   * @req FR:error-registry/validate.@test
+   * @req FR:error-registry/validate.@api
    * @req FR:error-registry/validate.input
-   * @req FR:error-registry/validate.input.forms
+   * @req FR:error-registry/validate.forms
    * @req FR:error-registry/validate.frontmatter
    * @req FR:error-registry/validate.coverage
    * @req FR:error-registry/validate.orphans
@@ -59,7 +62,7 @@ export class RegistryValidator {
     for (const code of sourceCodes) {
       if (!byCode.has(code)) {
         issues.push({
-          rule: 'coverage',
+          rule: "coverage",
           code,
           message: `Code "${code}" is referenced in source but has no registry entry.`,
         });
@@ -71,7 +74,7 @@ export class RegistryValidator {
     for (const entry of entries) {
       if (isOwned(entry) && !sourceCodes.has(entry.code)) {
         issues.push({
-          rule: 'orphan',
+          rule: "orphan",
           code: entry.code,
           message: `Code "${entry.code}" has a registry entry but is not referenced in source.`,
         });
@@ -87,7 +90,7 @@ export class RegistryValidator {
    * or use `ErrorCodes.X`, not construct codes dynamically.
    *
    * @req FR:error-registry/validate.input
-   * @req FR:error-registry/validate.input.forms
+   * @req FR:error-registry/validate.forms
    */
   static extractSourceCodes(source: string): Set<string> {
     const codes = new Set<string>();
@@ -113,7 +116,9 @@ export class RegistryValidator {
         // Look back from the match for the nearest `const X = {` or
         // `const X: ... = {` declaration; require X to end in `ErrorCodes`.
         const prefix = source.slice(0, m.index);
-        const constDecl = prefix.match(/(?:const|let|var)\s+(\w+)\s*(?::\s*[^=]+)?\s*=\s*\{[^}]*$/);
+        const constDecl = prefix.match(
+          /(?:const|let|var)\s+(\w+)\s*(?::\s*[^=]+)?\s*=\s*\{[^}]*$/,
+        );
         if (constDecl && /ErrorCodes$/.test(constDecl[1]!)) codes.add(m[2]!);
       }
     }

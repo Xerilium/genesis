@@ -1,7 +1,13 @@
-import { CatalogKeys } from '../error-registry/catalog-keys.js';
-import type { ErrorRegistry } from '../error-registry/error-registry.js';
-import { HAS_PLACEHOLDER, PLACEHOLDER_PATTERN_G } from '../error-registry/placeholder.js';
-import type { ErrorCode, RegisteredErrorCodes } from '../error-registry/registered-error-codes.js';
+import { CatalogKeys } from "../error-registry/catalog-keys.js";
+import type { ErrorRegistry } from "../error-registry/error-registry.js";
+import {
+  HAS_PLACEHOLDER,
+  PLACEHOLDER_PATTERN_G,
+} from "../error-registry/placeholder.js";
+import type {
+  ErrorCode,
+  RegisteredErrorCodes,
+} from "../error-registry/registered-error-codes.js";
 
 // @req FR:error-registry/codes.@union-type.formatted
 export type FormattedErrorCode = {
@@ -12,7 +18,9 @@ export type FormattedErrorCode = {
 export type SimpleErrorCode = Exclude<ErrorCode, FormattedErrorCode>;
 
 // @req FR:error-registry/codes.@params
-export type ErrorParams = { [K in FormattedErrorCode]: RegisteredErrorCodes[K] };
+export type ErrorParams = {
+  [K in FormattedErrorCode]: RegisteredErrorCodes[K];
+};
 
 /** The arguments of `AppError.create` after the code. */
 export type CreateRest<C extends ErrorCode> = C extends FormattedErrorCode
@@ -42,35 +50,37 @@ function isFormatted(errors: ErrorRegistry, code: ErrorCode): boolean {
   return HAS_PLACEHOLDER.test(requireTemplate(errors, code));
 }
 
-// The `exists` check avoids firing the missing-key handler, which would create
-// another AppError and recurse on its own missing key. A non-string `t()` result
-// (translator-controlled) must not flow as an object/array into `interpolate`.
-// The warn is plain (no AppError) to keep the path non-recursive — we are inside
-// the very machinery that builds AppError messages.
-//
-// @req FR:error-handling/error.lookup.i18n-first
-// @req FR:error-handling/error.lookup.bundled-fallback.no-locale
-// @req FR:error-handling/error.lookup.bundled-fallback.missing-entry
-// @req FR:error-handling/error.lookup.bundled-fallback.non-string
-// @req FR:error-handling/error.lookup.bundled-fallback
-// @req FR:error-handling/error.lookup.bundled-fallback.warn
+/**
+ * The `exists` check avoids firing the missing-key handler, which would create
+ * another AppError and recurse on its own missing key. A non-string `t()` result
+ * (translator-controlled) must not flow as an object/array into `interpolate`.
+ * The warn is plain (no AppError) to keep the path non-recursive — we are inside
+ * the very machinery that builds AppError messages.
+ *
+ * @req FR:error-handling/error.lookup.i18n-first
+ * @req FR:error-handling/error.lookup.bundled-fallback.no-locale
+ * @req FR:error-handling/error.lookup.bundled-fallback.missing-entry
+ * @req FR:error-handling/error.lookup.bundled-fallback.non-string
+ * @req FR:error-handling/error.lookup.bundled-fallback
+ * @req FR:error-handling/error.lookup.bundled-fallback.warn
+ */
 function resolveTemplate(errors: ErrorRegistry, code: ErrorCode): string {
   const fallback = requireTemplate(errors, code);
   const i18n = errors.translator();
   if (!i18n) return fallback;
   if (!i18n.exists(code)) {
-    errors.logger('AppError').warn('ResolveTemplate', undefined, {
+    errors.logger("AppError").warn("ResolveTemplate", undefined, {
       code,
-      reason: 'CatalogMissingCode',
+      reason: "CatalogMissingCode",
       language: i18n.language,
     });
     return fallback;
   }
   const resolved = i18n.t(code);
-  if (typeof resolved !== 'string') {
-    errors.logger('AppError').warn('ResolveTemplate', undefined, {
+  if (typeof resolved !== "string") {
+    errors.logger("AppError").warn("ResolveTemplate", undefined, {
       code,
-      reason: 'CatalogValueNotString',
+      reason: "CatalogValueNotString",
       language: i18n.language,
       resolvedType: typeof resolved,
     });
@@ -79,16 +89,21 @@ function resolveTemplate(errors: ErrorRegistry, code: ErrorCode): string {
   return resolved;
 }
 
-// Returns `undefined` when the code has no registered mitigation (unregistered
-// code, or a wiring gap where only the messages registered) — mitigation is a
-// display enhancement, not safety-critical the way `message` is, so this never
-// throws.
-//
-// @req FR:error-handling/error.mitigation
-// @req FR:error-handling/error.mitigation.i18n-first
-// @req FR:error-handling/error.mitigation.bundled-fallback
-// @req FR:error-handling/error.mitigation.no-interpolation
-function resolveMitigation(errors: ErrorRegistry, code: ErrorCode): string | undefined {
+/**
+ * Returns `undefined` when the code has no registered mitigation (unregistered
+ * code, or a wiring gap where only the messages registered) — mitigation is a
+ * display enhancement, not safety-critical the way `message` is, so this never
+ * throws.
+ *
+ * @req FR:error-handling/error.mitigation
+ * @req FR:error-handling/error.mitigation.i18n-first
+ * @req FR:error-handling/error.mitigation.bundled-fallback
+ * @req FR:error-handling/error.mitigation.no-interpolation
+ */
+function resolveMitigation(
+  errors: ErrorRegistry,
+  code: ErrorCode,
+): string | undefined {
   const fallback = errors.lookupMitigation(code);
   const i18n = errors.translator();
   if (!i18n) return fallback;
@@ -103,20 +118,23 @@ function resolveMitigation(errors: ErrorRegistry, code: ErrorCode): string | und
   // explicitly here so behavior doesn't silently change on an i18next upgrade that
   // flips that default back. `nest: false` is what actually matters today: nesting
   // is NOT gated by `skipOnVariables`, so a `$t(...)`-shaped substring would otherwise
-  // resolve as a recursive translation lookup instead of surviving verbatim.
+  // resolve as a recursive translation lookup and not survive verbatim.
   if (!i18n.exists(key)) {
-    errors.logger('AppError').warn('ResolveMitigation', undefined, {
+    errors.logger("AppError").warn("ResolveMitigation", undefined, {
       code,
-      reason: 'CatalogMissingCode',
+      reason: "CatalogMissingCode",
       language: i18n.language,
     });
     return fallback;
   }
-  const resolved = i18n.t(key, { interpolation: { skipOnVariables: true }, nest: false });
-  if (typeof resolved !== 'string') {
-    errors.logger('AppError').warn('ResolveMitigation', undefined, {
+  const resolved = i18n.t(key, {
+    interpolation: { skipOnVariables: true },
+    nest: false,
+  });
+  if (typeof resolved !== "string") {
+    errors.logger("AppError").warn("ResolveMitigation", undefined, {
       code,
-      reason: 'CatalogValueNotString',
+      reason: "CatalogValueNotString",
       language: i18n.language,
       resolvedType: typeof resolved,
     });
@@ -141,21 +159,25 @@ function interpolate(
   params: unknown,
 ): string {
   // @req FR:error-handling/error.lookup.placeholder-soft-fail.throw
-  if (params === null || typeof params !== 'object') {
-    throw new Error(`AppError: code "${code}" requires params (template: "${template}")`);
+  if (params === null || typeof params !== "object") {
+    throw new Error(
+      `AppError: code "${code}" requires params (template: "${template}")`,
+    );
   }
   const lookup = params as Record<string, unknown>;
 
   const localizedNames = extractPlaceholderNames(template);
   const canonicalNames = extractPlaceholderNames(canonicalTemplate);
-  const unsatisfied = localizedNames.some((n) => lookup[n] === undefined || lookup[n] === null);
+  const unsatisfied = localizedNames.some(
+    (n) => lookup[n] === undefined || lookup[n] === null,
+  );
   const canonicalSatisfied = canonicalNames.every(
     (n) => lookup[n] !== undefined && lookup[n] !== null,
   );
   if (unsatisfied && canonicalSatisfied && template !== canonicalTemplate) {
-    errors.logger('AppError').warn('InterpolateTemplate', undefined, {
+    errors.logger("AppError").warn("InterpolateTemplate", undefined, {
       code,
-      reason: 'CatalogPlaceholderMismatch',
+      reason: "CatalogPlaceholderMismatch",
       canonicalPlaceholders: canonicalNames,
       localizedPlaceholders: localizedNames,
     });
@@ -165,7 +187,9 @@ function interpolate(
   return template.replace(PLACEHOLDER_PATTERN_G, (_, name: string) => {
     const value = lookup[name];
     if (value === undefined || value === null) {
-      throw new Error(`AppError: code "${code}" missing param "${name}" (template: "${template}")`);
+      throw new Error(
+        `AppError: code "${code}" missing param "${name}" (template: "${template}")`,
+      );
     }
     return String(value);
   });
@@ -185,10 +209,7 @@ export interface AppErrorOptions {
   correlationId?: string;
   exception?: unknown;
   innerError?: AppError;
-  /**
-   * The logger's error serializer is an allowlist that omits this.
-   * @req FR:error-handling/error.detail
-   */
+  /** Text for display only. */
   detail?: string;
 }
 
@@ -196,7 +217,7 @@ export interface AppErrorOptions {
  * Internal sentinel that lets subclasses (`ExternalError`) bypass the registry
  * lookup and supply a pre-resolved message + source directly.
  */
-const PRESET = Symbol('AppError.preset');
+const PRESET = Symbol("AppError.preset");
 
 interface PresetInput {
   readonly [PRESET]: {
@@ -212,7 +233,6 @@ interface PresetInput {
 
 /**
  * @req FR:error-handling/error.@class
- * @req FR:error-handling/error.@class.internal
  * @req FR:error-handling/error.mitigation
  * @req FR:error-handling/error.mitigation.missing
  * @req FR:error-handling/error.detail
@@ -223,7 +243,6 @@ export class AppError extends Error {
   readonly code: string;
   /**
    * Markdown remediation steps for a registered code.
-   * @req FR:error-handling/$app-error
    */
   readonly mitigation?: string;
   /**
@@ -240,7 +259,7 @@ export class AppError extends Error {
   correlationId?: string;
   readonly exception?: unknown;
   readonly innerError?: AppError;
-  /** @req FR:error-handling/error.detail */
+  /** Text for display only. */
   readonly detail?: string;
 
   /**
@@ -254,7 +273,11 @@ export class AppError extends Error {
    * @req FR:error-handling/error.input
    * @req FR:error-handling/error.lookup
    */
-  constructor(errors: ErrorRegistry, code: SimpleErrorCode, options?: AppErrorOptions);
+  constructor(
+    errors: ErrorRegistry,
+    code: SimpleErrorCode,
+    options?: AppErrorOptions,
+  );
   constructor(
     errors: ErrorRegistry,
     code: FormattedErrorCode,
@@ -271,11 +294,11 @@ export class AppError extends Error {
   ) {
     if (PRESET in errorsOrPreset) {
       const p = errorsOrPreset[PRESET];
-      // @req FR:error-handling/error.lookup.external
+      // @req FR:error-handling/external.message
       super(p.message);
-      this.name = 'AppError';
+      this.name = "AppError";
       this.code = p.code;
-      // @req FR:error-handling/error.mitigation.external
+      // @req FR:error-handling/external.mitigation
       this.mitigation = undefined;
       this.source = p.source;
       this.correlationId = p.correlationId;
@@ -293,7 +316,13 @@ export class AppError extends Error {
 
     const { message, opts } = isFormatted(errors, codeValue)
       ? {
-          message: interpolate(errors, codeValue, template, canonicalTemplate, paramsOrOptions),
+          message: interpolate(
+            errors,
+            codeValue,
+            template,
+            canonicalTemplate,
+            paramsOrOptions,
+          ),
           opts: maybeOptions ?? {},
         }
       : {
@@ -302,7 +331,7 @@ export class AppError extends Error {
         };
 
     super(message);
-    this.name = 'AppError';
+    this.name = "AppError";
     this.code = codeValue;
     this.mitigation = mitigation;
     this.source = opts.source;
@@ -318,6 +347,7 @@ export class AppError extends Error {
    * cannot (TS1092 forbids generic type parameters on constructors).
    *
    * @req FR:error-handling/error.@factory
+   * @req FR:error-handling/error.output
    * @req FR:error-handling/error.input
    * @req FR:error-handling/error.lookup
    */
@@ -327,7 +357,10 @@ export class AppError extends Error {
     ...rest: CreateRest<C>
   ): AppError {
     if (isFormatted(errors, code)) {
-      const [params, options] = rest as [ErrorParams[FormattedErrorCode], AppErrorOptions?];
+      const [params, options] = rest as [
+        ErrorParams[FormattedErrorCode],
+        AppErrorOptions?,
+      ];
       return new AppError(errors, code as FormattedErrorCode, params, options);
     }
     const [options] = rest as [AppErrorOptions?];
@@ -336,7 +369,10 @@ export class AppError extends Error {
 }
 
 /**
- * @req FR:error-handling/error.@class.external
+ * @req FR:error-handling/external.@class
+ * @req FR:error-handling/external.input
+ * @req FR:error-handling/external.base
+ * @req FR:error-handling/external.output
  * @req FR:error-handling/$external-error
  */
 export class ExternalError extends AppError {
@@ -362,6 +398,6 @@ export class ExternalError extends AppError {
         detail: options?.detail,
       },
     });
-    this.name = 'ExternalError';
+    this.name = "ExternalError";
   }
 }

@@ -1,4 +1,4 @@
-import type { ErrorEntry } from './parse-entry.js';
+import type { ErrorEntry } from "./parse-entry.js";
 
 export interface CatalogEntry {
   code: string;
@@ -24,10 +24,13 @@ export class CatalogGenerator {
    * @req FR:error-registry/catalog.@json
    * @req FR:error-registry/catalog.input
    * @req FR:error-registry/catalog.shape
-   * @req FR:error-registry/catalog.internal-notes-excluded
+   * @req FR:error-registry/catalog.shape.sorted
+   * @req FR:error-registry/build.internal-notes
    */
   static generate(packageName: string, entries: ErrorEntry[]): string {
-    const sorted = [...entries].sort((a, b) => a.metadata.code.localeCompare(b.metadata.code));
+    const sorted = [...entries].sort((a, b) =>
+      a.metadata.code.localeCompare(b.metadata.code),
+    );
     const catalog: ErrorCatalog = {
       package: packageName,
       version: 1,
@@ -48,6 +51,6 @@ export class CatalogGenerator {
         return out;
       }),
     };
-    return JSON.stringify(catalog, null, 2) + '\n';
+    return JSON.stringify(catalog, null, 2) + "\n";
   }
 }

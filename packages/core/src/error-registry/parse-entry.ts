@@ -1,6 +1,12 @@
-import matter from 'gray-matter';
+import matter from "gray-matter";
 
-const SEVERITY = ['critical', 'major', 'minor', 'warning', 'informational'] as const;
+const SEVERITY = [
+  "critical",
+  "major",
+  "minor",
+  "warning",
+  "informational",
+] as const;
 type Severity = (typeof SEVERITY)[number];
 
 /** @req FR:error-registry/$error-metadata */
@@ -42,22 +48,26 @@ export class EntryParser {
     const parsed = matter(raw);
     const fm = parsed.data as Record<string, unknown>;
 
-    const code = requireString(fm, 'code', filename);
-    const message = requireString(fm, 'message', filename);
-    const severity = requireString(fm, 'severity', filename);
-    const category = requireString(fm, 'category', filename);
+    const code = requireString(fm, "code", filename);
+    const message = requireString(fm, "message", filename);
+    const severity = requireString(fm, "severity", filename);
+    const category = requireString(fm, "category", filename);
 
     if (!PASCAL_CASE.test(code)) {
       throw new Error(`${filename}: code "${code}" must be PascalCase`);
     }
 
-    const expectedCode = filename.replace(/\.md$/, '');
+    const expectedCode = filename.replace(/\.md$/, "");
     if (code !== expectedCode) {
-      throw new Error(`${filename}: filename does not match code "${code}" (expected ${code}.md)`);
+      throw new Error(
+        `${filename}: filename does not match code "${code}" (expected ${code}.md)`,
+      );
     }
 
     if (!(SEVERITY as readonly string[]).includes(severity)) {
-      throw new Error(`${filename}: severity "${severity}" must be one of ${SEVERITY.join(', ')}`);
+      throw new Error(
+        `${filename}: severity "${severity}" must be one of ${SEVERITY.join(", ")}`,
+      );
     }
 
     // `message` is emitted as a single-quoted TypeScript string literal in
@@ -69,9 +79,9 @@ export class EntryParser {
       );
     }
 
-    const source = optionalString(fm, 'source', filename);
-    const since = optionalString(fm, 'since', filename);
-    const related = optionalStringArray(fm, 'related', filename);
+    const source = optionalString(fm, "source", filename);
+    const since = optionalString(fm, "since", filename);
+    const related = optionalStringArray(fm, "related", filename);
 
     return {
       code,
@@ -92,8 +102,8 @@ export class EntryParser {
   static parseContent(raw: string): ErrorContent {
     const body = matter(raw).content;
     const description = extractDescription(body);
-    const mitigation = extractSection(body, 'Mitigation');
-    const internalNotes = extractOptionalSection(body, 'Internal notes');
+    const mitigation = extractSection(body, "Mitigation");
+    const internalNotes = extractOptionalSection(body, "Internal notes");
     return {
       description,
       mitigation,
@@ -111,17 +121,19 @@ export class EntryParser {
     const body = matter(raw).content;
     // Strip leading whitespace, then require the very first non-whitespace line
     // to be `# {code}`. Anchored to body start so text before the H1 fails.
-    const trimmed = body.replace(/^\s+/, '');
+    const trimmed = body.replace(/^\s+/, "");
     const match = trimmed.match(/^#\s+(.+?)\s*(?:\n|$)/);
     if (!match || match[1]?.trim() !== code) {
-      throw new Error(`Body MUST start with a level-1 heading matching code: "# ${code}"`);
+      throw new Error(
+        `Body MUST start with a level-1 heading matching code: "# ${code}"`,
+      );
     }
   }
 
   /**
    * @req FR:error-registry/registry.@md
    * @req FR:error-registry/registry.input
-   * @req FR:error-registry/registry.parseable
+   * @req FR:error-registry/registry.output
    * @req FR:error-registry/registry.line-endings
    */
   static parseEntry(raw: string, filename: string): ErrorEntry {
@@ -130,7 +142,7 @@ export class EntryParser {
     // bakes `\r\n` inside the values in codes.ts/codes.json/errors.json, which the
     // drift gates read as a real content difference and no `.gitattributes` rule
     // can reach.
-    const normalized = raw.replace(/\r\n/g, '\n');
+    const normalized = raw.replace(/\r\n/g, "\n");
     const metadata = EntryParser.parseMetadata(normalized, filename);
     EntryParser.assertH1Matches(normalized, metadata.code);
     return {
@@ -148,14 +160,17 @@ function extractSection(body: string, name: string): string {
   return found;
 }
 
-function extractOptionalSection(body: string, name: string): string | undefined {
+function extractOptionalSection(
+  body: string,
+  name: string,
+): string | undefined {
   // Split on H2 boundaries so H3+ subsections stay inside their parent H2.
   const sections = body.split(/^##\s+/m);
   for (const section of sections) {
-    const lines = section.split('\n');
+    const lines = section.split("\n");
     const heading = lines[0]?.trim();
     if (heading === name) {
-      return lines.slice(1).join('\n').trim();
+      return lines.slice(1).join("\n").trim();
     }
   }
   return undefined;
@@ -164,21 +179,25 @@ function extractOptionalSection(body: string, name: string): string | undefined 
 function extractDescription(body: string): string {
   // Strip everything up to and including the H1 line; what remains is the
   // body that follows the heading.
-  const afterH1 = body.replace(/^[\s\S]*?^#\s[^\n]*\n/m, '');
+  const afterH1 = body.replace(/^[\s\S]*?^#\s[^\n]*\n/m, "");
   // `split` always returns at least one element, so the first index is safe.
   const beforeFirstH2 = afterH1.split(/^##\s+/m)[0]!;
   const description = beforeFirstH2.trim();
   if (description.length === 0) {
     throw new Error(
-      'Missing description: body must include prose between the level-1 heading and the first level-2 heading',
+      "Missing description: body must include prose between the level-1 heading and the first level-2 heading",
     );
   }
   return description;
 }
 
-function requireString(fm: Record<string, unknown>, key: string, filename: string): string {
+function requireString(
+  fm: Record<string, unknown>,
+  key: string,
+  filename: string,
+): string {
   const value = fm[key];
-  if (typeof value !== 'string' || value.length === 0) {
+  if (typeof value !== "string" || value.length === 0) {
     throw new Error(`${filename}: missing required field "${key}"`);
   }
   return value;
@@ -191,7 +210,7 @@ function optionalString(
 ): string | undefined {
   const value = fm[key];
   if (value === undefined || value === null) return undefined;
-  if (typeof value !== 'string') {
+  if (typeof value !== "string") {
     throw new Error(`${filename}: field "${key}" must be a string`);
   }
   return value;
@@ -204,7 +223,7 @@ function optionalStringArray(
 ): string[] | undefined {
   const value = fm[key];
   if (value === undefined || value === null) return undefined;
-  if (!Array.isArray(value) || !value.every((v) => typeof v === 'string')) {
+  if (!Array.isArray(value) || !value.every((v) => typeof v === "string")) {
     throw new Error(`${filename}: field "${key}" must be an array of strings`);
   }
   return value as string[];

@@ -1,5 +1,5 @@
-import { Slot } from '../context/slot.js';
-import type { ErrorRegistry } from './error-registry.js';
+import { Slot } from "../context/slot.js";
+import type { ErrorRegistry } from "./error-registry.js";
 
 /**
  * The slot that the error registry owns.
@@ -7,5 +7,5 @@ import type { ErrorRegistry } from './error-registry.js';
  * @req FR:error-registry/compose.slot
  */
 export class ErrorSlots {
-  static readonly registry = new Slot<ErrorRegistry>('errors');
+  static readonly registry = new Slot<ErrorRegistry>("errors");
 }

@@ -1,5 +1,5 @@
-export const MITIGATION_KEY_SUFFIX = '_mitigation';
-export const DESCRIPTION_KEY_SUFFIX = '_description';
+export const MITIGATION_KEY_SUFFIX = "_mitigation";
+export const DESCRIPTION_KEY_SUFFIX = "_description";
 
 /** Names the keys that a code owns in a locale catalog. */
 export class CatalogKeys {

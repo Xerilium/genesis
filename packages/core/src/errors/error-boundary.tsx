@@ -1,7 +1,7 @@
-import React from 'react';
-import type { Context } from '../context/context.js';
-import { ErrorSlots } from '../error-registry/error-slots.js';
-import { AppError } from './app-error.js';
+import React from "react";
+import type { Context } from "../context/context.js";
+import { ErrorSlots } from "../error-registry/error-slots.js";
+import { AppError } from "./app-error.js";
 
 interface Props {
   /** The Context that holds the error registry. The boundary logs through it. */
@@ -31,6 +31,7 @@ interface State {
  * @req FR:error-handling/unhandled.fallback.details
  * @req FR:error-handling/unhandled.peer
  * @req FR:error-handling/unhandled.root
+ * @req FR:error-handling/unhandled.output
  */
 export class ErrorBoundary extends React.Component<Props, State> {
   state: State = { caught: false, thrown: undefined };
@@ -44,8 +45,8 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
   componentDidCatch(thrown: unknown): void {
     const error = this.#toAppError(thrown);
-    const logger = this.#errors().logger('ErrorBoundary');
-    logger.error('UnhandledCrash', error);
+    const logger = this.#errors().logger("ErrorBoundary");
+    logger.error("UnhandledCrash", error);
     try {
       this.props.onError?.(error);
     } catch (callbackError) {
@@ -60,8 +61,8 @@ export class ErrorBoundary extends React.Component<Props, State> {
        *   report, then continue rendering the fallback.
        */
       logger.error(
-        'ReportError',
-        this.#errors().create('UnhandledError', { exception: callbackError }),
+        "ReportError",
+        this.#errors().create("UnhandledError", { exception: callbackError }),
       );
     }
   }
@@ -95,7 +96,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
     const error =
       thrown instanceof AppError
         ? thrown
-        : this.#errors().create('UnhandledError', { exception: thrown });
+        : this.#errors().create("UnhandledError", { exception: thrown });
     this.#wrapped = { thrown, error };
     return error;
   }
@@ -112,8 +113,9 @@ function formatErrorDetails(error: AppError): string {
   let current: AppError | undefined = error;
   let depth = 0;
   while (current) {
-    const indent = '  '.repeat(depth);
-    const sourceSuffix = current.source !== undefined ? ` (source: ${current.source})` : '';
+    const indent = "  ".repeat(depth);
+    const sourceSuffix =
+      current.source !== undefined ? ` (source: ${current.source})` : "";
     lines.push(`${indent}${current.code}${sourceSuffix}`);
     if (current.correlationId) {
       lines.push(`${indent}  correlationId: ${current.correlationId}`);
@@ -131,5 +133,5 @@ function formatErrorDetails(error: AppError): string {
         : String(error.exception);
     lines.push(`exception: ${stringified}`);
   }
-  return lines.join('\n');
+  return lines.join("\n");
 }

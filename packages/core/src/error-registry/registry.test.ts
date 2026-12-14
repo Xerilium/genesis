@@ -5,31 +5,31 @@
 // Has no coverage targets of its own; the pure logic it calls is covered by
 // the unit tests in `validate.test.ts`, `generate-codes.test.ts`, etc.
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import fg from 'fast-glob';
-import { describe, expect, it } from 'vitest';
-import { CatalogGenerator } from './generate-catalog.js';
-import { CodesGenerator } from './generate-codes.js';
-import { LocalesGenerator } from './generate-locales.js';
-import { EntryParser } from './parse-entry.js';
-import { RegistryValidator } from './validate.js';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import fg from "fast-glob";
+import { describe, expect, it } from "vitest";
+import { CatalogGenerator } from "./generate-catalog.js";
+import { CodesGenerator } from "./generate-codes.js";
+import { LocalesGenerator } from "./generate-locales.js";
+import { EntryParser } from "./parse-entry.js";
+import { RegistryValidator } from "./validate.js";
 
 const { findIssues, extractSourceCodes } = RegistryValidator;
 
 const __filename = fileURLToPath(import.meta.url);
-const PACKAGE_ROOT = path.resolve(path.dirname(__filename), '..', '..');
-const WORKSPACE_ROOT = path.resolve(PACKAGE_ROOT, '..', '..');
+const PACKAGE_ROOT = path.resolve(path.dirname(__filename), "..", "..");
+const WORKSPACE_ROOT = path.resolve(PACKAGE_ROOT, "..", "..");
 
 function loadRegistry() {
-  const dir = path.join(PACKAGE_ROOT, 'codes');
+  const dir = path.join(PACKAGE_ROOT, "codes");
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith('.md'))
+    .filter((f) => f.endsWith(".md"))
     .sort();
   return files.map((file) => {
-    const raw = fs.readFileSync(path.join(dir, file), 'utf-8');
+    const raw = fs.readFileSync(path.join(dir, file), "utf-8");
     return EntryParser.parseEntry(raw, file);
   });
 }
@@ -40,29 +40,29 @@ function loadRegistry() {
 // itself uses `'Code'` and `ErrorCodes.X` as documentation examples).
 function stripComments(source: string): string {
   return source
-    .replace(/\/\*[\s\S]*?\*\//g, '') // block comments
-    .replace(/^\s*\/\/.*$/gm, '') // whole-line comments
-    .replace(/\s\/\/[^\n]*$/gm, ''); // trailing-line comments
+    .replace(/\/\*[\s\S]*?\*\//g, "") // block comments
+    .replace(/^\s*\/\/.*$/gm, "") // whole-line comments
+    .replace(/\s\/\/[^\n]*$/gm, ""); // trailing-line comments
 }
 
 // Codes referenced by Core source itself (coverage-side: every code Core code
 // raises MUST have a Core registry entry; otherwise it's a typo bug).
 function loadCoreSourceCodes(): Set<string> {
   const codes = new Set<string>();
-  const files = fg.sync(['packages/core/src/**/*.{ts,tsx}'], {
+  const files = fg.sync(["packages/core/src/**/*.{ts,tsx}"], {
     cwd: WORKSPACE_ROOT,
     ignore: [
-      '**/node_modules/**',
-      '**/dist/**',
-      '**/generated/**',
-      '**/coverage/**',
-      '**/*.test.{ts,tsx}',
-      '**/test/**',
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/generated/**",
+      "**/coverage/**",
+      "**/*.test.{ts,tsx}",
+      "**/test/**",
     ],
     absolute: true,
   });
   for (const file of files) {
-    const text = stripComments(fs.readFileSync(file, 'utf-8'));
+    const text = stripComments(fs.readFileSync(file, "utf-8"));
     for (const code of extractSourceCodes(text)) {
       codes.add(code);
     }
@@ -70,26 +70,27 @@ function loadCoreSourceCodes(): Set<string> {
   return codes;
 }
 
-// Codes referenced by ANY workspace source (orphan-side: every Core registry
-// entry MUST be raised somewhere in the workspace; some Core codes are
-// surfaced only by consumers, e.g., `I18nInitFailed` is raised by
-// the app bootstrap when it wraps Core's `initI18n`).
+// Codes referenced by ANY workspace source (orphan side: every Core registry
+// entry MUST be raised somewhere in the workspace).
 function loadWorkspaceSourceCodes(): Set<string> {
   const codes = new Set<string>();
-  const files = fg.sync(['packages/*/src/**/*.{ts,tsx}', 'apps/*/src/**/*.{ts,tsx}'], {
-    cwd: WORKSPACE_ROOT,
-    ignore: [
-      '**/node_modules/**',
-      '**/dist/**',
-      '**/generated/**',
-      '**/coverage/**',
-      '**/*.test.{ts,tsx}',
-      '**/test/**',
-    ],
-    absolute: true,
-  });
+  const files = fg.sync(
+    ["packages/*/src/**/*.{ts,tsx}", "apps/*/src/**/*.{ts,tsx}"],
+    {
+      cwd: WORKSPACE_ROOT,
+      ignore: [
+        "**/node_modules/**",
+        "**/dist/**",
+        "**/generated/**",
+        "**/coverage/**",
+        "**/*.test.{ts,tsx}",
+        "**/test/**",
+      ],
+      absolute: true,
+    },
+  );
   for (const file of files) {
-    const text = stripComments(fs.readFileSync(file, 'utf-8'));
+    const text = stripComments(fs.readFileSync(file, "utf-8"));
     for (const code of extractSourceCodes(text)) {
       codes.add(code);
     }
@@ -97,11 +98,11 @@ function loadWorkspaceSourceCodes(): Set<string> {
   return codes;
 }
 
-describe('Core registry', () => {
+describe("Core registry", () => {
   const entries = loadRegistry();
 
   /** @req FR:error-registry/registry.uniqueness */
-  it('every code is unique', () => {
+  it("every code is unique", () => {
     const seen = new Set<string>();
     const dupes: string[] = [];
     for (const { metadata } of entries) {
@@ -112,7 +113,7 @@ describe('Core registry', () => {
   });
 
   /** @req FR:error-registry/validate.frontmatter */
-  it('every entry has valid metadata and content', () => {
+  it("every entry has valid metadata and content", () => {
     expect(entries.length).toBeGreaterThan(0);
   });
 
@@ -130,19 +131,21 @@ describe('Core registry', () => {
    * (`AppError.create('TyoCode')`) surface here before the runtime "code not
    * registered" error ships.
    *
-   * @req FR:error-registry/validate.@test
+   * @req FR:error-registry/validate.@api
    * @req FR:error-registry/validate.input
    * @req FR:error-registry/validate.coverage
    * @req FR:error-registry/validate.output
    */
-  it('no coverage gaps in Core source', () => {
+  it("no coverage gaps in Core source", () => {
     const all = findIssues({
       entries: entries.map((e) => e.metadata),
       sourceCodes: loadCoreSourceCodes(),
     });
-    const coverage = all.filter((i) => i.rule === 'coverage');
+    const coverage = all.filter((i) => i.rule === "coverage");
     if (coverage.length > 0) {
-      const lines = coverage.map((i) => `  [${i.rule}] ${i.message}`).join('\n');
+      const lines = coverage
+        .map((i) => `  [${i.rule}] ${i.message}`)
+        .join("\n");
       throw new Error(`Registry coverage failed:\n${lines}`);
     }
     expect(coverage).toEqual([]);
@@ -150,38 +153,21 @@ describe('Core registry', () => {
 
   /**
    * Orphans: every Core-owned entry MUST be referenced somewhere in the
-   * workspace. Scans all packages + apps because some Core codes are surfaced
-   * only by consumers (e.g., `I18nInitFailed` is raised by the app bootstrap
-   * when it wraps `initI18n`).
+   * workspace. Scans all packages and apps because a consumer may raise a code.
    *
-   * @req FR:error-registry/validate.@test
+   * @req FR:error-registry/validate.@api
    * @req FR:error-registry/validate.input
    * @req FR:error-registry/validate.orphans
    * @req FR:error-registry/validate.output
    */
-  it('no orphan entries (every Core code is raised somewhere in the workspace)', () => {
+  it("no orphan entries (every Core code is raised somewhere in the workspace)", () => {
     const all = findIssues({
       entries: entries.map((e) => e.metadata),
       sourceCodes: loadWorkspaceSourceCodes(),
     });
-    // These areas raise their codes in a later change. Until their source folder
-    // exists, their codes cannot be referenced. Each code counts as an orphan the
-    // moment its folder lands, so this list never hides a finished area.
-    const PENDING_AREAS = ['i18n', 'config'];
-    const sourceSrc = path.join(PACKAGE_ROOT, 'src');
-    const pending = (code: string): boolean => {
-      const area = entries
-        .find((e) => e.metadata.code === code)
-        ?.metadata.source?.replace(/^feature:/, '');
-      return (
-        area !== undefined &&
-        PENDING_AREAS.includes(area) &&
-        !fs.existsSync(path.join(sourceSrc, area))
-      );
-    };
-    const orphans = all.filter((i) => i.rule === 'orphan' && !pending(i.code));
+    const orphans = all.filter((i) => i.rule === "orphan");
     if (orphans.length > 0) {
-      const lines = orphans.map((i) => `  [${i.rule}] ${i.message}`).join('\n');
+      const lines = orphans.map((i) => `  [${i.rule}] ${i.message}`).join("\n");
       throw new Error(`Registry orphans failed:\n${lines}`);
     }
     expect(orphans).toEqual([]);
@@ -195,10 +181,15 @@ describe('Core registry', () => {
    *
    * @req FR:error-registry/compose.auto-register
    */
-  it('registers Core codes through the extension, with no side-effect import', () => {
-    const indexSrc = fs.readFileSync(path.join(PACKAGE_ROOT, 'src', 'index.ts'), 'utf8');
+  it("registers Core codes through the extension, with no side-effect import", () => {
+    const indexSrc = fs.readFileSync(
+      path.join(PACKAGE_ROOT, "src", "index.ts"),
+      "utf8",
+    );
     expect(indexSrc).not.toMatch(/^import\s+['"]/m);
-    const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'));
+    const pkg = JSON.parse(
+      fs.readFileSync(path.join(PACKAGE_ROOT, "package.json"), "utf8"),
+    );
     expect(pkg.sideEffects).toBe(false);
   });
 
@@ -209,28 +200,31 @@ describe('Core registry', () => {
    * explicitly excludes the field; this assertion locks the contract.
    *
    * @req FR:error-registry/$error-content
-   * @req FR:error-registry/catalog.internal-notes-excluded
+   * @req FR:error-registry/build.internal-notes
    */
-  it('generated outputs never contain internalNotes content', () => {
+  it("generated outputs never contain internalNotes content", () => {
     const codesOut = CodesGenerator.generate(entries, {
-      packageName: 'Core',
-      augmentModule: '../registered-error-codes.js',
+      packageName: "Core",
+      augmentModule: "../registered-error-codes.js",
     });
     const localesOut = LocalesGenerator.generate(entries);
-    const catalogOut = CatalogGenerator.generate('Core', entries);
+    const catalogOut = CatalogGenerator.generate("Core", entries);
     for (const { metadata, content } of entries) {
       if (!content.internalNotes) continue;
       const snippet = content.internalNotes.slice(0, 40).trim();
       if (!snippet) continue;
-      expect(codesOut, `${metadata.code} internalNotes leaked into codes.ts`).not.toContain(
-        snippet,
-      );
-      expect(localesOut, `${metadata.code} internalNotes leaked into errors.json`).not.toContain(
-        snippet,
-      );
-      expect(catalogOut, `${metadata.code} internalNotes leaked into codes.json`).not.toContain(
-        snippet,
-      );
+      expect(
+        codesOut,
+        `${metadata.code} internalNotes leaked into codes.ts`,
+      ).not.toContain(snippet);
+      expect(
+        localesOut,
+        `${metadata.code} internalNotes leaked into errors.json`,
+      ).not.toContain(snippet);
+      expect(
+        catalogOut,
+        `${metadata.code} internalNotes leaked into codes.json`,
+      ).not.toContain(snippet);
     }
   });
 });
