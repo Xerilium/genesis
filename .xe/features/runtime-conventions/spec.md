@@ -24,7 +24,7 @@ Product Engineer needs to write every runtime package to one code pattern so tha
   - **FR:pattern.unit.helper** (P2): Package MUST keep a stateless helper in a named class or a namespace object
   - **FR:pattern.unit.namespace** (P2): Namespace object MUST hold no mutable state
 - **FR:pattern.exports** (P1): Package MUST NOT export a loose function
-- **FR:pattern.state** (P1): Module MUST NOT hold mutable state at module level
+- **FR:pattern.state** (P1): Package MUST NOT hold mutable state at module level
   - **FR:pattern.state.owner** (P1): Class instance MUST own the state that a module would otherwise hold
   - **FR:pattern.state.shared** (P1): Context MUST hold state that more than one class shares
 - **FR:pattern.global** (P1): Class MUST read another area's service from its Context and never from a global
