@@ -1,11 +1,13 @@
 # Branching Strategy for Genesis
 
-- **[`main`](https://github.com/Xerilium/genesis/tree/main)** is released: it always reflects the latest published release. Don't work in this branch; release promotions only.
+- **[`main`](https://github.com/Xerilium/genesis/tree/main)** holds the latest published release. Only releases and hotfixes change it.
 - **[`dev`](https://github.com/Xerilium/genesis/tree/dev)** is the default branch and the next release in progress. Feature PRs land here.
-- **Feature branches** for in-progress work:
-  - **`features/{name}`** for shared multi-author work
-  - **`xe/{rollout-id}`** for Catalyst-driven work
-  - **`{username}/{name}`** for solo human work
+- **Working branches** hold in-progress work:
+  - **`features/{name}`**: shared work by several authors
+  - **`xe/{rollout-id}`**: Catalyst-driven work
+  - **`{username}/{name}`**: solo human work
+  - **`xe/release-{version}`**: release prep, opened by the release prep workflow
+  - **`hotfix/{description}`**: fixes to a released version
 
 ```mermaid
 gitGraph
@@ -22,92 +24,106 @@ gitGraph
   merge dev tag: "v0.2.0"
 ```
 
-Workflow: branch from `dev` → PR back to `dev` → squash-merge → branch auto-deleted (repo setting). `main` only moves on release.
+Workflow: branch from `dev`, open a PR to `dev`, squash-merge, and the branch is deleted on merge. `main` moves only on release.
 
 ## Rules
 
-- **PRs only; never push to `main` or `dev` directly.** If something lands on either by mistake, escalate before any reset, force-push, or direct revert; reverts go through a PR.
+- **Change `main` and `dev` through PRs only.** If a direct push lands on either, escalate before any reset, force-push, or direct revert. Revert through a PR.
 - Feature PRs target `dev`. Release PRs and `hotfix/*` PRs target `main`.
-- PR titles use [Conventional Commits](https://www.conventionalcommits.org/): `type(feature-id): description`
-  > `{type}` = `feat`, `fix`, `chore`, `docs`, `refactor`
+- PR titles use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`
+  > `{type}` = `feat`, `fix`, `chore`, `docs`, or `refactor`
   >
-  > `{feature-id}` = the feature being changed; multi-feature PRs use the primary feature.
+  > `{scope}` = the feature id the PR changes; a PR that changes several features uses the primary one.
   >
-  > **Exception:** `dev` → `main` release PRs use `Release: <what shipped>` (no type) so releases read as chapter headings in `main`'s log.
-- **A commit subject is a changelog entry, not an implementation note.** A commit message's first line and a PR title are held to the same bar, because squash-merge makes them the same string and the release merge carries it onto `main` unchanged. The bar: someone who did not work on the change reads the title and nothing else, and can say what is different now and why anyone would care. Name the change, not the mechanism; no requirement IDs, file paths, PR numbers, or symbol names; claim exactly what the diff delivers. Keep the description within 64 characters.
-- **Squash-and-merge into `dev`** (one PR = one commit).
-- **Merge-commit `dev` → `main`** for releases. This preserves `dev`'s commit SHAs on `main` so the next release PR diffs cleanly. Never use Squash or Rebase for `dev` → `main`; both rewrite SHAs and break the merge-base for later releases.
-- Rebase solo branches (`xe/*`, `{username}/*`) to stay current with `dev`. On shared `features/*` branches, merge `dev` in instead; rebasing forces force-pushes that hurt collaborators.
-- Merges, releases, and publishing stay with the maintainer.
+  > **Exceptions:** `dev` → `main` release PRs use `Release: <what shipped>`. Hotfix PRs use `Hotfix: <what is fixed>`.
+- **A commit subject is a changelog entry.** Squash-merge makes the PR title the commit subject, and the release merge carries it onto `main`. A reader who did not work on the change must learn from the title alone what changed and why it matters.
+  - Name the change, not the mechanism.
+  - Leave out requirement IDs, file paths, PR numbers, and symbol names.
+  - Claim only what the diff delivers.
+  - Keep the description to 64 characters or fewer.
+- **Squash-merge PRs into `dev`.** One PR is one commit.
+- **Merge-commit `dev` → `main` releases.** This keeps `dev`'s commit SHAs on `main`, so the next release PR shows only new changes. Never squash or rebase a release PR; both rewrite SHAs and break the merge base.
+- Rebase solo branches (`xe/*` and `{username}/*`) to stay current with `dev`, and push with `--force-with-lease`. Merge `dev` into shared `features/*` branches; a rebase forces collaborators to reset.
+- The maintainer merges PRs, runs releases, and publishes. A PR labeled Autopilot merges itself only after every merge gate passes. Automation never merges a release or hotfix PR.
 
-Merge commits:
+Repository settings:
 
-- "Allow merge commits" stays off, so PRs into `dev` can only squash.
-- For a `dev` → `main` release, turn it on, merge, and turn it off.
+- Squash is the only merge method for PRs into `dev`; the "Allow merge commits" setting is off.
+- For a `dev` → `main` release or a hotfix, turn merge commits on, merge, and turn them off.
+- Merged branches are deleted automatically.
 
 ## Stacked branches
 
-When a branch is built on another feature branch (not `dev`), never squash the parent to simplify a rebase. The anchor-tag and `--onto` pattern makes a one-commit parent and a thirty-commit parent cost the same.
+A stacked branch builds on another feature branch, not on `dev`. Never squash the parent branch's commits to ease a rebase; the anchor tag and `--onto` rebase cost the same for one commit or thirty.
 
-**Anchor tag = the child's memory of its base.** When you create a branch on top of a parent, tag the parent's tip so a later rebase knows which commits belong to the child:
+**Anchor tag:** a local tag at the parent's tip that marks where the child starts. Create it when you create the child, so a later rebase replays only the child's commits:
 
 ```bash
-git tag -f stack-base/<child-branch>   # run from the parent tip, at branch-creation time
+git tag -f stack-base/<child-branch>   # run from the parent tip, when you create the child
 ```
 
-**Rebasing a stacked child.** Never run a plain `git rebase dev <child>` on a stacked branch; it replays the parent's commits into the child and causes mass conflicts. Rebase the parent first, then move the child with `--onto`:
+**Rebase a stacked child.** Never run a plain `git rebase dev <child>` on a stacked branch. It replays the parent's commits into the child and causes conflicts on every one. Rebase the parent first, then move the child with `--onto`:
 
 ```bash
 # 1. rebase the parent, then re-anchor to its new tip
 git switch <parent-branch> && git rebase origin/dev
 git tag -f stack-base/<parent-branch>
 
-# 2. move the child onto the parent's new tip (replays ONLY the child's commits)
+# 2. move the child onto the parent's new tip (replays only the child's commits)
 git switch <child-branch>
 git rebase --onto <parent-branch> stack-base/<parent-branch> <child-branch>
-git tag -f stack-base/<child-branch>   # re-anchor if anything is stacked on THIS child
+git tag -f stack-base/<child-branch>   # re-anchor if another branch stacks on this child
 ```
 
-After the parent's PR squash-merges into `dev`, rebase the child onto `dev` with the parent's pre-merge tag: `git rebase --onto dev stack-base/<parent-branch> <child-branch>`.
+After the parent's PR squash-merges into `dev`, rebase the child onto `dev` with the parent's tag: `git rebase --onto dev stack-base/<parent-branch> <child-branch>`.
 
-Enable `git rerere` once per clone (`git config rerere.enabled true && git config rerere.autoupdate true`) so each conflict is resolved once and replayed on every later rebase in the stack.
+Enable `git rerere` once per clone, so Git replays each conflict resolution on every later rebase in the stack: `git config rerere.enabled true && git config rerere.autoupdate true`.
 
 ## Releases
 
-Releases ship when `dev` holds a useful set of changes and the Pages preview of `dev` looks right. The maintainer runs the release workflow (manual dispatch), which builds, publishes the packages, attaches the hosted CSS to the GitHub release, and commits `docs/css` to `main`. The milestone plan is in the blueprint.
+A release ships when `dev` holds a useful set of changes. The maintainer runs each step by hand:
+
+1. Run the release prep workflow. It removes the `-dev` identifier from the package version, applies the version bump the changes require, adds the changelog entry, and opens a PR on `xe/release-{version}`. Squash-merge that PR into `dev`.
+2. Open a `dev` → `main` PR titled `Release: <what shipped>` and merge-commit it.
+3. Close or resolve every open issue and PR labeled `Release: Blocker`. The release workflow fails while any remain.
+4. Run the release workflow on `main` by manual dispatch. It runs the quality gates and a dependency audit, publishes the package to npm with provenance, creates the `v{version}` tag and GitHub release with the hosted CSS attached, commits `docs/css` to `main`, and starts the Pages deploy.
+
+The milestone plan is in the blueprint. See the `devops-release` feature for the full contract.
 
 ## Versioning
 
-One version per published package, taken from the release tag `v{MAJOR}.{MINOR}.{PATCH}`. Never commit a version bump outside the release workflow.
+One version per published package, taken from the package `package.json`. The release tag is `v{MAJOR}.{MINOR}.{PATCH}`. Only the release prep workflow and hotfix PRs change a version.
 
-| Event                           | Bump                                                  | Tagged?              |
-| ------------------------------- | ----------------------------------------------------- | -------------------- |
-| Commit lands on `dev`           | none                                                  | no                   |
-| Merge to `main` (release)       | minor                                                 | yes, `vX.Y.0`        |
-| Merge to `main` (hotfix)        | patch                                                 | yes, `vX.Y.Z`        |
-| Breaking change (after 1.0)     | major                                                 | yes, `vX.0.0`        |
+| Event                       | Bump                | Tagged?                            |
+| --------------------------- | ------------------- | ---------------------------------- |
+| Commit lands on `dev`       | none                | no                                 |
+| Release (`dev` → `main`)    | set by release prep | yes, `vX.Y.Z`, by release workflow |
+| Hotfix                      | patch               | yes, `vX.Y.Z`, by release workflow |
+| Breaking change (after 1.0) | major               | yes, `vX.0.0`, by release workflow |
 
-Published CSS versions are immutable. See the `react` and `devops-release` features for the stable contract.
+Published CSS versions never change. See the `react` and `devops-release` features for the stable contract.
 
-**Rollback:** revert PR against `main`, then merge `main` → `dev` to reconcile.
+**Rollback:** revert through a PR against `main`, then merge `main` into `dev`.
 
-**Recovery from an accidental squash or rebase merge into `main`:** escalate first, because this is a direct push to `main`. `main`'s merge-base regresses against `dev` and the next release PR shows unrelated files. Re-establish the baseline by merging `dev` into `main` with the `ours` strategy, which records the history link without touching `main`'s tree. If `dev` has moved on since the bad merge, pin to the exact `dev` SHA that was squashed.
+**Recovery from a squash or rebase merge into `main`:** escalate first, because fixing it needs a direct push to `main`. The merge base of `main` and `dev` regresses, and the next release PR shows unrelated files. Restore it by merging `dev` into `main` with the `ours` strategy, which links the histories and leaves `main`'s files unchanged. If `dev` has moved on since the bad merge, merge the exact `dev` SHA that was squashed.
 
 ```bash
 git checkout main && git pull
-git merge origin/dev -s ours -m "chore: Reconcile main after accidental squash/rebase merge"
+git merge <dev-sha> -s ours -m "chore: Reconcile main after squash or rebase merge"
 git push origin main
 ```
 
 ### Hotfix
 
-User-impacting bugs in a released version only.
+Use a hotfix for a user-impacting bug in a released version.
 
 1. Branch from `main` as `hotfix/{description}`.
-2. PR titled `Hotfix: <what's fixed>` targeting `main`; merge with a merge commit.
-3. Merge `main` → `dev` to bring the fix forward and reconcile history. Without this, the next release PR conflicts.
+2. In the same branch, set the patch version and add the changelog entry. The release workflow requires both.
+3. Open a PR titled `Hotfix: <what is fixed>` against `main` and merge-commit it.
+4. Run the release workflow on `main`.
+5. Merge `main` into `dev`. Without this, the next release PR conflicts.
 
 ## Environments
 
-- `main` → released site and hosted CSS on GitHub Pages.
-- `dev` and PR branches → preview builds follow the `docs-site` feature.
+- `main` deploys the released docs site and hosted CSS to GitHub Pages.
+- `dev` and PR branches have no preview deploys. See the `devops-deployment` feature.
