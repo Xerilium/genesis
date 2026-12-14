@@ -18,6 +18,7 @@ export type Dict = Record<string, Value>;
  * logging.
  *
  * @req FR:config-settings/context.logger
+ * @req FR:config-settings/$config-logger
  */
 export interface ConfigLogger {
   trace(action: string, data?: Record<string, unknown>): void;
@@ -27,8 +28,6 @@ export interface ConfigLogger {
 
 /**
  * Per-tab string store that can list its keys. The browser `sessionStorage` fits it.
- *
- * @req FR:config-settings/context.environment
  */
 export interface SessionStore {
   readonly length: number;
@@ -46,7 +45,6 @@ export interface SessionStore {
  * URL or its storage between two reads shows the new state.
  *
  * @req FR:config-settings/$config-environment
- * @req FR:config-settings/context.environment
  */
 export interface ConfigEnvironment {
   /** The URL search string, with or without the leading `?`. */

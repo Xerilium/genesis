@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Context } from '../context/context.js';
-import { TestContext } from '../test/test-context.js';
+/// <reference lib="dom" />
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { Context } from "../context/context.js";
+import { TestContext } from "../test/test-context.js";
 import {
   BrowserEnvironment,
   ConfigExtension,
@@ -10,7 +11,7 @@ import {
   type Dict,
   type DomainConfig,
   type Querystring,
-} from './index.js';
+} from "./index.js";
 
 const YEAR = 2030;
 
@@ -25,7 +26,7 @@ beforeEach(() => {
     extensions: [
       new ConfigExtension({
         environment: new BrowserEnvironment(window),
-        querystring: { persistKeys: ['debug'] },
+        querystring: { persistKeys: ["debug"] },
       }),
     ],
   });
@@ -36,16 +37,19 @@ beforeEach(() => {
 
 /** A Context with no page, as on a server. */
 function noPage(): Context {
-  return TestContext.create({ year: YEAR, extensions: [new ConfigExtension()] });
+  return TestContext.create({
+    year: YEAR,
+    extensions: [new ConfigExtension()],
+  });
 }
 
 function setSearch(search: string): void {
-  window.history.replaceState({}, '', search ? `/?${search}` : '/');
+  window.history.replaceState({}, "", search ? `/?${search}` : "/");
 }
 
-describe('Config', () => {
+describe("Config", () => {
   beforeEach(() => {
-    setSearch('');
+    setSearch("");
     config.load([{}]);
   });
 
@@ -54,40 +58,40 @@ describe('Config', () => {
    * @req FR:config-settings/load.stack
    * @req FR:config-settings/load.input
    */
-  it('replaces the provider stack on each load call', () => {
-    config.load([{ appName: 'First' }]);
-    config.load([{ appName: 'Second' }]);
-    expect(config.get('appName')).toBe('Second');
+  it("replaces the provider stack on each load call", () => {
+    config.load([{ appName: "First" }]);
+    config.load([{ appName: "Second" }]);
+    expect(config.get("appName")).toBe("Second");
   });
 
   /**
    * @req FR:config-settings/load.normalize
    */
-  it('normalizes keys to lowercase on load', () => {
-    config.load([{ AppName: 'Genesis' }]);
-    expect(config.get('appname')).toBe('Genesis');
+  it("normalizes keys to lowercase on load", () => {
+    config.load([{ AppName: "Genesis" }]);
+    expect(config.get("appname")).toBe("Genesis");
     // Normalized, not duplicated: the original-case key does not linger beside the lowercase one.
-    expect(config.export()).toEqual([{ key: 'appname', value: 'Genesis' }]);
+    expect(config.export()).toEqual([{ key: "appname", value: "Genesis" }]);
   });
 
   /**
    * @req FR:config-settings/load.input
    */
-  it('preserves provider dict references so post-load mutations are visible', () => {
+  it("preserves provider dict references so post-load mutations are visible", () => {
     const live: Record<string, string | number | boolean> = {};
     config.load([live]);
-    live['fresh-key-never-set-elsewhere'] = 'alive';
-    expect(config.get('fresh-key-never-set-elsewhere')).toBe('alive');
+    live["fresh-key-never-set-elsewhere"] = "alive";
+    expect(config.get("fresh-key-never-set-elsewhere")).toBe("alive");
   });
 
   /**
    * @req FR:config-settings/read.unknown
    */
-  it('does not match inherited Object.prototype keys', () => {
+  it("does not match inherited Object.prototype keys", () => {
     config.load([{}]);
-    expect(config.get('toString')).toBe('');
-    expect(config.get('constructor')).toBe('');
-    expect(config.get('hasOwnProperty')).toBe('');
+    expect(config.get("toString")).toBe("");
+    expect(config.get("constructor")).toBe("");
+    expect(config.get("hasOwnProperty")).toBe("");
   });
 
   /**
@@ -96,289 +100,321 @@ describe('Config', () => {
    * @req FR:config-settings/read.input
    * @req FR:config-settings/read.output
    */
-  it('returns the value from the single provider', () => {
-    config.load([{ appName: 'Genesis' }]);
-    expect(config.get('appName')).toBe('Genesis');
+  it("returns the value from the single provider", () => {
+    config.load([{ appName: "Genesis" }]);
+    expect(config.get("appName")).toBe("Genesis");
   });
 
   /**
    * @req FR:config-settings/read.layering
+   * @req FR:config-settings/$dict
    */
-  it('higher-priority provider overrides lower-priority provider', () => {
+  it("higher-priority provider overrides lower-priority provider", () => {
     config.load([{ refreshSec: 60 }, { refreshSec: 5 }]);
-    expect(config.getNumber('refreshSec')).toBe(5);
+    expect(config.getNumber("refreshSec")).toBe(5);
   });
 
   /**
    * @req FR:config-settings/read.layering
    */
-  it('querystring provider overrides env provider', () => {
-    setSearch('refreshSec=10');
+  it("querystring provider overrides env provider", () => {
+    setSearch("refreshSec=10");
     config.load([{ refreshSec: 60 }, { refreshSec: 5 }, query.load()]);
-    expect(config.getNumber('refreshSec')).toBe(10);
+    expect(config.getNumber("refreshSec")).toBe(10);
   });
 
   /**
    * @req FR:config-settings/read.layering
    */
-  it('uses the env dict passed in directly without selecting one internally', () => {
-    config.load([{ brand: 'Default' }, { brand: 'EnvBrand' }]);
-    expect(config.get('brand')).toBe('EnvBrand');
+  it("uses the env dict passed in directly without selecting one internally", () => {
+    config.load([{ brand: "Default" }, { brand: "EnvBrand" }]);
+    expect(config.get("brand")).toBe("EnvBrand");
+  });
+
+  /**
+   * @req FR:config-settings/read.sealed
+   * @req FR:config-settings/read.sealed.prefix
+   */
+  it("sealed key in lower provider blocks higher provider from overriding", () => {
+    config.load([{ $apiKey: "baked" }, { apiKey: "higher" }]);
+    expect(config.get("apiKey")).toBe("baked");
+  });
+
+  /**
+   * @req FR:config-settings/read.sealed
+   * @req FR:config-settings/read.sealed.prefix
+   */
+  it("sealed key in higher provider also seals the value", () => {
+    config.load([{ apiKey: "lower" }, { $apiKey: "sealed-higher" }]);
+    expect(config.get("apiKey")).toBe("sealed-higher");
   });
 
   /**
    * @req FR:config-settings/read.sealed
    */
-  it('sealed key in lower provider blocks higher provider from overriding', () => {
-    config.load([{ $apiKey: 'baked' }, { apiKey: 'higher' }]);
-    expect(config.get('apiKey')).toBe('baked');
-  });
-
-  /**
-   * @req FR:config-settings/read.sealed
-   */
-  it('sealed key in higher provider also seals the value', () => {
-    config.load([{ apiKey: 'lower' }, { $apiKey: 'sealed-higher' }]);
-    expect(config.get('apiKey')).toBe('sealed-higher');
-  });
-
-  /**
-   * @req FR:config-settings/read.sealed
-   */
-  it('unsealed key in higher provider overrides lower when no seal exists', () => {
-    config.load([{ appName: 'Low' }, { appName: 'High' }]);
-    expect(config.get('appName')).toBe('High');
+  it("unsealed key in higher provider overrides lower when no seal exists", () => {
+    config.load([{ appName: "Low" }, { appName: "High" }]);
+    expect(config.get("appName")).toBe("High");
   });
 
   /**
    * @req FR:config-settings/read.native-storage
    */
-  it('preserves native boolean true without coercion at storage', () => {
+  it("preserves native boolean true without coercion at storage", () => {
     config.load([{ debugPanel: true }]);
-    expect(config.isEnabled('debugPanel')).toBe(true);
+    expect(config.isEnabled("debugPanel")).toBe(true);
   });
 
   /**
    * @req FR:config-settings/read.native-storage
    */
-  it('preserves native boolean false without coercion at storage', () => {
+  it("preserves native boolean false without coercion at storage", () => {
     config.load([{ debugPanel: false }]);
-    expect(config.isEnabled('debugPanel')).toBe(false);
+    expect(config.isEnabled("debugPanel")).toBe(false);
   });
 
   /**
    * @req FR:config-settings/read.native-storage
+   * @req FR:config-settings/$value
    */
-  it('preserves native number without coercion at storage', () => {
+  it("preserves native number without coercion at storage", () => {
     config.load([{ refreshSec: 60 }]);
-    expect(config.getNumber('refreshSec')).toBe(60);
+    expect(config.getNumber("refreshSec")).toBe(60);
   });
 
   /**
    * @req FR:config-settings/read.normalize
    */
-  it('resolves keys case-insensitively', () => {
-    config.load([{ appName: 'Genesis' }]);
-    expect(config.get('AppName')).toBe('Genesis');
-    expect(config.get('APPNAME')).toBe('Genesis');
+  it("resolves keys case-insensitively", () => {
+    config.load([{ appName: "Genesis" }]);
+    expect(config.get("AppName")).toBe("Genesis");
+    expect(config.get("APPNAME")).toBe("Genesis");
   });
 
   /**
    * @req FR:config-settings/read.normalize
+   * @req FR:config-settings/querystring.parse.normalize
    */
-  it('normalizes querystring keys to lowercase', () => {
-    setSearch('AppName=Overridden');
-    config.load([{ appName: 'Genesis' }, query.load()]);
-    expect(config.get('appName')).toBe('Overridden');
+  it("normalizes querystring keys to lowercase", () => {
+    setSearch("AppName=Overridden");
+    config.load([{ appName: "Genesis" }, query.load()]);
+    expect(config.get("appName")).toBe("Overridden");
   });
 
   /**
-   * @req FR:config-settings/read.coerce (get)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get
    */
-  it('get coerces number to string', () => {
+  it("get coerces number to string", () => {
     config.load([{ timeout: 30 }]);
-    expect(config.get('timeout')).toBe('30');
+    expect(config.get("timeout")).toBe("30");
   });
 
   /**
    * @req FR:config-settings/read.@function.get-number
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
    */
-  it('getNumber passes native number through', () => {
+  it("getNumber passes native number through", () => {
     config.load([{ timeout: 30 }]);
-    expect(config.getNumber('timeout')).toBe(30);
+    expect(config.getNumber("timeout")).toBe(30);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.string
    */
-  it('getNumber coerces numeric string', () => {
-    config.load([{ timeout: '42' }]);
-    expect(config.getNumber('timeout')).toBe(42);
+  it("getNumber coerces numeric string", () => {
+    config.load([{ timeout: "42" }]);
+    expect(config.getNumber("timeout")).toBe(42);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.boolean
    */
-  it('getNumber coerces boolean true to 1', () => {
+  it("getNumber coerces boolean true to 1", () => {
     config.load([{ flag: true }]);
-    expect(config.getNumber('flag')).toBe(1);
+    expect(config.getNumber("flag")).toBe(1);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.boolean
    */
-  it('getNumber coerces boolean false to 0', () => {
+  it("getNumber coerces boolean false to 0", () => {
     config.load([{ flag: false }]);
-    expect(config.getNumber('flag')).toBe(0);
+    expect(config.getNumber("flag")).toBe(0);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.non-finite
    */
-  it('getNumber returns 0 for non-finite coercion', () => {
-    config.load([{ bad: 'notanumber' }]);
-    expect(config.getNumber('bad')).toBe(0);
+  it("getNumber returns 0 for non-finite coercion", () => {
+    config.load([{ bad: "notanumber" }]);
+    expect(config.getNumber("bad")).toBe(0);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getNumber)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.non-finite
    */
-  it('getNumber returns 0 for non-finite native number (Infinity)', () => {
+  it("getNumber returns 0 for non-finite native number (Infinity)", () => {
     config.load([{ bad: Number.POSITIVE_INFINITY }]);
-    expect(config.getNumber('bad')).toBe(0);
+    expect(config.getNumber("bad")).toBe(0);
   });
 
   /**
    * @req FR:config-settings/read.@function.get-date
-   * @req FR:config-settings/read.coerce (getDate)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-date
    */
-  it('getDate parses a valid ISO date string', () => {
+  it("getDate parses a valid ISO date string", () => {
     config.load([{ launchDate: `${YEAR}-06-01` }]);
-    const d = config.getDate('launchDate');
+    const d = config.getDate("launchDate");
     expect(d).toBeInstanceOf(Date);
     expect(d?.getUTCFullYear()).toBe(YEAR);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (getDate)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-date
    */
-  it('getDate returns undefined for an invalid date string', () => {
-    config.load([{ launchDate: 'not-a-date' }]);
-    expect(config.getDate('launchDate')).toBeUndefined();
+  it("getDate returns undefined for an invalid date string", () => {
+    config.load([{ launchDate: "not-a-date" }]);
+    expect(config.getDate("launchDate")).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/read.@function.is-enabled
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
-  it('isEnabled returns true for native boolean true', () => {
+  it("isEnabled returns true for native boolean true", () => {
     config.load([{ flag: true }]);
-    expect(config.isEnabled('flag')).toBe(true);
+    expect(config.isEnabled("flag")).toBe(true);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
-  it('isEnabled returns false for native boolean false', () => {
+  it("isEnabled returns false for native boolean false", () => {
     config.load([{ flag: false }]);
-    expect(config.isEnabled('flag')).toBe(false);
+    expect(config.isEnabled("flag")).toBe(false);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
   it('isEnabled returns true for string "true"', () => {
-    config.load([{ flag: 'true' }]);
-    expect(config.isEnabled('flag')).toBe(true);
+    config.load([{ flag: "true" }]);
+    expect(config.isEnabled("flag")).toBe(true);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
   it('isEnabled is case-insensitive on string "true"', () => {
-    config.load([{ flag: 'TRUE' }]);
-    expect(config.isEnabled('flag')).toBe(true);
+    config.load([{ flag: "TRUE" }]);
+    expect(config.isEnabled("flag")).toBe(true);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
-  it('isEnabled returns false for non-zero number', () => {
+  it("isEnabled returns false for non-zero number", () => {
     config.load([{ count: 1 }]);
-    expect(config.isEnabled('count')).toBe(false);
+    expect(config.isEnabled("count")).toBe(false);
   });
 
   /**
-   * @req FR:config-settings/read.coerce (isEnabled)
+   * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    */
   it('isEnabled returns false for non-empty string other than "true"', () => {
-    config.load([{ brand: 'Acme' }]);
-    expect(config.isEnabled('brand')).toBe(false);
+    config.load([{ brand: "Acme" }]);
+    expect(config.isEnabled("brand")).toBe(false);
   });
 
   /**
    * @req FR:config-settings/read.unknown
    */
   it('get returns "" for unknown key without throwing', () => {
-    expect(() => config.get('missing')).not.toThrow();
-    expect(config.get('missing')).toBe('');
+    expect(() => config.get("missing")).not.toThrow();
+    expect(config.get("missing")).toBe("");
   });
 
   /**
    * @req FR:config-settings/read.unknown
    */
-  it('getNumber returns 0 for unknown key', () => {
-    expect(config.getNumber('missing')).toBe(0);
+  it("getNumber returns 0 for unknown key", () => {
+    expect(config.getNumber("missing")).toBe(0);
   });
 
   /**
    * @req FR:config-settings/read.unknown
    */
-  it('isEnabled returns false for unknown key', () => {
-    expect(config.isEnabled('missing')).toBe(false);
+  it("isEnabled returns false for unknown key", () => {
+    expect(config.isEnabled("missing")).toBe(false);
   });
 
   /**
    * @req FR:config-settings/read.unknown
    */
-  it('getDate returns undefined for unknown key', () => {
-    expect(config.getDate('missing')).toBeUndefined();
+  it("getDate returns undefined for unknown key", () => {
+    expect(config.getDate("missing")).toBeUndefined();
   });
 
-  it('querystring entries for unknown keys are readable via get', () => {
-    setSearch('newKey=hello');
+  it("querystring entries for unknown keys are readable via get", () => {
+    setSearch("newKey=hello");
     config.load([{}, query.load()]);
-    expect(config.get('newKey')).toBe('hello');
+    expect(config.get("newKey")).toBe("hello");
   });
 
   /**
    * @req FR:config-settings/read.@function.export
+   * @req FR:config-settings/read.export
    */
-  it('export returns every effective key/value pair sorted by key', () => {
+  it("export returns every effective key/value pair sorted by key", () => {
     // Keys arrive out of order, so only a real sort can produce alpha, beta, gamma.
-    config.load([{ gamma: true, beta: 1 }, { alpha: 'a' }, { alpha: 'override' }]);
+    config.load([
+      { gamma: true, beta: 1 },
+      { alpha: "a" },
+      { alpha: "override" },
+    ]);
     const out = config.export();
     expect(out).toEqual([
-      { key: 'alpha', value: 'override' },
-      { key: 'beta', value: 1 },
-      { key: 'gamma', value: true },
+      { key: "alpha", value: "override" },
+      { key: "beta", value: 1 },
+      { key: "gamma", value: true },
     ]);
   });
 
   /**
    * @req FR:config-settings/read.@function.export
+   * @req FR:config-settings/read.export
+   * @req FR:config-settings/read.export.sealed
    */
-  it('export surfaces sealed keys under their unprefixed name', () => {
-    config.load([{ $sealed: 'lower-wins' }, { sealed: 'ignored' }]);
+  it("export surfaces sealed keys under their unprefixed name", () => {
+    config.load([{ $sealed: "lower-wins" }, { sealed: "ignored" }]);
     const out = config.export();
-    expect(out).toEqual([{ key: 'sealed', value: 'lower-wins' }]);
+    expect(out).toEqual([{ key: "sealed", value: "lower-wins" }]);
   });
 
   /**
    * @req FR:config-settings/read.@function.export
    */
-  it('export returns empty array when no providers are loaded', () => {
+  it("export returns empty array when no providers are loaded", () => {
     config.load([]);
     expect(config.export()).toEqual([]);
   });
@@ -386,74 +422,80 @@ describe('Config', () => {
   /**
    * @req FR:config-settings/read.@function.export
    */
-  it('export omits a key whose effective value resolves to undefined', () => {
+  it("export omits a key whose effective value resolves to undefined", () => {
     // A provider can carry a key with an explicit `undefined` value; `Object.keys`
     // still lists it, but `lookup` resolves to undefined, so the snapshot skips it
     // rather than emitting a `{ key, value: undefined }` pair.
-    config.load([{ ghost: undefined, real: 'kept' } as unknown as Dict]);
-    expect(config.export()).toEqual([{ key: 'real', value: 'kept' }]);
+    config.load([{ ghost: undefined, real: "kept" } as unknown as Dict]);
+    expect(config.export()).toEqual([{ key: "real", value: "kept" }]);
   });
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
+   * @req FR:config-settings/read.sealed-check
    */
-  it('isSealed returns true when a loaded provider declares the key sealed', () => {
-    config.load([{ $apiKey: 'baked' }]);
-    expect(config.isSealed('apiKey')).toBe(true);
+  it("isSealed returns true when a loaded provider declares the key sealed", () => {
+    config.load([{ $apiKey: "baked" }]);
+    expect(config.isSealed("apiKey")).toBe(true);
   });
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
+   * @req FR:config-settings/read.sealed-check
    */
-  it('isSealed returns false for an unsealed key, even when a value is set', () => {
-    config.load([{ appName: 'Genesis' }]);
-    expect(config.isSealed('appName')).toBe(false);
+  it("isSealed returns false for an unsealed key, even when a value is set", () => {
+    config.load([{ appName: "Genesis" }]);
+    expect(config.isSealed("appName")).toBe(false);
   });
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
+   * @req FR:config-settings/read.sealed-check
    */
-  it('isSealed returns false for a key that is not present in any provider', () => {
-    expect(config.isSealed('neverDeclared')).toBe(false);
+  it("isSealed returns false for a key that is not present in any provider", () => {
+    expect(config.isSealed("neverDeclared")).toBe(false);
   });
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
+   * @req FR:config-settings/read.sealed-check
    */
-  it('isSealed is case-insensitive, matching lookup()', () => {
-    config.load([{ $ApiKey: 'baked' }]);
-    expect(config.isSealed('apikey')).toBe(true);
+  it("isSealed is case-insensitive, matching lookup()", () => {
+    config.load([{ $ApiKey: "baked" }]);
+    expect(config.isSealed("apikey")).toBe(true);
   });
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
+   * @req FR:config-settings/read.sealed-check
    */
-  it('isSealed finds a seal declared at a higher-priority provider too', () => {
-    config.load([{ apiKey: 'lower' }, { $apiKey: 'sealed-higher' }]);
-    expect(config.isSealed('apiKey')).toBe(true);
+  it("isSealed finds a seal declared at a higher-priority provider too", () => {
+    config.load([{ apiKey: "lower" }, { $apiKey: "sealed-higher" }]);
+    expect(config.isSealed("apiKey")).toBe(true);
   });
 });
 
-describe('querystring', () => {
+describe("querystring", () => {
   beforeEach(() => {
-    setSearch('');
+    setSearch("");
     window.sessionStorage.clear();
   });
 
   /**
    * @req FR:config-settings/querystring.@function
    * @req FR:config-settings/querystring.parse
+   * @req FR:config-settings/querystring.input
    */
-  it('parses ?key=value into a flat dict', () => {
-    setSearch('brand=Acme');
-    expect(query.load()).toEqual({ brand: 'Acme' });
+  it("parses ?key=value into a flat dict", () => {
+    setSearch("brand=Acme");
+    expect(query.load()).toEqual({ brand: "Acme" });
   });
 
   /**
    * @req FR:config-settings/querystring.parse
    */
-  it('parses bare flag without =value as boolean true', () => {
-    setSearch('debugPanel');
+  it("parses bare flag without =value as boolean true", () => {
+    setSearch("debugPanel");
     expect(query.load()).toEqual({ debugpanel: true });
   });
 
@@ -461,41 +503,44 @@ describe('querystring', () => {
    * @req FR:config-settings/querystring.parse
    */
   it('parses ?key=true as string "true"', () => {
-    setSearch('debugPanel=true');
+    setSearch("debugPanel=true");
     const qs = query.load();
-    expect(qs['debugpanel']).toBe('true');
+    expect(qs["debugpanel"]).toBe("true");
   });
 
   /**
    * @req FR:config-settings/querystring.output
    */
-  it('returns Record<string, string | boolean>', () => {
-    setSearch('flag&name=Gen');
+  it("returns Record<string, string | boolean>", () => {
+    setSearch("flag&name=Gen");
     const qs = query.load();
-    expect(typeof qs['flag']).toBe('boolean');
-    expect(typeof qs['name']).toBe('string');
+    expect(typeof qs["flag"]).toBe("boolean");
+    expect(typeof qs["name"]).toBe("string");
   });
 
   /**
    * @req FR:config-settings/querystring.parse
+   * @req FR:config-settings/querystring.parse.malformed
    */
-  it('skips a key whose percent-decoding throws URIError instead of wedging boot', () => {
-    setSearch('%E0%A4=value&good=ok');
-    expect(query.load()).toEqual({ good: 'ok' });
+  it("skips a key whose percent-decoding throws URIError instead of wedging boot", () => {
+    setSearch("%E0%A4=value&good=ok");
+    expect(query.load()).toEqual({ good: "ok" });
   });
 
   /**
    * @req FR:config-settings/querystring.parse
+   * @req FR:config-settings/querystring.parse.malformed
    */
-  it('skips a value whose percent-decoding throws URIError instead of wedging boot', () => {
-    setSearch('bad=%E0%A4&good=ok');
-    expect(query.load()).toEqual({ good: 'ok' });
+  it("skips a value whose percent-decoding throws URIError instead of wedging boot", () => {
+    setSearch("bad=%E0%A4&good=ok");
+    expect(query.load()).toEqual({ good: "ok" });
   });
 
   /**
    * @req FR:config-settings/querystring.@function
+   * @req FR:config-settings/context.environment.none.querystring
    */
-  it('returns empty dict when there is no page (non-browser env)', () => {
+  it("returns empty dict when there is no page (non-browser env)", () => {
     expect(noPage().get(ConfigSlots.querystring).load()).toEqual({});
   });
 
@@ -503,54 +548,55 @@ describe('querystring', () => {
    * @req FR:config-settings/querystring.persist
    * @req FR:config-settings/querystring.persist.namespaced
    * @req FR:config-settings/querystring.persist.set
+   * @req FR:config-settings/querystring.persist.prefix
    */
-  it('mirrors every NAMESPACED URL param into per-tab sessionStorage', () => {
-    setSearch('app.topbar=hero&app.shell=true&random.thing=42');
+  it("mirrors every NAMESPACED URL param into per-tab sessionStorage", () => {
+    setSearch("app.topbar=hero&app.shell=true&random.thing=42");
     const qs = query.load();
-    expect(qs['app.topbar']).toBe('hero');
-    expect(qs['app.shell']).toBe('true');
-    expect(qs['random.thing']).toBe('42');
+    expect(qs["app.topbar"]).toBe("hero");
+    expect(qs["app.shell"]).toBe("true");
+    expect(qs["random.thing"]).toBe("42");
     // Storage round-trip happened, so a subsequent call with no URL
     // params returns the same values.
-    setSearch('');
+    setSearch("");
     expect(query.load()).toEqual({
-      'app.topbar': 'hero',
-      'app.shell': 'true',
-      'random.thing': '42',
+      "app.topbar": "hero",
+      "app.shell": "true",
+      "random.thing": "42",
     });
   });
 
   /**
    * @req FR:config-settings/querystring.persist.namespaced.current-load
    */
-  it('returns a NON-namespaced param for this load but never persists it', () => {
-    setSearch('v=packed-share-payload');
+  it("returns a NON-namespaced param for this load but never persists it", () => {
+    setSearch("v=packed-share-payload");
     // Present for the load that carried it — a caller reading it from the URL
     // still sees it through the provider.
-    expect(query.load()['v']).toBe('packed-share-payload');
+    expect(query.load()["v"]).toBe("packed-share-payload");
     // ...but it did NOT reach storage, so the next in-tab navigation is clean.
-    setSearch('');
-    expect(query.load()['v']).toBeUndefined();
+    setSearch("");
+    expect(query.load()["v"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/querystring.persist.namespaced
    */
-  it('persists namespaced keys while dropping non-namespaced ones in the same URL', () => {
-    setSearch('i18n.region=en-GB&v=payload');
+  it("persists namespaced keys while dropping non-namespaced ones in the same URL", () => {
+    setSearch("i18n.region=en-GB&v=payload");
     query.load();
-    setSearch('');
-    expect(query.load()).toEqual({ 'i18n.region': 'en-GB' });
+    setSearch("");
+    expect(query.load()).toEqual({ "i18n.region": "en-GB" });
   });
 
   /**
    * @req FR:config-settings/querystring.persist.opt-in
    */
-  it('persists `debug` even though it is not namespaced (declared opt-in)', () => {
-    setSearch('debug=hide');
-    expect(query.load()['debug']).toBe('hide');
-    setSearch('');
-    expect(query.load()['debug']).toBe('hide');
+  it("persists `debug` even though it is not namespaced (declared opt-in)", () => {
+    setSearch("debug=hide");
+    expect(query.load()["debug"]).toBe("hide");
+    setSearch("");
+    expect(query.load()["debug"]).toBe("hide");
   });
 
   // A non-namespaced param is never mirrored, so it cannot outlive its own load
@@ -558,13 +604,13 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.persist.transient
    */
-  it('does not let a non-namespaced param outlive the load that carried it', () => {
-    setSearch('v=first');
+  it("does not let a non-namespaced param outlive the load that carried it", () => {
+    setSearch("v=first");
     query.load();
-    setSearch('v=second');
-    expect(query.load()['v']).toBe('second');
-    setSearch('');
-    expect(query.load()['v']).toBeUndefined();
+    setSearch("v=second");
+    expect(query.load()["v"]).toBe("second");
+    setSearch("");
+    expect(query.load()["v"]).toBeUndefined();
   });
 
   // The CLEAR sentinel still has to work for an opt-in key, since that is the
@@ -573,36 +619,37 @@ describe('querystring', () => {
    * @req FR:config-settings/querystring.persist.clear
    * @req FR:config-settings/querystring.persist.opt-in
    */
-  it('clears a persisted opt-in key via the ?key= sentinel', () => {
-    setSearch('debug=hide');
+  it("clears a persisted opt-in key via the ?key= sentinel", () => {
+    setSearch("debug=hide");
     query.load();
-    setSearch('debug=');
-    expect(query.load()['debug']).toBeUndefined();
-    setSearch('');
-    expect(query.load()['debug']).toBeUndefined();
+    setSearch("debug=");
+    expect(query.load()["debug"]).toBeUndefined();
+    setSearch("");
+    expect(query.load()["debug"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/querystring.persist
    * @req FR:config-settings/querystring.persist.set
+   * @req FR:config-settings/querystring.overlay
    */
-  it('URL value overrides previously-stored value', () => {
-    setSearch('app.topbar=hero');
+  it("URL value overrides previously-stored value", () => {
+    setSearch("app.topbar=hero");
     query.load(); // primes storage with hero
-    setSearch('app.topbar=chrome');
-    expect(query.load()['app.topbar']).toBe('chrome');
+    setSearch("app.topbar=chrome");
+    expect(query.load()["app.topbar"]).toBe("chrome");
   });
 
   /**
    * @req FR:config-settings/querystring.persist.clear
    */
-  it('empty querystring value (?key=) deletes the stored entry', () => {
-    setSearch('app.topbar=hero');
+  it("empty querystring value (?key=) deletes the stored entry", () => {
+    setSearch("app.topbar=hero");
     query.load(); // primes storage
-    setSearch('app.topbar=');
-    expect(query.load()['app.topbar']).toBeUndefined();
-    setSearch('');
-    expect(query.load()['app.topbar']).toBeUndefined();
+    setSearch("app.topbar=");
+    expect(query.load()["app.topbar"]).toBeUndefined();
+    setSearch("");
+    expect(query.load()["app.topbar"]).toBeUndefined();
   });
 
   // The shape `ErrorRegistryPreview` uses to reset `i18n.lang`/
@@ -613,89 +660,73 @@ describe('querystring', () => {
    * @req FR:config-settings/querystring.persist.clear
    * @req FR:config-settings/querystring.persist.set
    */
-  it('one URL can set one key and clear another', () => {
-    setSearch('app.topbar=hero');
-    expect(query.load()['app.topbar']).toBe('hero');
+  it("one URL can set one key and clear another", () => {
+    setSearch("app.topbar=hero");
+    expect(query.load()["app.topbar"]).toBe("hero");
     // A later navigation turns on one key, clears another.
-    setSearch('i18n.lang=fr&app.topbar=');
+    setSearch("i18n.lang=fr&app.topbar=");
     const entered = query.load();
-    expect(entered['i18n.lang']).toBe('fr');
-    expect(entered['app.topbar']).toBeUndefined();
+    expect(entered["i18n.lang"]).toBe("fr");
+    expect(entered["app.topbar"]).toBeUndefined();
     // Next in-tab hop drops `search`; the cleared key must not come back.
-    setSearch('');
+    setSearch("");
     const afterHop = query.load();
-    expect(afterHop['i18n.lang']).toBe('fr');
-    expect(afterHop['app.topbar']).toBeUndefined();
+    expect(afterHop["i18n.lang"]).toBe("fr");
+    expect(afterHop["app.topbar"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/querystring.persist.flag
    * @req FR:config-settings/querystring.persist.flag.not-stored
    */
-  it('URL bare-flag still becomes boolean true (not the stored string)', () => {
-    setSearch('debugPanel');
+  it("URL bare-flag still becomes boolean true (not the stored string)", () => {
+    setSearch("debugPanel");
     const qs = query.load();
-    expect(qs['debugpanel']).toBe(true);
-  });
-
-  /** @req FR:config-settings/querystring.persist.sealed */
-  it('lets a lower provider seal a key against the URL', () => {
-    setSearch('app.mode=hacked');
-    config.load([{ '$app.mode': 'locked' }, query.load()]);
-    expect(config.get('app.mode')).toBe('locked');
+    expect(qs["debugpanel"]).toBe(true);
   });
 
   /**
-   * @req FR:config-settings/querystring.persist.sealed.no-filter
+   * @req FR:config-settings/querystring.sealed
    */
-  it('does NOT filter sealed keys — lookup() is responsible for honoring the seal', () => {
+  it("lets a lower provider seal a key against the URL", () => {
+    setSearch("app.mode=hacked");
+    config.load([{ "$app.mode": "locked" }, query.load()]);
+    expect(config.get("app.mode")).toBe("locked");
+  });
+
+  /**
+   * @req FR:config-settings/querystring.sealed.no-filter
+   */
+  it("does NOT filter sealed keys — lookup() is responsible for honoring the seal", () => {
     // A lower-priority provider seals app.shell. The querystring
     // provider still mirrors and emits the URL value (it does no filtering
     // of its own); only Config.lookup honors the seal at read time.
-    setSearch('app.shell=true');
+    setSearch("app.shell=true");
     const qs = query.load();
-    expect(qs['app.shell']).toBe('true');
+    expect(qs["app.shell"]).toBe("true");
     // Under Config.load with a sealed lower provider, the SEAL wins:
-    config.load([{ '$app.shell': false }, query.load()]);
-    expect(config.isEnabled('app.shell')).toBe(false);
+    config.load([{ "$app.shell": false }, query.load()]);
+    expect(config.isEnabled("app.shell")).toBe(false);
   });
 
   /**
-   * @req FR:config-settings/querystring.persist.encapsulated
-   * @req FR:config-settings/querystring.persist.encapsulated.no-write-api
+   * @req FR:config-settings/querystring.persist.prefix
    */
-  it('storage layout is an internal detail — callers use query.load() only', () => {
-    // The function returns the same shape (Record<string, string | boolean>)
-    // regardless of whether persistence is active; no separate API is
-    // exposed for the caller to compose persistence themselves.
-    setSearch('foo=bar');
-    const qs = query.load();
-    expect(qs).toEqual({ foo: 'bar' });
-    // The class exposes only `load`, `overrides`, and `clearOverride`; no
-    // `persistQuerystring` or other write API.
-    expect(Object.getOwnPropertyNames(Object.getPrototypeOf(query)).sort()).toEqual([
-      'clearOverride',
-      'constructor',
-      'load',
-      'overrides',
-    ]);
-  });
-
-  /**
-   * @req FR:config-settings/querystring.persist.encapsulated
-   */
-  it('ignores sessionStorage entries without the storage prefix', () => {
-    window.sessionStorage.setItem('unrelated.key', 'value');
-    window.sessionStorage.setItem('genesis.config.querystring.app.topbar', 'hero');
-    expect(query.load()).toEqual({ 'app.topbar': 'hero' });
+  it("ignores sessionStorage entries without the storage prefix", () => {
+    window.sessionStorage.setItem("unrelated.key", "value");
+    window.sessionStorage.setItem(
+      "genesis.config.querystring.app.topbar",
+      "hero",
+    );
+    expect(query.load()).toEqual({ "app.topbar": "hero" });
   });
 
   /**
    * @req FR:config-settings/querystring.parse
    */
-  it('ignores empty segments in the search string (e.g. ?a=1&&b=2)', () => {
-    setSearch('a=1&&b=2');
-    expect(query.load()).toEqual({ a: '1', b: '2' });
+  it("ignores empty segments in the search string (e.g. ?a=1&&b=2)", () => {
+    setSearch("a=1&&b=2");
+    expect(query.load()).toEqual({ a: "1", b: "2" });
   });
 
   // A privacy-mode browser (ITP, Firefox strict, embedded webview, enterprise
@@ -705,16 +736,23 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.persist.error
    */
-  it('still returns the URL values when sessionStorage writes throw (privacy-mode browsers)', () => {
-    const setItem = vi.spyOn(Storage.prototype, 'setItem').mockImplementation((): never => {
-      throw new DOMException('blocked', 'SecurityError');
-    });
-    const removeItem = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation((): never => {
-      throw new DOMException('blocked', 'SecurityError');
-    });
+  it("still returns the URL values when sessionStorage writes throw (privacy-mode browsers)", () => {
+    const setItem = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation((): never => {
+        throw new DOMException("blocked", "SecurityError");
+      });
+    const removeItem = vi
+      .spyOn(Storage.prototype, "removeItem")
+      .mockImplementation((): never => {
+        throw new DOMException("blocked", "SecurityError");
+      });
     try {
-      setSearch('app.mode=disabled&logging.level=debug&stale=');
-      expect(query.load()).toEqual({ 'app.mode': 'disabled', 'logging.level': 'debug' });
+      setSearch("app.mode=disabled&logging.level=debug&stale=");
+      expect(query.load()).toEqual({
+        "app.mode": "disabled",
+        "logging.level": "debug",
+      });
       expect(setItem).toHaveBeenCalled();
     } finally {
       setItem.mockRestore();
@@ -730,14 +768,18 @@ describe('querystring', () => {
    * @req FR:config-settings/querystring.persist.error
    * @req FR:config-settings/querystring.persist.clear
    */
-  it('still returns the URL values when a CLEAR sentinel throws from removeItem', () => {
-    const removeItem = vi.spyOn(Storage.prototype, 'removeItem').mockImplementation((): never => {
-      throw new DOMException('blocked', 'SecurityError');
-    });
+  it("still returns the URL values when a CLEAR sentinel throws from removeItem", () => {
+    const removeItem = vi
+      .spyOn(Storage.prototype, "removeItem")
+      .mockImplementation((): never => {
+        throw new DOMException("blocked", "SecurityError");
+      });
     try {
-      setSearch('stale=&logging.level=debug');
-      expect(query.load()).toEqual({ 'logging.level': 'debug' });
-      expect(removeItem).toHaveBeenCalledWith('genesis.config.querystring.stale');
+      setSearch("stale=&logging.level=debug");
+      expect(query.load()).toEqual({ "logging.level": "debug" });
+      expect(removeItem).toHaveBeenCalledWith(
+        "genesis.config.querystring.stale",
+      );
     } finally {
       removeItem.mockRestore();
     }
@@ -750,32 +792,37 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.persist.error
    */
-  it('still returns the URL values when sessionStorage access itself throws (blocked-storage browsers)', () => {
-    const realDescriptor = Object.getOwnPropertyDescriptor(window, 'sessionStorage');
-    Object.defineProperty(window, 'sessionStorage', {
+  it("still returns the URL values when sessionStorage access itself throws (blocked-storage browsers)", () => {
+    const realDescriptor = Object.getOwnPropertyDescriptor(
+      window,
+      "sessionStorage",
+    );
+    Object.defineProperty(window, "sessionStorage", {
       configurable: true,
       get(): Storage {
-        throw new DOMException('blocked', 'SecurityError');
+        throw new DOMException("blocked", "SecurityError");
       },
     });
     try {
-      setSearch('app.mode=disabled');
-      expect(query.load()).toEqual({ 'app.mode': 'disabled' });
+      setSearch("app.mode=disabled");
+      expect(query.load()).toEqual({ "app.mode": "disabled" });
     } finally {
       if (realDescriptor) {
-        Object.defineProperty(window, 'sessionStorage', realDescriptor);
+        Object.defineProperty(window, "sessionStorage", realDescriptor);
       }
     }
   });
 
   /**
-   * @req FR:config-settings/querystring.persist.encapsulated
+   * @req FR:config-settings/querystring.persist.error
    */
-  it('skips sessionStorage iterator slots that return null (defensive guard)', () => {
+  it("skips sessionStorage iterator slots that return null (defensive guard)", () => {
     const realSession = window.sessionStorage;
-    const store: Record<string, string> = { 'genesis.config.querystring.foo': 'bar' };
+    const store: Record<string, string> = {
+      "genesis.config.querystring.foo": "bar",
+    };
     const keys = Object.keys(store);
-    Object.defineProperty(window, 'sessionStorage', {
+    Object.defineProperty(window, "sessionStorage", {
       configurable: true,
       value: {
         get length() {
@@ -784,11 +831,11 @@ describe('querystring', () => {
         key(i: number): string | null {
           if (i < keys.length) return keys[i] ?? null;
           if (i === keys.length) return null;
-          if (i === keys.length + 1) return 'genesis.config.querystring.ghost';
+          if (i === keys.length + 1) return "genesis.config.querystring.ghost";
           return null;
         },
         getItem(k: string): string | null {
-          if (k === 'genesis.config.querystring.ghost') return null;
+          if (k === "genesis.config.querystring.ghost") return null;
           return store[k] ?? null;
         },
         setItem() {},
@@ -797,9 +844,9 @@ describe('querystring', () => {
       },
     });
     try {
-      expect(query.load()).toEqual({ foo: 'bar' });
+      expect(query.load()).toEqual({ foo: "bar" });
     } finally {
-      Object.defineProperty(window, 'sessionStorage', {
+      Object.defineProperty(window, "sessionStorage", {
         configurable: true,
         value: realSession,
       });
@@ -809,11 +856,11 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.overrides
    */
-  it('querystringOverrides lists the per-tab override keys (normalized), ignoring unrelated storage', () => {
-    setSearch('i18n.lang=qps-ploc&app.topbar=hero');
+  it("querystringOverrides lists the per-tab override keys (normalized), ignoring unrelated storage", () => {
+    setSearch("i18n.lang=qps-ploc&app.topbar=hero");
     query.load(); // primes the per-tab store
-    window.sessionStorage.setItem('unrelated.key', 'value');
-    expect(query.overrides().sort()).toEqual(['app.topbar', 'i18n.lang']);
+    window.sessionStorage.setItem("unrelated.key", "value");
+    expect(query.overrides().sort()).toEqual(["app.topbar", "i18n.lang"]);
   });
 
   // Callers run this during render (a settings page badges overridden keys with
@@ -823,37 +870,41 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.overrides.error
    */
-  it('querystringOverrides returns [] instead of throwing when sessionStorage is blocked', () => {
-    const realDescriptor = Object.getOwnPropertyDescriptor(window, 'sessionStorage');
-    Object.defineProperty(window, 'sessionStorage', {
+  it("querystringOverrides returns [] instead of throwing when sessionStorage is blocked", () => {
+    const realDescriptor = Object.getOwnPropertyDescriptor(
+      window,
+      "sessionStorage",
+    );
+    Object.defineProperty(window, "sessionStorage", {
       configurable: true,
       get(): Storage {
-        throw new DOMException('blocked', 'SecurityError');
+        throw new DOMException("blocked", "SecurityError");
       },
     });
     try {
       expect(query.overrides()).toEqual([]);
     } finally {
-      if (realDescriptor) Object.defineProperty(window, 'sessionStorage', realDescriptor);
+      if (realDescriptor)
+        Object.defineProperty(window, "sessionStorage", realDescriptor);
     }
   });
 
   /**
    * @req FR:config-settings/querystring.overrides
    */
-  it('querystringOverrides returns [] when there is no page (non-browser env)', () => {
+  it("querystringOverrides returns [] when there is no page (non-browser env)", () => {
     expect(noPage().get(ConfigSlots.querystring).overrides()).toEqual([]);
   });
 
   /**
    * @req FR:config-settings/querystring.clear-override
    */
-  it('clearQuerystringOverride deletes the persisted override so it stops resolving', () => {
-    setSearch('i18n.lang=qps-ploc');
+  it("clearQuerystringOverride deletes the persisted override so it stops resolving", () => {
+    setSearch("i18n.lang=qps-ploc");
     query.load(); // primes the per-tab store
-    query.clearOverride('i18n.lang');
-    setSearch('');
-    expect(query.load()['i18n.lang']).toBeUndefined();
+    query.clearOverride("i18n.lang");
+    setSearch("");
+    expect(query.load()["i18n.lang"]).toBeUndefined();
     expect(query.overrides()).toEqual([]);
   });
 
@@ -866,25 +917,25 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.clear-override.live
    */
-  it('clearQuerystringOverride stops the override resolving without a reload', () => {
-    setSearch('i18n.lang=qps-ploc');
-    config.load([{ 'i18n.lang': 'en' }, query.load()]);
-    expect(config.get('i18n.lang')).toBe('qps-ploc');
+  it("clearQuerystringOverride stops the override resolving without a reload", () => {
+    setSearch("i18n.lang=qps-ploc");
+    config.load([{ "i18n.lang": "en" }, query.load()]);
+    expect(config.get("i18n.lang")).toBe("qps-ploc");
 
-    query.clearOverride('i18n.lang');
+    query.clearOverride("i18n.lang");
 
     // Same loaded stack, no `Config.load` in between — the lower-priority layer
     // is what resolves now.
-    expect(config.get('i18n.lang')).toBe('en');
+    expect(config.get("i18n.lang")).toBe("en");
   });
 
   /**
    * @req FR:config-settings/querystring.clear-override.normalize
    */
-  it('clearQuerystringOverride lower-cases the key to match the stored (lower-cased) key', () => {
-    setSearch('I18n.Lang=qps-ploc'); // provider lower-cases on write
+  it("clearQuerystringOverride lower-cases the key to match the stored (lower-cased) key", () => {
+    setSearch("I18n.Lang=qps-ploc"); // provider lower-cases on write
     query.load();
-    query.clearOverride('I18n.Lang'); // caller passes mixed case
+    query.clearOverride("I18n.Lang"); // caller passes mixed case
     expect(query.overrides()).toEqual([]);
   });
 
@@ -898,24 +949,28 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.clear-override.error
    */
-  it('clearQuerystringOverride survives blocked storage and still clears the live layer', () => {
-    setSearch('i18n.lang=qps-ploc');
-    config.load([{ 'i18n.lang': 'en' }, query.load()]);
-    expect(config.get('i18n.lang')).toBe('qps-ploc');
+  it("clearQuerystringOverride survives blocked storage and still clears the live layer", () => {
+    setSearch("i18n.lang=qps-ploc");
+    config.load([{ "i18n.lang": "en" }, query.load()]);
+    expect(config.get("i18n.lang")).toBe("qps-ploc");
 
-    const realDescriptor = Object.getOwnPropertyDescriptor(window, 'sessionStorage');
-    Object.defineProperty(window, 'sessionStorage', {
+    const realDescriptor = Object.getOwnPropertyDescriptor(
+      window,
+      "sessionStorage",
+    );
+    Object.defineProperty(window, "sessionStorage", {
       configurable: true,
       get(): Storage {
-        throw new DOMException('blocked', 'SecurityError');
+        throw new DOMException("blocked", "SecurityError");
       },
     });
     try {
-      expect(() => query.clearOverride('i18n.lang')).not.toThrow();
+      expect(() => query.clearOverride("i18n.lang")).not.toThrow();
     } finally {
-      if (realDescriptor) Object.defineProperty(window, 'sessionStorage', realDescriptor);
+      if (realDescriptor)
+        Object.defineProperty(window, "sessionStorage", realDescriptor);
     }
-    expect(config.get('i18n.lang')).toBe('en');
+    expect(config.get("i18n.lang")).toBe("en");
   });
 
   // With no `?key=…` on the tab, `liveOverrides` never gets the key, so the
@@ -926,16 +981,17 @@ describe('querystring', () => {
   // walk and this assertion reads `''`, with the key gone from the dict too.
   /**
    * @req FR:config-settings/querystring.clear-override
+   * @req FR:config-settings/querystring.clear-override.live.no-override
    */
-  it('clearQuerystringOverride leaves a lower layer value alone when there is no override to clear', () => {
-    const staticDefaults: Record<string, string> = { 'view.excludedays': '1' };
+  it("clearQuerystringOverride leaves a lower layer value alone when there is no override to clear", () => {
+    const staticDefaults: Record<string, string> = { "view.excludedays": "1" };
     config.load([staticDefaults, {}, {}, query.load()]);
-    expect(config.get('view.excludedays')).toBe('1');
+    expect(config.get("view.excludedays")).toBe("1");
 
-    query.clearOverride('view.excludeDays');
+    query.clearOverride("view.excludeDays");
 
-    expect(config.get('view.excludedays')).toBe('1');
-    expect(staticDefaults['view.excludedays']).toBe('1');
+    expect(config.get("view.excludedays")).toBe("1");
+    expect(staticDefaults["view.excludedays"]).toBe("1");
   });
 
   // `Config.load` can swap the stack for dicts that carry no memory of where a value
@@ -944,37 +1000,37 @@ describe('querystring', () => {
   /**
    * @req FR:config-settings/querystring.clear-override.live
    */
-  it('clearQuerystringOverride removes the key from the topmost holder after the stack is swapped', () => {
-    setSearch('i18n.lang=qps-ploc');
+  it("clearQuerystringOverride removes the key from the topmost holder after the stack is swapped", () => {
+    setSearch("i18n.lang=qps-ploc");
     query.load();
-    const lower: Record<string, string> = { 'i18n.lang': 'en' };
-    const baked: Record<string, string> = { 'i18n.lang': 'qps-ploc' };
+    const lower: Record<string, string> = { "i18n.lang": "en" };
+    const baked: Record<string, string> = { "i18n.lang": "qps-ploc" };
     config.load([lower, baked, {}]);
 
-    query.clearOverride('i18n.lang');
+    query.clearOverride("i18n.lang");
 
-    expect(baked['i18n.lang']).toBeUndefined();
-    expect(config.get('i18n.lang')).toBe('en');
+    expect(baked["i18n.lang"]).toBeUndefined();
+    expect(config.get("i18n.lang")).toBe("en");
   });
 
   /**
    * @req FR:config-settings/querystring.clear-override
    */
-  it('clearQuerystringOverride is a no-op when there is no page (non-browser env)', () => {
+  it("clearQuerystringOverride is a no-op when there is no page (non-browser env)", () => {
     const server = noPage().get(ConfigSlots.querystring);
-    expect(() => server.clearOverride('i18n.lang')).not.toThrow();
+    expect(() => server.clearOverride("i18n.lang")).not.toThrow();
   });
 });
 
-describe('domainConfig', () => {
+describe("domainConfig", () => {
   const DOMAINS = {
-    'example.com': { '$app.branding': 'Default' },
-    Partner: { '$app.branding': 'Partnered', 'app.name': 'Partner' },
-    'rc.example.com': { 'app.locked': false },
+    "example.com": { "$app.branding": "Default" },
+    Partner: { "$app.branding": "Partnered", "app.name": "Partner" },
+    "rc.example.com": { "app.locked": false },
   };
 
   beforeEach(() => {
-    setSearch('');
+    setSearch("");
     window.sessionStorage.clear();
   });
 
@@ -982,85 +1038,93 @@ describe('domainConfig', () => {
    * @req FR:config-settings/domain.match.exact
    * @req FR:config-settings/domain.output
    */
-  it('returns the entry whose key equals the host, as-is (sealed keys pass through)', () => {
-    expect(domain.load(DOMAINS, 'example.com')).toBe(DOMAINS['example.com']);
+  it("returns the entry whose key equals the host, as-is (sealed keys pass through)", () => {
+    expect(domain.load(DOMAINS, "example.com")).toBe(DOMAINS["example.com"]);
   });
 
   /**
    * @req FR:config-settings/domain.match.exact
    * @req FR:config-settings/domain.match.label
    */
-  it('prefers the exact host over a first-label match', () => {
-    expect(domain.load({ rc: { a: 1 }, ...DOMAINS }, 'rc.example.com')).toBe(
-      DOMAINS['rc.example.com'],
+  it("prefers the exact host over a first-label match", () => {
+    expect(domain.load({ rc: { a: 1 }, ...DOMAINS }, "rc.example.com")).toBe(
+      DOMAINS["rc.example.com"],
     );
   });
 
   /**
    * @req FR:config-settings/domain.match.label
    */
-  it('falls back to the entry whose key equals the first host label', () => {
-    expect(domain.load(DOMAINS, 'partner.example.com')).toBe(DOMAINS.Partner);
+  it("falls back to the entry whose key equals the first host label", () => {
+    expect(domain.load(DOMAINS, "partner.example.com")).toBe(DOMAINS.Partner);
   });
 
   /**
    * @req FR:config-settings/domain.match
    */
-  it('matches case-insensitively', () => {
-    expect(domain.load(DOMAINS, 'PARTNER.Example.com')).toBe(DOMAINS.Partner);
+  it("matches case-insensitively", () => {
+    expect(domain.load(DOMAINS, "PARTNER.Example.com")).toBe(DOMAINS.Partner);
   });
 
   /**
    * @req FR:config-settings/domain.match.none
    */
-  it('returns an empty dict when nothing matches', () => {
-    expect(domain.load(DOMAINS, 'fabrikam.example.com')).toEqual({});
+  it("returns an empty dict when nothing matches", () => {
+    expect(domain.load(DOMAINS, "fabrikam.example.com")).toEqual({});
   });
 
   /**
    * @req FR:config-settings/domain.input
    */
-  it('defaults the host to window.location.hostname', () => {
-    expect(domain.load({ [window.location.hostname]: { a: 1 } })).toEqual({ a: 1 });
+  it("defaults the host to window.location.hostname", () => {
+    expect(domain.load({ [window.location.hostname]: { a: 1 } })).toEqual({
+      a: 1,
+    });
   });
 
   /**
    * @req FR:config-settings/domain.override
    */
-  it('uses the config.domain querystring value in place of the host', () => {
-    setSearch('config.domain=partner');
-    expect(domain.load(DOMAINS, 'example.com', true)).toBe(DOMAINS.Partner);
+  it("uses the config.domain querystring value in place of the host", () => {
+    setSearch("config.domain=partner");
+    expect(domain.load(DOMAINS, "example.com", true)).toBe(DOMAINS.Partner);
   });
 
   /**
    * @req FR:config-settings/domain.override
+   * @req FR:config-settings/domain.override.string-only
    */
-  it('ignores a bare ?config.domain flag', () => {
-    setSearch('config.domain');
-    expect(domain.load(DOMAINS, 'example.com', true)).toBe(DOMAINS['example.com']);
+  it("ignores a bare ?config.domain flag", () => {
+    setSearch("config.domain");
+    expect(domain.load(DOMAINS, "example.com", true)).toBe(
+      DOMAINS["example.com"],
+    );
   });
 
   /**
    * @req FR:config-settings/domain.override.dev-only
    */
-  it('ignores config.domain unless allowOverride is true, so a caller that omits it fails closed', () => {
-    setSearch('config.domain=partner');
-    expect(domain.load(DOMAINS, 'example.com', false)).toBe(DOMAINS['example.com']);
-    expect(domain.load(DOMAINS, 'example.com')).toBe(DOMAINS['example.com']);
+  it("ignores config.domain unless allowOverride is true, so a caller that omits it fails closed", () => {
+    setSearch("config.domain=partner");
+    expect(domain.load(DOMAINS, "example.com", false)).toBe(
+      DOMAINS["example.com"],
+    );
+    expect(domain.load(DOMAINS, "example.com")).toBe(DOMAINS["example.com"]);
   });
 
   /**
    * @req FR:config-settings/domain.override.dev-only
    */
-  it('honors config.domain when allowOverride is true', () => {
-    setSearch('config.domain=partner');
-    expect(domain.load(DOMAINS, 'example.com', true)).toBe(DOMAINS.Partner);
+  it("honors config.domain when allowOverride is true", () => {
+    setSearch("config.domain=partner");
+    expect(domain.load(DOMAINS, "example.com", true)).toBe(DOMAINS.Partner);
   });
 
   /**
    * @req FR:config-settings/domain.match.none
+   * @req FR:config-settings/context.environment.none.domain
    */
-  it('returns an empty dict when there is no page (non-browser env)', () => {
+  it("returns an empty dict when there is no page (non-browser env)", () => {
     expect(noPage().get(ConfigSlots.domainConfig).load(DOMAINS)).toEqual({});
   });
 });

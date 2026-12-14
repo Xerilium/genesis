@@ -1,4 +1,4 @@
-import type { ConfigEnvironment, SessionStore } from './types.js';
+import type { ConfigEnvironment, SessionStore } from "./types.js";
 
 /**
  * The parts of a browser `window` that the config area reads. The caller passes
@@ -7,15 +7,16 @@ import type { ConfigEnvironment, SessionStore } from './types.js';
 export interface BrowserWindow {
   readonly location: { readonly search: string; readonly hostname: string };
   readonly sessionStorage: SessionStore;
-  readonly Event: typeof Event;
-  dispatchEvent(event: Event): boolean;
+  readonly Event: new (type: string) => object;
+  dispatchEvent(event: object): boolean;
 }
 
 /**
  * The browser page as a {@link ConfigEnvironment}. Build it at the composition
  * root with `new BrowserEnvironment(window)`.
  *
- * @req FR:config-settings/context.environment
+ * @req FR:config-settings/context.@function
+ * @req FR:config-settings/context.browser
  */
 export class BrowserEnvironment implements ConfigEnvironment {
   constructor(private readonly page: BrowserWindow) {}
@@ -32,6 +33,7 @@ export class BrowserEnvironment implements ConfigEnvironment {
     return this.page.sessionStorage;
   }
 
+  /** @req FR:config-settings/context.browser.dispatch */
   dispatch(event: string): void {
     this.page.dispatchEvent(new this.page.Event(event));
   }

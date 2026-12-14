@@ -1,4 +1,4 @@
-import type { Dict, Value } from './types.js';
+import type { Dict, Value } from "./types.js";
 
 const hasOwn = Object.prototype.hasOwnProperty;
 
@@ -10,7 +10,6 @@ const hasOwn = Object.prototype.hasOwnProperty;
  * @req FR:config-settings/read.input
  * @req FR:config-settings/read.native-storage
  * @req FR:config-settings/read.output
- * @req FR:config-settings/context.config
  */
 export class Config {
   #providers: Dict[] = [];
@@ -29,23 +28,28 @@ export class Config {
   /**
    * @req FR:config-settings/read.@function.get
    * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get
    * @req FR:config-settings/read.unknown
    */
   get(key: string): string {
     const raw = this.#lookup(key);
-    return raw === undefined ? '' : String(raw);
+    return raw === undefined ? "" : String(raw);
   }
 
   /**
    * @req FR:config-settings/read.@function.get-number
    * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-number
+   * @req FR:config-settings/read.coerce.get-number.string
+   * @req FR:config-settings/read.coerce.get-number.boolean
+   * @req FR:config-settings/read.coerce.get-number.non-finite
    * @req FR:config-settings/read.unknown
    */
   getNumber(key: string): number {
     const raw = this.#lookup(key);
     if (raw === undefined) return 0;
-    if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
-    if (typeof raw === 'boolean') return raw ? 1 : 0;
+    if (typeof raw === "number") return Number.isFinite(raw) ? raw : 0;
+    if (typeof raw === "boolean") return raw ? 1 : 0;
     const n = Number(raw);
     return Number.isFinite(n) ? n : 0;
   }
@@ -53,6 +57,7 @@ export class Config {
   /**
    * @req FR:config-settings/read.@function.get-date
    * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.get-date
    * @req FR:config-settings/read.unknown
    */
   getDate(key: string): Date | undefined {
@@ -65,15 +70,20 @@ export class Config {
   /**
    * @req FR:config-settings/read.@function.is-enabled
    * @req FR:config-settings/read.coerce
+   * @req FR:config-settings/read.coerce.is-enabled
    * @req FR:config-settings/read.unknown
    */
   isEnabled(key: string): boolean {
     const raw = this.#lookup(key);
-    return raw === true || (typeof raw === 'string' && raw.toLowerCase() === 'true');
+    return (
+      raw === true || (typeof raw === "string" && raw.toLowerCase() === "true")
+    );
   }
 
   /**
    * @req FR:config-settings/read.@function.export
+   * @req FR:config-settings/read.export
+   * @req FR:config-settings/read.export.sealed
    */
   export(): Array<{ key: string; value: Value }> {
     // Collect every key seen across all providers. Sealed keys live with a
@@ -82,7 +92,7 @@ export class Config {
     const keys = new Set<string>();
     for (const p of this.#providers) {
       for (const k of Object.keys(p)) {
-        keys.add(k.startsWith('$') ? k.slice(1) : k);
+        keys.add(k.startsWith("$") ? k.slice(1) : k);
       }
     }
     const result: Array<{ key: string; value: Value }> = [];
@@ -95,21 +105,17 @@ export class Config {
 
   /**
    * @req FR:config-settings/read.@function.is-sealed
-   * @req FR:config-settings/read.sealed
+   * @req FR:config-settings/read.sealed-check
    */
   isSealed(key: string): boolean {
-    const sealedKey = '$' + key.toLowerCase();
+    const sealedKey = "$" + key.toLowerCase();
     return this.#providers.some((p) => hasOwn.call(p, sealedKey));
   }
 
   /**
-   * Delete a lowercase key from the topmost loaded provider that holds it.
-   * Walk from the end of the stack (highest priority) and stop at the first
-   * match: that is the one occurrence a read resolves to. A lower-priority
-   * provider under it keeps its own value.
-   *
-   * The querystring provider calls this, because it was a loose function
-   * that read the module-level stack before.
+   * Delete a lowercase key from the topmost loaded provider that holds it: the
+   * one occurrence a read resolves to. A lower provider keeps its own value.
+   * `Querystring.clearOverride` calls this.
    *
    * @req FR:config-settings/querystring.clear-override.live
    */
@@ -138,11 +144,13 @@ export class Config {
   /**
    * @req FR:config-settings/read.layering
    * @req FR:config-settings/read.sealed
+   * @req FR:config-settings/read.sealed.prefix
+   * @req FR:config-settings/querystring.sealed
    * @req FR:config-settings/read.normalize
    */
   #lookup(key: string): Value | undefined {
     const k = key.toLowerCase();
-    const sealedKey = '$' + k;
+    const sealedKey = "$" + k;
     let result: Value | undefined;
     for (const p of this.#providers) {
       if (hasOwn.call(p, sealedKey)) return p[sealedKey];

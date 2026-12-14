@@ -1,7 +1,7 @@
-import type { Context } from '../context/context.js';
-import { Slots } from '../context/slots.js';
-import { ConfigSlots } from './config-slots.js';
-import type { ConfigEnvironment, ConfigLogger, Dict, Value } from './types.js';
+import type { Context } from "../context/context.js";
+import { Slots } from "../context/slots.js";
+import { ConfigSlots } from "./config-slots.js";
+import type { ConfigEnvironment, ConfigLogger, Dict, Value } from "./types.js";
 
 const SCHEMA_VERSION = 1;
 
@@ -13,17 +13,22 @@ const SCHEMA_VERSION = 1;
  * dashless GUID looks like). Matches `dark`, `fr`, `en-US`, `Telemetry`.
  *
  * Second layer, not the guarantee: it catches a listed setting handed something
- * it was never meant to hold — a hand-edited `ui.theme`, a locale picker fed a
- * free-text override — which the list alone cannot see.
+ * it was never meant to hold, which the list alone cannot see.
  *
- * @req FR:config-settings/user-write.observable.payload
+ * @req FR:config-settings/user-write.observable.payload.value.length
+ * @req FR:config-settings/user-write.observable.payload.value.charset
+ * @req FR:config-settings/user-write.observable.payload.value.symbols
+ * @req FR:config-settings/user-write.observable.payload.value.letter
+ * @req FR:config-settings/user-write.observable.payload.value.hex
  */
-const ENUM_LIKE_VALUE = /^(?!.{25,})(?![0-9A-Fa-f]{16,}$)(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9._-]*$/;
+const ENUM_LIKE_VALUE =
+  /^(?!.{25,})(?![0-9A-Fa-f]{16,}$)(?=.*[A-Za-z])[A-Za-z0-9][A-Za-z0-9._-]*$/;
 
 /**
  * Options for {@link UserSettings}.
  *
- * @req FR:config-settings/context.options
+ * @req FR:config-settings/context.input
+ * @req FR:config-settings/$config-options
  */
 export interface UserSettingsOptions {
   /** Prefix for the localStorage key of each account store. Default `genesis.settings.user.`. */
@@ -33,6 +38,8 @@ export interface UserSettingsOptions {
   /**
    * Turns a storage exception into the value that the logger receives as the
    * error. Default the exception itself. The errors area plugs in here.
+   *
+   * @req FR:config-settings/user-write.error.mapped
    */
   persistError?: (exception: unknown) => unknown;
   /**
@@ -88,16 +95,16 @@ export class UserSettings {
    * @req FR:config-settings/user-load.notify.silent
    * @req FR:config-settings/user-load.notify.ordering
    */
-  static readonly changeEvent = 'genesis:user-settings-changed';
+  static readonly changeEvent = "genesis:user-settings-changed";
 
   /**
    * Name of the DOM event that fires when a write did NOT survive a reload.
    * Distinct from `changeEvent`, which fires on every successful in-memory
    * mutation.
    *
-   * @req FR:config-settings/user-write.error.@event
+   * @req FR:config-settings/user-write.@event
    */
-  static readonly persistErrorEvent = 'genesis:user-settings-persist-error';
+  static readonly persistErrorEvent = "genesis:user-settings-persist-error";
 
   readonly #storagePrefix: string;
   readonly #logger: ConfigLogger | undefined;
@@ -133,7 +140,7 @@ export class UserSettings {
     private readonly context: Context,
     options: UserSettingsOptions = {},
   ) {
-    this.#storagePrefix = options.storagePrefix ?? 'genesis.settings.user.';
+    this.#storagePrefix = options.storagePrefix ?? "genesis.settings.user.";
     this.#logger = options.logger;
     this.#persistError = options.persistError ?? ((exception) => exception);
     this.#traceableKeys = new Set(options.traceableKeys ?? []);
@@ -146,17 +153,17 @@ export class UserSettings {
 
   /**
    * @req FR:config-settings/user-load.@function
-   * @req FR:config-settings/user-load.defaults
+   * @req FR:config-settings/user-load.input
    * @req FR:config-settings/user-load.singleton
    * @req FR:config-settings/user-load.output
-   * @req FR:config-settings/user-load.store
+   * @req FR:config-settings/user-load.seal.keep
    */
   load(defaults?: Dict): Dict {
     // A no-argument call only reads the Dict; it must not drop the seals set at boot.
     if (defaults)
       this.#sealedKeys = new Set(
         Object.keys(defaults)
-          .filter((k) => k.startsWith('$'))
+          .filter((k) => k.startsWith("$"))
           .map((k) => k.slice(1).toLowerCase()),
       );
     return this.#dict;
@@ -168,6 +175,7 @@ export class UserSettings {
    * @req FR:config-settings/user-load.notify.silent
    * @req FR:config-settings/user-load.store
    * @req FR:config-settings/user-load.identity
+   * @req FR:config-settings/user-load.hydrate.normalize
    */
   hydrate(accountKey: string): void {
     this.#storageKey = this.#storagePrefix + accountKey;
@@ -175,24 +183,15 @@ export class UserSettings {
     const hydrated = this.#readFromStorage(this.#storageKey);
     let loaded = false;
     for (const [k, v] of Object.entries(hydrated)) {
-      // Normalize hydrated keys to match the lowercase contract enforced by
-      // `set()` — `Config` only checks lowercased keys, so any
-      // non-lowercase keys persisted by earlier versions would otherwise
-      // never resolve through `Config.get(...)`.
-      /**
-       * @req FR:config-settings/user-write.normalize
-       */
+      // `Config` reads lowercase keys only, so hydrated keys match what `set()` stores.
       this.#dict[k.toLowerCase()] = v;
-      if (this.#sealedKeys.has(k.toLowerCase())) this.#dict['$' + k.toLowerCase()] = v;
+      if (this.#sealedKeys.has(k.toLowerCase()))
+        this.#dict["$" + k.toLowerCase()] = v;
       loaded = true;
     }
-    // Hydration lands AFTER first paint — the account resolves from inside
-    // the UI tree, below the consumers that already read `Config.get`. An
-    // in-place mutation is invisible to them, so emit here or they stay painted
-    // with the pre-sign-in defaults until an unrelated `set()` happens to fire.
-    // Stay silent only when the live Dict didn't change (boot with an empty
-    // store hydrated onto an already-empty Dict) — otherwise every subscriber
-    // re-renders for a no-op. @req FR:config-settings/user-load.notify.silent
+    // Consumers that already read `Config` cannot see an in-place change, so emit.
+    // Stay silent when the live Dict did not change.
+    // @req FR:config-settings/user-load.notify.silent
     if (removed || loaded) this.#emit(UserSettings.changeEvent);
   }
 
@@ -203,10 +202,8 @@ export class UserSettings {
    */
   clear(): void {
     this.#storageKey = null;
-    // Mirror of hydrate: without this, the signed-out app keeps resolving the
-    // previous account's preferences instead of falling back to the defaults.
-    // Stay silent when the Dict was already empty — an already-unscoped/empty
-    // clear() mutates nothing. @req FR:config-settings/user-load.notify.silent
+    // Stay silent when the Dict was already empty.
+    // @req FR:config-settings/user-load.notify.silent
     if (this.#clearDictInPlace()) this.#emit(UserSettings.changeEvent);
   }
 
@@ -219,48 +216,42 @@ export class UserSettings {
    * @req FR:config-settings/user-write.live
    * @req FR:config-settings/user-write.observable
    * @req FR:config-settings/user-load.notify
+   * @req FR:config-settings/user-load.store.format
    */
   set(key: string, value: Value | Date): void {
     const k = key.toLowerCase();
     const stored: Value = value instanceof Date ? value.toISOString() : value;
-    // Trace BEFORE mutating so the change is recorded even if the in-memory
-    // write or any downstream listener throws.
-    //
-    // The KEY is reduced first — a key family can carry a user-named resource
-    // name (`#telemetryKey`) — and the SHAPE always travels regardless of key:
-    // shape is what the preference-change telemetry is actually asking about
-    // (which settings do users change, and are they setting a flag, picking
-    // from a list, or pasting something long) and it answers that without
-    // carrying a value that, for a saved state, is the user's own
-    // filters, columns, and resource names. The value rides along only when
-    // `#telemetryValue` clears both the key allow-list and the shape test.
+    // Trace before the mutation, so a throw below still leaves the record. The key is reduced,
+    // the shape always travels, and the value travels only when `#telemetryValue` allows it.
     /**
      * @req FR:config-settings/user-write.observable.key
      * @req FR:config-settings/user-write.observable.payload
      * @req FR:config-settings/user-write.observable.payload.shape
      */
     const safeKey = this.#telemetryKey(k);
-    const payload: Record<string, unknown> = { key: safeKey, shape: typeof stored };
-    // Length is the one thing about a suppressed string worth keeping: it
-    // separates "picked a short option" from "pasted a blob" without exposing a
-    // single character of it.
-    if (typeof stored === 'string') payload['length'] = stored.length;
+    const payload: Record<string, unknown> = {
+      key: safeKey,
+      shape: typeof stored,
+    };
+    // The length of a string shows a short option from a pasted blob, with no content.
+    if (typeof stored === "string") payload["length"] = stored.length;
     const safeValue = this.#telemetryValue(k, stored);
-    if (safeValue !== undefined) payload['value'] = safeValue;
-    this.#logger?.trace('ChangeSetting', payload);
+    if (safeValue !== undefined) payload["value"] = safeValue;
+    this.#logger?.trace("ChangeSetting", payload);
     this.#dict[k] = stored;
-    if (this.#sealedKeys.has(k)) this.#dict['$' + k] = stored;
+    if (this.#sealedKeys.has(k)) this.#dict["$" + k] = stored;
     if (this.#storageKey !== null) {
       /**
        * @req FR:config-settings/user-write.error
        */
       try {
-        this.context
-          .get(Slots.storage)
-          .setItem(
-            this.#storageKey,
-            JSON.stringify({ v: SCHEMA_VERSION, settings: this.#persistableDict() }),
-          );
+        this.context.get(Slots.storage).setItem(
+          this.#storageKey,
+          JSON.stringify({
+            v: SCHEMA_VERSION,
+            settings: this.#persistableDict(),
+          }),
+        );
       } catch (e) {
         /*
          * Source: storage setItem (quota exceeded, ITP block, private mode)
@@ -271,7 +262,7 @@ export class UserSettings {
          * @req FR:config-settings/user-write.error.log
          * @req FR:config-settings/user-write.error.silent
          */
-        this.#logger?.error('PersistSetting', this.#persistError(e), {
+        this.#logger?.error("PersistSetting", this.#persistError(e), {
           key: this.#telemetryKey(k),
         });
         /**
@@ -285,6 +276,7 @@ export class UserSettings {
 
   /**
    * @req FR:config-settings/user-delete.@function
+   * @req FR:config-settings/user-delete.input
    * @req FR:config-settings/user-delete.normalize
    * @req FR:config-settings/user-delete.live
    * @req FR:config-settings/user-delete.persist
@@ -294,40 +286,41 @@ export class UserSettings {
    */
   delete(key: string): void {
     const k = key.toLowerCase();
-    // True no-op when the key was never set: no storage write, no change event,
-    // no trace.
+    // No storage write, no event, and no trace for an unknown key.
     /**
      * @req FR:config-settings/user-load.notify.silent
      * @req FR:config-settings/user-delete.observable.silent
      */
     if (!Object.prototype.hasOwnProperty.call(this.#dict, k)) return;
-    // Trace BEFORE mutating so the change is recorded even if the in-memory
-    // removal or any downstream listener throws. `value: undefined` marks
-    // the change as a clear.
+    // Trace before the mutation. `value: undefined` marks a clear.
     /**
      * @req FR:config-settings/user-delete.observable.payload
      * @req FR:config-settings/user-write.observable.key
      */
-    this.#logger?.trace('ChangeSetting', { key: this.#telemetryKey(k), value: undefined });
+    this.#logger?.trace("ChangeSetting", {
+      key: this.#telemetryKey(k),
+      value: undefined,
+    });
     delete this.#dict[k];
-    delete this.#dict['$' + k];
+    delete this.#dict["$" + k];
     if (this.#storageKey !== null) {
       /**
        * @req FR:config-settings/user-delete.error
        */
       try {
-        this.context
-          .get(Slots.storage)
-          .setItem(
-            this.#storageKey,
-            JSON.stringify({ v: SCHEMA_VERSION, settings: this.#persistableDict() }),
-          );
+        this.context.get(Slots.storage).setItem(
+          this.#storageKey,
+          JSON.stringify({
+            v: SCHEMA_VERSION,
+            settings: this.#persistableDict(),
+          }),
+        );
       } catch (e) {
         /**
          * @req FR:config-settings/user-delete.error.log
          * @req FR:config-settings/user-delete.error.silent
          */
-        this.#logger?.error('DeleteSetting', this.#persistError(e), {
+        this.#logger?.error("DeleteSetting", this.#persistError(e), {
           key: this.#telemetryKey(k),
         });
         /**
@@ -339,6 +332,7 @@ export class UserSettings {
     this.#emit(UserSettings.changeEvent);
   }
 
+  /** @req FR:config-settings/context.environment.none.user-settings */
   #emit(event: string): void {
     if (!this.#env) return;
     this.#env.dispatch(event);
@@ -349,23 +343,22 @@ export class UserSettings {
       const raw = this.context.get(Slots.storage).getItem(key);
       if (!raw) return {};
       const parsed = JSON.parse(raw) as Record<string, unknown>;
+      /** @req FR:config-settings/user-load.store.format */
       const settings =
-        parsed['v'] === SCHEMA_VERSION
-          ? ((parsed['settings'] as Record<string, unknown>) ?? {})
-          : parsed;
+        parsed["v"] === SCHEMA_VERSION
+          ? ((parsed["settings"] as Record<string, unknown>) ?? {})
+          : {};
       const out: Record<string, Value> = {};
       for (const [k, v] of Object.entries(settings)) {
-        // Never hydrate a `$`-sealed key. Seals are a deny-list that outranks
-        // every higher-priority provider, and `Config` honors the FIRST one it
-        // finds walking low-to-high — so a `$key` planted in this
-        // storage-backed layer would create a permanent, un-overridable seal
-        // for anything the static prod config doesn't already seal. Seals belong
-        // to code-shipped providers only.
-        /**
-         * @req FR:config-settings/read.sealed
-         */
-        if (k.startsWith('$')) continue;
-        if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') {
+        // A stored `$key` would seal a setting for good, and seals belong to code-shipped providers.
+        /** @req FR:config-settings/user-load.hydrate.no-seal */
+        if (k.startsWith("$")) continue;
+        /** @req FR:config-settings/user-load.hydrate.primitive */
+        if (
+          typeof v === "string" ||
+          typeof v === "number" ||
+          typeof v === "boolean"
+        ) {
           out[k] = v;
         }
       }
@@ -373,7 +366,7 @@ export class UserSettings {
     } catch {
       /*
        * Source: storage getItem (storage blocked) or JSON.parse / shape read on the stored blob (corrupt or null)
-       * Reason: Corrupt or pre-schema data must not prevent the app from starting; treat as empty
+       * Reason: Corrupt data must not prevent the app from starting; treat as empty
        * Action: Log a warning, then return an empty hydration set so the dict starts fresh
        */
       // The exception is deliberately not passed: a JSON.parse message quotes the
@@ -381,7 +374,7 @@ export class UserSettings {
       /**
        * @req FR:config-settings/user-load.hydrate.unreadable
        */
-      this.#logger?.warn('HydrateSettings');
+      this.#logger?.warn("HydrateSettings");
       return {};
     }
   }
@@ -396,15 +389,12 @@ export class UserSettings {
     return keys.length > 0;
   }
 
-  // `$`-prefixed entries are a derived mirror of a sealed setting's own value,
-  // rebuilt from `#sealedKeys` on every hydrate/set — never read back from
-  // storage (`#readFromStorage` above already skips them). Persisting them too
-  // is pure noise: dead weight in storage and a stray extra key in
-  // `Object.keys(userSettings.load())`.
+  // A `$` entry mirrors a sealed setting and is rebuilt on every hydrate and set, so it is not stored.
+  /** @req FR:config-settings/user-load.seal.mirror */
   #persistableDict(): Record<string, Value> {
     const out: Record<string, Value> = {};
     for (const k of Object.keys(this.#dict)) {
-      if (!k.startsWith('$')) out[k] = this.#dict[k]!;
+      if (!k.startsWith("$")) out[k] = this.#dict[k]!;
     }
     return out;
   }
@@ -412,19 +402,19 @@ export class UserSettings {
   /**
    * The value to trace with `key`, or `undefined` to trace the key alone.
    *
-   * A number NEVER travels under any key: a stored number may be a figure, an account number, or a resource ordinal, and none of those is worth an
-   * exception. A boolean always travels — one bit cannot encode an identifier.
-   *
-   * This is the LAST point a setting value passes through before it leaves the
-   * process as telemetry; every setting write, present and future, goes through
-   * `set()`.
+   * A number never travels, because it may be a figure or an account number. A boolean always
+   * travels, because one bit cannot name anything.
    *
    * @req FR:config-settings/user-write.observable.payload.value
    * @req FR:config-settings/user-write.observable.payload
    */
   #telemetryValue(key: string, value: Value): boolean | string | undefined {
-    if (typeof value === 'boolean') return value;
-    if (typeof value === 'string' && this.#valueSafeKeys.has(key) && ENUM_LIKE_VALUE.test(value)) {
+    if (typeof value === "boolean") return value;
+    if (
+      typeof value === "string" &&
+      this.#valueSafeKeys.has(key) &&
+      ENUM_LIKE_VALUE.test(value)
+    ) {
       return value;
     }
     return undefined;
@@ -439,6 +429,6 @@ export class UserSettings {
     for (const prefix of this.#opaqueTailKeys) {
       if (key === prefix || key.startsWith(`${prefix}.`)) return `${prefix}.*`;
     }
-    return '*';
+    return "*";
   }
 }

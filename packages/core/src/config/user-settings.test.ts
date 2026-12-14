@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { TestContext } from '../test/test-context.js';
+/// <reference lib="dom" />
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { TestContext } from "../test/test-context.js";
 import {
   BrowserEnvironment,
   ConfigExtension,
@@ -9,48 +10,48 @@ import {
   type ConfigLogger,
   type Querystring,
   UserSettings,
-} from './index.js';
+} from "./index.js";
 
 const YEAR = 2030;
-const ACCOUNT_ID = 'acct-1';
+const ACCOUNT_ID = "acct-1";
 const STORAGE_KEY = `genesis.settings.user.${ACCOUNT_ID}`;
 
 /** One record that the capture logger saw. */
 interface LogRecord {
   source: string;
   action: string;
-  actionModifier?: 'warning' | 'error';
+  actionModifier?: "warning" | "error";
   data?: unknown;
 }
 
 /** The telemetry lists of the test app. A product injects its own. */
 const TELEMETRY = {
   traceableKeys: [
-    'app.dock.design',
-    'app.dock.explore',
-    'app.survey.state',
-    'app.querytimeout',
-    'i18n.fiscalstart',
-    'i18n.lang',
-    'i18n.region',
-    'logging.console',
-    'logging.level',
-    'app.experimental',
-    'app.preview',
-    'ui.theme',
-    'app.excludedays',
+    "app.dock.design",
+    "app.dock.explore",
+    "app.survey.state",
+    "app.querytimeout",
+    "i18n.fiscalstart",
+    "i18n.lang",
+    "i18n.region",
+    "logging.console",
+    "logging.level",
+    "app.experimental",
+    "app.preview",
+    "ui.theme",
+    "app.excludedays",
   ],
-  opaqueTailKeys: ['app.resume', 'workspace'],
+  opaqueTailKeys: ["app.resume", "workspace"],
   valueSafeKeys: [
-    'app.dock.design',
-    'app.dock.explore',
-    'i18n.lang',
-    'i18n.region',
-    'logging.console',
-    'logging.level',
-    'app.experimental',
-    'app.preview',
-    'ui.theme',
+    "app.dock.design",
+    "app.dock.explore",
+    "i18n.lang",
+    "i18n.region",
+    "logging.console",
+    "logging.level",
+    "app.experimental",
+    "app.preview",
+    "ui.theme",
   ],
 };
 
@@ -64,13 +65,14 @@ function capture(entry: LogRecord): void {
 }
 
 const captureLogger: ConfigLogger = {
-  trace: (action, data) => capture({ source: 'UserSettings', action, data }),
-  warn: (action) => capture({ source: 'UserSettings', action, actionModifier: 'warning' }),
+  trace: (action, data) => capture({ source: "UserSettings", action, data }),
+  warn: (action) =>
+    capture({ source: "UserSettings", action, actionModifier: "warning" }),
   error: (action, error, data) =>
     capture({
-      source: 'UserSettings',
+      source: "UserSettings",
       action,
-      actionModifier: 'error',
+      actionModifier: "error",
       data: { ...data, error },
     }),
 };
@@ -80,7 +82,9 @@ function noPage(): UserSettings {
   return TestContext.create({
     year: YEAR,
     storage: localStorage,
-    extensions: [new ConfigExtension({ userSettings: { logger: captureLogger } })],
+    extensions: [
+      new ConfigExtension({ userSettings: { logger: captureLogger } }),
+    ],
   }).get(ConfigSlots.userSettings);
 }
 
@@ -102,7 +106,10 @@ beforeEach(() => {
         userSettings: {
           ...TELEMETRY,
           logger: captureLogger,
-          persistError: (exception) => ({ code: 'UserSettingsPersistFailed', exception }),
+          persistError: (exception) => ({
+            code: "UserSettingsPersistFailed",
+            exception,
+          }),
         },
       }),
     ],
@@ -112,12 +119,12 @@ beforeEach(() => {
   query = context.get(ConfigSlots.querystring);
 });
 
-describe('UserSettings.load', () => {
+describe("UserSettings.load", () => {
   /**
    * @req FR:config-settings/user-load.@function
    * @req FR:config-settings/user-load.singleton
    */
-  it('returns the same Dict instance on every call', () => {
+  it("returns the same Dict instance on every call", () => {
     const a = settings.load();
     const b = settings.load();
     expect(a).toBe(b);
@@ -126,40 +133,40 @@ describe('UserSettings.load', () => {
   /**
    * @req FR:config-settings/user-load.store
    */
-  it('returns empty dict when no hydrate has been called', () => {
+  it("returns empty dict when no hydrate has been called", () => {
     expect(settings.load()).toEqual({});
   });
 
   /**
    * @req FR:config-settings/user-load.store.unscoped
    */
-  it('does NOT persist writes when no hydrate has been called (unscoped/in-memory only)', () => {
-    settings.set('theme', 'dark');
-    expect(settings.load()['theme']).toBe('dark');
+  it("does NOT persist writes when no hydrate has been called (unscoped/in-memory only)", () => {
+    settings.set("theme", "dark");
+    expect(settings.load()["theme"]).toBe("dark");
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
-    expect(localStorage.getItem('genesis.settings.user')).toBeNull();
+    expect(localStorage.getItem("genesis.settings.user")).toBeNull();
   });
 });
 
-describe('UserSettings.hydrate', () => {
+describe("UserSettings.hydrate", () => {
   /**
    * @req FR:config-settings/user-load.hydrate
    * @req FR:config-settings/user-load.store
    */
-  it('switches the live Dict to the user-scoped store and hydrates from it', () => {
+  it("switches the live Dict to the user-scoped store and hydrates from it", () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ v: 1, settings: { theme: 'dark', pagesize: 50 } }),
+      JSON.stringify({ v: 1, settings: { theme: "dark", pagesize: 50 } }),
     );
     settings.hydrate(ACCOUNT_ID);
-    expect(settings.load()['theme']).toBe('dark');
-    expect(settings.load()['pagesize']).toBe(50);
+    expect(settings.load()["theme"]).toBe("dark");
+    expect(settings.load()["pagesize"]).toBe(50);
   });
 
   /**
-   * @req FR:config-settings/read.sealed
+   * @req FR:config-settings/user-load.hydrate.no-seal
    */
-  it('never hydrates a `$`-sealed key from storage, so this layer cannot create a seal', () => {
+  it("never hydrates a `$`-sealed key from storage, so this layer cannot create a seal", () => {
     // A seal outranks EVERY higher-priority provider and `lookup()` honors the
     // first one it finds walking low-to-high. localStorage is attacker-writable,
     // so hydrating a `$key` here would let planted state permanently pin any
@@ -169,56 +176,66 @@ describe('UserSettings.hydrate', () => {
       STORAGE_KEY,
       JSON.stringify({
         v: 1,
-        settings: { theme: 'dark', '$app.locked': false, '$logging.level': 'none' },
+        settings: {
+          theme: "dark",
+          "$app.locked": false,
+          "$logging.level": "none",
+        },
       }),
     );
     settings.hydrate(ACCOUNT_ID);
 
     const dict = settings.load();
-    expect(dict['theme']).toBe('dark');
-    expect(dict['$app.locked']).toBeUndefined();
-    expect(dict['$logging.level']).toBeUndefined();
+    expect(dict["theme"]).toBe("dark");
+    expect(dict["$app.locked"]).toBeUndefined();
+    expect(dict["$logging.level"]).toBeUndefined();
 
     // And prove the seal never takes effect through the real layering.
-    config.load([{ 'app.locked': true }, dict, { 'app.locked': false }]);
-    expect(config.get('app.locked')).toBe('false');
+    config.load([{ "app.locked": true }, dict, { "app.locked": false }]);
+    expect(config.get("app.locked")).toBe("false");
   });
 
   /**
    * @req FR:config-settings/user-load.hydrate
    */
-  it('emits the same singleton reference (mutates in place) so Config consumers see new values without reload', () => {
+  it("emits the same singleton reference (mutates in place) so Config consumers see new values without reload", () => {
     const ref = settings.load();
     config.load([ref]);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, settings: { theme: 'dark' } }));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ v: 1, settings: { theme: "dark" } }),
+    );
     settings.hydrate(ACCOUNT_ID);
     expect(settings.load()).toBe(ref);
-    expect(config.get('theme')).toBe('dark');
+    expect(config.get("theme")).toBe("dark");
   });
 
   /**
    * @req FR:config-settings/user-load.hydrate
    * @req FR:config-settings/user-load.identity
    */
-  it('clears stale keys from a previous account when rehydrating a new account', () => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, settings: { theme: 'dark' } }));
+  it("clears stale keys from a previous account when rehydrating a new account", () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ v: 1, settings: { theme: "dark" } }),
+    );
     settings.hydrate(ACCOUNT_ID);
-    expect(settings.load()['theme']).toBe('dark');
+    expect(settings.load()["theme"]).toBe("dark");
 
-    const OTHER_ID = 'acct-2';
+    const OTHER_ID = "acct-2";
     localStorage.setItem(
       `genesis.settings.user.${OTHER_ID}`,
-      JSON.stringify({ v: 1, settings: { lang: 'fr' } }),
+      JSON.stringify({ v: 1, settings: { lang: "fr" } }),
     );
     settings.hydrate(OTHER_ID);
-    expect(settings.load()['theme']).toBeUndefined();
-    expect(settings.load()['lang']).toBe('fr');
+    expect(settings.load()["theme"]).toBeUndefined();
+    expect(settings.load()["lang"]).toBe("fr");
   });
 
   /**
    * @req FR:config-settings/user-load.hydrate
    */
-  it('hydrates to empty dict when no stored blob exists for the account', () => {
+  it("hydrates to empty dict when no stored blob exists for the account", () => {
     settings.hydrate(ACCOUNT_ID);
     expect(settings.load()).toEqual({});
   });
@@ -226,50 +243,52 @@ describe('UserSettings.hydrate', () => {
   /**
    * @req FR:config-settings/user-load.hydrate
    */
-  it('persists subsequent writes to the account-scoped key', () => {
+  it("persists subsequent writes to the account-scoped key", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('theme', 'dark');
-    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as {
+    settings.set("theme", "dark");
+    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as {
       v: number;
       settings: Record<string, unknown>;
     };
-    expect(blob['v']).toBe(1);
-    expect(blob['settings']['theme']).toBe('dark');
+    expect(blob["v"]).toBe(1);
+    expect(blob["settings"]["theme"]).toBe("dark");
   });
 });
 
-describe('UserSettings.clear', () => {
+describe("UserSettings.clear", () => {
   /**
    * @req FR:config-settings/user-load.signout
    */
-  it('empties the live Dict in place and reverts to unscoped in-memory mode', () => {
+  it("empties the live Dict in place and reverts to unscoped in-memory mode", () => {
     const ref = settings.load();
     settings.hydrate(ACCOUNT_ID);
-    settings.set('theme', 'dark');
-    expect(settings.load()['theme']).toBe('dark');
+    settings.set("theme", "dark");
+    expect(settings.load()["theme"]).toBe("dark");
 
     settings.clear();
     expect(settings.load()).toBe(ref);
-    expect(settings.load()['theme']).toBeUndefined();
+    expect(settings.load()["theme"]).toBeUndefined();
 
     // After clear, writes are in-memory only — must NOT touch localStorage.
-    settings.set('newkey', 'newvalue');
-    expect(settings.load()['newkey']).toBe('newvalue');
-    expect(localStorage.getItem(`genesis.settings.user.${ACCOUNT_ID}`)).not.toContain('newvalue');
+    settings.set("newkey", "newvalue");
+    expect(settings.load()["newkey"]).toBe("newvalue");
+    expect(
+      localStorage.getItem(`genesis.settings.user.${ACCOUNT_ID}`),
+    ).not.toContain("newvalue");
   });
 
   /**
    * @req FR:config-settings/user-load.signout
    */
-  it('preserves the localStorage blob (sign-out clears live state, not the persisted store)', () => {
+  it("preserves the localStorage blob (sign-out clears live state, not the persisted store)", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('theme', 'dark');
+    settings.set("theme", "dark");
     settings.clear();
-    expect(localStorage.getItem(STORAGE_KEY)).toContain('dark');
+    expect(localStorage.getItem(STORAGE_KEY)).toContain("dark");
   });
 });
 
-describe('UserSettings.set', () => {
+describe("UserSettings.set", () => {
   beforeEach(() => {
     settings.hydrate(ACCOUNT_ID);
   });
@@ -277,98 +296,103 @@ describe('UserSettings.set', () => {
   /**
    * @req FR:config-settings/user-write.@function
    * @req FR:config-settings/user-write.persist
+   * @req FR:config-settings/user-load.store.format
    */
-  it('writes to localStorage immediately', () => {
-    settings.set('theme', 'dark');
-    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as {
+  it("writes to localStorage immediately", () => {
+    settings.set("theme", "dark");
+    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as {
       v: number;
       settings: Record<string, unknown>;
     };
-    expect(blob['v']).toBe(1);
-    expect(blob['settings']['theme']).toBe('dark');
+    expect(blob["v"]).toBe(1);
+    expect(blob["settings"]["theme"]).toBe("dark");
   });
 
   /**
    * @req FR:config-settings/user-write.live
    */
-  it('updates the live dict so Config sees the value without reloading', () => {
+  it("updates the live dict so Config sees the value without reloading", () => {
     config.load([settings.load()]);
-    settings.set('livetest-unique-key', 'sentinel');
-    expect(config.get('livetest-unique-key')).toBe('sentinel');
+    settings.set("livetest-unique-key", "sentinel");
+    expect(config.get("livetest-unique-key")).toBe("sentinel");
   });
 
   /**
    * @req FR:config-settings/user-write.normalize
    */
-  it('normalizes key to lowercase', () => {
-    settings.set('Theme', 'dark');
-    expect(settings.load()['theme']).toBe('dark');
-    expect(settings.load()['Theme']).toBeUndefined();
+  it("normalizes key to lowercase", () => {
+    settings.set("Theme", "dark");
+    expect(settings.load()["theme"]).toBe("dark");
+    expect(settings.load()["Theme"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/user-write.date-coerce
    */
-  it('converts Date to ISO 8601 string', () => {
+  it("converts Date to ISO 8601 string", () => {
     const d = new Date(`${YEAR}-06-01T00:00:00.000Z`);
-    settings.set('lastVisit', d);
-    expect(settings.load()['lastvisit']).toBe(`${YEAR}-06-01T00:00:00.000Z`);
+    settings.set("lastVisit", d);
+    expect(settings.load()["lastvisit"]).toBe(`${YEAR}-06-01T00:00:00.000Z`);
   });
 
   /**
    * @req FR:config-settings/user-write.input
    */
-  it('stores string value as-is', () => {
-    settings.set('lang', 'fr');
-    expect(settings.load()['lang']).toBe('fr');
+  it("stores string value as-is", () => {
+    settings.set("lang", "fr");
+    expect(settings.load()["lang"]).toBe("fr");
   });
 
   /**
    * @req FR:config-settings/user-write.input
    */
-  it('stores number value as-is', () => {
-    settings.set('pageSize', 50);
-    expect(settings.load()['pagesize']).toBe(50);
+  it("stores number value as-is", () => {
+    settings.set("pageSize", 50);
+    expect(settings.load()["pagesize"]).toBe(50);
   });
 
   /**
    * @req FR:config-settings/user-write.input
    */
-  it('stores boolean value as-is', () => {
-    settings.set('compactMode', true);
-    expect(settings.load()['compactmode']).toBe(true);
+  it("stores boolean value as-is", () => {
+    settings.set("compactMode", true);
+    expect(settings.load()["compactmode"]).toBe(true);
   });
 
   /**
    * @req FR:config-settings/user-write.error
    * @req FR:config-settings/user-write.error.silent
    */
-  it('keeps in-memory value, and does not throw, when localStorage.setItem throws', () => {
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+  it("keeps in-memory value, and does not throw, when localStorage.setItem throws", () => {
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
       // The storage failure MUST NOT surface to the caller...
-      expect(() => settings.set('persistFail', 'value')).not.toThrow();
+      expect(() => settings.set("persistFail", "value")).not.toThrow();
       // ...and the value MUST still be live for this session.
-      expect(settings.load()['persistfail']).toBe('value');
+      expect(settings.load()["persistfail"]).toBe("value");
     } finally {
       spy.mockRestore();
     }
   });
 
   /**
-   * @req FR:config-settings/user-write.error.@event
+   * @req FR:config-settings/user-write.@event
    * @req FR:config-settings/user-write.error.notify
    */
-  it('dispatches the persist-error event when localStorage.setItem throws', () => {
+  it("dispatches the persist-error event when localStorage.setItem throws", () => {
     const listener = vi.fn();
     window.addEventListener(UserSettings.persistErrorEvent, listener);
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
-      settings.set('persistFailNotify', 'value');
+      settings.set("persistFailNotify", "value");
       expect(listener).toHaveBeenCalledTimes(1);
     } finally {
       spy.mockRestore();
@@ -379,11 +403,11 @@ describe('UserSettings.set', () => {
   /**
    * @req FR:config-settings/user-write.error.notify
    */
-  it('does NOT dispatch the persist-error event on a successful write', () => {
+  it("does NOT dispatch the persist-error event on a successful write", () => {
     const listener = vi.fn();
     window.addEventListener(UserSettings.persistErrorEvent, listener);
     try {
-      settings.set('persistOk', 'value');
+      settings.set("persistOk", "value");
       expect(listener).not.toHaveBeenCalled();
     } finally {
       window.removeEventListener(UserSettings.persistErrorEvent, listener);
@@ -397,21 +421,23 @@ describe('UserSettings.set', () => {
   /**
    * @req FR:config-settings/user-write.error.notify
    */
-  it('skips dispatching the persist-error event when there is no page (non-browser env)', () => {
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+  it("skips dispatching the persist-error event when there is no page (non-browser env)", () => {
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     const server = noPage();
     server.hydrate(ACCOUNT_ID);
     try {
-      expect(() => server.set('persistFailNonBrowser', 'value')).not.toThrow();
+      expect(() => server.set("persistFailNonBrowser", "value")).not.toThrow();
     } finally {
       spy.mockRestore();
     }
   });
 });
 
-describe('UserSettings change events', () => {
+describe("UserSettings change events", () => {
   /**
    * Subscribes for the duration of `mutate()` and records, per dispatch, what a
    * listener resolving `Config` from the handler would actually see.
@@ -447,18 +473,20 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify.ordering
    * @req FR:config-settings/user-load.hydrate
    */
-  it('hydrate dispatches exactly once, after the dict is filled', () => {
+  it("hydrate dispatches exactly once, after the dict is filled", () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ v: 1, settings: { 'ui.theme': 'example-dark' } }),
+      JSON.stringify({ v: 1, settings: { "ui.theme": "example-dark" } }),
     );
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.hydrate(ACCOUNT_ID));
+    const seen = captureDispatches("ui.theme", () =>
+      settings.hydrate(ACCOUNT_ID),
+    );
 
     // Exactly one dispatch, and the handler resolved the hydrated value — proving
     // the emit followed the mutation rather than preceding it.
-    expect(seen).toEqual(['example-dark']);
+    expect(seen).toEqual(["example-dark"]);
   });
 
   // Sign-out mirror: the dict is emptied, so a handler must already fall through
@@ -469,14 +497,14 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify.ordering
    * @req FR:config-settings/user-load.signout
    */
-  it('clear dispatches exactly once, after the dict is emptied', () => {
+  it("clear dispatches exactly once, after the dict is emptied", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('ui.theme', 'example-dark');
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+    settings.set("ui.theme", "example-dark");
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.clear());
+    const seen = captureDispatches("ui.theme", () => settings.clear());
 
-    expect(seen).toEqual(['auto']);
+    expect(seen).toEqual(["auto"]);
   });
 
   // Boot with an empty persisted store: the Dict starts empty, nothing is
@@ -486,10 +514,12 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify.silent
    * @req FR:config-settings/user-load.hydrate
    */
-  it('hydrate of an empty store (nothing to load) dispatches nothing', () => {
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+  it("hydrate of an empty store (nothing to load) dispatches nothing", () => {
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.hydrate(ACCOUNT_ID));
+    const seen = captureDispatches("ui.theme", () =>
+      settings.hydrate(ACCOUNT_ID),
+    );
 
     expect(seen).toEqual([]);
   });
@@ -501,10 +531,10 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify.silent
    * @req FR:config-settings/user-load.signout
    */
-  it('clear of an already-empty Dict dispatches nothing', () => {
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+  it("clear of an already-empty Dict dispatches nothing", () => {
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.clear());
+    const seen = captureDispatches("ui.theme", () => settings.clear());
 
     expect(seen).toEqual([]);
   });
@@ -513,27 +543,31 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify
    * @req FR:config-settings/user-load.notify.ordering
    */
-  it('set dispatches exactly once, after the value is live in Config', () => {
+  it("set dispatches exactly once, after the value is live in Config", () => {
     settings.hydrate(ACCOUNT_ID);
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.set('ui.theme', 'example-dark'));
+    const seen = captureDispatches("ui.theme", () =>
+      settings.set("ui.theme", "example-dark"),
+    );
 
-    expect(seen).toEqual(['example-dark']);
+    expect(seen).toEqual(["example-dark"]);
   });
 
   /**
    * @req FR:config-settings/user-load.notify
    * @req FR:config-settings/user-load.notify.ordering
    */
-  it('delete dispatches exactly once, after the key falls through to the lower provider', () => {
+  it("delete dispatches exactly once, after the key falls through to the lower provider", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('ui.theme', 'example-dark');
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+    settings.set("ui.theme", "example-dark");
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.delete('ui.theme'));
+    const seen = captureDispatches("ui.theme", () =>
+      settings.delete("ui.theme"),
+    );
 
-    expect(seen).toEqual(['auto']);
+    expect(seen).toEqual(["auto"]);
   });
 
   // The no-op guard: a delete that mutates nothing must stay silent, or every
@@ -542,21 +576,26 @@ describe('UserSettings change events', () => {
    * @req FR:config-settings/user-load.notify.silent
    * @req FR:config-settings/user-delete.unknown
    */
-  it('delete of an unknown key dispatches nothing', () => {
+  it("delete of an unknown key dispatches nothing", () => {
     settings.hydrate(ACCOUNT_ID);
-    config.load([{ 'ui.theme': 'auto' }, settings.load()]);
+    config.load([{ "ui.theme": "auto" }, settings.load()]);
 
-    const seen = captureDispatches('ui.theme', () => settings.delete('never-set'));
+    const seen = captureDispatches("ui.theme", () =>
+      settings.delete("never-set"),
+    );
 
     expect(seen).toEqual([]);
   });
 
-  it('skips dispatching when there is no page (non-browser env)', () => {
-    expect(() => noPage().set('nonBrowser', 'x')).not.toThrow();
+  /**
+   * @req FR:config-settings/context.environment.none.user-settings
+   */
+  it("skips dispatching when there is no page (non-browser env)", () => {
+    expect(() => noPage().set("nonBrowser", "x")).not.toThrow();
   });
 });
 
-describe('UserSettings.delete', () => {
+describe("UserSettings.delete", () => {
   beforeEach(() => {
     // Scope to a user-specific store so `delete()` exercises the persisted
     // write path (mirrors the `UserSettings.set` block's setup).
@@ -566,45 +605,46 @@ describe('UserSettings.delete', () => {
   /**
    * @req FR:config-settings/user-delete.@function
    * @req FR:config-settings/user-delete.live
+   * @req FR:config-settings/user-delete.input
    */
-  it('removes the key from the live dict', () => {
-    settings.set('theme', 'dark');
-    settings.delete('theme');
-    expect(settings.load()['theme']).toBeUndefined();
+  it("removes the key from the live dict", () => {
+    settings.set("theme", "dark");
+    settings.delete("theme");
+    expect(settings.load()["theme"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/user-delete.persist
    */
-  it('removes the key from localStorage', () => {
-    settings.set('theme', 'dark');
-    settings.delete('theme');
-    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as {
+  it("removes the key from localStorage", () => {
+    settings.set("theme", "dark");
+    settings.delete("theme");
+    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as {
       settings?: Record<string, unknown>;
     };
-    expect(blob.settings?.['theme']).toBeUndefined();
+    expect(blob.settings?.["theme"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/user-delete.normalize
    */
-  it('normalizes key to lowercase', () => {
-    settings.set('theme', 'dark');
-    settings.delete('Theme');
-    expect(settings.load()['theme']).toBeUndefined();
+  it("normalizes key to lowercase", () => {
+    settings.set("theme", "dark");
+    settings.delete("Theme");
+    expect(settings.load()["theme"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/user-delete.unknown
    * @req FR:config-settings/user-load.notify.silent
    */
-  it('is a true no-op for an unknown key — no throw, no localStorage write, no change event', () => {
+  it("is a true no-op for an unknown key — no throw, no localStorage write, no change event", () => {
     const before = localStorage.getItem(STORAGE_KEY);
-    const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
+    const setItemSpy = vi.spyOn(Storage.prototype, "setItem");
     const listener = vi.fn();
     window.addEventListener(UserSettings.changeEvent, listener);
     try {
-      expect(() => settings.delete('never-set')).not.toThrow();
+      expect(() => settings.delete("never-set")).not.toThrow();
       expect(setItemSpy).not.toHaveBeenCalled();
       expect(listener).not.toHaveBeenCalled();
       expect(localStorage.getItem(STORAGE_KEY)).toBe(before);
@@ -617,28 +657,30 @@ describe('UserSettings.delete', () => {
   /**
    * @req FR:config-settings/user-delete.live
    */
-  it('lets lower-priority providers resume precedence after delete', () => {
-    config.load([{ theme: 'light' }, settings.load()]);
-    settings.set('theme', 'dark');
-    expect(config.get('theme')).toBe('dark');
-    settings.delete('theme');
-    expect(config.get('theme')).toBe('light');
+  it("lets lower-priority providers resume precedence after delete", () => {
+    config.load([{ theme: "light" }, settings.load()]);
+    settings.set("theme", "dark");
+    expect(config.get("theme")).toBe("dark");
+    settings.delete("theme");
+    expect(config.get("theme")).toBe("light");
   });
 
   /**
    * @req FR:config-settings/user-delete.error
    * @req FR:config-settings/user-delete.error.silent
    */
-  it('removes in-memory value, and does not throw, when localStorage write fails', () => {
-    settings.set('persistFail', 'value');
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+  it("removes in-memory value, and does not throw, when localStorage write fails", () => {
+    settings.set("persistFail", "value");
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
       // The storage failure MUST NOT surface to the caller...
-      expect(() => settings.delete('persistFail')).not.toThrow();
+      expect(() => settings.delete("persistFail")).not.toThrow();
       // ...and the removal MUST still be live for this session.
-      expect(settings.load()['persistfail']).toBeUndefined();
+      expect(settings.load()["persistfail"]).toBeUndefined();
     } finally {
       spy.mockRestore();
     }
@@ -647,15 +689,17 @@ describe('UserSettings.delete', () => {
   /**
    * @req FR:config-settings/user-delete.error.notify
    */
-  it('dispatches the persist-error event when the localStorage removal write fails', () => {
-    settings.set('persistFailNotify', 'value');
+  it("dispatches the persist-error event when the localStorage removal write fails", () => {
+    settings.set("persistFailNotify", "value");
     const listener = vi.fn();
     window.addEventListener(UserSettings.persistErrorEvent, listener);
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
-      settings.delete('persistFailNotify');
+      settings.delete("persistFailNotify");
       expect(listener).toHaveBeenCalledTimes(1);
     } finally {
       spy.mockRestore();
@@ -664,58 +708,62 @@ describe('UserSettings.delete', () => {
   });
 });
 
-describe('UserSettings integration with Config pipeline', () => {
+describe("UserSettings integration with Config pipeline", () => {
   /**
    * @req FR:config-settings/user-load.output
    * @req FR:config-settings/user-write.live
    */
-  it('set value resolves through Config.get after pipeline load', () => {
+  it("set value resolves through Config.get after pipeline load", () => {
     settings.hydrate(ACCOUNT_ID);
-    config.load([{ theme: 'light' }, settings.load()]);
-    settings.set('theme', 'dark');
-    expect(config.get('theme')).toBe('dark');
+    config.load([{ theme: "light" }, settings.load()]);
+    settings.set("theme", "dark");
+    expect(config.get("theme")).toBe("dark");
   });
 
   /**
    * @req FR:config-settings/user-load.output
    */
-  it('user setting does not override querystring provider above it', () => {
+  it("user setting does not override querystring provider above it", () => {
     settings.hydrate(ACCOUNT_ID);
-    const qs: Record<string, string> = { theme: 'forced' };
-    config.load([{ theme: 'light' }, settings.load(), qs]);
-    settings.set('theme', 'dark');
-    expect(config.get('theme')).toBe('forced');
+    const qs: Record<string, string> = { theme: "forced" };
+    config.load([{ theme: "light" }, settings.load(), qs]);
+    settings.set("theme", "dark");
+    expect(config.get("theme")).toBe("forced");
   });
 });
 
-describe('UserSettings observable traces', () => {
+describe("UserSettings observable traces", () => {
   /**
    * @req FR:config-settings/user-write.observable
    */
-  it('set() emits its ChangeSetting trace before the in-memory dict changes', () => {
+  it("set() emits its ChangeSetting trace before the in-memory dict changes", () => {
     const live = settings.load();
     const seenAtEmit: Array<unknown> = [];
     onRecord = (record) => {
-      if (record.action === 'ChangeSetting') seenAtEmit.push(live['i18n.lang']);
+      if (record.action === "ChangeSetting") seenAtEmit.push(live["i18n.lang"]);
     };
 
-    settings.set('i18n.lang', 'fr');
+    settings.set("i18n.lang", "fr");
 
     expect(seenAtEmit).toEqual([undefined]);
-    expect(live['i18n.lang']).toBe('fr');
+    expect(live["i18n.lang"]).toBe("fr");
   });
 
   /**
    * @req FR:config-settings/user-write.observable.payload
    * @req FR:config-settings/user-write.observable.payload.shape
    */
-  it('set() puts the reduced key and the value shape in the ChangeSetting trace', () => {
-    settings.set('i18n.lang', 'fr');
+  it("set() puts the reduced key and the value shape in the ChangeSetting trace", () => {
+    settings.set("i18n.lang", "fr");
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect(record).toBeDefined();
-    expect(record?.data).toMatchObject({ key: 'i18n.lang', shape: 'string', value: 'fr' });
+    expect(record?.data).toMatchObject({
+      key: "i18n.lang",
+      shape: "string",
+      value: "fr",
+    });
   });
 
   // The dict and localStorage still get the full ISO string (`write.date-coerce`
@@ -725,14 +773,18 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    * @req FR:config-settings/user-write.date-coerce
    */
-  it('set() trace suppresses the coerced (ISO-string) value when input is a Date', () => {
+  it("set() trace suppresses the coerced (ISO-string) value when input is a Date", () => {
     const d = new Date(`${YEAR}-06-15T12:34:56.000Z`);
-    settings.set('i18n.lang', d);
+    settings.set("i18n.lang", d);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'i18n.lang', shape: 'string', length: 24 });
-    expect(settings.load()['i18n.lang']).toBe(`${YEAR}-06-15T12:34:56.000Z`);
+    expect(record?.data).toEqual({
+      key: "i18n.lang",
+      shape: "string",
+      length: 24,
+    });
+    expect(settings.load()["i18n.lang"]).toBe(`${YEAR}-06-15T12:34:56.000Z`);
   });
 
   // A boolean carries one bit — it cannot encode an identifier, so it needs no
@@ -741,12 +793,16 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    * @req FR:config-settings/user-write.observable.payload.value
    */
-  it('set() trace carries a boolean value', () => {
-    settings.set('logging.console', true);
+  it("set() trace carries a boolean value", () => {
+    settings.set("logging.console", true);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'logging.console', shape: 'boolean', value: true });
+    expect(record?.data).toEqual({
+      key: "logging.console",
+      shape: "boolean",
+      value: true,
+    });
   });
 
   // ...and under any other key too, since `telemetryValue` never gates a
@@ -754,14 +810,14 @@ describe('UserSettings observable traces', () => {
   /**
    * @req FR:config-settings/user-write.observable.payload
    */
-  it('set() trace carries a boolean value under any key', () => {
-    settings.set('observable-bool-key', true);
+  it("set() trace carries a boolean value under any key", () => {
+    settings.set("observable-bool-key", true);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     // Not on TRACEABLE_KEYS/OPAQUE_TAIL_KEYS, so the key itself reduces to `*`
     // — but the boolean value still rides along.
-    expect(record?.data).toEqual({ key: '*', shape: 'boolean', value: true });
+    expect(record?.data).toEqual({ key: "*", shape: "boolean", value: true });
   });
 
   // A stored number may be a figure, an account number, or a resource
@@ -769,43 +825,51 @@ describe('UserSettings observable traces', () => {
   /**
    * @req FR:config-settings/user-write.observable.payload
    */
-  it('set() trace reports a number as shape only, never as a value', () => {
-    settings.set('app.queryTimeout', 90);
+  it("set() trace reports a number as shape only, never as a value", () => {
+    settings.set("app.queryTimeout", 90);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'app.querytimeout', shape: 'number' });
+    expect(record?.data).toEqual({ key: "app.querytimeout", shape: "number" });
   });
 
   /**
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['ui.theme', 'example-dark'],
-    ['i18n.lang', 'fr'],
-    ['i18n.region', 'en-US'],
-    ['logging.level', 'Telemetry'],
-  ])('set() trace carries the enum value %s of allow-listed key %s', (key, value) => {
-    settings.set(key, value);
-    const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
-    );
-    expect(record?.data).toEqual({ key, shape: 'string', length: value.length, value });
-  });
+    ["ui.theme", "example-dark"],
+    ["i18n.lang", "fr"],
+    ["i18n.region", "en-US"],
+    ["logging.level", "Telemetry"],
+  ])(
+    "set() trace carries the enum value %s of allow-listed key %s",
+    (key, value) => {
+      settings.set(key, value);
+      const record = captured.find(
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+      );
+      expect(record?.data).toEqual({
+        key,
+        shape: "string",
+        length: value.length,
+        value,
+      });
+    },
+  );
 
   /**
    * @req FR:config-settings/user-write.observable.payload
    */
-  it.each([['dark'], ['fr'], ['en-US'], ['Telemetry']])(
-    'set() trace carries the enum-like value %s',
+  it.each([["dark"], ["fr"], ["en-US"], ["Telemetry"]])(
+    "set() trace carries the enum-like value %s",
     (value) => {
-      settings.set('ui.theme', value);
+      settings.set("ui.theme", value);
       const record = captured.find(
-        (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
       );
       expect(record?.data).toEqual({
-        key: 'ui.theme',
-        shape: 'string',
+        key: "ui.theme",
+        shape: "string",
         length: value.length,
         value,
       });
@@ -822,25 +886,28 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['team-alpha-prod'],
-    ['host-alpha-01'],
-    ['alpha-finance'],
-    ['Alpha.Prod.Sub'],
-    ['stalphateam'],
-  ])('set() trace suppresses identifier-shaped value %s on a non-allow-listed key', (value) => {
-    settings.set('app.resume.state', value);
-    const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
-    );
-    // `app.resume.state` falls under the OPAQUE_TAIL_KEYS family, so the
-    // key itself reduces too — this must not leak the raw key OR the value.
-    expect(record?.data).toEqual({
-      key: 'app.resume.*',
-      shape: 'string',
-      length: value.length,
-    });
-    expect(JSON.stringify(record)).not.toContain(value);
-  });
+    ["team-alpha-prod"],
+    ["host-alpha-01"],
+    ["alpha-finance"],
+    ["Alpha.Prod.Sub"],
+    ["stalphateam"],
+  ])(
+    "set() trace suppresses identifier-shaped value %s on a non-allow-listed key",
+    (value) => {
+      settings.set("app.resume.state", value);
+      const record = captured.find(
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+      );
+      // `app.resume.state` falls under the OPAQUE_TAIL_KEYS family, so the
+      // key itself reduces too — this must not leak the raw key OR the value.
+      expect(record?.data).toEqual({
+        key: "app.resume.*",
+        shape: "string",
+        length: value.length,
+      });
+      expect(JSON.stringify(record)).not.toContain(value);
+    },
+  );
 
   // Defense in depth: the allow-list says WHICH keys may speak, the shape test
   // still says WHAT they may say. An allow-listed key whose value arrives
@@ -850,23 +917,30 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['https://alpha.data.example.net/Resource'],
-    ['finance.lead@acme.example'],
-    ['remind me why we changed this last quarter'],
-    ['11112222-3333-4444-8555-666677778888'],
+    ["https://alpha.data.example.net/Resource"],
+    ["finance.lead@acme.example"],
+    ["remind me why we changed this last quarter"],
+    ["11112222-3333-4444-8555-666677778888"],
     // Dashless 32-char GUID: hex, letter-bearing, short enough to slip past a
     // naive length cap — the pure-hex guard must still suppress it.
-    ['deadbeefdeadbeefdeadbeefdeadbeef'],
+    ["deadbeefdeadbeefdeadbeefdeadbeef"],
     // 16-char pure-hex value (below the 24-char length cap).
-    ['feedface12345678'],
-  ])('set() trace suppresses off-shape value %s even on an allow-listed key', (value) => {
-    settings.set('ui.theme', value);
-    const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
-    );
-    expect(record?.data).toEqual({ key: 'ui.theme', shape: 'string', length: value.length });
-    expect(JSON.stringify(record)).not.toContain(value);
-  });
+    ["feedface12345678"],
+  ])(
+    "set() trace suppresses off-shape value %s even on an allow-listed key",
+    (value) => {
+      settings.set("ui.theme", value);
+      const record = captured.find(
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+      );
+      expect(record?.data).toEqual({
+        key: "ui.theme",
+        shape: "string",
+        length: value.length,
+      });
+      expect(JSON.stringify(record)).not.toContain(value);
+    },
+  );
 
   /**
    * The shape gate alone could never have covered this: a resource group or VM
@@ -877,14 +951,18 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.key
    * @req FR:config-settings/user-write.observable.payload
    */
-  it.each([['team-alpha-prod'], ['host-beta-01']])(
-    'set() sends neither the real key nor the value for an unlisted setting holding %s',
+  it.each([["team-alpha-prod"], ["host-beta-01"]])(
+    "set() sends neither the real key nor the value for an unlisted setting holding %s",
     (value) => {
-      settings.set('resources.defaultScope', value);
+      settings.set("resources.defaultScope", value);
       const record = captured.find(
-        (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
       );
-      expect(record?.data).toEqual({ key: '*', shape: 'string', length: value.length });
+      expect(record?.data).toEqual({
+        key: "*",
+        shape: "string",
+        length: value.length,
+      });
       expect(JSON.stringify(record)).not.toContain(value);
     },
   );
@@ -898,24 +976,31 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['app.dock.design', true],
-    ['app.dock.explore', false],
-    ['i18n.lang', 'fr'],
-    ['i18n.region', 'CH'],
-    ['logging.console', true],
-    ['logging.level', 'debug'],
-    ['app.experimental', true],
-    ['app.preview', false],
-    ['ui.theme', 'example-dark'],
-  ])('set() carries both key and value for the value-safe setting %s', (key, value) => {
-    settings.set(key, value);
-    const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
-    );
-    const expected: Record<string, unknown> = { key, shape: typeof value, value };
-    if (typeof value === 'string') expected['length'] = value.length;
-    expect(record?.data).toEqual(expected);
-  });
+    ["app.dock.design", true],
+    ["app.dock.explore", false],
+    ["i18n.lang", "fr"],
+    ["i18n.region", "CH"],
+    ["logging.console", true],
+    ["logging.level", "debug"],
+    ["app.experimental", true],
+    ["app.preview", false],
+    ["ui.theme", "example-dark"],
+  ])(
+    "set() carries both key and value for the value-safe setting %s",
+    (key, value) => {
+      settings.set(key, value);
+      const record = captured.find(
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+      );
+      const expected: Record<string, unknown> = {
+        key,
+        shape: typeof value,
+        value,
+      };
+      if (typeof value === "string") expected["length"] = value.length;
+      expect(record?.data).toEqual(expected);
+    },
+  );
 
   // `Value` permits a number, so a value-safe setting can still be handed one.
   // Membership says the SETTING may report; the type check says this particular
@@ -924,12 +1009,12 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    * @req FR:config-settings/user-write.observable.payload.value
    */
-  it('set() suppresses a numeric value even on a value-safe setting', () => {
-    settings.set('logging.level', 3);
+  it("set() suppresses a numeric value even on a value-safe setting", () => {
+    settings.set("logging.level", 3);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'logging.level', shape: 'number' });
+    expect(record?.data).toEqual({ key: "logging.level", shape: "number" });
   });
 
   /**
@@ -940,17 +1025,20 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['app.survey.state', '{"usageDays":3}'],
-    ['app.queryTimeout', 300],
-    ['i18n.fiscalStart', 4],
-    ['app.excludeDays', 2],
-  ])('set() carries the key but not the value for %s', (key, value) => {
+    ["app.survey.state", '{"usageDays":3}'],
+    ["app.queryTimeout", 300],
+    ["i18n.fiscalStart", 4],
+    ["app.excludeDays", 2],
+  ])("set() carries the key but not the value for %s", (key, value) => {
     settings.set(key, value);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    const expected: Record<string, unknown> = { key: key.toLowerCase(), shape: typeof value };
-    if (typeof value === 'string') expected['length'] = value.length;
+    const expected: Record<string, unknown> = {
+      key: key.toLowerCase(),
+      shape: typeof value,
+    };
+    if (typeof value === "string") expected["length"] = value.length;
     expect(record?.data).toEqual(expected);
   });
 
@@ -962,28 +1050,31 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.payload
    */
   it.each([
-    ['https://alpha.data.example.net', 'alpha.data.example.net'],
-    ['https://alpha.data.example.org', 'alpha.data.example.org'],
-    ['https://acme.internal', 'acme.internal'],
-  ])('never leaks the saved state or its host-keyed setting name (%s)', (hostUri, host) => {
-    const viewState = JSON.stringify({
-      filters: [{ column: 'ColumnA', values: ['team-alpha-prod'] }],
-      columns: ['ColumnB'],
-    });
-    settings.set(`app.resume.${hostUri}`, viewState);
-    const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
-    );
-    const emitted = JSON.stringify(record);
-    expect(emitted).not.toContain('team-alpha-prod');
-    expect(emitted).not.toContain('ColumnA');
-    expect(emitted).not.toContain(host);
-    expect(record?.data).toEqual({
-      key: 'app.resume.*',
-      shape: 'string',
-      length: viewState.length,
-    });
-  });
+    ["https://alpha.data.example.net", "alpha.data.example.net"],
+    ["https://alpha.data.example.org", "alpha.data.example.org"],
+    ["https://acme.internal", "acme.internal"],
+  ])(
+    "never leaks the saved state or its host-keyed setting name (%s)",
+    (hostUri, host) => {
+      const viewState = JSON.stringify({
+        filters: [{ column: "ColumnA", values: ["team-alpha-prod"] }],
+        columns: ["ColumnB"],
+      });
+      settings.set(`app.resume.${hostUri}`, viewState);
+      const record = captured.find(
+        (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+      );
+      const emitted = JSON.stringify(record);
+      expect(emitted).not.toContain("team-alpha-prod");
+      expect(emitted).not.toContain("ColumnA");
+      expect(emitted).not.toContain(host);
+      expect(record?.data).toEqual({
+        key: "app.resume.*",
+        shape: "string",
+        length: viewState.length,
+      });
+    },
+  );
 
   // A plain `YYYY-MM-DD` calendar-date STRING (not a `Date` object routed
   // through the coercion above), written under a key nobody allow-listed —
@@ -998,12 +1089,58 @@ describe('UserSettings observable traces', () => {
   /**
    * @req FR:config-settings/user-write.observable.payload
    */
-  it('set() trace suppresses a YYYY-MM-DD calendar-date string', () => {
-    settings.set('observable-visit-date-key', `${YEAR}-08-01`);
+  it("set() trace suppresses a YYYY-MM-DD calendar-date string", () => {
+    settings.set("observable-visit-date-key", `${YEAR}-08-01`);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: '*', shape: 'string', length: 10 });
+    expect(record?.data).toEqual({ key: "*", shape: "string", length: 10 });
+  });
+
+  /** The value that a ChangeSetting trace carries for `ui.theme`, a value-safe key. */
+  function tracedThemeValue(value: string): unknown {
+    captured.length = 0;
+    settings.set("ui.theme", value);
+    const record = captured.find(
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
+    );
+    return (record?.data as { value?: string }).value;
+  }
+
+  /**
+   * @req FR:config-settings/user-write.observable.payload.value
+   * @req FR:config-settings/user-write.observable.payload.value.length
+   */
+  it("set() trace carries a 24-character enum-like value and drops a 25-character one", () => {
+    expect(tracedThemeValue("x".repeat(24))).toBe("x".repeat(24));
+    expect(tracedThemeValue("x".repeat(25))).toBeUndefined();
+  });
+
+  /** @req FR:config-settings/user-write.observable.payload.value.charset */
+  it.each([["-dark"], [".dark"], ["_dark"]])(
+    "set() trace drops the value %s that starts with a symbol",
+    (value) => {
+      expect(tracedThemeValue(value)).toBeUndefined();
+    },
+  );
+
+  /** @req FR:config-settings/user-write.observable.payload.value.symbols */
+  it.each([["dark mode"], ["a@b"], ["dark/blue"]])(
+    "set() trace drops the value %s that holds a symbol",
+    (value) => {
+      expect(tracedThemeValue(value)).toBeUndefined();
+    },
+  );
+
+  /** @req FR:config-settings/user-write.observable.payload.value.letter */
+  it("set() trace drops a value with no letter", () => {
+    expect(tracedThemeValue("12345")).toBeUndefined();
+  });
+
+  /** @req FR:config-settings/user-write.observable.payload.value.hex */
+  it("set() trace drops a hex string of 16 characters and keeps one of 15", () => {
+    expect(tracedThemeValue("feedface12345678")).toBeUndefined();
+    expect(tracedThemeValue("feedface1234567")).toBe("feedface1234567");
   });
 
   /**
@@ -1016,19 +1153,19 @@ describe('UserSettings observable traces', () => {
   /**
    * @req FR:config-settings/user-write.observable.key
    */
-  it('does not send the resource host embedded in a per-resource key', () => {
-    const host = 'https://alpha-prod.data.example.test';
+  it("does not send the resource host embedded in a per-resource key", () => {
+    const host = "https://alpha-prod.data.example.test";
     settings.set(`app.resume.${host}`, '{"state":"packed"}');
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect(record?.data).toEqual({
-      key: 'app.resume.*',
-      shape: 'string',
+      key: "app.resume.*",
+      shape: "string",
       length: '{"state":"packed"}'.length,
     });
-    expect(JSON.stringify(record)).not.toContain('alpha-prod');
-    expect(JSON.stringify(record)).not.toContain('data.example.net');
+    expect(JSON.stringify(record)).not.toContain("alpha-prod");
+    expect(JSON.stringify(record)).not.toContain("data.example.net");
   });
 
   // A workspace saves per resource under `workspace.{host}` — the same shape, the same
@@ -1036,29 +1173,34 @@ describe('UserSettings observable traces', () => {
   /**
    * @req FR:config-settings/user-write.observable.key.family
    */
-  it('reduces a per-resource workspace key to its family', () => {
-    const host = 'https://alpha-prod.data.example.test';
+  it("reduces a per-resource workspace key to its family", () => {
+    const host = "https://alpha-prod.data.example.test";
     settings.set(`workspace.${host}`, '{"s":[],"p":"P1M"}');
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect(record?.data).toEqual({
-      key: 'workspace.*',
-      shape: 'string',
+      key: "workspace.*",
+      shape: "string",
       length: '{"s":[],"p":"P1M"}'.length,
     });
-    expect(JSON.stringify(record)).not.toContain('alpha-prod');
+    expect(JSON.stringify(record)).not.toContain("alpha-prod");
   });
 
   /**
    * @req FR:config-settings/user-write.observable.key
    */
-  it('keeps a listed key whole so settings stay groupable in telemetry', () => {
-    settings.set('i18n.lang', 'en-US');
+  it("keeps a listed key whole so settings stay groupable in telemetry", () => {
+    settings.set("i18n.lang", "en-US");
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'i18n.lang', shape: 'string', length: 5, value: 'en-US' });
+    expect(record?.data).toEqual({
+      key: "i18n.lang",
+      shape: "string",
+      length: 5,
+      value: "en-US",
+    });
   });
 
   // Cutting the whole tail at the DECLARED prefix (rather than at the first
@@ -1070,17 +1212,17 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-write.observable.key.family
    */
   it.each([
-    ['app.resume.https://c.data.example.net', 'app.resume.*'],
-    ['app.resume.alpha.data.example.test', 'app.resume.*'],
-    ['app.resume', 'app.resume.*'],
-    ['pins.11111111-2222-3333-4444-555555555555.order', '*'],
-    ['app.user@acme.example.alias', '*'],
-    ['resources.team-alpha-prod', '*'],
-    ['https://leading.example.com', '*'],
-  ])('reduces %s to %s', (key, expected) => {
+    ["app.resume.https://c.data.example.net", "app.resume.*"],
+    ["app.resume.alpha.data.example.test", "app.resume.*"],
+    ["app.resume", "app.resume.*"],
+    ["pins.11111111-2222-3333-4444-555555555555.order", "*"],
+    ["app.user@acme.example.alias", "*"],
+    ["resources.team-alpha-prod", "*"],
+    ["https://leading.example.com", "*"],
+  ])("reduces %s to %s", (key, expected) => {
     settings.set(key, true);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect((record?.data as { key: string }).key).toBe(expected);
   });
@@ -1089,47 +1231,48 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-delete.observable.payload
    * @req FR:config-settings/user-write.observable.key
    */
-  it('reduces the key on the delete trace too', () => {
-    const key = 'app.resume.https://alpha-prod.data.example.test';
-    settings.set(key, 'x');
+  it("reduces the key on the delete trace too", () => {
+    const key = "app.resume.https://alpha-prod.data.example.test";
+    settings.set(key, "x");
     captured.length = 0;
     settings.delete(key);
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
-    expect(record?.data).toEqual({ key: 'app.resume.*', value: undefined });
-    expect(JSON.stringify(record)).not.toContain('alpha-prod');
+    expect(record?.data).toEqual({ key: "app.resume.*", value: undefined });
+    expect(JSON.stringify(record)).not.toContain("alpha-prod");
   });
 
   /**
    * @req FR:config-settings/user-delete.observable
    */
-  it('delete() emits its ChangeSetting trace before the key leaves the in-memory dict', () => {
+  it("delete() emits its ChangeSetting trace before the key leaves the in-memory dict", () => {
     const live = settings.load();
-    settings.set('logging.level', 'debug');
+    settings.set("logging.level", "debug");
     const seenAtEmit: Array<unknown> = [];
     onRecord = (record) => {
-      if (record.action === 'ChangeSetting') seenAtEmit.push(live['logging.level']);
+      if (record.action === "ChangeSetting")
+        seenAtEmit.push(live["logging.level"]);
     };
 
-    settings.delete('logging.level');
+    settings.delete("logging.level");
 
-    expect(seenAtEmit).toEqual(['debug']);
-    expect(live['logging.level']).toBeUndefined();
+    expect(seenAtEmit).toEqual(["debug"]);
+    expect(live["logging.level"]).toBeUndefined();
   });
 
   /**
    * @req FR:config-settings/user-delete.observable.payload
    */
-  it('delete() emits a ChangeSetting trace with value: undefined', () => {
-    settings.set('logging.level', 'debug');
+  it("delete() emits a ChangeSetting trace with value: undefined", () => {
+    settings.set("logging.level", "debug");
     captured.length = 0; // discard the set() trace; only assert the delete one
-    settings.delete('logging.level');
+    settings.delete("logging.level");
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect(record).toBeDefined();
-    expect(record?.data).toMatchObject({ key: 'logging.level' });
+    expect(record?.data).toMatchObject({ key: "logging.level" });
     expect((record?.data as { value?: unknown }).value).toBeUndefined();
   });
 
@@ -1137,10 +1280,10 @@ describe('UserSettings observable traces', () => {
    * @req FR:config-settings/user-delete.observable.silent
    * @req FR:config-settings/user-delete.unknown
    */
-  it('delete() on an unknown key emits NO trace (no-op path)', () => {
-    settings.delete('observable-unknown-key');
+  it("delete() on an unknown key emits NO trace (no-op path)", () => {
+    settings.delete("observable-unknown-key");
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'ChangeSetting',
+      (r) => r.source === "UserSettings" && r.action === "ChangeSetting",
     );
     expect(record).toBeUndefined();
   });
@@ -1153,66 +1296,78 @@ describe('UserSettings observable traces', () => {
    */
   /**
    * @req FR:config-settings/user-write.error.log
+   * @req FR:config-settings/user-write.error.mapped
    */
-  it('set() logs an error when the localStorage write fails', () => {
+  it("set() logs an error when the localStorage write fails", () => {
     settings.hydrate(ACCOUNT_ID);
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
-      settings.set('log-on-persist-fail', 'value');
+      settings.set("log-on-persist-fail", "value");
     } finally {
       spy.mockRestore();
     }
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'PersistSetting',
+      (r) => r.source === "UserSettings" && r.action === "PersistSetting",
     );
     expect(record).toBeDefined();
-    expect(record?.actionModifier).toBe('error');
+    expect(record?.actionModifier).toBe("error");
     expect((record?.data as { error?: { code?: string } })?.error?.code).toBe(
-      'UserSettingsPersistFailed',
+      "UserSettingsPersistFailed",
     );
   });
 
   /**
    * @req FR:config-settings/user-delete.error.log
    */
-  it('delete() logs an error when the localStorage write fails', () => {
+  it("delete() logs an error when the localStorage write fails", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('log-on-delete-fail', 'value');
-    const spy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('QuotaExceededError');
-    });
+    settings.set("log-on-delete-fail", "value");
+    const spy = vi
+      .spyOn(Storage.prototype, "setItem")
+      .mockImplementation(() => {
+        throw new Error("QuotaExceededError");
+      });
     try {
-      settings.delete('log-on-delete-fail');
+      settings.delete("log-on-delete-fail");
     } finally {
       spy.mockRestore();
     }
     const record = captured.find(
-      (r) => r.source === 'UserSettings' && r.action === 'DeleteSetting',
+      (r) => r.source === "UserSettings" && r.action === "DeleteSetting",
     );
     expect(record).toBeDefined();
-    expect(record?.actionModifier).toBe('error');
+    expect(record?.actionModifier).toBe("error");
     expect((record?.data as { error?: { code?: string } })?.error?.code).toBe(
-      'UserSettingsPersistFailed',
+      "UserSettingsPersistFailed",
     );
   });
 });
 
-describe('sealed logging.level', () => {
-  const load = (search: string, defaults: Record<string, string> = {}): void => {
+describe("sealed logging.level", () => {
+  const load = (
+    search: string,
+    defaults: Record<string, string> = {},
+  ): void => {
     window.sessionStorage.clear();
-    window.history.replaceState({}, '', search ? `/?${search}` : '/');
-    config.load([defaults, settings.load({ '$logging.level': 'Telemetry' }), query.load()]);
+    window.history.replaceState({}, "", search ? `/?${search}` : "/");
+    config.load([
+      defaults,
+      settings.load({ "$logging.level": "Telemetry" }),
+      query.load(),
+    ]);
   };
 
   beforeEach(() => {
-    settings.load({ '$logging.level': 'Telemetry' });
+    settings.load({ "$logging.level": "Telemetry" });
   });
 
   afterEach(() => {
     window.sessionStorage.clear();
-    window.history.replaceState({}, '', '/');
+    window.history.replaceState({}, "", "/");
     config.load([]);
   });
 
@@ -1220,81 +1375,83 @@ describe('sealed logging.level', () => {
   /**
    * @req FR:config-settings/user-load.seal
    */
-  it('keeps a saved opt-out when a link tries to raise it', () => {
-    settings.set('logging.level', 'None');
-    load('logging.level=Telemetry');
-    expect(config.get('logging.level')).toBe('None');
+  it("keeps a saved opt-out when a link tries to raise it", () => {
+    settings.set("logging.level", "None");
+    load("logging.level=Telemetry");
+    expect(config.get("logging.level")).toBe("None");
   });
 
   /**
    * @req FR:config-settings/user-load.seal
    */
-  it('keeps a hydrated opt-out when a link tries to raise it', () => {
+  it("keeps a hydrated opt-out when a link tries to raise it", () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ v: 1, settings: { 'logging.level': 'None' } }),
+      JSON.stringify({ v: 1, settings: { "logging.level": "None" } }),
     );
     settings.hydrate(ACCOUNT_ID);
-    load('logging.level=Telemetry');
-    expect(config.get('logging.level')).toBe('None');
+    load("logging.level=Telemetry");
+    expect(config.get("logging.level")).toBe("None");
   });
 
   /**
    * @req FR:config-settings/user-load.seal
    */
-  it('lets the env default and a link work when nothing is saved', () => {
-    load('', { 'logging.level': 'Logs' });
-    expect(config.get('logging.level')).toBe('Logs');
-    load('logging.level=None', { 'logging.level': 'Logs' });
-    expect(config.get('logging.level')).toBe('None');
+  it("lets the env default and a link work when nothing is saved", () => {
+    load("", { "logging.level": "Logs" });
+    expect(config.get("logging.level")).toBe("Logs");
+    load("logging.level=None", { "logging.level": "Logs" });
+    expect(config.get("logging.level")).toBe("None");
   });
 
   /**
    * @req FR:config-settings/user-load.seal
    */
-  it('lifts the seal when the setting is cleared', () => {
-    settings.set('logging.level', 'None');
-    settings.delete('logging.level');
-    load('logging.level=Logs');
-    expect(config.get('logging.level')).toBe('Logs');
+  it("lifts the seal when the setting is cleared", () => {
+    settings.set("logging.level", "None");
+    settings.delete("logging.level");
+    load("logging.level=Logs");
+    expect(config.get("logging.level")).toBe("Logs");
   });
 
   // Mutation check: make load() replace sealedKeys unconditionally and both fail.
   /**
    * @req FR:config-settings/user-load.seal
-   * @req FR:config-settings/user-load.defaults
+   * @req FR:config-settings/user-load.input
+   * @req FR:config-settings/user-load.seal.keep
    */
-  it('keeps the seal when load() is called without arguments before set()', () => {
+  it("keeps the seal when load() is called without arguments before set()", () => {
     settings.load();
-    settings.set('logging.level', 'None');
-    load('logging.level=Telemetry');
-    expect(config.get('logging.level')).toBe('None');
+    settings.set("logging.level", "None");
+    load("logging.level=Telemetry");
+    expect(config.get("logging.level")).toBe("None");
   });
 
   /**
    * @req FR:config-settings/user-load.seal
-   * @req FR:config-settings/user-load.defaults
+   * @req FR:config-settings/user-load.input
+   * @req FR:config-settings/user-load.seal.keep
    */
-  it('lets the user raise a hydrated opt-out after a no-argument load()', () => {
+  it("lets the user raise a hydrated opt-out after a no-argument load()", () => {
     localStorage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ v: 1, settings: { 'logging.level': 'None' } }),
+      JSON.stringify({ v: 1, settings: { "logging.level": "None" } }),
     );
     settings.hydrate(ACCOUNT_ID);
     settings.load();
-    settings.set('logging.level', 'Telemetry');
-    load('');
-    expect(config.get('logging.level')).toBe('Telemetry');
+    settings.set("logging.level", "Telemetry");
+    load("");
+    expect(config.get("logging.level")).toBe("Telemetry");
   });
 
   /**
    * @req FR:config-settings/user-load.seal
-   * @req FR:config-settings/user-load.defaults
+   * @req FR:config-settings/user-load.input
    */
-  it('does not seal other keys', () => {
-    settings.set('ui.theme', 'dark');
-    load('ui.theme=light');
-    expect(config.get('ui.theme')).toBe('light');
+  it("does not seal other keys", () => {
+    settings.set("ui.theme", "dark");
+    load("ui.theme=light");
+    expect(config.get("ui.theme")).toBe("light");
   });
 
   // Regression: the `$`-mirror is derived (rebuilt from `sealedKeys` on every
@@ -1303,39 +1460,44 @@ describe('sealed logging.level', () => {
   // this fails.
   /**
    * @req FR:config-settings/user-write.persist
+   * @req FR:config-settings/user-load.seal.mirror
    */
-  it('does not persist the `$`-sealed mirror key to localStorage', () => {
+  it("does not persist the `$`-sealed mirror key to localStorage", () => {
     settings.hydrate(ACCOUNT_ID);
-    settings.set('logging.level', 'None');
-    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}') as {
+    settings.set("logging.level", "None");
+    const blob = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") as {
       settings: Record<string, unknown>;
     };
-    expect(blob.settings['logging.level']).toBe('None');
-    expect(blob.settings['$logging.level']).toBeUndefined();
+    expect(blob.settings["logging.level"]).toBe("None");
+    expect(blob.settings["$logging.level"]).toBeUndefined();
   });
 });
 
-describe('sealed keys are supplied by the caller', () => {
+describe("sealed keys are supplied by the caller", () => {
   afterEach(() => {
     window.sessionStorage.clear();
-    window.history.replaceState({}, '', '/');
+    window.history.replaceState({}, "", "/");
     config.load([]);
   });
 
   /**
    * @req FR:config-settings/user-load.seal
-   * @req FR:config-settings/user-load.defaults
+   * @req FR:config-settings/user-load.input
    */
-  it('seals any key passed to load and no other', () => {
-    settings.load({ '$Ui.Theme': 'light', 'logging.level': 'Telemetry' });
-    settings.set('ui.theme', 'dark');
-    settings.set('logging.level', 'None');
-    window.history.replaceState({}, '', '/?ui.theme=light&logging.level=Telemetry');
+  it("seals any key passed to load and no other", () => {
+    settings.load({ "$Ui.Theme": "light", "logging.level": "Telemetry" });
+    settings.set("ui.theme", "dark");
+    settings.set("logging.level", "None");
+    window.history.replaceState(
+      {},
+      "",
+      "/?ui.theme=light&logging.level=Telemetry",
+    );
     config.load([
-      settings.load({ '$Ui.Theme': 'light', 'logging.level': 'Telemetry' }),
+      settings.load({ "$Ui.Theme": "light", "logging.level": "Telemetry" }),
       query.load(),
     ]);
-    expect(config.get('ui.theme')).toBe('dark');
-    expect(config.get('logging.level')).toBe('Telemetry');
+    expect(config.get("ui.theme")).toBe("dark");
+    expect(config.get("logging.level")).toBe("Telemetry");
   });
 });
