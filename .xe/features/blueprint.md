@@ -135,7 +135,7 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 #### Wave 1.4: Access, runtime, and error handling
 
 - ✅ [design-inclusion](./design-inclusion/spec.md) (Small) — Access rules for people and agents, each linked to the part that owns it.
-- **error-handling** (Small) — Coded errors and an error boundary.
+- ✅ [error-handling](./error-handling/spec.md) (Small) — Coded errors and an error boundary.
   - Scope: In: Error classes, registry lookup, error boundary. Out: Error text and rendering per product.
   - Dependencies: error-registry, logging
 - **design-runtime** (Medium) — Runtime that applies design values, themes, and modes in the UI package.

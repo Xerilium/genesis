@@ -1,10 +1,11 @@
 {
-  "extends": "@xerilium/genesis-tsconfig/node.json",
+  "extends": "@xerilium/genesis-tsconfig/react.json",
   "compilerOptions": {
+    "types": ["node"],
     "noEmit": true,
     "rootDir": ".",
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
   },
-  "include": ["src/**/*", "vitest.config.ts"],
+  "include": ["src/**/*", "scripts/**/*", "vitest.config.ts"],
   "exclude": ["node_modules", "dist"]
 }

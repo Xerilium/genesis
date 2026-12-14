@@ -10,3 +10,24 @@ export type { KeyValueStore } from "./context/key-value-store.js";
 export { MemoryStore } from "./context/memory-store.js";
 export { Slot } from "./context/slot.js";
 export { Slots } from "./context/slots.js";
+export { AppError, ExternalError } from "./errors/app-error.js";
+export type {
+  AppErrorOptions,
+  CreateRest,
+  ErrorParams,
+  FormattedErrorCode,
+  SimpleErrorCode,
+} from "./errors/app-error.js";
+export { CatalogKeys } from "./error-registry/catalog-keys.js";
+export { ErrorRegistry } from "./error-registry/error-registry.js";
+export type {
+  ErrorLogger,
+  ErrorRegistryOptions,
+  ErrorTranslator,
+} from "./error-registry/error-registry.js";
+export { ErrorRegistryExtension } from "./error-registry/error-registry-extension.js";
+export { ErrorSlots } from "./error-registry/error-slots.js";
+export type {
+  ErrorCode,
+  RegisteredErrorCodes,
+} from "./error-registry/registered-error-codes.js";

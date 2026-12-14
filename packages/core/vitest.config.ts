@@ -9,12 +9,18 @@ const config = defineConfig({
   test: {
     environment: "node",
     globalSetup: ["../../tools/verify-install.ts"],
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     restoreMocks: true,
     coverage: {
       provider: "v8",
-      include: ["src/**/*.ts"],
-      exclude: ["src/**/*.test.ts", "src/index.ts", "src/**/index.ts"],
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: [
+        "src/**/*.test.{ts,tsx}",
+        "src/index.ts",
+        "src/**/index.ts",
+        "src/**/generated/**",
+        "src/test/error-fixtures.ts",
+      ],
       thresholds: {
         lines: 100,
         functions: 100,
