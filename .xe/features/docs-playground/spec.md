@@ -37,7 +37,7 @@ Product Designer needs live components inside the design-language story so that 
 
 - **FR:embed.@attr** (P1): Interface: `data-embed="<name>"` on a story element, with the markup rendered into it
 - **FR:embed.render** (P1): Embed MUST render from the same module and the same `gen-*` markup as a playground
-  > - @req FR:react/css.markup
+  > - @req FR:sdk-css/css.markup
 - **FR:embed.first** (P2): Build MUST render each embed's first state into the page
 - **FR:embed.control** (P1): Embed MAY offer one control group that changes the embed in place
   - **FR:embed.control.names** (P1): Each embed control MUST have a legend that names it

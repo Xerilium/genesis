@@ -48,7 +48,7 @@ Product Designer needs a home that walks through the design language so that the
   - **FR:story.reveal.motion** (P2): Home MUST show every chapter fully and still under reduced motion
     > - @req FR:design-inclusion/motion
 - **FR:story.live** (P1): Home MUST render its live components from the same `gen-*` markup and hosted stylesheet that products use
-  > - @req FR:react/css.markup
+  > - @req FR:sdk-css/css.markup
 - **FR:story.mode** (P1): Home MUST show every chapter in both light and dark mode
 - **FR:story.output** (P1): One page that reads top to bottom as the Genesis design language
 
@@ -59,7 +59,7 @@ Product Designer needs a site with a stable structure so that anyone can find an
 - **FR:pages.@web** (P1): Interface: A static site on GitHub Pages, one `index.html` per page path
 - **FR:pages.groups** (P1): Site MUST group its pages as Foundations, Components, Resources, and Mockups
   - **FR:pages.groups.mockups** (P2): Site MUST host the static component mockups under `mockups/`
-  - **FR:pages.groups.home** (P2): Site MUST open on a landing page that links to every group
+  - **FR:pages.groups.home** (P2): Site MUST open on the story home, which links to every group
 - **FR:pages.contribute** (P1): Site MUST show a page for each feature that links to this requirement, under the group that feature names
 - **FR:pages.blurb** (P3): Each page MUST open with a one-sentence summary
 - **FR:pages.sequence** (P3): Each page MUST link to the previous and next page in its group order
