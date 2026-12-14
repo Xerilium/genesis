@@ -112,7 +112,7 @@ A milestone is a release. Each milestone lists the features it delivers. Milesto
 
 _Outcome: Products consume Genesis from one package and one hosted stylesheet._
 
-- Features: sdk-css, sdk-react, docs-site, docs-playground, and the component-\* specs.
+- Features: sdk-css, sdk-react, docs-site, docs-playground, and the `component-*` specs.
 - Package `@xerilium/genesis-react`: foundations, `gen-*` component CSS, and typed React components.
 - Hosted CSS at `css/<MAJOR.MINOR>/genesis.css`, with `css/0/` and `css/latest/`.
 - The docs site on GitHub Pages: static component mockups, each with a docs page and playground.
