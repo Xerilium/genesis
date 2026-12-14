@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="en" data-gen-mode="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toast mockup</title>
+    <link rel="stylesheet" href="../css/latest/genesis.min.css" />
+    <link rel="stylesheet" href="mockups.css" />
+  </head>
+  <body>
+    <main class="mk-page">
+      <div class="mk-top">
+        <div>
+          <h1>Toast</h1>
+          <p>A short message about a result, with an optional action.</p>
+        </div>
+        <button
+          class="gen-btn mk-toggle gen-focusable"
+          id="mode-toggle"
+          aria-pressed="false"
+        >
+          Dark page
+        </button>
+      </div>
+      <nav class="mk-nav" aria-label="Components">
+        <a class="gen-link gen-focusable" href="index.html">Gallery</a
+        ><a class="gen-link gen-focusable" href="button.html">Button</a
+        ><a class="gen-link gen-focusable" href="split-button.html"
+          >Split button</a
+        ><a class="gen-link gen-focusable" href="action-menu.html"
+          >Action menu</a
+        ><a class="gen-link gen-focusable" href="input.html">Input</a
+        ><a class="gen-link gen-focusable" href="filter-pills.html">Filters</a
+        ><a class="gen-link gen-focusable" href="flag.html">Flag</a
+        ><span aria-current="page">Toast</span
+        ><a class="gen-link gen-focusable" href="list-row.html">List row</a
+        ><a class="gen-link gen-focusable" href="head.html">Head</a>
+      </nav>
+      <div class="mk-panels" style="margin-block-start: 24px">
+        <section
+          class="mk-panel"
+          data-gen-mode="light"
+          id="light"
+          aria-label="Toast, light mode"
+        >
+          <h2>Light mode</h2>
+          <section class="mk-group">
+            <h3>Kinds</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request approved</p>
+                  <p class="gen-toast__text">REQ-1042 moved to Approved.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Draft saved</p>
+                  <p class="gen-toast__text">Changes sync in the background.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--warning" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zm4.38.48a2 2 0 0 0-3.5 0l-5.5 10A2 2 0 0 0 4.5 17h11a2 2 0 0 0 1.75-2.96zM10 12.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-6.25c.28 0 .5.22.5.5v4a.5.5 0 0 1-1 0V7c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Review due soon</p>
+                  <p class="gen-toast__text">REQ-1042 is due in 2 hours.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      View request
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Approval failed</p>
+                  <p class="gen-toast__text">
+                    The request did not change. Retry the approval.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request archived</p>
+                  <p class="gen-toast__text">REQ-1042 is archived.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--ai" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Agent finished</p>
+                  <p class="gen-toast__text">
+                    Summarized 3 files in 12 seconds.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      View summary
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Action and close states</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--success is-hover" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Hover: timer paused</p>
+                  <p class="gen-toast__text">
+                    Auto-close pauses on hover and focus.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact is-hover">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Focus-visible</p>
+                  <p class="gen-toast__text">Action shows the focus ring.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact is-focus">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Active close</p>
+                  <p class="gen-toast__text">Close button while pressed.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact is-active"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Focus-visible close</p>
+                  <p class="gen-toast__text">
+                    Close button with the focus ring.
+                  </p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact is-focus"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Loading and disabled</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><span class="gen-spinner" aria-hidden="true"></span
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Exporting summary</p>
+                  <p class="gen-toast__text">Export 3 of 8 files.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="gen-toast__bar"
+                  role="progressbar"
+                  aria-label="Export progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="38"
+                >
+                  <span style="inline-size: 38%"></span>
+                </div>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Approval failed</p>
+                  <p class="gen-toast__text">Retrying now.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact" aria-busy="true">
+                      <span class="gen-btn__label">Retry</span
+                      ><span
+                        class="gen-spinner gen-spinner--over"
+                        aria-hidden="true"
+                      ></span
+                      ><span class="gen-sr">Retrying</span>
+                    </button>
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--warning" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zm4.38.48a2 2 0 0 0-3.5 0l-5.5 10A2 2 0 0 0 4.5 17h11a2 2 0 0 0 1.75-2.96zM10 12.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-6.25c.28 0 .5.22.5.5v4a.5.5 0 0 1-1 0V7c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Retry unavailable</p>
+                  <p class="gen-toast__text">
+                    Wait for the connection to return.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button
+                      class="gen-btn gen-btn--compact"
+                      aria-disabled="true"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Region: at most three toasts</h3>
+            <div
+              role="region"
+              aria-label="Notifications"
+              style="display: grid; gap: 8px; justify-items: end"
+            >
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request approved</p>
+                  <p class="gen-toast__text">REQ-1042 moved to Approved.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Draft saved</p>
+                  <p class="gen-toast__text">Changes sync in the background.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Export failed</p>
+                  <p class="gen-toast__text">Retry the export.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Banner</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-banner gen-banner--warning" role="alert">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Review due soon</p>
+                  <p class="gen-banner__text">3 requests are due in 2 hours.</p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button class="gen-btn gen-btn--compact gen-focusable">
+                    <span class="gen-btn__label">View requests</span></button
+                  ><button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gen-banner gen-banner--danger" role="alert">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Sync is paused</p>
+                  <p class="gen-banner__text">
+                    Changes made offline are not saved. Reconnect to resume.
+                  </p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button class="gen-btn gen-btn--compact gen-focusable">
+                    <span class="gen-btn__label">Retry</span></button
+                  ><button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gen-banner gen-banner--info" role="status">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Maintenance window</p>
+                  <p class="gen-banner__text">
+                    Exports are slower from 02:00 to 03:00 UTC.
+                  </p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="gen-hint">
+              Use one banner per region. A banner persists until the condition
+              resolves.
+            </p>
+          </section>
+          <section class="mk-group">
+            <h3>Inline feedback</h3>
+            <div style="display: grid; gap: 12px">
+              <span class="gen-msg gen-msg--info"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                  /></svg
+                ><span>Draft changes sync in the background.</span></span
+              ><span class="gen-msg gen-msg--success"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                  /></svg
+                ><span>Connection verified.</span></span
+              ><span class="gen-msg gen-msg--warning gen-msg--tinted"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span>This request is due in 2 hours.</span></span
+              ><span class="gen-msg gen-msg--danger gen-msg--tinted"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span
+                  >Export failed. Check your connection and try again.</span
+                ></span
+              >
+            </div>
+          </section>
+        </section>
+        <section
+          class="mk-panel"
+          data-gen-mode="dark"
+          id="dark"
+          aria-label="Toast, dark mode"
+        >
+          <h2>Dark mode</h2>
+          <section class="mk-group">
+            <h3>Kinds</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request approved</p>
+                  <p class="gen-toast__text">REQ-1042 moved to Approved.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Draft saved</p>
+                  <p class="gen-toast__text">Changes sync in the background.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--warning" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zm4.38.48a2 2 0 0 0-3.5 0l-5.5 10A2 2 0 0 0 4.5 17h11a2 2 0 0 0 1.75-2.96zM10 12.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-6.25c.28 0 .5.22.5.5v4a.5.5 0 0 1-1 0V7c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Review due soon</p>
+                  <p class="gen-toast__text">REQ-1042 is due in 2 hours.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      View request
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Approval failed</p>
+                  <p class="gen-toast__text">
+                    The request did not change. Retry the approval.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request archived</p>
+                  <p class="gen-toast__text">REQ-1042 is archived.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--ai" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Agent finished</p>
+                  <p class="gen-toast__text">
+                    Summarized 3 files in 12 seconds.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      View summary
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Action and close states</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--success is-hover" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Hover: timer paused</p>
+                  <p class="gen-toast__text">
+                    Auto-close pauses on hover and focus.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact is-hover">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Focus-visible</p>
+                  <p class="gen-toast__text">Action shows the focus ring.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact is-focus">
+                      Undo
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Active close</p>
+                  <p class="gen-toast__text">Close button while pressed.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact is-active"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Focus-visible close</p>
+                  <p class="gen-toast__text">
+                    Close button with the focus ring.
+                  </p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact is-focus"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Loading and disabled</h3>
+            <div
+              class="mk-panels"
+              style="
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 360px), 1fr)
+                );
+              "
+            >
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><span class="gen-spinner" aria-hidden="true"></span
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Exporting summary</p>
+                  <p class="gen-toast__text">Export 3 of 8 files.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="gen-toast__bar"
+                  role="progressbar"
+                  aria-label="Export progress"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="38"
+                >
+                  <span style="inline-size: 38%"></span>
+                </div>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Approval failed</p>
+                  <p class="gen-toast__text">Retrying now.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact" aria-busy="true">
+                      <span class="gen-btn__label">Retry</span
+                      ><span
+                        class="gen-spinner gen-spinner--over"
+                        aria-hidden="true"
+                      ></span
+                      ><span class="gen-sr">Retrying</span>
+                    </button>
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--warning" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M7.37 3.56a3 3 0 0 1 5.26 0l5.5 10A3 3 0 0 1 15.5 18h-11a3 3 0 0 1-2.63-4.44zm4.38.48a2 2 0 0 0-3.5 0l-5.5 10A2 2 0 0 0 4.5 17h11a2 2 0 0 0 1.75-2.96zM10 12.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-6.25c.28 0 .5.22.5.5v4a.5.5 0 0 1-1 0V7c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Retry unavailable</p>
+                  <p class="gen-toast__text">
+                    Wait for the connection to return.
+                  </p>
+                  <div class="gen-toast__actions">
+                    <button
+                      class="gen-btn gen-btn--compact"
+                      aria-disabled="true"
+                    >
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Region: at most three toasts</h3>
+            <div
+              role="region"
+              aria-label="Notifications"
+              style="display: grid; gap: 8px; justify-items: end"
+            >
+              <div class="gen-toast gen-toast--success" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m3.36 4.65c.17.17.2.44.06.63l-.06.07-4 4a.5.5 0 0 1-.64.07l-.07-.06-2-2a.5.5 0 0 1 .63-.77l.07.06L9 11.3l3.65-3.65c.2-.2.51-.2.7 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Request approved</p>
+                  <p class="gen-toast__text">REQ-1042 moved to Approved.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--info" role="status">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10.5 8.91a.5.5 0 0 0-1 .09v4.6a.5.5 0 0 0 1-.1V8.91m.3-2.16a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0M18 10a8 8 0 1 0-16 0 8 8 0 0 0 16 0M3 10a7 7 0 1 1 14 0 7 7 0 0 1-14 0"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Draft saved</p>
+                  <p class="gen-toast__text">Changes sync in the background.</p>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+              <div class="gen-toast gen-toast--danger" role="alert">
+                <span class="gen-toast__icon" aria-hidden="true"
+                  ><svg
+                    class="gen-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M10 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 1a7 7 0 1 0 0 14 7 7 0 0 0 0-14m0 9.5a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5M10 6a.5.5 0 0 1 .5.41V11a.5.5 0 0 1-1 .09V6.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div>
+                  <p class="gen-toast__title">Export failed</p>
+                  <p class="gen-toast__text">Retry the export.</p>
+                  <div class="gen-toast__actions">
+                    <button class="gen-btn gen-btn--compact gen-focusable">
+                      Retry
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable"
+                  aria-label="Close notification"
+                  data-close-toast
+                >
+                  <svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </section>
+          <section class="mk-group">
+            <h3>Banner</h3>
+            <div style="display: grid; gap: 12px">
+              <div class="gen-banner gen-banner--warning" role="alert">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Review due soon</p>
+                  <p class="gen-banner__text">3 requests are due in 2 hours.</p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button class="gen-btn gen-btn--compact gen-focusable">
+                    <span class="gen-btn__label">View requests</span></button
+                  ><button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gen-banner gen-banner--danger" role="alert">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Sync is paused</p>
+                  <p class="gen-banner__text">
+                    Changes made offline are not saved. Reconnect to resume.
+                  </p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button class="gen-btn gen-btn--compact gen-focusable">
+                    <span class="gen-btn__label">Retry</span></button
+                  ><button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="gen-banner gen-banner--info" role="status">
+                <span class="gen-banner__icon"
+                  ><svg
+                    class="gen-icon"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                    /></svg
+                ></span>
+                <div class="gen-banner__body">
+                  <p class="gen-banner__title">Maintenance window</p>
+                  <p class="gen-banner__text">
+                    Exports are slower from 02:00 to 03:00 UTC.
+                  </p>
+                </div>
+                <div class="gen-banner__actions">
+                  <button
+                    class="gen-btn gen-btn--subtle gen-btn--compact gen-btn--icon gen-focusable"
+                    aria-label="Dismiss"
+                  >
+                    <svg
+                      class="gen-icon"
+                      width="16"
+                      height="16"
+                      viewBox="0 0 16 16"
+                      fill="currentColor"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path
+                        d="m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p class="gen-hint">
+              Use one banner per region. A banner persists until the condition
+              resolves.
+            </p>
+          </section>
+          <section class="mk-group">
+            <h3>Inline feedback</h3>
+            <div style="display: grid; gap: 12px">
+              <span class="gen-msg gen-msg--info"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8.5 7.5a.5.5 0 1 0-1 0v3a.5.5 0 0 0 1 0zm.25-2a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8"
+                  /></svg
+                ><span>Draft changes sync in the background.</span></span
+              ><span class="gen-msg gen-msg--success"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8m6-7a7 7 0 1 0 0 14A7 7 0 0 0 8 1m2.85 5.85a.5.5 0 0 0-.7-.7l-2.9 2.9-1.4-1.4a.5.5 0 1 0-.7.7L6.9 10.1c.2.2.5.2.7 0z"
+                  /></svg
+                ><span>Connection verified.</span></span
+              ><span class="gen-msg gen-msg--warning gen-msg--tinted"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M5.82 2.28a2.5 2.5 0 0 1 4.36 0l4.5 8A2.5 2.5 0 0 1 12.5 14h-9a2.5 2.5 0 0 1-2.18-3.72zm3.49.48a1.5 1.5 0 0 0-2.62 0l-4.5 8a1.5 1.5 0 0 0 1.31 2.24h9a1.5 1.5 0 0 0 1.3-2.23zM8 9.5A.75.75 0 1 1 8 11a.75.75 0 0 1 0-1.5M8 5c.28 0 .5.22.5.5V8a.5.5 0 0 1-1 0V5.5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span>This request is due in 2 hours.</span></span
+              ><span class="gen-msg gen-msg--danger gen-msg--tinted"
+                ><svg
+                  class="gen-icon"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path
+                    d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2m0 8a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5m0-5.5a.5.5 0 0 1 .5.41V8.5a.5.5 0 0 1-1 .09V5c0-.28.22-.5.5-.5"
+                  /></svg
+                ><span
+                  >Export failed. Check your connection and try again.</span
+                ></span
+              >
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="mockups.js"></script>
+  </body>
+</html>

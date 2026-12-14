@@ -1,16 +1,28 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from "vitest/config";
 
-export default defineConfig({
+/**
+ * Test run for the core package. The coverage thresholds fail the run below 100%.
+ *
+ * @req NFR:runtime-conventions/core.coverage
+ */
+const config = defineConfig({
   test: {
-    environment: 'node',
-    globalSetup: ['../../tools/verify-install.ts'],
-    include: ['src/**/*.test.ts'],
+    environment: "node",
+    globalSetup: ["../../tools/verify-install.ts"],
+    include: ["src/**/*.test.ts"],
     restoreMocks: true,
     coverage: {
-      provider: 'v8',
-      include: ['src/**/*.ts'],
-      exclude: ['src/**/*.test.ts', 'src/index.ts', 'src/**/index.ts'],
-      thresholds: { lines: 100, functions: 100, statements: 100, branches: 100 },
+      provider: "v8",
+      include: ["src/**/*.ts"],
+      exclude: ["src/**/*.test.ts", "src/index.ts", "src/**/index.ts"],
+      thresholds: {
+        lines: 100,
+        functions: 100,
+        statements: 100,
+        branches: 100,
+      },
     },
   },
 });
+
+export default config;

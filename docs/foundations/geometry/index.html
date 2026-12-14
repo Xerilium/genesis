@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-gen-mode="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geometry | Genesis design language</title>
+<meta name="description" content="A 4px grid, restrained radius, and spacing that organizes information before any border does." />
+<meta name="color-scheme" content="dark light" />
+<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../../css/latest/genesis.min.css" />
+<link rel="stylesheet" href="../../assets/preview.css" />
+<link rel="stylesheet" href="../../assets/site.css" />
+</head>
+<body>
+<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+<header class="gen-doc-bar">
+<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation"><svg class="gen-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M2 5.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15a.5.5 0 0 1-.5-.5m0 4.5a.5.5 0 0 1 .5-.5h15a.5.5 0 0 1 0 1h-15A.5.5 0 0 1 2 10m.5 4a.5.5 0 0 0 0 1h15a.5.5 0 0 0 0-1z"/></svg></button>
+<a class="gen-doc-brand gen-focusable" href="../../" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
+<span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
+<span class="gen-doc-bar__fill"></span>
+<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+<a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
+<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8.5 2a.5.5 0 0 1 .43.75A5 5 0 0 0 15.25 9.07a.5.5 0 0 1 .75.43A6.5 6.5 0 1 1 8.5 2m-.9 1.13a5.5 5.5 0 1 0 5.27 8.99A6 6 0 0 1 7.6 3.13"/></svg></span><span class="gen-doc-ico-sun"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 1.5a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V2a.5.5 0 0 1 .5-.5m0 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m0-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m6.5-2.5a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1a.5.5 0 0 1 .5.5M8.5 13a.5.5 0 0 0-1 0v1a.5.5 0 0 0 1 0zM3 8a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1 0-1h1A.5.5 0 0 1 3 8"/></svg></span></button>
+</header>
+<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site"><details class="gen-doc-nav__group" open><summary class="gen-doc-nav__h gen-focusable"><span>Foundations</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/color/">Color</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/typography/">Typography</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/geometry/" aria-current="page">Geometry</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/layering/">Layering</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/motion/">Motion and Flux</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../foundations/composition/">Composition</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Components</span><span class="gen-doc-nav__count gen-mono">06</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../components/actions/">Actions</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/inputs/">Inputs and selection</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/navigation/">Navigation</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/feedback/">Feedback</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/data/">Data and tables</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../components/intelligence/">Intelligence</a></li></ul></details><details class="gen-doc-nav__group"><summary class="gen-doc-nav__h gen-focusable"><span>Resources</span><span class="gen-doc-nav__count gen-mono">03</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><ul role="list"><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/principles/">Design principles</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../resources/voice/">Voice</a></li><li><a class="gen-doc-nav__link gen-focusable" href="../../mockups/">Component mockups</a></li></ul></details></nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+<article class="gen-doc" data-viz="geometry"><header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Foundations</p><h1 class="gen-doc-display">Geometry</h1><p class="gen-doc-lede">A 4px grid, restrained radius, and spacing that organizes information before any border does.</p></header>
+<section class="gen-doc-block" aria-labelledby="radius"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">01</p><h2 class="gen-doc-h2" id="radius">Radius</h2><p class="gen-doc-cap">Square and near-square corners are the dominant language.</p></div>
+<fieldset class="gen-doc-seg" aria-label="Radius"><legend class="gen-sr">Radius</legend><label><input type="radio" name="rad" value="0" /><span>0px</span></label><label><input type="radio" name="rad" value="2" /><span>2px</span></label><label><input type="radio" name="rad" value="4" checked /><span>4px</span></label><label><input type="radio" name="rad" value="8" /><span>8px</span></label><label><input type="radio" name="rad" value="full" /><span>Full</span></label></fieldset>
+<div class="gen-doc-rad" id="rad-stage" data-roles='{&quot;0&quot;:&quot;Structural elements and square geometry&quot;,&quot;2&quot;:&quot;Compact elements and subtle softening&quot;,&quot;4&quot;:&quot;Standard controls and components&quot;,&quot;8&quot;:&quot;Exceptional large or floating surfaces&quot;,&quot;Full&quot;:&quot;Functionally circular controls and filter pills&quot;}'><div class="gen-doc-rad__box" id="rad-box"></div><div class="gen-doc-rad__ctl" id="rad-ctl"></div></div><p class="gen-doc-cap" id="rad-role" role="status"></p></section>
+<section class="gen-doc-block" aria-labelledby="grid"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">02</p><h2 class="gen-doc-h2" id="grid">The 4px grid</h2><p class="gen-doc-cap">Everything snaps to a 4px base. Resize the block and watch the units.</p></div>
+<div class="gen-doc-gridv"><div class="gen-doc-gridv__ctl"><label class="gen-doc-range"><span class="gen-field__label">Width <output class="gen-mono" id="gw-v">96px</output></span><input type="range" id="gw" min="4" max="288" step="4" value="96" /></label><label class="gen-doc-range"><span class="gen-field__label">Height <output class="gen-mono" id="gh-v">48px</output></span><input type="range" id="gh" min="4" max="192" step="4" value="48" /></label><label class="gen-doc-range"><span class="gen-field__label">Gap <output class="gen-mono" id="gg-v">16px</output></span><input type="range" id="gg" min="0" max="96" step="4" value="16" /></label></div>
+<div class="gen-doc-gridv__stage" id="gv-stage"><div class="gen-doc-gridv__row"><div class="gen-doc-gridv__b" id="gv-a"></div><div class="gen-doc-gridv__b" id="gv-b"></div></div></div><p class="gen-doc-cap gen-mono" id="gv-read" role="status"></p></div></section>
+<section class="gen-doc-block" aria-labelledby="spacing"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">03</p><h2 class="gen-doc-h2" id="spacing">Spacing ramp</h2><p class="gen-doc-cap">A deliberate ramp. Click a row to copy its value.</p></div><ul class="gen-doc-space" role="list"><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="0px"><span class="gen-mono gen-doc-space__v">0px</span><span class="gen-doc-space__bar" style="inline-size:1px"></span><span class="gen-doc-space__p">No separation</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="4px"><span class="gen-mono gen-doc-space__v">4px</span><span class="gen-doc-space__bar" style="inline-size:calc(4px * 3)"></span><span class="gen-doc-space__p">Minimal internal spacing</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="8px"><span class="gen-mono gen-doc-space__v">8px</span><span class="gen-doc-space__bar" style="inline-size:calc(8px * 3)"></span><span class="gen-doc-space__p">Closely related elements</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="12px"><span class="gen-mono gen-doc-space__v">12px</span><span class="gen-doc-space__bar" style="inline-size:calc(12px * 3)"></span><span class="gen-doc-space__p">Compact component spacing</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="16px"><span class="gen-mono gen-doc-space__v">16px</span><span class="gen-doc-space__bar" style="inline-size:calc(16px * 3)"></span><span class="gen-doc-space__p">Standard internal spacing</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="24px"><span class="gen-mono gen-doc-space__v">24px</span><span class="gen-doc-space__bar" style="inline-size:calc(24px * 3)"></span><span class="gen-doc-space__p">Generous component spacing</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="32px"><span class="gen-mono gen-doc-space__v">32px</span><span class="gen-doc-space__bar" style="inline-size:calc(32px * 3)"></span><span class="gen-doc-space__p">Related content groups</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="48px"><span class="gen-mono gen-doc-space__v">48px</span><span class="gen-doc-space__bar" style="inline-size:calc(48px * 3)"></span><span class="gen-doc-space__p">Distinct content groups</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="64px"><span class="gen-mono gen-doc-space__v">64px</span><span class="gen-doc-space__bar" style="inline-size:calc(64px * 3)"></span><span class="gen-doc-space__p">Major section separation</span></button></li><li><button type="button" class="gen-doc-space__r gen-focusable" data-copy="96px"><span class="gen-mono gen-doc-space__v">96px</span><span class="gen-doc-space__bar" style="inline-size:calc(96px * 3)"></span><span class="gen-doc-space__p">Large structural separation</span></button></li></ul></section>
+<section class="gen-doc-block" aria-labelledby="density"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">04</p><h2 class="gen-doc-h2" id="density">Density</h2><p class="gen-doc-cap">Spacious by default. Dense for data-driven views. A product, view, or region chooses.</p></div><section class="gen-doc-set" aria-labelledby="set-buttonsize"><div class="gen-doc-grid"><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Small, 32</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-1"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-1"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--compact gen-focusable" ><span class="gen-btn__label">Action</span></button><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">Action</span></button></div><pre class="gen-doc-code" id="code-1" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--compact gen-focusable"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--compact gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Medium, 40</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-2"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-2"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">Action</span></button><button class="gen-btn gen-focusable"><span class="gen-btn__label">Action</span></button></div><pre class="gen-doc-code" id="code-2" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Large, 48</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-3"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-3"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--lg gen-focusable" ><span class="gen-btn__label">Action</span></button><button class="gen-btn gen-btn--lg gen-focusable"><span class="gen-btn__label">Action</span></button></div><pre class="gen-doc-code" id="code-3" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--lg gen-focusable"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--lg gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure><figure class="gen-doc-variant"><div class="gen-doc-variant__bar"><figcaption>Hero, 56</figcaption><div class="gen-doc-tools"><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-flip aria-pressed="false" title="Preview this example in the other mode"><span class="gen-btn__label">Flip mode</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-toggle aria-expanded="false" aria-controls="code-4"><span class="gen-btn__label">Code</span></button><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-code-copy="code-4"><span class="gen-btn__label">Copy HTML</span></button><span class="gen-sr" role="status" data-copy-status></span></div></div><div class="gen-doc-stage"><button class="gen-btn gen-btn--primary gen-btn--xl gen-focusable" ><span class="gen-btn__label">Action</span></button><button class="gen-btn gen-btn--xl gen-focusable"><span class="gen-btn__label">Action</span></button></div><pre class="gen-doc-code" id="code-4" hidden tabindex="0"><code>&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--primary gen-btn--xl gen-focusable"</span> &gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;
+&lt;<span class="tk-t">button</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn gen-btn--xl gen-focusable"</span>&gt;
+  &lt;<span class="tk-t">span</span> <span class="tk-a">class</span>=<span class="tk-s">"gen-btn__label"</span>&gt;Action&lt;/<span class="tk-t">span</span>&gt;
+&lt;/<span class="tk-t">button</span>&gt;</code></pre></figure></div></section></section>
+<section class="gen-doc-block" aria-labelledby="guide"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">Reference</p><h2 class="gen-doc-h2" id="guide">Guidance</h2><p class="gen-doc-cap">The written direction, one topic at a time.</p></div><div class="gen-doc-accs"><details class="gen-doc-acc"><summary class="gen-focusable"><span>Density</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Genesis supports spacious and dense experiences in one system.</p>
+<p>Spacious is the default. It gives each element room to breathe and feels premium.</p>
+<p>Dense serves data-driven views where information volume is critical. It tightens control height and spacing, and never feels cramped: Targets stay usable and related elements stay grouped.</p>
+<p>A product, view, or region chooses its density.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Spacing</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Spacing is the primary mechanism for organizing information.</p>
+<p>Use a 4px base grid with a deliberate spacing ramp.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Value</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0px</td>
+<td>No separation</td>
+</tr>
+<tr>
+<td>4px</td>
+<td>Minimal internal spacing</td>
+</tr>
+<tr>
+<td>8px</td>
+<td>Closely related elements</td>
+</tr>
+<tr>
+<td>12px</td>
+<td>Compact component spacing</td>
+</tr>
+<tr>
+<td>16px</td>
+<td>Standard internal spacing</td>
+</tr>
+<tr>
+<td>24px</td>
+<td>Generous component spacing</td>
+</tr>
+<tr>
+<td>32px</td>
+<td>Related content groups</td>
+</tr>
+<tr>
+<td>48px</td>
+<td>Distinct content groups</td>
+</tr>
+<tr>
+<td>64px</td>
+<td>Major section separation</td>
+</tr>
+<tr>
+<td>96px</td>
+<td>Large structural separation</td>
+</tr>
+</tbody>
+</table></div><h4 id="spacing-hierarchy">Spacing hierarchy</h4>
+<ul>
+<li>Micro: 4–12px</li>
+<li>Component: 16–24px</li>
+<li>Group: 32–48px</li>
+<li>Section: 64–96px</li>
+</ul>
+<p>The interface should have a clear spatial rhythm.</p>
+<p>Related elements belong visibly together. Independent sections need sufficient negative space to establish their own identity.</p>
+<p>Do not compensate for inadequate spacing by adding borders, cards, or dividers.</p>
+<p>Support compact information-dense experiences without making them feel cramped.</p>
+</div></details><details class="gen-doc-acc"><summary class="gen-focusable"><span>Geometry</span><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M3.15 5.65c.2-.2.5-.2.7 0L8 9.79l4.15-4.14a.5.5 0 0 1 .7.7l-4.5 4.5a.5.5 0 0 1-.7 0l-4.5-4.5a.5.5 0 0 1 0-.7"/></svg></summary><div class="gen-doc-acc__body gen-doc-prose">
+<p>Geometry is predominantly orthogonal, restrained, and precise.</p>
+<p>Use square and near-square corners as the dominant visual language. Radius is intentional rather than decorative.</p>
+<div class="gen-doc-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table><thead>
+<tr>
+<th>Radius</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0px</td>
+<td>Structural elements and square geometry</td>
+</tr>
+<tr>
+<td>2px</td>
+<td>Compact elements and subtle softening</td>
+</tr>
+<tr>
+<td>4px</td>
+<td>Standard controls and components</td>
+</tr>
+<tr>
+<td>8px</td>
+<td>Exceptional large or floating surfaces</td>
+</tr>
+<tr>
+<td>Full</td>
+<td>Functionally circular controls and filter pills</td>
+</tr>
+</tbody>
+</table></div><p>Prefer 0px and 2px for structural elements, and 4px for standard interactive controls.</p>
+<p>Use 8px sparingly. Larger components do not automatically require larger radii.</p>
+<p>Full radius is reserved for functionally circular controls, such as radios and toggles, and for filter pills (see <a href="../../components/data/">Data</a>). Avoid pill-shaped buttons, fields, and status indicators, excessive rounding, chamfered corners, angled layouts, and decorative asymmetry.</p>
+</div></details></div></section>
+</article>
+<nav class="gen-doc-pn" aria-label="Previous and next"><a class="gen-focusable" href="../../foundations/typography/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">Typography</span></a><a class="gen-focusable gen-doc-pn__next" href="../../foundations/layering/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">Layering</span></a></nav>
+</main>
+<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list"><li><a class="gen-focusable" href="#radius">Radius</a></li><li><a class="gen-focusable" href="#grid">4px grid</a></li><li><a class="gen-focusable" href="#spacing">Spacing</a></li><li><a class="gen-focusable" href="#density">Density</a></li><li><a class="gen-focusable" href="#guide">Guidance</a></li></ul></aside>
+</div>
+<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search"><svg class="gen-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 2a4.5 4.5 0 0 1 3.55 7.26l3.8 3.79a.5.5 0 0 1-.7.7l-3.8-3.79A4.5 4.5 0 1 1 6.5 2m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg><input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+<script src="../../mockups/mockups.js"></script>
+<script type="module" src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,6 +1,1 @@
-{
-  "singleQuote": true,
-  "printWidth": 100,
-  "trailingComma": "all",
-  "proseWrap": "preserve"
-}
+{ "proseWrap": "preserve" }
