@@ -16,4 +16,5 @@ Engineers and agents apply these rules to every surface that emits logs or telem
 - **Retry**: Emit a record for each retry of a transient failure. Add the attempt number
 - **Redirect**: Emit an outcome that crosses a navigation as a `trace` with an explicit `actionModifier`. Never use a `start` handle
 - **Payload**: Never put customer values, query text, host names, or identity claims in `data`
+- **Gate**: Test the opt-out only with `Level.isTelemetryEnabled`. Never compare a level to `None` yourself
 - **Providers**: A provider that needs a vendor SDK loads it on first use, never at import
