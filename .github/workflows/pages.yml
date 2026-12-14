@@ -2,7 +2,7 @@ name: pages
 
 on:
   push:
-    branches: [main, feat/component-mockups]
+    branches: [main]
     paths: [docs/**, .github/workflows/pages.yml]
   workflow_dispatch:
 

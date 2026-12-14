@@ -134,6 +134,16 @@ AI Agent needs output it can read and act on so that it works as reliably as a p
 - **FR:agent.explicit** (P2): Interfaces MUST state outcome, next step, and any needed approval in text, never by implication
 - **FR:agent.action** (P1): Interfaces MUST label what each action does and what it changes
 
+### FR:verify: Verify access
+
+Product Engineer needs one automated check so that every component state is tested against the rules, while each component feature owns how it meets them.
+
+- **FR:verify.@script** (P1): Interface: `pnpm docs:a11y`
+- **FR:verify.axe** (P1): Check MUST run axe at WCAG 2.2 A and AA on each page and playground state in both modes
+  > - @req FR:wcag.level
+- **FR:verify.coverage** (P1): Check MUST cover every component that the docs site shows
+- **FR:verify.fail** (P1): Check MUST exit non-zero on any violation
+
 ### Non-functional Requirements
 
 - **NFR:inclusion.automated** (P1): Automated checks MUST report zero WCAG 2.2 AA violations on every component state
