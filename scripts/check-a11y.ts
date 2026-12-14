@@ -63,6 +63,7 @@ const ok = (cond: boolean, label: string) => {
 };
 
 const external = new Set<string>();
+// @req FR:docs-site/browse.fonts
 const track = (page: Page) =>
   page.on("request", (r) => {
     const u = new URL(r.url());
@@ -73,6 +74,7 @@ const track = (page: Page) =>
       external.add(u.host);
   });
 
+// @req FR:docs-site/browse.access
 async function axe(page: Page, selector: string | null, label: string) {
   await page.addScriptTag({ path: AXE }).catch(() => {});
   const result = await page.evaluate(async (sel) => {
@@ -131,6 +133,7 @@ for (const path of pagePaths) {
   }
   await setMode(page, "dark");
 
+  // @req FR:docs-site/browse.responsive
   await page.setViewportSize({ width: 320, height: 800 });
   const overflow = await page.evaluate(
     () =>
@@ -147,6 +150,7 @@ for (const path of pagePaths) {
     const pg = page.locator(`[data-playground="${key}"]`);
     await pg.scrollIntoViewIfNeeded();
 
+    // @req FR:docs-playground/play-access.names
     // Legends name every control group.
     const legends = await pg
       .locator("form fieldset")
@@ -195,6 +199,8 @@ for (const path of pagePaths) {
     }
     await pg.locator(`input[name="${key}-theme"][value="auto"]`).check();
 
+    // @req FR:docs-playground/play-access.keyboard
+    // @req FR:docs-playground/play.update
     // Keyboard: arrow keys move a radio group and update the stage.
     const first = controls[0]!;
     const radio = pg.locator(`input[name="${key}-${first.id}"]`).first();
@@ -213,6 +219,9 @@ for (const path of pagePaths) {
     ok(before !== after, `/${path} ${key}: stage did not update on arrow key`);
     await radio.check();
 
+    // @req FR:docs-playground/code.view.toggle
+    // @req FR:docs-playground/code.copy.status
+    // @req FR:docs-playground/code.flip
     // Code toggle, copy status, flip.
     const toggle = pg.locator("[data-code-toggle]");
     const was = await toggle.getAttribute("aria-expanded");
@@ -243,6 +252,8 @@ for (const path of pagePaths) {
       await flip.click();
     }
 
+    // @req FR:docs-playground/play-access.motion
+    // @req FR:docs-site/browse.access.motion
     // Reduced motion: no infinite animation on the stage.
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const state of key === "button" ? ["busy"] : []) {
@@ -290,6 +301,9 @@ for (const path of pagePaths) {
   await page.close();
 }
 
+// @req FR:docs-playground/controls.blocked
+// @req FR:docs-playground/controls.blocked.note
+// @req FR:docs-playground/controls.blocked.normalize
 // Blocked choices: a ruled-out option is disabled, explained, and rendered neutral.
 {
   const page = await context.newPage();

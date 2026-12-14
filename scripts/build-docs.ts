@@ -14,6 +14,8 @@ import {
   renderSection,
   pagePath,
   firstOf,
+  pageHead,
+  internalTerm,
   R,
 } from "./docs/lib.ts";
 import { writePreviewCss } from "./docs/preview-css.ts";
@@ -26,6 +28,16 @@ import { ICON, SVG } from "./docs/icons.ts";
 writePreviewCss();
 
 /* ---------- Page model ---------- */
+// @req FR:docs-site/pages.groups.mockups
+const mockupsPage: PageDef = {
+  group: "Resources",
+  id: "mockups",
+  title: "Component mockups",
+  path: "mockups",
+  blurb: "Static mockups of the base components, light and dark.",
+  kind: "mockups",
+};
+// @req FR:docs-site/pages.groups
 const pages: PageDef[] = [
   {
     group: "Foundations",
@@ -150,19 +162,13 @@ const pages: PageDef[] = [
     blurb: "Plain language, short sentences, clear intent.",
     kind: "resource",
   },
-  {
-    group: "Resources",
-    id: "mockups",
-    title: "Component mockups",
-    path: "mockups",
-    blurb: "Static mockups of ten base components, light and dark.",
-    kind: "mockups",
-  },
+  mockupsPage,
 ];
 const byId = Object.fromEntries(pages.map((p) => [p.id, p]));
 for (const p of pages) pagePath[p.id] = p.path;
 
 /* ---------- Chrome ---------- */
+// @req FR:docs-site/browse.nav
 function nav(current: string, root: string): string {
   return (["Foundations", "Components", "Resources"] as const)
     .map((g) => {
@@ -182,22 +188,62 @@ interface Layout {
   toc?: [string, string][];
   home?: boolean;
 }
-function layout(o: Layout): string {
-  const depth = o.path ? o.path.split("/").length : 0;
-  const root = depth ? "../".repeat(depth) : "./";
-  const toc = o.toc?.length
-    ? `<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list">${o.toc.map(([id, t]) => `<li><a class="gen-focusable" href="#${id}">${esc(t)}</a></li>`).join("")}</ul></aside>`
+// @req FR:docs-site/pages.toc
+function tocAside(toc?: [string, string][]): string {
+  return toc?.length
+    ? `<aside class="gen-doc-toc" aria-label="On this page"><h2 class="gen-mono">On this page</h2><ul role="list">${toc.map(([id, t]) => `<li><a class="gen-focusable" href="#${id}">${esc(t)}</a></li>`).join("")}</ul></aside>`
     : "";
-  const i = pages.findIndex((p) => p.id === o.current);
+}
+
+// @req FR:docs-site/pages.sequence
+function sequenceNav(current: string, root: string): string {
+  const i = pages.findIndex((p) => p.id === current);
   const prev = i > 0 && pages[i - 1].kind !== "mockups" ? pages[i - 1] : null;
   const next =
     i >= 0 && i < pages.length - 1 && pages[i + 1].kind !== "mockups"
       ? pages[i + 1]
       : null;
-  const pn =
-    i >= 0
-      ? `<nav class="gen-doc-pn" aria-label="Previous and next">${prev ? `<a class="gen-focusable" href="${root}${prev.path}/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">${esc(prev.title)}</span></a>` : "<span></span>"}${next ? `<a class="gen-focusable gen-doc-pn__next" href="${root}${next.path}/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">${esc(next.title)}</span></a>` : ""}</nav>`
-      : "";
+  return i >= 0
+    ? `<nav class="gen-doc-pn" aria-label="Previous and next">${prev ? `<a class="gen-focusable" href="${root}${prev.path}/"><span class="gen-mono gen-doc-pn__d">Previous</span><span class="gen-doc-pn__t">${esc(prev.title)}</span></a>` : "<span></span>"}${next ? `<a class="gen-focusable gen-doc-pn__next" href="${root}${next.path}/"><span class="gen-mono gen-doc-pn__d">Next</span><span class="gen-doc-pn__t">${esc(next.title)}</span></a>` : ""}</nav>`
+    : "";
+}
+
+// @req FR:docs-site/browse.mode.remember
+// @req FR:docs-site/browse.mode.default
+// @req FR:docs-site/browse.mode.flash
+const MODE_SCRIPT = `<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>`;
+
+// @req FR:docs-site/browse.access.skip
+const SKIP_LINK = `<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>`;
+
+// @req FR:docs-site/browse.nav.small
+const MENU_BUTTON = `<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">${ICON.menu}</button>`;
+
+// @req FR:docs-site/browse.search
+const SEARCH_BUTTON = `<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search">${ICON.search}<span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>`;
+
+// @req FR:docs-site/browse.mode
+const MODE_TOGGLE = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon">${ICON.moon}</span><span class="gen-doc-ico-sun">${ICON.sun}</span></button>`;
+
+// @req FR:docs-site/browse.search.results
+// @req FR:docs-site/browse.search.status
+const SEARCH_DIALOG = `<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search">${ICON.search}<input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>`;
+
+// @req FR:docs-site/browse.responsive
+const VIEWPORT = `<meta name="viewport" content="width=device-width, initial-scale=1" />`;
+
+// @req FR:docs-site/browse.fonts
+const stylesheets = (
+  root: string,
+) => `<link rel="stylesheet" href="${root}css/latest/genesis.min.css" />
+<link rel="stylesheet" href="${root}assets/preview.css" />
+<link rel="stylesheet" href="${root}assets/site.css" />`;
+
+function layout(o: Layout): string {
+  const depth = o.path ? o.path.split("/").length : 0;
+  const root = depth ? "../".repeat(depth) : "./";
+  const toc = tocAside(o.toc);
+  const pn = sequenceNav(o.current, root);
   const full =
     o.title === "Genesis"
       ? "Genesis design language"
@@ -206,26 +252,24 @@ function layout(o: Layout): string {
 <html lang="en" data-gen-mode="dark">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+${VIEWPORT}
 <title>${esc(full)}</title>
 <meta name="description" content="${esc(o.desc)}" />
 <meta name="color-scheme" content="dark light" />
-<script>(function(){var m="dark";try{m=localStorage.getItem("gen-mockup-mode")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}document.documentElement.setAttribute("data-gen-mode",m);document.documentElement.className="js"})()</script>
+${MODE_SCRIPT}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
-<link rel="stylesheet" href="${root}css/latest/genesis.min.css" />
-<link rel="stylesheet" href="${root}assets/preview.css" />
-<link rel="stylesheet" href="${root}assets/site.css" />
+${stylesheets(root)}
 </head>
 <body>
-<a class="gen-doc-skip gen-focusable" href="#main">Skip to content</a>
+${SKIP_LINK}
 <header class="gen-doc-bar">
-<button type="button" class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable gen-doc-menu" aria-expanded="false" aria-controls="site-nav" aria-label="Navigation">${ICON.menu}</button>
+${MENU_BUTTON}
 <a class="gen-doc-brand gen-focusable" href="${root}" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
 <span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
 <span class="gen-doc-bar__fill"></span>
-<button type="button" class="gen-doc-search gen-focusable" data-search-open aria-haspopup="dialog" aria-label="Search">${ICON.search}<span class="gen-doc-search__t">Search</span><kbd class="gen-mono gen-doc-search__k">Ctrl K</kbd></button>
+${SEARCH_BUTTON}
 <a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
-<button class="gen-btn gen-btn--subtle gen-btn--icon gen-focusable mk-toggle" id="mode-toggle" aria-pressed="false" aria-label="Dark mode"><span class="gen-doc-ico-moon">${ICON.moon}</span><span class="gen-doc-ico-sun">${ICON.sun}</span></button>
+${MODE_TOGGLE}
 </header>
 <div class="gen-doc-shell${o.home ? " gen-doc-shell--home" : ""}">
 <nav class="gen-doc-nav" id="site-nav" aria-label="Site">${nav(o.current, root)}</nav>
@@ -235,7 +279,7 @@ ${pn}
 </main>
 ${toc}
 </div>
-<dialog class="gen-doc-dlg" id="search-dlg" aria-label="Search the design language"><div class="gen-doc-dlg__box"><div class="gen-search">${ICON.search}<input class="gen-input" type="search" id="search-q" placeholder="Search foundations, components, and guidance" aria-label="Search" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" autocomplete="off" /></div><ul id="search-results" role="listbox" aria-label="Results"></ul><p class="gen-hint gen-doc-dlg__foot" id="search-status" role="status">Type to search. Arrow keys move, Enter opens, Escape closes.</p></div></dialog>
+${SEARCH_DIALOG}
 <script src="${root}mockups/mockups.js"></script>
 <script type="module" src="${root}assets/site.js"></script>
 </body>
@@ -243,6 +287,7 @@ ${toc}
 `;
 }
 
+// @req FR:docs-site/pages.@web
 function write(path: string, html: string) {
   const dir = join(DOCS, path);
   mkdirSync(dir, { recursive: true });
@@ -252,6 +297,7 @@ function write(path: string, html: string) {
 /* ---------- Search index ---------- */
 const searchIndex: { t: string; g: string; u: string; h: string; x: string }[] =
   [];
+// @req FR:docs-site/browse.search.index
 function indexPage(p: PageDef, list: Section[]) {
   for (const sec of list) {
     if (skip.test(sec.title)) continue;
@@ -313,9 +359,6 @@ for (const p of pages) {
 }
 
 /* ---------- Resources ---------- */
-function resourceHead(p: PageDef) {
-  return `<header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">${p.group}</p><h1 class="gen-doc-display">${esc(p.title)}</h1><p class="gen-doc-lede">${esc(p.blurb)}</p></header>`;
-}
 const philosophy = (
   pick("direction.md", ["Design philosophy"])[0]
     .body.split("\n")
@@ -345,7 +388,7 @@ const philosophy = (
         `<details class="gen-doc-acc"><summary class="gen-focusable"><span>${esc(s.title)}</span>${ICON.chev}</summary><div class="gen-doc-acc__body gen-doc-prose">${renderSection(s, "../../", 3).replace(/<h3[^>]*>[^<]*<\/h3>/, "")}</div></details>`,
     )
     .join("");
-  const body = `<article class="gen-doc">${resourceHead(p)}<section class="gen-doc-block"><ol class="gen-doc-principles" role="list">${cards}</ol></section><section class="gen-doc-block"><h2 class="gen-doc-h2">In depth</h2><div class="gen-doc-accs">${accord}</div></section></article>`;
+  const body = `<article class="gen-doc">${pageHead(p)}<section class="gen-doc-block"><ol class="gen-doc-principles" role="list">${cards}</ol></section><section class="gen-doc-block"><h2 class="gen-doc-h2">In depth</h2><div class="gen-doc-accs">${accord}</div></section></article>`;
   write(
     p.path,
     layout({
@@ -363,7 +406,7 @@ const philosophy = (
   indexPage(p, sec);
   const bullets = sec[0].body
     .split("\n")
-    .filter((l) => /^- /.test(l) && !/\btokens?\b/i.test(l))
+    .filter((l) => /^- /.test(l) && !internalTerm.test(l))
     .map((l) => l.replace(/^- /, ""));
   const pairs = [
     {
@@ -382,11 +425,11 @@ const philosophy = (
   const dd = pairs
     .map(
       (x) =>
-        `<div class="gen-doc-pair"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${x.do}</div><p><strong>Do</strong> ${esc(x.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini">${x.dont}</div><p><strong>Don't</strong> ${esc(x.nc)}</p></div></div>`,
+        `<div class="gen-doc-pair"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${x.do}</div><p><strong>Do</strong> ${esc(x.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini" aria-hidden="true" inert>${x.dont}</div><p><strong>Don't</strong> ${esc(x.nc)}</p></div></div>`,
     )
     .join("");
   const list = bullets.map((b) => `<li>${esc(plain(b))}</li>`).join("");
-  const body = `<article class="gen-doc">${resourceHead(p)}<section class="gen-doc-block"><h2 class="gen-doc-h2">Say it plainly</h2>${dd}</section><section class="gen-doc-block"><h2 class="gen-doc-h2">Rules of thumb</h2><ul class="gen-doc-checks">${list}</ul></section></article>`;
+  const body = `<article class="gen-doc">${pageHead(p)}<section class="gen-doc-block"><h2 class="gen-doc-h2">Say it plainly</h2>${dd}</section><section class="gen-doc-block"><h2 class="gen-doc-h2">Rules of thumb</h2><ul class="gen-doc-checks">${list}</ul></section></article>`;
   write(
     p.path,
     layout({
@@ -400,7 +443,8 @@ const philosophy = (
 }
 
 /* ---------- Landing ---------- */
-{
+// @req FR:docs-site/pages.groups.home
+function writeLanding() {
   const root = "./";
   const strip = [0, 2, 3, 6]
     .map(
@@ -547,14 +591,19 @@ const philosophy = (
     }),
   );
 }
-for (const p of pages.filter((x) => x.kind === "mockups"))
-  searchIndex.push({
-    t: p.title,
-    g: p.group,
-    u: p.path + "/",
-    h: "",
-    x: p.blurb,
-  });
-writeFileSync(join(DOCS, "assets/search.json"), JSON.stringify(searchIndex));
-writeFileSync(join(DOCS, ".nojekyll"), "");
+writeLanding();
+// @req FR:docs-site/pages.output
+function writeOutputs() {
+  for (const p of pages.filter((x) => x.kind === "mockups"))
+    searchIndex.push({
+      t: p.title,
+      g: p.group,
+      u: p.path + "/",
+      h: "",
+      x: p.blurb,
+    });
+  writeFileSync(join(DOCS, "assets/search.json"), JSON.stringify(searchIndex));
+  writeFileSync(join(DOCS, ".nojekyll"), "");
+}
+writeOutputs();
 console.log(`Built ${pages.length} pages into docs/`);

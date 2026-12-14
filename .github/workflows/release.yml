@@ -1,9 +1,14 @@
+# @req FR:devops-release/release.@gh-action
 name: Release
 
 # Manual only. Start this after the release pull request merges.
+# @req FR:devops-release/release.trigger
 on:
   workflow_dispatch:
 
+# @req FR:devops-release/release.permissions
+# @req FR:devops-runner/trust.permissions
+# @req FR:devops-runner/trust.secrets
 permissions:
   contents: write
   actions: write
@@ -11,17 +16,24 @@ permissions:
 
 jobs:
   release:
+    # @req FR:devops-release/release.runner
+    # @req FR:devops-runner/pool.labels
+    # @req FR:devops-runner/pool.boundary
     runs-on: [self-hosted, linux, x64, xe]
+    # @req FR:devops-release/release.timeout
     timeout-minutes: 20
     env:
       PACKAGE: "@xerilium/genesis-react"
       GH_TOKEN: ${{ github.token }}
     steps:
+      # @req FR:devops-release/release.branch
       - name: Require main
         run: |
           [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "::error::Release runs on main only"; exit 1; }
+      # @req FR:devops-release/release.pin
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+      # @req FR:devops-runner/pool.prereqs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -30,20 +42,32 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       # Gates: every gate runs before the npm publish step.
+      # @req FR:devops-release/release.gates
+      # @req FR:devops-release/release.order
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test
       - run: npx catalyst check
+      # @req FR:devops-release/release.audit
+      # @req FR:devops-release/release.audit.gate
+      # @req FR:devops-release/release.audit.unreadable
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
+      # @req FR:devops-release/release.audit.dev
       - name: Audit development dependencies
         continue-on-error: true
         run: pnpm audit --dev
+      # @req FR:devops-release/release.version
+      # @req FR:devops-build/version.source
       - name: Read version
         id: version
         run: echo "version=$(node -p "require('./packages/react/package.json').version")" >> "$GITHUB_OUTPUT"
+      # @req FR:devops-release/release.blockers
+      # @req FR:devops-release/release.changelog
+      # @req FR:devops-release/release.version.published
+      # @req FR:devops-release/release.version.tag
       - name: Check blockers, changelog, tag, and npm
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -56,16 +80,26 @@ jobs:
           if npm view "$PACKAGE@$VERSION" version >/dev/null 2>&1; then echo "::error::$PACKAGE@$VERSION is on npm"; exit 1; fi
 
       # Build the hosted CSS before publish. It fails when css/<MAJOR.MINOR> exists.
+      # @req FR:devops-release/release.css
+      # @req FR:devops-release/release.css.@script
+      # @req FR:devops-release/release.css.refresh
       - name: Build site CSS
         id: css
         run: pnpm -F "$PACKAGE" build:css:site "$GITHUB_WORKSPACE/docs/css"
 
+      # @req FR:devops-release/release.npm
+      # @req FR:devops-release/release.npm.access
       - name: Publish to npm
         id: npm
         working-directory: packages/react
         run: pnpm publish --access public --provenance --no-git-checks
         env:
+          # @req FR:devops-release/release.npm.credential
+          # @req FR:devops-release/release.npm.credential.scope
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # @req FR:devops-release/release.github
+      # @req FR:devops-release/release.github.asset
+      # @req FR:devops-build/version.tag
       - name: Create GitHub release
         id: release
         env:
@@ -75,6 +109,7 @@ jobs:
           gh release create "v$VERSION" genesis.css --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
       # Hand the CSS to the Pages deploy: commit it to main, then start the pages workflow. A push by the
       # workflow credential does not start it.
+      # @req FR:devops-release/release.css.commit
       - name: Commit site CSS
         id: commit
         env:
@@ -85,8 +120,10 @@ jobs:
           git add -f docs/css
           git commit -m "chore(release): Add hosted CSS for v$VERSION"
           git push origin HEAD:main
+      # @req FR:devops-release/release.css.deploy
       - name: Start Pages deploy
         run: gh workflow run pages.yml --ref main
+      # @req FR:devops-release/release.output
       - name: Summary
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -96,6 +133,7 @@ jobs:
             echo "npm: https://www.npmjs.com/package/$PACKAGE/v/$VERSION"
             echo "Release: ${{ github.server_url }}/${{ github.repository }}/releases/tag/v$VERSION"
           } >> "$GITHUB_STEP_SUMMARY"
+      # @req FR:devops-release/release.partial
       - name: Report completed and missing steps
         if: failure()
         run: |
