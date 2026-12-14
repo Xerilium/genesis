@@ -10,3 +10,6 @@ dist/
 .xe/runs/
 .claude/settings.local.json
 coverage/
+
+# Hosted CSS: built by pnpm docs:css; only the release workflow commits it (git add -f)
+docs/css/

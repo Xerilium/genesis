@@ -1,0 +1,119 @@
+/* Input */
+/* ---------- Inputs and selection ---------- */
+.gen-field {
+  display: grid;
+  gap: var(--gen-space-1);
+  max-inline-size: 360px;
+  min-inline-size: 0;
+}
+
+.gen-field__label {
+  font-weight: var(--gen-font-weight-medium);
+}
+
+.gen-field__help {
+  color: var(--gen-color-text-secondary);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+}
+
+.gen-input {
+  --ring: transparent;
+  inline-size: 100%;
+  block-size: var(--gen-size-medium);
+  padding-inline: var(--gen-space-3);
+  border: var(--gen-shape-stroke-hairline) solid var(--gen-input-border);
+  border-radius: var(--gen-shape-radius-sm);
+  background: var(--gen-input-fill);
+  color: var(--gen-color-text-primary);
+  font: inherit;
+  transition:
+    border-color var(--gen-motion-duration-immediate)
+      var(--gen-motion-easing-in-out),
+    background-color var(--gen-motion-duration-immediate)
+      var(--gen-motion-easing-in-out);
+}
+
+.gen-input::placeholder {
+  color: var(--gen-color-text-secondary);
+  opacity: 1;
+}
+
+.gen-input--mono {
+  font-family: var(--gen-font-family-data);
+  font-size: var(--gen-font-size-caption);
+}
+
+.gen-input:hover,
+.gen-input.is-hover {
+  border-color: var(--gen-input-border-hover);
+}
+
+/* The border is the focus indicator: 2px, neutral, no offset; the extra width draws inward */
+.gen-input:focus-visible,
+.gen-input:focus,
+.gen-input.is-focus {
+  outline: none;
+  border-color: var(--gen-color-border-focus);
+  box-shadow: inset 0 0 0 1px var(--gen-color-border-focus);
+}
+
+.gen-input[readonly] {
+  border-color: var(--gen-color-border-subtle);
+  background: transparent;
+  cursor: default;
+}
+
+.gen-input:disabled {
+  border-color: var(--gen-color-border-subtle);
+  background: var(--gen-input-fill-disabled);
+  color: var(--gen-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.gen-input:disabled::placeholder {
+  color: var(--gen-color-text-disabled);
+}
+
+/* Validation keeps its border; focus adds a 2px neutral ring outside it */
+.gen-input[aria-invalid="true"] {
+  border-color: var(--gen-color-status-danger-foreground);
+}
+
+.gen-input[data-state="warning"] {
+  border-color: var(--gen-color-status-warning-border);
+}
+
+.gen-input[aria-invalid="true"]:focus,
+.gen-input[aria-invalid="true"].is-focus,
+.gen-input[data-state="warning"]:focus,
+.gen-input[data-state="warning"].is-focus {
+  border-color: inherit;
+  box-shadow: none;
+  outline: var(--gen-shape-focus-width) solid var(--gen-color-border-focus);
+  outline-offset: 1px;
+}
+
+/* Contextual intelligence: a 1px gradient perimeter, the same width as the base border */
+.gen-input--ctx {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--gen-input-tint-ctx), var(--gen-input-tint-ctx))
+      padding-box,
+    linear-gradient(var(--gen-input-fill), var(--gen-input-fill)) padding-box,
+    var(--gen-gradient-rim) border-box;
+}
+
+.gen-input--ctx:hover,
+.gen-input--ctx.is-hover {
+  border-color: transparent;
+}
+
+.gen-input--ctx:focus,
+.gen-input--ctx.is-focus {
+  border-color: var(--gen-color-border-focus);
+  background:
+    linear-gradient(var(--gen-input-tint-ctx), var(--gen-input-tint-ctx))
+      padding-box,
+    linear-gradient(var(--gen-input-fill), var(--gen-input-fill)) padding-box;
+}
