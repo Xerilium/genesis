@@ -62,7 +62,7 @@ function walk(dir: string, out: string[] = []): string[] {
 describe("docs-site pages", () => {
   // @req FR:docs-site/pages.@web
   it("serves each page path as one index.html", () => {
-    assert.equal(navLinks.length, 15);
+    assert.equal(navLinks.length, 22);
     for (const p of navLinks) {
       assert.ok(existsSync(join(DOCS, pageFile(p.path))), `${p.path} index`);
     }
@@ -125,6 +125,8 @@ describe("docs-site pages", () => {
   // @req FR:component-field/page.@doc
   // @req FR:component-toast/page.@doc
   // @req FR:component-list/page.@doc
+  // @req FR:component-flag/page.@doc
+  // @req FR:component-head/page.@doc
   it("shows each feature that links to the requirement on a page in its group", () => {
     const where: Record<string, [string, string, string?]> = {
       "component-button": ["components/actions", ".gen-btn", "button"],
@@ -135,6 +137,8 @@ describe("docs-site pages", () => {
       "component-field": ["components/inputs", ".gen-field", "input"],
       "component-toast": ["components/feedback", ".gen-toast", "toast"],
       "component-list": ["components/data", ".gen-row", "list-row"],
+      "component-flag": ["components/flag", ".gen-flag", "flag"],
+      "component-head": ["components/head", ".gen-head", "head"],
     };
     const features = readdirSync(join(REPO, ".xe/features")).filter((d) =>
       d.startsWith("component-"),

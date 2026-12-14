@@ -268,7 +268,7 @@ function initWorkflow() {
     $("[data-req-id]", stage).textContent = row.dataset.req;
     $("[data-req-title]", stage).textContent = title;
     $("[data-req-flag]", stage).innerHTML = flag.render({
-      kind: row.dataset.kind,
+      status: row.dataset.kind,
       size: "default",
       emphasis: "default",
     });
@@ -295,7 +295,7 @@ function initWorkflow() {
         `<p class="gen-toast__text">${id} ${approve ? "moved to Approved." : "returned to its author."}`,
       );
     $("[data-req-flag]", stage).innerHTML = flag.render({
-      kind: approve ? "success" : "warning",
+      status: approve ? "success" : "warning",
       size: "default",
       emphasis: "default",
     });

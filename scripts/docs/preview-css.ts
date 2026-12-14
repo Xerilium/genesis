@@ -1,6 +1,6 @@
 /*
   Builds docs/assets/preview.css: the rules of docs/mockups/mockups.css for design-language
-  components that the hosted stylesheet does not ship yet (flag, banner, table, and so on).
+  components that the hosted stylesheet does not ship yet (banner, table, and so on).
   The hosted stylesheet styles everything else, so the two files never overlap.
 */
 import { readFileSync, writeFileSync } from "node:fs";

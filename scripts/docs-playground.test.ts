@@ -42,6 +42,13 @@ const SHOWN: [string, string][] = [
   ["components/inputs/", "input"],
   ["components/feedback/", "toast"],
   ["components/data/", "list-row"],
+  ["components/list-row/", "list-row"],
+  ["components/head/", "head"],
+  ["components/split-button/", "split"],
+  ["components/action-menu/", "menu"],
+  ["components/filter-pills/", "pill"],
+  ["components/flag/", "flag"],
+  ["components/toast/", "toast"],
 ];
 
 const hostedDir = newSiteDir();
@@ -106,6 +113,8 @@ describe("docs-playground demo", () => {
   // @req FR:component-field/playground.@playground
   // @req FR:component-list/playground.@playground
   // @req FR:component-toast/playground.@playground
+  // @req FR:component-flag/playground.@playground
+  // @req FR:component-head/playground.@playground
   it("builds its controls from the options that a component declares", () => {
     const names: Record<string, string> = { selection: "selected" };
     let seen = 0;
@@ -129,13 +138,27 @@ describe("docs-playground demo", () => {
         `${dir} options`,
       );
     }
-    assert.equal(seen, 4);
+    assert.equal(seen, 6);
   });
 
   // @req FR:component-button/playground.names
   it("uses the Button prop names as the button playground option names", () => {
     const props = readRepo("packages/react/src/components/Button.tsx");
     for (const c of PG.button.controls.filter((x) => x.id !== "state"))
+      assert.match(props, new RegExp(`\\b${c.id}\\??:`), c.id);
+  });
+
+  // @req FR:component-flag/playground.names
+  it("uses the Flag prop names as the flag playground option names", () => {
+    const props = readRepo("packages/react/src/components/Flag.tsx");
+    for (const c of PG.flag.controls)
+      assert.match(props, new RegExp(`\\b${c.id}\\??:`), c.id);
+  });
+
+  // @req FR:component-head/playground.names
+  it("uses the Head prop names as the head playground option names", () => {
+    const props = readRepo("packages/react/src/components/Head.tsx");
+    for (const c of PG.head.controls)
       assert.match(props, new RegExp(`\\b${c.id}\\??:`), c.id);
   });
 
@@ -502,7 +525,10 @@ describe("docs-playground access", () => {
         assert.equal(b.getAttribute("type"), "button");
         assert.ok(b.classList.contains("gen-focusable"));
       }
-      const tabindexes = root.querySelectorAll("[tabindex]");
+      // Menu items in the stage use roving tabindex: only the demo's own controls count.
+      const tabindexes = root
+        .querySelectorAll("[tabindex]")
+        .filter((e) => !e.closest("[data-stage]"));
       assert.ok(tabindexes.every((e) => e.getAttribute("tabindex") === "0"));
       assert.equal(root.querySelector("pre")!.getAttribute("tabindex"), "0");
     }
