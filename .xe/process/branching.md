@@ -7,7 +7,6 @@
   - **`xe/{rollout-id}`**: Catalyst-driven work
   - **`{username}/{name}`**: solo human work
   - **`xe/release-{version}`**: release prep, opened by the release prep workflow
-  - **`hotfix/{description}`**: fixes to a released version
 
 ```mermaid
 gitGraph
@@ -29,7 +28,7 @@ Workflow: branch from `dev`, open a PR to `dev`, squash-merge, and the branch is
 ## Rules
 
 - **Change `main` and `dev` through PRs only.** If a direct push lands on either, escalate before any reset, force-push, or direct revert. Revert through a PR.
-- Feature PRs target `dev`. Release PRs and `hotfix/*` PRs target `main`.
+- Feature PRs target `dev`. Release PRs and hotfix PRs target `main`.
 - PR titles use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): description`
   > `{type}` = `feat`, `fix`, `chore`, `docs`, or `refactor`
   >
@@ -117,7 +116,7 @@ git push origin main
 
 Use a hotfix for a user-impacting bug in a released version.
 
-1. Branch from `main` as `hotfix/{description}`.
+1. Branch from `main`, named like any other working branch.
 2. In the same branch, set the patch version and add the changelog entry. The release workflow requires both.
 3. Open a PR titled `Hotfix: <what is fixed>` against `main` and merge-commit it.
 4. Run the release workflow on `main`.
