@@ -8,22 +8,23 @@
       localStorage.getItem(KEY) ||
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   } catch (e) {}
-  function apply(next) {
+  function apply(next, save) {
     mode = next;
     root.setAttribute("data-gen-mode", next);
     var t = document.getElementById("mode-toggle");
     if (t) {
       t.setAttribute("aria-pressed", String(next === "dark"));
     }
+    if (!save) return;
     try {
       localStorage.setItem(KEY, next);
     } catch (e) {}
   }
-  apply(mode);
+  apply(mode, false);
   var toggle = document.getElementById("mode-toggle");
   if (toggle) {
     toggle.addEventListener("click", function () {
-      apply(mode === "dark" ? "light" : "dark");
+      apply(mode === "dark" ? "light" : "dark", true);
     });
   }
 

@@ -51,6 +51,7 @@ function icon(name, size) {
 
 const cls = (...a) => a.filter(Boolean).join(" ");
 
+// @req FR:docs-playground/controls.state
 const stateClass = {
   hover: "is-hover",
   focus: "is-focus",
@@ -124,6 +125,7 @@ const button = {
       value: "resting",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     const d = {};
     if (s.intent === "danger")
@@ -133,12 +135,14 @@ const button = {
         "Tertiary actions look the same at every intelligence level.";
     return d;
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.intent === "danger" || n.importance === "tertiary")
       n.intelligence = "none";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const flux = s.state === "busy" && s.intelligence !== "none";
@@ -233,17 +237,20 @@ const input = {
       value: "text",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "disabled" || s.state === "readonly"
       ? { validation: "Disabled and read-only fields show no validation." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "disabled" || n.state === "readonly")
       n.validation = "default";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const mono = s.format === "mono";
@@ -346,6 +353,7 @@ const toast = {
     },
   ],
   disabled: () => ({}),
+  // @req FR:docs-playground/play.render
   render(s) {
     const copy = {
       success: ["Request approved", "REQ-1042 moved to Approved."],
@@ -399,16 +407,19 @@ const row = {
       value: "no",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "loading"
       ? { selected: "A loading row has no selection." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "loading") n.selected = "no";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const selected = s.selected === "yes";
@@ -431,7 +442,8 @@ const row = {
   },
 };
 
-export const playgrounds = { button, input, toast, row };
+// @req FR:docs-playground/play.options
+export const playgrounds = { button, input, toast, "list-row": row };
 
 export function defaults(pg) {
   const s = {};
@@ -441,13 +453,14 @@ export function defaults(pg) {
 
 /* Readable markup for the code view */
 const VOID = /^<(area|base|br|col|hr|img|input|link|meta|path)\b/;
+// @req FR:docs-playground/code.view
 export function format(html) {
-  const tokens = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
+  const parts = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
   const out = [];
   let depth = 0;
   const pad = () => "  ".repeat(Math.max(depth, 0));
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i];
+  for (let i = 0; i < parts.length; i++) {
+    const t = parts[i];
     if (t[0] !== "<") {
       if (t.trim()) out.push(pad() + t.trim());
       continue;
@@ -465,11 +478,11 @@ export function format(html) {
     const name = (t.match(/^<([a-z0-9-]+)/i) || [])[1];
     if (
       !closed &&
-      tokens[i + 1] &&
-      tokens[i + 1][0] !== "<" &&
-      tokens[i + 2] === `</${name}>`
+      parts[i + 1] &&
+      parts[i + 1][0] !== "<" &&
+      parts[i + 2] === `</${name}>`
     ) {
-      out.push(pad() + t + tokens[i + 1].trim() + tokens[i + 2]);
+      out.push(pad() + t + parts[i + 1].trim() + parts[i + 2]);
       i += 2;
       continue;
     }
@@ -480,6 +493,7 @@ export function format(html) {
 }
 
 /* Light syntax color for the code view */
+// @req FR:docs-playground/code.view.highlight
 export function highlight(code) {
   return code
     .replace(/&/g, "&amp;")

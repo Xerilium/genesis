@@ -20,13 +20,13 @@ Show the Genesis design language in a browser and host its CSS at stable address
 Product Designer needs a site with a stable structure so that anyone can find any foundation, component, or guidance.
 
 - **FR:pages.@web** (P1): Interface: A static site on GitHub Pages, one `index.html` per page path
-- **FR:pages.groups** (P1): Site MUST group its pages as Foundations, Components, Resources, and Mockups
-  - **FR:pages.groups.mockups** (P2): Site MUST host the static component mockups under `mockups/`
+- **FR:pages.groups** (P1): Site MUST group its pages as Foundations, Components, and Resources
+  - **FR:pages.groups.mockups** (P2): Site MUST host the static component mockups under `mockups/` and list them on one page in Resources
   - **FR:pages.groups.home** (P2): Site MUST open on a landing page that links to every group
-- **FR:pages.contribute** (P1): Site MUST show a page for each feature that links to this requirement, under the group that feature names
-- **FR:pages.blurb** (P3): Each page MUST open with a one-sentence summary
-- **FR:pages.sequence** (P3): Each page MUST link to the previous and next page in its group order
-- **FR:pages.toc** (P3): Each page MUST list its own sections in an On this page list
+- **FR:pages.contribute** (P1): Site MUST show each feature that links to this requirement on a page under the group that feature names
+- **FR:pages.blurb** (P3): Each page MUST open with a short summary under its title
+- **FR:pages.sequence** (P3): Each foundation, component, and resource page MUST link to the previous and next such page in navigation order
+- **FR:pages.toc** (P3): Each foundation and component page MUST list its own sections in an On this page list
 - **FR:pages.output** (P1): HTML pages, assets, and a search index in the site folder
 
 ### FR:browse: Browse and search
