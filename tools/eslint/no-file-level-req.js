@@ -1,9 +1,9 @@
 /**
  * ESLint rule: traceability tags must sit on the code they describe.
  *
- * Catalyst states this rule at `playbooks/actions/feature-test.md` — "`@req
- * FR:{id}` annotation in doc comment of test function (NOT at class or file
- * level)" — but that text reaches an agent ONLY inside a `/catalyst:*`
+ * Catalyst states this rule at `playbooks/actions/feature-test.md`: put the
+ * `@req FR:{id}` annotation in the doc comment of the test function, not at
+ * class or file level. That text reaches an agent ONLY inside a `/catalyst:*`
  * workflow, and it is worded for tests. Ad-hoc edits, PR sweeps, and
  * subagents run with no Catalyst context at all and reintroduce file-header
  * blocks faster than a manual sweep clears them.
@@ -19,7 +19,7 @@
  * documents exactly as little as one at the top, and is the shape a subagent
  * reintroduces next precisely because it reads as a header to a human.
  *
- * A run is attached when the next code token starts on the following line (or
+ * A run is attached when the next code piece starts on the following line (or
  * the same one). A blank line breaks the bond; `eslint-disable`/`enable`
  * directives sitting between a JSDoc and its declaration bridge the run without
  * joining it.
@@ -37,7 +37,7 @@
  * silent when the trailed code is itself a header slot — making "move the header
  * tag to the end of the first import's line" a bypass.
  *
- * "Trailing" is the token before the comment CLOSING a unit, not merely
+ * "Trailing" is the piece before the comment CLOSING a unit, not merely
  * sharing its line — a statement, or one of the comma/colon-separated members
  * a container is built from: a type/interface field, an object key, a class
  * field, an enum value, a JSX attribute, an array/tuple entry. A field inside
@@ -83,12 +83,12 @@
  *     helper. A comment above one of those is a module header, and
  *     treating it as a doc comment lets a long tag header sit unreported.
  *
- * The naive "ends before the first code token" test is wrong in both directions:
+ * The naive "ends before the first code piece" test is wrong in both directions:
  * in a single-export file with no imports, the exported function is the first
- * token, so its correctly-placed JSDoc would be flagged and the only way to
+ * piece, so its correctly-placed JSDoc would be flagged and the only way to
  * satisfy the rule would be to bury the tag inside the function body — worse
  * code, and invisible to a reader scanning signatures; and everything past that
- * token escaped the gate entirely.
+ * piece escaped the gate entirely.
  *
  * Escape hatch: a genuinely whole-file requirement (a barrel whose contract IS
  * the file, a rule with no module to hang it on) takes a file-wide
@@ -116,8 +116,10 @@ const TRAILING_UNIT =
  */
 function isDocumentable(statement) {
   if (!statement) return false;
-  if (statement.type === 'ExportDefaultDeclaration') return true;
-  return statement.type === 'ExportNamedDeclaration' && statement.declaration != null;
+  if (statement.type === "ExportDefaultDeclaration") return true;
+  return (
+    statement.type === "ExportNamedDeclaration" && statement.declaration != null
+  );
 }
 
 /**
@@ -128,19 +130,19 @@ function isDocumentable(statement) {
 function isListEntry(node) {
   const parent = node.parent;
   if (!parent) return false;
-  if (parent.type === 'ArrayExpression') return parent.elements.includes(node);
-  if (parent.type === 'TSTupleType') return parent.elementTypes.includes(node);
+  if (parent.type === "ArrayExpression") return parent.elements.includes(node);
+  if (parent.type === "TSTupleType") return parent.elementTypes.includes(node);
   return false;
 }
 
 /**
- * Does `token` sit at the end of a complete unit — closing it, not merely
- * inside it? Walk up while the token is still the node's last character.
+ * Does `piece` sit at the end of a complete unit — closing it, not merely
+ * inside it? Walk up while the piece is still the node's last character.
  */
-function closesUnit(source, token) {
+function closesUnit(source, piece) {
   for (
-    let current = source.getNodeByRangeIndex(token.range[0]);
-    current && current.range[1] === token.range[1];
+    let current = source.getNodeByRangeIndex(piece.range[0]);
+    current && current.range[1] === piece.range[1];
     current = current.parent
   ) {
     if (TRAILING_UNIT.test(current.type) || isListEntry(current)) return true;
@@ -148,18 +150,24 @@ function closesUnit(source, token) {
   return false;
 }
 
-export default {
+/**
+ * The rule.
+ *
+ * @req FR:runtime-conventions/lint.traceability.header
+ */
+const rule = {
   meta: {
-    type: 'problem',
+    type: "problem",
     docs: {
-      description: 'Disallow @req traceability tags in a file-header comment block',
+      description:
+        "Disallow @req traceability tags in a file-header comment block",
     },
     schema: [],
     messages: {
       fileLevel:
-        'Move `@req {{tag}}` onto the element that implements it (function, const, JSX element, or `it(...)`). A tag in the file header traces to the file, not the code — see `.xe/engineering.md`.',
+        "Move `@req {{tag}}` onto the element that implements it (function, const, JSX element, or `it(...)`). A tag in the file header traces to the file, not the code — see `.xe/engineering.md`.",
       trailing:
-        'Move `@req {{tag}}` onto its own comment line above the element. `catalyst traceability` reads a tag only from a line that starts with a comment mark, so at the end of a line of code it is dropped and the requirement reports uncovered — see `.xe/engineering.md`.',
+        "Move `@req {{tag}}` onto its own comment line above the element. `catalyst traceability` reads a tag only from a line that starts with a comment mark, so at the end of a line of code it is dropped and the requirement reports uncovered — see `.xe/engineering.md`.",
     },
   },
 
@@ -168,17 +176,19 @@ export default {
 
     return {
       // `:exit`, so every node's `parent` is assigned by the time a trailing
-      // comment's preceding token is walked up to the statement it closes.
-      'Program:exit'(node) {
-        // A file that is nothing but comments has no code token, and nothing to
+      // comment's preceding piece is walked up to the statement it closes.
+      "Program:exit"(node) {
+        // A file that is nothing but comments has no code piece, and nothing to
         // attach a tag to either, so it is left alone.
-        const tokens = source.ast.tokens ?? [];
-        if (tokens.length === 0) return;
+        const pieces = source.ast.tokens ?? [];
+        if (pieces.length === 0) return;
 
-        // Top-level statements by start offset, so the token a comment run lands
+        // Top-level statements by start offset, so the piece a comment run lands
         // on can be resolved back to the statement it opens. A run landing
         // anywhere else is inside a body or JSX and is attached by definition.
-        const statementAt = new Map(node.body.map((statement) => [statement.range[0], statement]));
+        const statementAt = new Map(
+          node.body.map((statement) => [statement.range[0], statement]),
+        );
         const comments = source.getAllComments();
 
         /**
@@ -186,7 +196,7 @@ export default {
          * the comment begins? Nesting is irrelevant: a tag behind a unit
          * inside a function body is as unreadable to the scanner as one
          * behind a top-level export. What is required is that the preceding
-         * token CLOSE a unit, so a comment after an opening punctuator (`it(`,
+         * piece CLOSE a unit, so a comment after an opening punctuator (`it(`,
          * a JSX `{`) is excluded — see the rule header.
          *
          * The separator is part of some node types' own range (a property
@@ -196,15 +206,18 @@ export default {
          */
         const trailsUnit = (comment) => {
           let previous;
-          for (const token of tokens) {
-            if (token.range[1] > comment.range[0]) break;
-            previous = token;
+          for (const piece of pieces) {
+            if (piece.range[1] > comment.range[0]) break;
+            previous = piece;
           }
-          if (!previous || previous.loc.end.line !== comment.loc.start.line) return false;
+          if (!previous || previous.loc.end.line !== comment.loc.start.line)
+            return false;
           if (closesUnit(source, previous)) return true;
-          if (previous.value !== ',' && previous.value !== ':') return false;
-          const index = tokens.findIndex((token) => token.range[0] === previous.range[0]);
-          const beforeSeparator = tokens[index - 1];
+          if (previous.value !== "," && previous.value !== ":") return false;
+          const index = pieces.findIndex(
+            (piece) => piece.range[0] === previous.range[0],
+          );
+          const beforeSeparator = pieces[index - 1];
           return beforeSeparator != null && closesUnit(source, beforeSeparator);
         };
 
@@ -220,7 +233,9 @@ export default {
             if (comments[i].loc.start.line > end + 1) break;
             end = comments[i].loc.end.line;
           }
-          const next = tokens.find((token) => token.range[0] >= comments[index].range[1]);
+          const next = pieces.find(
+            (piece) => piece.range[0] >= comments[index].range[1],
+          );
           // A blank line between the run and the next code breaks the bond.
           if (!next || next.loc.start.line > end + 1) return false;
           // Below the first statement, landing on code is enough. Only the
@@ -236,16 +251,16 @@ export default {
           // Unreadable first: a trailing tag is on the right element and still
           // never reaches the coverage report, so it needs its own diagnosis.
           const messageId = trailsUnit(comment)
-            ? 'trailing'
+            ? "trailing"
             : isAttached(index)
               ? undefined
-              : 'fileLevel';
+              : "fileLevel";
           if (!messageId) continue;
 
           // Report each tag line individually so `--fix`-less manual cleanup
           // has an exact line to land on, and a 30-tag header yields 30
           // actionable findings rather than one opaque one.
-          const lines = comment.value.split('\n');
+          const lines = comment.value.split("\n");
           lines.forEach((line, i) => {
             const match = line.match(/@req\s+((?:FR|NFR):\S+)/);
             if (!match) return;
@@ -261,3 +276,5 @@ export default {
     };
   },
 };
+
+export default rule;
