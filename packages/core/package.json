@@ -45,7 +45,7 @@
     "@xerilium/genesis-tsconfig": "workspace:*",
     "fast-glob": "^3.3.2",
     "gray-matter": "^4.0.3",
-    "jsdom": "^25.0.1",
+    "jsdom": "26.1.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "tsx": "^4.22.4",
