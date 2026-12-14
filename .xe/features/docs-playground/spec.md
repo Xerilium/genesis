@@ -1,20 +1,17 @@
 ---
-id: docs-playgrounds
-title: Docs Playgrounds
-description: Live component demos on the docs site: controls, rendered gen-* markup, code view, copy, and mode flip
-dependencies:
-  - design-inclusion
-  - docs-site
-  - react
+id: docs-playground
+title: Docs Playground
+description: The one playground component on the docs site, with controls, rendered gen-* markup, code view, copy, and mode flip
+dependencies: [design-inclusion, docs-site, sdk-css]
 ---
 
 <!-- markdownlint-disable single-title -->
 
-# Feature: Docs Playgrounds
+# Feature: Docs Playground
 
 ## Purpose
 
-Let a reader change a component's options and see the real result. A playground shows the same `gen-*` markup that products use, so what a reader sees is what a product gets. It ends at the demo; the site owns the page around it.
+Let a reader change a component's options and see the real result in the same `gen-*` markup that products use. Ends at the demo; the site owns the page around it.
 
 ## Scenarios
 
@@ -23,30 +20,21 @@ Let a reader change a component's options and see the real result. A playground 
 Product Designer needs to change a component's options and see it update so that the right variant is clear before any code is written.
 
 - **FR:play.@attr** (P1): Interface: `data-playground="<name>"` on a page element, with one form of controls, one stage, and one code block
-- **FR:play.set** (P1): Site MUST offer a playground for Button, Input, Toast, and List row
-  > - @req FR:react/components.set
-- **FR:play.input** (P1): Control — one radio group per option, with one choice selected
+  > - @req FR:docs-site/pages.contribute
+- **FR:play.options** (P1): Playground MUST build its controls from the options that a component feature declares in its `@playground` FR
+- **FR:play.control** (P1): Playground MUST offer one radio group per option, with one choice selected
 - **FR:play.render** (P1): Playground MUST render the stage from real `gen-*` markup that the hosted stylesheet styles
-  > - @req FR:react/css.markup
+  > - @req FR:sdk-css/css.markup
 - **FR:play.update** (P1): Playground MUST update the stage and the code on each change of a control
 - **FR:play.first** (P2): Build MUST render the first state into the page
 - **FR:play.output** (P1): Stage — the component in the chosen state, with the markup beside it
 
-### FR:controls: Controls
+### FR:controls: Control behavior
 
-Product Designer needs controls that match the component's props so that a demo never shows a state a product cannot build.
+Product Designer needs controls that match each component so that a demo never shows a state a product cannot build.
 
-- **FR:controls.button** (P1): Button playground MUST offer importance, intent, intelligence, size, presentation, and state
-  > - @req FR:react/components.button
-  - **FR:controls.button.names** (P2): Button playground MUST use the same option names as the component props
-- **FR:controls.field** (P2): Input playground MUST offer state, validation, intelligence, and format
-  > - @req FR:react/components.field
-- **FR:controls.toast** (P2): Toast playground MUST offer kind and action
-  > - @req FR:react/components.toast
-- **FR:controls.row** (P2): List row playground MUST offer state, intelligence, and selection
-  > - @req FR:react/components.list
 - **FR:controls.state** (P2): Playground MUST show hover, active, and focus through the reference state classes
-  > - @req FR:react/css.states
+  > - @req FR:sdk-css/css.states
 - **FR:controls.blocked** (P1): Playground MUST disable a choice that the current options rule out
   - **FR:controls.blocked.note** (P1): Playground MUST show the reason beside the disabled control
   - **FR:controls.blocked.normalize** (P1): Playground MUST render a ruled-out option as its neutral value
@@ -61,9 +49,9 @@ Product Engineer needs the demo's markup so that a chosen variant becomes code i
   - **FR:code.view.highlight** (P3): Playground MUST highlight the markup by syntax
 - **FR:code.copy** (P1): Playground MUST copy the markup to the clipboard from a button
   - **FR:code.copy.status** (P2): Playground MUST confirm the copy to screen readers
-  - **FR:code.copy.fallback** (P3): Playground MUST fall back to a legacy copy when the clipboard API is unavailable
+  - **FR:code.copy.fallback** (P3): Playground MUST copy through a text selection when the clipboard API is unavailable
 - **FR:code.flip** (P2): Playground MUST flip a demo to the opposite mode from a button that sets `aria-pressed`
-  > - @req FR:react/modes.scope
+  > - @req FR:sdk-css/modes.scope
 
 ### FR:play-access: Playground access
 

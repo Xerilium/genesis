@@ -1,11 +1,12 @@
 name: Release
 
-# Manual only. A maintainer starts this after the release pull request merges.
+# Manual only. Start this after the release pull request merges.
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
   id-token: write
 
 jobs:
@@ -34,6 +35,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm build
       - run: pnpm test
+      - run: npx catalyst check
       - name: Audit production dependencies
         run: pnpm audit --prod --audit-level high
       - name: Audit development dependencies
@@ -71,8 +73,8 @@ jobs:
         run: |
           cp packages/react/dist/genesis.standalone.css genesis.css
           gh release create "v$VERSION" genesis.css --target "$GITHUB_SHA" --title "v$VERSION" --generate-notes
-      # Hand the CSS to the Pages deploy: commit it to main. A push by the workflow credential does not start
-      # the pages workflow; the maintainer runs it by hand.
+      # Hand the CSS to the Pages deploy: commit it to main, then start the pages workflow. A push by the
+      # workflow credential does not start it.
       - name: Commit site CSS
         id: commit
         env:
@@ -83,6 +85,8 @@ jobs:
           git add -f docs/css
           git commit -m "chore(release): Add hosted CSS for v$VERSION"
           git push origin HEAD:main
+      - name: Start Pages deploy
+        run: gh workflow run pages.yml --ref main
       - name: Summary
         env:
           VERSION: ${{ steps.version.outputs.version }}
