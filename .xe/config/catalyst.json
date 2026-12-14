@@ -9,7 +9,8 @@
         "packages/react/scripts/",
         "scripts/",
         ".github/workflows/",
-        "docs/assets/"
+        "docs/assets/",
+        "packages/react/tsup.config.ts"
       ],
       "test": ["**/*.test.*"]
     }
