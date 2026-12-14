@@ -26,14 +26,14 @@ beforeAll(async () => {
 });
 
 describe("home story under reduced motion", () => {
-  // @req FR:docs-site/story.reveal.motion
+  // @req FR:docs-story/story.reveal.motion
   it("leaves the vision lines still", () => {
     window.dispatchEvent(new Event("scroll"));
     for (const li of document.querySelectorAll<HTMLElement>("[data-scrub] li"))
       expect(li.style.getPropertyValue("--p")).toBe("");
   });
 
-  // @req FR:docs-playground/embed.motion
+  // @req FR:docs-story/embed.motion
   it("keeps the layering embed still when the pointer moves", () => {
     const stack = document.querySelector<HTMLElement>("[data-lay-stack]")!;
     document.querySelector('[data-embed="layering"]')!.dispatchEvent(

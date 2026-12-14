@@ -59,7 +59,7 @@ beforeAll(async () => {
 });
 
 describe("home story behavior", () => {
-  // @req FR:docs-site/story.pause
+  // @req FR:docs-story/story.pause
   it("pauses and resumes every animated visual from one button", () => {
     const btn = one("[data-pause]");
     btn.click();
@@ -72,7 +72,7 @@ describe("home story behavior", () => {
     for (const f of flux.runs) expect(f.pause).toHaveBeenLastCalledWith(false);
   });
 
-  // @req FR:docs-site/story.reveal
+  // @req FR:docs-story/story.reveal
   it("reveals a chapter when it enters the viewport", () => {
     const o = observers.find((x) => x.seen.length === 9)!;
     expect(o).toBeTruthy();
@@ -90,7 +90,7 @@ describe("home story behavior", () => {
     expect(ch.classList.contains("is-in")).toBe(true);
   });
 
-  // @req FR:docs-site/story.rail.mark
+  // @req FR:docs-story/story.rail.mark
   it("marks the chapter in view in the rail", async () => {
     for (const c of all("[data-ch]")) {
       const hit = c.id === "type";
@@ -105,7 +105,7 @@ describe("home story behavior", () => {
     expect(on.map((a) => a.dataset.rail)).toEqual(["type"]);
   });
 
-  // @req FR:docs-site/story.chapters.foundations.color
+  // @req FR:docs-story/story.chapters.foundations.color
   it("copies an accent value when a person presses its pillar", async () => {
     one(".st-pillar__b").click();
     await tick();
@@ -115,7 +115,7 @@ describe("home story behavior", () => {
     ).toMatch(/Copied/);
   });
 
-  // @req FR:docs-site/story.chapters.adopt.copy
+  // @req FR:docs-story/story.chapters.adopt.copy
   it("copies a snippet from its copy button", async () => {
     one('[data-copy="cd-css"]').click();
     await tick();
@@ -125,7 +125,7 @@ describe("home story behavior", () => {
     );
   });
 
-  // @req FR:docs-site/story.chapters.foundations.type
+  // @req FR:docs-story/story.chapters.foundations.type
   it("changes the sample weight with the range control", () => {
     const r = one("[data-type-range]") as HTMLInputElement;
     r.value = "600";
@@ -134,7 +134,7 @@ describe("home story behavior", () => {
     expect(one("[data-type]").style.getPropertyValue("--w")).toBe("600");
   });
 
-  // @req FR:docs-site/story.chapters.foundations.geometry
+  // @req FR:docs-story/story.chapters.foundations.geometry
   it("shows the 4px grid when the switch is on", () => {
     const g = one("[data-grid]") as HTMLInputElement;
     g.checked = true;
@@ -145,8 +145,8 @@ describe("home story behavior", () => {
     expect(one("[data-geo]").classList.contains("is-grid")).toBe(false);
   });
 
-  // @req FR:docs-site/story.chapters.foundations.layering
-  // @req FR:docs-playground/embed.control
+  // @req FR:docs-story/story.chapters.foundations.layering
+  // @req FR:docs-story/embed.control
   it("switches the overlay between glass and solid in place", () => {
     pick("st-material", "solid");
     expect(one("[data-lay-top]").dataset.material).toBe("solid");
@@ -155,7 +155,7 @@ describe("home story behavior", () => {
     expect(one("[data-lay-top]").dataset.material).toBe("glass");
   });
 
-  // @req FR:docs-site/story.chapters.flux
+  // @req FR:docs-story/story.chapters.flux
   it("switches Flux between the Ambient and Living levels", () => {
     const motion = flux.runs[flux.runs.length - 1];
     pick("st-flux", "ambient");
@@ -164,7 +164,7 @@ describe("home story behavior", () => {
     expect(motion.set).toHaveBeenLastCalledWith({ level: "living" });
   });
 
-  // @req FR:docs-site/story.chapters.intelligence
+  // @req FR:docs-story/story.chapters.intelligence
   it("switches the treatments to the working state in place", () => {
     expect(
       document.querySelector('#intelligence [aria-busy="true"]'),
@@ -174,7 +174,7 @@ describe("home story behavior", () => {
     expect(all("#intelligence .st-lvl")).toHaveLength(3);
   });
 
-  // @req FR:docs-site/story.chapters.components.select
+  // @req FR:docs-story/story.chapters.components.select
   it("shows the details of a request when a person selects it", () => {
     all("[data-req-list] .gen-row__title")[1].click();
     expect(one("[data-req-id]").textContent).toBe("REQ-1041");
@@ -184,7 +184,7 @@ describe("home story behavior", () => {
     expect(all("[data-req-list] .gen-row.is-selected")).toHaveLength(1);
   });
 
-  // @req FR:docs-site/story.chapters.components.decide
+  // @req FR:docs-story/story.chapters.components.decide
   it("shows a result message when a person approves or returns a request", () => {
     const [approve, ask] = all(".st-win__detail .gen-btn");
     approve.click();
@@ -194,7 +194,7 @@ describe("home story behavior", () => {
     expect(one("[data-req-toast]").textContent).toMatch(/Changes requested/);
   });
 
-  // @req FR:docs-site/story.chapters.adopt
+  // @req FR:docs-story/story.chapters.adopt
   it("shows the chosen mode in the themes embed", () => {
     pick("st-theme", "contrast");
     expect(one("[data-theme-box]").getAttribute("data-gen-mode")).toBe(

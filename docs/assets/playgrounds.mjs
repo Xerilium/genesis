@@ -46,11 +46,12 @@ const P = {
 function icon(name, size) {
   const [vb, d] = P[name];
   const px = size || vb;
-  return `<svg class="gen-icon" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" fill="currentColor" aria-hidden="true" focusable="false"><path d="${d}"/><\/svg>`;
+  return `<svg class="gen-icon" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" fill="currentColor" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
 }
 
 const cls = (...a) => a.filter(Boolean).join(" ");
 
+// @req FR:docs-playground/controls.state
 const stateClass = {
   hover: "is-hover",
   focus: "is-focus",
@@ -58,6 +59,8 @@ const stateClass = {
 };
 
 /* ---------- Button ---------- */
+// @req FR:component-button/playground.@playground
+// @req FR:component-button/playground.names
 const button = {
   title: "Button",
   controls: [
@@ -124,6 +127,7 @@ const button = {
       value: "resting",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     const d = {};
     if (s.intent === "danger")
@@ -133,12 +137,14 @@ const button = {
         "Tertiary actions look the same at every intelligence level.";
     return d;
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.intent === "danger" || n.importance === "tertiary")
       n.intelligence = "none";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const flux = s.state === "busy" && s.intelligence !== "none";
@@ -176,18 +182,19 @@ const button = {
       s.intelligence === "hero"
         ? '<span class="gen-btn__glow" aria-hidden="true"><i></i></span>'
         : "";
-    const label = `<span class="gen-btn__label">${word}<\/span>`;
+    const label = `<span class="gen-btn__label">${word}</span>`;
     const spin =
       s.state === "busy"
         ? '<span class="gen-spinner gen-spinner--over" aria-hidden="true"></span>'
         : "";
     const inner =
       s.presentation === "icon" ? ic : s.withIcon ? ic + label : label;
-    return `<button class="${c}"${attrs ? " " + attrs : ""}>${glow}${inner}${spin}<\/button>`;
+    return `<button class="${c}"${attrs ? " " + attrs : ""}>${glow}${inner}${spin}</button>`;
   },
 };
 
 /* ---------- Input ---------- */
+// @req FR:component-field/playground.@playground
 const input = {
   title: "Input",
   controls: [
@@ -233,17 +240,20 @@ const input = {
       value: "text",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "disabled" || s.state === "readonly"
       ? { validation: "Disabled and read-only fields show no validation." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "disabled" || n.state === "readonly")
       n.validation = "default";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const mono = s.format === "mono";
@@ -277,9 +287,9 @@ const input = {
       error: "Enter a valid email address.",
     }[s.validation];
     const msg = help
-      ? `<span class="gen-field__help" id="pg-input-help">${help}<\/span>`
+      ? `<span class="gen-field__help" id="pg-input-help">${help}</span>`
       : "";
-    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}<\/div>`;
+    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}</div>`;
   },
 };
 
@@ -315,11 +325,12 @@ export const flag = {
       s.size === "compact" && "gen-flag--compact",
       s.emphasis === "quiet" && "gen-flag--quiet",
     );
-    return `<span class="${c}">${icon(s.kind, 16)}<span class="gen-flag__label">${words[s.kind]}</span><\/span>`;
+    return `<span class="${c}">${icon(s.kind, 16)}<span class="gen-flag__label">${words[s.kind]}</span></span>`;
   },
 };
 
 /* ---------- Toast ---------- */
+// @req FR:component-toast/playground.@playground
 const toast = {
   title: "Toast",
   controls: [
@@ -346,6 +357,7 @@ const toast = {
     },
   ],
   disabled: () => ({}),
+  // @req FR:docs-playground/play.render
   render(s) {
     const copy = {
       success: ["Request approved", "REQ-1042 moved to Approved."],
@@ -357,14 +369,15 @@ const toast = {
     }[s.kind];
     const act =
       s.action === "one"
-        ? `<div class="gen-toast__actions"><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">${s.kind === "danger" ? "Retry" : "View"}</span></button><\/div>`
+        ? `<div class="gen-toast__actions"><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">${s.kind === "danger" ? "Retry" : "View"}</span></button></div>`
         : "";
-    const close = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="Close notification" data-close-toast>${icon("close", 16)}<\/button>`;
-    return `<div class="gen-toast${s.kind === "neutral" ? "" : ` gen-toast--${s.kind}`}" role="${s.kind === "danger" ? "alert" : "status"}"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind === "neutral" ? "info" : s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}<\/div>`;
+    const close = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="Close notification" data-close-toast>${icon("close", 16)}</button>`;
+    return `<div class="gen-toast${s.kind === "neutral" ? "" : ` gen-toast--${s.kind}`}" role="${s.kind === "danger" ? "alert" : "status"}"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind === "neutral" ? "info" : s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}</div>`;
   },
 };
 
 /* ---------- Row ---------- */
+// @req FR:component-list/playground.@playground
 const row = {
   title: "List row",
   controls: [
@@ -399,16 +412,19 @@ const row = {
       value: "no",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "loading"
       ? { selected: "A loading row has no selection." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "loading") n.selected = "no";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const selected = s.selected === "yes";
@@ -421,17 +437,18 @@ const row = {
       stateClass[s.state],
     );
     if (s.state === "loading")
-      return `<ul class="gen-list"><li><div class="${c}" aria-busy="true"><span class="gen-row__check"></span><div class="gen-row__main"><span class="gen-skeleton" style="inline-size: 40%"></span><span class="gen-skeleton" style="inline-size: 24%"></span></div><span class="gen-sr">Loading</span></div></li><\/ul>`;
+      return `<ul class="gen-list"><li><div class="${c}" aria-busy="true"><span class="gen-row__check"></span><div class="gen-row__main"><span class="gen-skeleton" style="inline-size: 40%"></span><span class="gen-skeleton" style="inline-size: 24%"></span></div><span class="gen-sr">Loading</span></div></li></ul>`;
     const check = selected
       ? icon("success", 16)
       : s.state === "error"
         ? icon("danger", 16)
         : "";
-    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true">${check}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${selected ? ' aria-current="true"' : ""}>Review request${selected ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li><\/ul>`;
+    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true">${check}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${selected ? ' aria-current="true"' : ""}>Review request${selected ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li></ul>`;
   },
 };
 
-export const playgrounds = { button, input, toast, row };
+// @req FR:docs-playground/play.options
+export const playgrounds = { button, input, toast, "list-row": row };
 
 export function defaults(pg) {
   const s = {};
@@ -441,6 +458,7 @@ export function defaults(pg) {
 
 /* Readable markup for the code view */
 const VOID = /^<(area|base|br|col|hr|img|input|link|meta|path)\b/;
+// @req FR:docs-playground/code.view
 export function format(html) {
   const parts = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
   const out = [];
@@ -480,6 +498,7 @@ export function format(html) {
 }
 
 /* Light syntax color for the code view */
+// @req FR:docs-playground/code.view.highlight
 export function highlight(code) {
   return code
     .replace(/&/g, "&amp;")
@@ -523,7 +542,7 @@ const LEVELS = [
 
 /**
  * Live embeds for the home story. Each `render` returns the same gen-* markup as a playground.
- * @req FR:docs-playground/embed.render, FR:docs-playground/embed.intelligence, FR:docs-playground/embed.output
+ * @req FR:docs-story/embed.render, FR:docs-story/embed.intelligence, FR:docs-story/embed.output
  */
 export const embeds = {
   /* Intelligence: the three treatments on live components. state: resting | working */

@@ -28,7 +28,7 @@ const E = embeds as any;
 
 /**
  * One chapter: heading, lede, one set piece, and a link to the detail page.
- * @req FR:docs-site/story.setpiece, FR:docs-site/story.setpiece.words, FR:docs-site/story.depth
+ * @req FR:docs-story/story.setpiece, FR:docs-story/story.setpiece.words, FR:docs-story/story.depth
  */
 function chapter(
   id: string,
@@ -56,7 +56,7 @@ const ACCENTS = [
 
 /**
  * One group of radio choices for an embed, named by a legend.
- * @req FR:docs-playground/embed.control.names, FR:docs-playground/embed.control.keyboard
+ * @req FR:docs-story/embed.control.names, FR:docs-story/embed.control.keyboard
  */
 const radio = (
   name: string,
@@ -73,14 +73,14 @@ const radio = (
 
 /**
  * A code snippet with a copy button.
- * @req FR:docs-site/story.chapters.adopt.copy
+ * @req FR:docs-story/story.chapters.adopt.copy
  */
 const code = (id: string, label: string, text: string) =>
   `<div class="st-code"><div class="st-code__bar"><span class="gen-mono">${esc(label)}</span><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-copy="${id}"><span class="gen-btn__label">Copy</span></button></div><pre><code id="${id}">${esc(text)}</code></pre><\/div>`;
 
 /**
  * The hero: one line that states the design language, with two links.
- * @req FR:docs-site/story.hero, FR:docs-site/story.hero.links
+ * @req FR:docs-story/story.hero, FR:docs-story/story.hero.links
  */
 function heroSection(): string {
   return `<section class="st-hero" id="top" aria-labelledby="hero-h">
@@ -103,7 +103,7 @@ function heroSection(): string {
 
 /**
  * The chapter rail: one link per chapter and the pause button.
- * @req FR:docs-site/story.rail, FR:docs-site/story.rail.keyboard
+ * @req FR:docs-story/story.rail, FR:docs-story/story.rail.keyboard
  */
 function railNav(): string {
   return `<nav class="st-rail" aria-label="Chapters"><ol role="list">${CHAPTERS.map(([id, t]) => `<li><a class="st-rail__a gen-focusable" href="#${id}" data-rail="${id}"><span class="st-rail__t gen-mono">${t}</span><i aria-hidden="true"></i></a></li>`).join("")}</ol><button type="button" class="st-rail__pause gen-focusable gen-mono" data-pause aria-pressed="false"><span class="st-rail__pt">Pause motion</span></button><\/nav>`;
@@ -111,9 +111,9 @@ function railNav(): string {
 
 /**
  * The home page body: nine chapters in order, the rail, and the reference index.
- * @req FR:docs-site/story.@web, FR:docs-site/story.chapters, FR:docs-site/story.chapters.vision, FR:docs-site/story.chapters.foundations, FR:docs-site/story.chapters.flux, FR:docs-site/story.chapters.intelligence, FR:docs-site/story.chapters.components, FR:docs-site/story.chapters.adopt, FR:docs-site/story.live, FR:docs-site/story.output, FR:docs-playground/embed.@attr, FR:docs-playground/embed.first, FR:docs-site/pages.groups.home, FR:docs-site/story.mode, FR:docs-site/browse.responsive.story, FR:docs-playground/embed.mode
+ * @req FR:docs-story/story.@doc, FR:docs-story/story.chapters, FR:docs-story/story.chapters.vision, FR:docs-story/story.chapters.foundations, FR:docs-story/story.chapters.flux, FR:docs-story/story.chapters.intelligence, FR:docs-story/story.chapters.components, FR:docs-story/story.chapters.adopt, FR:docs-story/story.live, FR:docs-story/story.output, FR:docs-story/embed.@attr, FR:docs-story/embed.first, FR:docs-site/pages.groups.home, FR:docs-story/story.mode, FR:docs-story/story.responsive, FR:docs-story/embed.mode
  */
-export function storyBody(principles: Principle[]): string {
+export function storyBody(principles: Principle[], siteNav: string): string {
   const hero = heroSection();
 
   /* ---- Vision ---- */
@@ -318,31 +318,8 @@ export function storyBody(principles: Principle[]): string {
     ["https://github.com/Xerilium/genesis", "Genesis on GitHub"],
   );
 
-  /* ---- Reference index ---- */
-  const idx = (h: string, items: [string, string][]) =>
-    `<div class="st-idx__g"><h3 class="st-idx__h gen-mono">${h}</h3><ul role="list">${items.map(([p, t]) => `<li><a class="gen-focusable" href="${p}/">${esc(t)}${ICON.arrow}</a></li>`).join("")}</ul><\/div>`;
-  const index = `<section class="st-idx" aria-labelledby="idx-h"><h2 class="st-idx__title" id="idx-h">Go deeper.</h2><div class="st-idx__grid">${idx(
-    "Foundations",
-    [
-      ["foundations/color", "Color"],
-      ["foundations/typography", "Typography"],
-      ["foundations/geometry", "Geometry"],
-      ["foundations/layering", "Layering"],
-      ["foundations/motion", "Motion and Flux"],
-      ["foundations/composition", "Composition"],
-    ],
-  )}${idx("Components", [
-    ["components/actions", "Actions"],
-    ["components/inputs", "Inputs and selection"],
-    ["components/navigation", "Navigation"],
-    ["components/feedback", "Feedback"],
-    ["components/data", "Data and tables"],
-    ["components/intelligence", "Intelligence"],
-  ])}${idx("Resources", [
-    ["resources/principles", "Design principles"],
-    ["resources/voice", "Voice"],
-    ["mockups", "Component mockups"],
-  ])}</div><\/section>`;
+  /* ---- Reference index: the site navigation, with every group open ---- */
+  const index = `<section class="st-idx" aria-labelledby="idx-h"><h2 class="st-idx__title" id="idx-h">Go deeper.</h2><nav class="st-idx__grid" id="site-nav" aria-label="Site">${siteNav.replaceAll("<details ", "<details open ")}<\/nav><\/section>`;
 
   const rail = railNav();
 

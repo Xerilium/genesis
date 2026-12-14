@@ -1,12 +1,8 @@
 ---
 id: component-button
 title: Button
-description: The Button component: importance, intent, intelligence, size, presentation, busy and disabled states
-dependencies:
-  - design-inclusion
-  - design-interaction
-  - docs-playground
-  - sdk-react
+description: "The Button component: importance, intent, intelligence, size, presentation, busy and disabled states"
+dependencies: [design-foundations, design-inclusion, docs-playground, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -57,7 +53,7 @@ Product Designer needs to try each Button option so that the right variant is cl
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Button page under Components
+- **FR:page.@doc** (P2): Interface: Button page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

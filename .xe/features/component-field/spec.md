@@ -1,11 +1,8 @@
 ---
 id: component-field
 title: Input and Text Field
-description: The Input and TextField components: state, mono data text, label and help
-dependencies:
-  - design-inclusion
-  - docs-playground
-  - sdk-react
+description: "The Input and TextField components: state, mono data text, label and help"
+dependencies: [design-inclusion, docs-playground, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -48,7 +45,7 @@ Product Designer needs to try each field option so that the right variant is cle
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Input and Text Field page under Components
+- **FR:page.@doc** (P2): Interface: Input and Text Field page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

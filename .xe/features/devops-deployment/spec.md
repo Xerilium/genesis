@@ -23,8 +23,6 @@ Product Engineer needs the docs site deployed on every merge to `main` so that r
 - **FR:pages.input** (P2):
   - Site URL (string) — from the deploy step output
   - Hosted CSS path (string) — `css/latest/genesis.css` under the site URL
-- **FR:pages.env** (P1): Repository MUST use the `github-pages` environment, with Pages source set to GitHub Actions
-  - **FR:pages.env.branches** (P2): Repository MUST allow deployment to the `github-pages` environment from `main` only
 - **FR:pages.triggers** (P1): Pages workflow MUST run on each push to `main` that changes `docs/` or the workflow file
   - **FR:pages.triggers.manual** (P2): Pages workflow MUST also run on manual dispatch
   - **FR:pages.triggers.previews** (P3): Pages workflow MUST NOT deploy previews for pull requests
@@ -38,12 +36,11 @@ Product Engineer needs the docs site deployed on every merge to `main` so that r
   - **FR:pages.build.fail** (P1): Pages workflow MUST stop and deploy nothing when the build fails
 - **FR:pages.artifact** (P1): Pages workflow MUST upload the `docs/` folder as the site artifact
 - **FR:pages.deploy** (P1): Pages workflow MUST deploy the artifact with `actions/deploy-pages` to the `github-pages` environment
-- **FR:pages.permissions** (P1): Pages workflow MUST request only `contents: read`, `pages: write`, and `id-token: write`
+- **FR:pages.permissions** (P1): Pages workflow MUST request only read access to contents and write access to Pages and the OIDC identity service
 - **FR:pages.pin** (P1): Pages workflow MUST pin every third-party action to a full commit SHA
   > - @req FR:devops-build/ci.pin
 - **FR:pages.concurrency** (P1): Pages workflow MUST join one concurrency group named `pages`
   - **FR:pages.concurrency.latest** (P1): Pages workflow MUST cancel a queued or running deploy when a newer commit starts one
-  - **FR:pages.concurrency.order** (P2): Pages workflow MUST end with the newest `main` commit live
 - **FR:pages.verify** (P1): Pages workflow MUST verify the deployed site before the run ends
   - **FR:pages.verify.site** (P1): Pages workflow MUST fail the run unless the site URL answers HTTP 200
   - **FR:pages.verify.css** (P1): Pages workflow MUST fail the run unless the hosted CSS URL answers HTTP 200 with a CSS content type
@@ -58,6 +55,7 @@ None
 
 - The site is static; no server runs on deploy
 - Deploys use the repository's `github-pages` environment and no external host
+- Repository settings MUST set the Pages source to GitHub Actions and allow deployment to the `github-pages` environment from `main` only
 
 ## External Dependencies
 
@@ -65,4 +63,5 @@ None
 - **`actions/configure-pages`** — prepares the Pages deploy
 - **`actions/upload-pages-artifact`** — packages the site artifact
 - **`actions/deploy-pages`** — publishes the artifact
+- **GitHub CLI (`gh`)** — reads the CI check result
 - **`curl`** — checks the deployed URLs

@@ -8,13 +8,13 @@ const chapters = doc.querySelectorAll("[data-ch]");
 const byId = (id: string) => doc.querySelector(`#${id}`)!;
 
 describe("home story structure", () => {
-  // @req FR:docs-site/story.@web
+  // @req FR:docs-story/story.@doc
   it("serves one article of chapters at the site root", () => {
     expect(doc.querySelectorAll("article.st")).toHaveLength(1);
     expect(chapters).toHaveLength(9);
   });
 
-  // @req FR:docs-site/story.hero
+  // @req FR:docs-story/story.hero
   it("opens with a hero that holds one headline", () => {
     const hero = doc.querySelector("#main .st-hero")!;
     expect(hero).toBeTruthy();
@@ -29,7 +29,7 @@ describe("home story structure", () => {
     );
   });
 
-  // @req FR:docs-site/story.hero.links
+  // @req FR:docs-story/story.hero.links
   it("links the hero to the first chapter and to a reference page", () => {
     const hrefs = doc
       .querySelectorAll(".st-hero__cta a")
@@ -38,7 +38,7 @@ describe("home story structure", () => {
     expect(hrefs).toContain("foundations/color/");
   });
 
-  // @req FR:docs-site/story.chapters
+  // @req FR:docs-story/story.chapters
   it("presents the nine chapters in order", () => {
     expect(chapters.map((c) => c.id)).toEqual([
       "vision",
@@ -54,21 +54,22 @@ describe("home story structure", () => {
     expect(CHAPTERS.map(([id]) => id)).toEqual(chapters.map((c) => c.id));
   });
 
-  // @req FR:docs-site/story.chapters.vision
+  // @req FR:docs-story/story.chapters.vision
   it("states the promises and the design principles in the vision chapter", () => {
     const v = byId("vision");
     expect(v.querySelectorAll(".st-promise li")).toHaveLength(3);
     expect(v.querySelectorAll(".st-principle").length).toBeGreaterThanOrEqual(
       1,
     );
-    const built = storyBody([
-      { t: "One voice", d: "Every interface speaks alike." },
-    ]);
+    const built = storyBody(
+      [{ t: "One voice", d: "Every interface speaks alike." }],
+      "",
+    );
     expect(built).toContain("One voice");
     expect(built).toContain("Every interface speaks alike.");
   });
 
-  // @req FR:docs-site/story.chapters.foundations
+  // @req FR:docs-story/story.chapters.foundations
   it("shows each foundation as a live visual", () => {
     expect(byId("color").querySelectorAll(".st-pillar")).toHaveLength(4);
     expect(
@@ -79,7 +80,7 @@ describe("home story structure", () => {
     expect(byId("layering").querySelector(".gen-toast")).toBeTruthy();
   });
 
-  // @req FR:docs-site/story.chapters.flux
+  // @req FR:docs-story/story.chapters.flux
   it("offers the Ambient and Living levels in the motion chapter", () => {
     const values = byId("motion")
       .querySelectorAll('input[name="st-flux"]')
@@ -88,7 +89,7 @@ describe("home story structure", () => {
     expect(byId("motion").querySelector("canvas[data-flux]")).toBeTruthy();
   });
 
-  // @req FR:docs-site/story.chapters.intelligence
+  // @req FR:docs-story/story.chapters.intelligence
   it("shows the three treatments on live components", () => {
     const i = byId("intelligence");
     for (const level of ["none", "contextual", "hero"]) {
@@ -101,7 +102,7 @@ describe("home story structure", () => {
     );
   });
 
-  // @req FR:docs-site/story.chapters.components
+  // @req FR:docs-story/story.chapters.components
   it("shows live components together in one workflow", () => {
     const c = byId("components");
     expect(c.querySelectorAll(".gen-row").length).toBeGreaterThan(1);
@@ -116,7 +117,7 @@ describe("home story structure", () => {
     }
   });
 
-  // @req FR:docs-site/story.chapters.adopt
+  // @req FR:docs-story/story.chapters.adopt
   it("shows the stylesheet link, the React import, and the mode switch", () => {
     const a = byId("adopt");
     expect(snippet("cd-css")).toMatch(/<link rel="stylesheet"/);
@@ -130,7 +131,7 @@ describe("home story structure", () => {
     ).toEqual(["light", "dark", "contrast", "auto"]);
   });
 
-  // @req FR:docs-site/story.chapters.adopt.copy
+  // @req FR:docs-story/story.chapters.adopt.copy
   it("puts a copy button on each snippet", () => {
     const snippets = byId("adopt").querySelectorAll(".st-code");
     expect(snippets).toHaveLength(2);
@@ -141,13 +142,13 @@ describe("home story structure", () => {
     }
   });
 
-  // @req FR:docs-site/story.setpiece
+  // @req FR:docs-story/story.setpiece
   it("holds one set piece in each chapter", () => {
     for (const c of chapters)
       expect(c.querySelectorAll(".st-ch__set"), c.id).toHaveLength(1);
   });
 
-  // @req FR:docs-site/story.setpiece.words
+  // @req FR:docs-story/story.setpiece.words
   it("holds at most 60 words in each heading and lede", () => {
     for (const c of chapters) {
       const head = c.querySelector(".st-ch__head")!;
@@ -155,7 +156,7 @@ describe("home story structure", () => {
     }
   });
 
-  // @req FR:docs-site/story.depth
+  // @req FR:docs-story/story.depth
   it("ends each chapter with a link to its detail page", () => {
     for (const c of chapters) {
       const a = c.querySelector(".st-ch__go a[href]");
@@ -166,7 +167,7 @@ describe("home story structure", () => {
     }
   });
 
-  // @req FR:docs-site/story.rail
+  // @req FR:docs-story/story.rail
   it("shows a rail with one link to each chapter", () => {
     const links = doc.querySelectorAll(".st-rail a");
     expect(links.map((a) => a.getAttribute("href"))).toEqual(
@@ -174,7 +175,7 @@ describe("home story structure", () => {
     );
   });
 
-  // @req FR:docs-site/story.rail.keyboard
+  // @req FR:docs-story/story.rail.keyboard
   it("builds the rail from native links and a native button", () => {
     for (const a of doc.querySelectorAll(".st-rail a")) {
       expect(a.getAttribute("href")).toMatch(/^#/);
@@ -188,7 +189,7 @@ describe("home story structure", () => {
     ).toBe(false);
   });
 
-  // @req FR:docs-site/story.live
+  // @req FR:docs-story/story.live
   it("renders live components from gen-* markup and the hosted stylesheet", () => {
     expect(read("docs/index.html")).toContain(
       'href="./css/latest/genesis.min.css"',
@@ -201,7 +202,7 @@ describe("home story structure", () => {
     expect(doc.querySelectorAll("#main .gen-btn").length).toBeGreaterThan(3);
   });
 
-  // @req FR:docs-site/story.output
+  // @req FR:docs-story/story.output
   it("builds one page with nine chapters, a rail, and a pause button", () => {
     expect(doc.querySelectorAll("[data-ch]")).toHaveLength(9);
     expect(doc.querySelectorAll(".st-rail")).toHaveLength(1);
@@ -222,7 +223,7 @@ describe("live embeds", () => {
     state: "resting",
   });
 
-  // @req FR:docs-playground/embed.@attr
+  // @req FR:docs-story/embed.@attr
   it("marks each embed with data-embed", () => {
     const names = doc
       .querySelectorAll("[data-embed]")
@@ -236,7 +237,7 @@ describe("live embeds", () => {
     ]);
   });
 
-  // @req FR:docs-playground/embed.render
+  // @req FR:docs-story/embed.render
   it("renders the playground markup of the same component", () => {
     expect(embeds.intelligence.render({ state: "resting" })).toContain(sample);
     expect(embeds.workflow.render({ intel: "none" })).toContain(
@@ -244,7 +245,7 @@ describe("live embeds", () => {
     );
   });
 
-  // @req FR:docs-playground/embed.first
+  // @req FR:docs-story/embed.first
   it("builds the first state of each rendered embed into the page", () => {
     for (const name of ["intelligence", "workflow"]) {
       const stage = doc.querySelector(
@@ -259,7 +260,7 @@ describe("live embeds", () => {
     ).toHaveLength(3);
   });
 
-  // @req FR:docs-playground/embed.control.names
+  // @req FR:docs-story/embed.control.names
   it("names each embed control with a legend", () => {
     const groups = doc.querySelectorAll("[data-embed-control]");
     expect(groups.length).toBeGreaterThan(0);
@@ -269,7 +270,7 @@ describe("live embeds", () => {
     }
   });
 
-  // @req FR:docs-playground/embed.control.keyboard
+  // @req FR:docs-story/embed.control.keyboard
   it("builds each embed control from native radio inputs", () => {
     for (const g of doc.querySelectorAll("[data-embed-control]")) {
       const inputs = g.querySelectorAll("input");
@@ -282,7 +283,7 @@ describe("live embeds", () => {
     }
   });
 
-  // @req FR:docs-playground/embed.intelligence
+  // @req FR:docs-story/embed.intelligence
   it("renders the None, Contextual, and Hero treatments", () => {
     const out = embeds.intelligence.render({ state: "resting" });
     for (const level of ["none", "contextual", "hero"])
@@ -292,7 +293,7 @@ describe("live embeds", () => {
     );
   });
 
-  // @req FR:docs-playground/embed.mode
+  // @req FR:docs-story/embed.mode
   it("sets no mode on an embed except the mode its own control picks", () => {
     for (const name of ["intelligence", "layering", "workflow", "flux"]) {
       const e = doc.querySelector(`[data-embed="${name}"]`)!;
@@ -307,7 +308,7 @@ describe("live embeds", () => {
     );
   });
 
-  // @req FR:docs-playground/embed.motion
+  // @req FR:docs-story/embed.motion
   it("stops embed animation under reduced motion", () => {
     const css = read("docs/assets/story.css");
     const reduced = css.slice(
@@ -316,7 +317,7 @@ describe("live embeds", () => {
     expect(reduced).toMatch(/\.st-ease__d\s*\{\s*animation:\s*none/);
   });
 
-  // @req FR:docs-playground/embed.output
+  // @req FR:docs-story/embed.output
   it("returns a stage of live components for each embed", () => {
     expect(
       embeds.intelligence.render({ state: "resting" }).match(/class="st-lvl /g),
@@ -328,7 +329,7 @@ describe("live embeds", () => {
 });
 
 describe("home story motion rules", () => {
-  // @req FR:docs-site/story.reveal.motion
+  // @req FR:docs-story/story.reveal.motion
   it("shows hidden chapters in place under reduced motion", () => {
     const css = read("docs/assets/story.css");
     const reduced = css.slice(
@@ -339,7 +340,7 @@ describe("home story motion rules", () => {
     );
   });
 
-  // @req FR:docs-site/story.pause
+  // @req FR:docs-story/story.pause
   it("pauses animation through one class on the page", () => {
     const css = read("docs/assets/story.css");
     expect(css).toMatch(

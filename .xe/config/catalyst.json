@@ -4,8 +4,15 @@
   },
   "traceability": {
     "paths": {
-      "code": ["scripts/build-docs.ts", "scripts/docs/", "docs/assets/"],
-      "test": ["tests/", "scripts/check-a11y.ts"]
+      "code": [
+        "packages/react/src/",
+        "packages/react/scripts/",
+        "scripts/",
+        ".github/workflows/",
+        "docs/assets/",
+        "packages/react/tsup.config.ts"
+      ],
+      "test": ["**/*.test.*", "tests/"]
     }
   }
 }

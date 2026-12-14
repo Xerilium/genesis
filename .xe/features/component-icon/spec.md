@@ -1,10 +1,8 @@
 ---
 id: component-icon
 title: Icon
-description: The Icon component: SVG path data at fixed sizes
-dependencies:
-  - design-inclusion
-  - sdk-react
+description: "The Icon component: SVG path data at fixed sizes"
+dependencies: [design-inclusion, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -35,7 +33,7 @@ Every person needs icons that do not add noise for readers so that decorative gl
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Icon page under Components
+- **FR:page.@doc** (P2): Interface: Icon page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

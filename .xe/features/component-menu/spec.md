@@ -1,10 +1,8 @@
 ---
 id: component-menu
 title: Menu
-description: The Menu, MenuItem, and MenuSeparator components: a trigger, items, keys, and roles
-dependencies:
-  - design-inclusion
-  - sdk-react
+description: "The Menu, MenuItem, and MenuSeparator components: a trigger, items, keys, and roles"
+dependencies: [design-inclusion, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -44,7 +42,7 @@ Every person needs a menu they can open and move through by keyboard so that no 
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Menu page under Components
+- **FR:page.@doc** (P2): Interface: Menu page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

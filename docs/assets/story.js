@@ -65,7 +65,7 @@ function initFlux() {
   });
 }
 
-/** @req FR:docs-site/story.pause */
+/** @req FR:docs-story/story.pause */
 function initPause() {
   const pause = $("[data-pause]");
   pause?.addEventListener("click", () => {
@@ -77,7 +77,7 @@ function initPause() {
   });
 }
 
-/** @req FR:docs-site/story.reveal */
+/** @req FR:docs-story/story.reveal */
 function initReveal() {
   const reveal = new IntersectionObserver(
     (entries) =>
@@ -89,7 +89,7 @@ function initReveal() {
   chapters.forEach((c) => reveal.observe(c));
 }
 
-/** @req FR:docs-site/story.rail.mark */
+/** @req FR:docs-story/story.rail.mark */
 function initRail() {
   const links = $$(".st-rail__a");
   const mark = () => {
@@ -114,7 +114,7 @@ function initRail() {
 
 /**
  * Vision: lines light up as they cross the middle. Skipped under reduced motion.
- * @req FR:docs-site/story.reveal.motion
+ * @req FR:docs-story/story.reveal.motion
  */
 function initScrub() {
   const lines = $$("[data-scrub] li");
@@ -151,7 +151,7 @@ async function copy(text) {
 }
 
 /**
- * @req FR:docs-site/story.chapters.adopt.copy, FR:docs-site/story.chapters.foundations.color
+ * @req FR:docs-story/story.chapters.adopt.copy, FR:docs-story/story.chapters.foundations.color
  */
 function initCopy() {
   document.addEventListener("click", async (ev) => {
@@ -173,7 +173,7 @@ function initCopy() {
   });
 }
 
-/** @req FR:docs-site/story.chapters.foundations.type */
+/** @req FR:docs-story/story.chapters.foundations.type */
 function initType() {
   const type = $("[data-type]");
   type?.addEventListener("input", (ev) => {
@@ -183,7 +183,7 @@ function initType() {
   });
 }
 
-/** @req FR:docs-site/story.chapters.foundations.geometry */
+/** @req FR:docs-story/story.chapters.foundations.geometry */
 function initGeometry() {
   const geo = $("[data-geo]");
   $("[data-grid]", geo)?.addEventListener("change", (ev) =>
@@ -192,7 +192,7 @@ function initGeometry() {
 }
 
 /**
- * @req FR:docs-site/story.chapters.foundations.layering, FR:docs-playground/embed.control, FR:docs-playground/embed.motion
+ * @req FR:docs-story/story.chapters.foundations.layering, FR:docs-story/embed.control, FR:docs-story/embed.motion
  */
 function initLayering() {
   const lay = $('[data-embed="layering"]');
@@ -219,7 +219,7 @@ function initLayering() {
 }
 
 /**
- * @req FR:docs-site/story.chapters.flux, FR:docs-playground/embed.control
+ * @req FR:docs-story/story.chapters.flux, FR:docs-story/embed.control
  */
 function initMotion() {
   const mo = $('[data-embed="flux"]');
@@ -230,7 +230,7 @@ function initMotion() {
 }
 
 /**
- * @req FR:docs-site/story.chapters.intelligence, FR:docs-playground/embed.control
+ * @req FR:docs-story/story.chapters.intelligence, FR:docs-story/embed.control
  */
 function initIntelligence() {
   const intel = $('[data-embed="intelligence"]');
@@ -242,7 +242,7 @@ function initIntelligence() {
 }
 
 /**
- * @req FR:docs-site/story.chapters.components.select, FR:docs-site/story.chapters.components.decide, FR:docs-playground/embed.control
+ * @req FR:docs-story/story.chapters.components.select, FR:docs-story/story.chapters.components.decide, FR:docs-story/embed.control
  */
 function initWorkflow() {
   const wf = $('[data-embed="workflow"]');
@@ -303,7 +303,7 @@ function initWorkflow() {
 }
 
 /**
- * @req FR:docs-site/story.chapters.adopt, FR:docs-playground/embed.control
+ * @req FR:docs-story/story.chapters.adopt, FR:docs-story/embed.control
  */
 function initThemes() {
   const th = $('[data-embed="themes"]');
