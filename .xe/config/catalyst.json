@@ -12,7 +12,7 @@
         "docs/assets/",
         "packages/react/tsup.config.ts"
       ],
-      "test": ["**/*.test.*"]
+      "test": ["**/*.test.*", "tests/"]
     }
   }
 }
