@@ -1,11 +1,8 @@
 ---
 id: component-list
 title: List
-description: The List and ListRow components: rows with state, selection, and link or button behavior
-dependencies:
-  - design-inclusion
-  - docs-playground
-  - sdk-react
+description: "The List and ListRow components: rows with state, selection, and link or button behavior"
+dependencies: [design-inclusion, docs-playground, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -45,7 +42,7 @@ Product Designer needs to try each row option so that the right variant is clear
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a List page under Components
+- **FR:page.@doc** (P2): Interface: List page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

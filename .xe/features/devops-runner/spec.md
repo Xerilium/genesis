@@ -20,7 +20,7 @@ Run Genesis CI on the organization's own compute, so hosted-minute limits never 
 Product Engineer needs every Genesis job to route to the shared self-hosted pool so that builds run on owned compute.
 
 - **FR:pool.labels** (P1): Workflow MUST set `runs-on: [self-hosted, linux, x64, xe]` on each job that uses the pool
-- **FR:pool.boundary** (P1): Repository MUST NOT define or deploy runner infrastructure
+- **FR:pool.boundary** (P1): Workflow MUST NOT define or deploy runner infrastructure
 - **FR:pool.prereqs** (P2): Job MUST install its own toolchain through setup actions, with no state kept between jobs
   > - @req FR:devops-init/init.node
   > - @req FR:devops-init/init.pnpm

@@ -28,7 +28,7 @@ Product Engineer needs the default branch protected so that only reviewed, passi
 
 Product Engineer needs one command that checks the repository settings so that a drifted setting shows up before a change merges.
 
-- **FR:verify.@cli** (P2): Interface: `pnpm check:platform`
+- **FR:verify.@script** (P2): Interface: `pnpm check:platform`
 - **FR:verify.input** (P2): Repository (string?) — `owner/name`; default: the current `gh` repository
 - **FR:verify.ruleset** (P2): Script MUST fail when the `main` ruleset lacks any rule that `protect.ruleset` requires
   > - @req FR:protect.ruleset
@@ -37,7 +37,7 @@ Product Engineer needs one command that checks the repository settings so that a
 
 ### Non-functional Requirements
 
-- **NFR:platform.no-secrets-in-repo** (P1): Repository MUST NOT track a file that holds a long-lived secret
+- **NFR:platform.no-secrets-in-repo** (P1): CI workflow MUST fail when a tracked file holds a long-lived secret
 
 ## Data Model
 

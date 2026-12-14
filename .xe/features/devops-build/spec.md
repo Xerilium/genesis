@@ -2,7 +2,7 @@
 id: devops-build
 title: DevOps Build
 description: CI quality gates, package builds, and the semver version every build carries
-dependencies: [devops-platform, docs-site]
+dependencies: [docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -36,8 +36,6 @@ Product Engineer needs every pull request and every push to `main` checked autom
 - **FR:ci.pin** (P1): CI workflow MUST pin every third-party action to a full commit SHA
 - **FR:ci.check** (P1): CI workflow MUST report all gate results as one aggregate check named `check`
   - **FR:ci.check.fail** (P1): CI workflow MUST fail the aggregate check when any gate did not succeed
-  - **FR:ci.check.required** (P1): Repository ruleset MUST keep the aggregate check as the only required status check on `main`
-    > - @req FR:devops-platform/protect.ruleset.checks
 - **FR:ci.output** (P2): Check result (string) — pass or fail, with the step name of the first failing gate
 
 ### FR:build: Build packages
@@ -51,7 +49,7 @@ Product Engineer needs each package built the same way locally and in CI so that
 - **FR:build.order** (P1): Root build script MUST build each package after the workspace packages it depends on
 - **FR:build.deterministic** (P2): Package build script MUST produce the same output from the same sources and lockfile
 - **FR:build.fail** (P1): Root build script MUST exit non-zero when any package build fails
-- **FR:build.ignore** (P2): `.gitignore` MUST exclude `dist/` folders
+- **FR:build.ignore** (P2): Package build script MUST write its output to a `dist/` folder that `.gitignore` excludes
 - **FR:build.output** (P1): Package build (files) — written to that package's `dist/` folder
 
 ### FR:docs: Build the docs site
@@ -72,8 +70,7 @@ Product Engineer needs one build command so that the site folder always matches 
 
 Product Engineer needs every build to carry one semver version so that anyone can tell which release they run.
 
-- **FR:version.source** (P1): Package manifest MUST hold the package version in its `version` field
-- **FR:version.semver** (P1): Package manifest version MUST be valid semantic versioning
+- **FR:version.source** (P1): Package build script MUST read the package version from the `version` field of `package.json`
 - **FR:version.stamp** (P2): Package build script MUST write the version into the package build output
 - **FR:version.tag** (P1): Release workflow MUST tag each release `v` followed by the package version
 - **FR:version.check** (P1): CI workflow MUST fail when a package version is not valid semver
