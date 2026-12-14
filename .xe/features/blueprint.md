@@ -177,7 +177,7 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 #### Wave 1.8: React package
 
 - [sdk-react](./sdk-react/spec.md) (0.1) — The `@xerilium/genesis-react` package: typed React components over the CSS SDK.
-  - Dependencies: component-*
+  - Dependencies: component-\*
 
 ### Phase 2: CLI
 
