@@ -10,6 +10,7 @@ import {
 } from "react";
 import type {
   ButtonHTMLAttributes,
+  HTMLAttributes,
   KeyboardEvent,
   MouseEvent,
   ReactNode,
@@ -159,7 +160,9 @@ export function MenuPopup({
   );
 }
 
-export interface MenuProps extends UseMenuOptions {
+export interface MenuProps
+  extends UseMenuOptions,
+    Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** Accessible name of the menu. */
   label: string;
   /** Renders the trigger; spread the given props onto a Button. */
@@ -168,10 +171,20 @@ export interface MenuProps extends UseMenuOptions {
   children?: ReactNode;
 }
 
-export function Menu({ label, trigger, glass, children, ...state }: MenuProps) {
-  const m = useMenu(state);
+export function Menu({
+  label,
+  trigger,
+  glass,
+  children,
+  className,
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...rest
+}: MenuProps) {
+  const m = useMenu({ open, defaultOpen, onOpenChange });
   return (
-    <div className="gen-menu-host">
+    <div {...rest} className={cx("gen-menu-host", className)}>
       {trigger(m.triggerProps)}
       {m.isOpen && (
         <MenuPopup

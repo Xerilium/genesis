@@ -45,6 +45,7 @@ describe("modes", () => {
   const dark = declarations('[data-gen-mode="dark"]');
   const contrast = declarations('[data-gen-mode="contrast"]');
 
+  // @req FR:sdk-css/modes.switch
   it("defines the same role names in light, dark, and contrast", () => {
     const names = (m: Map<string, string>) =>
       [...m.keys()].filter((k) => k !== "color-scheme").sort();
@@ -54,6 +55,7 @@ describe("modes", () => {
     }
   });
 
+  // @req FR:sdk-css/modes.contrast
   it("uses the contrast values the themes feature sets", () => {
     expect(contrast.get("--gen-color-surface-canvas")).toBe("#000000");
     expect(contrast.get("--gen-color-text-primary")).toBe("#ffffff");
@@ -62,6 +64,7 @@ describe("modes", () => {
     expect(contrast.get("--gen-shape-stroke-hairline")).toBe("2px");
   });
 
+  // @req FR:sdk-css/modes.auto
   it("resolves auto to dark under prefers-color-scheme: dark", () => {
     const auto = declarations(
       '[data-gen-mode="auto"]',
@@ -70,6 +73,7 @@ describe("modes", () => {
     expect(auto).toEqual(dark);
   });
 
+  // @req FR:sdk-css/modes.auto
   it("resolves auto to contrast under prefers-contrast: more, after dark", () => {
     const auto = declarations(
       '[data-gen-mode="auto"]',

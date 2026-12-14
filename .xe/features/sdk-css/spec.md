@@ -21,7 +21,7 @@ Give any stack the Genesis look as framework-neutral CSS: the `--gen-*` values, 
 Product Engineer needs one stylesheet so that a product in any stack shows the Genesis look.
 
 - **FR:package.@css** (P1): Interface: CSS export `./css` of `@xerilium/genesis-react`, the full stylesheet with font files beside it
-- **FR:package.@file** (P2): Interface: `genesis.css`, one stylesheet with the fonts embedded
+- **FR:package.@file** (P2): Interface: `genesis.standalone.css`, one stylesheet with the fonts embedded
 - **FR:package.sideeffects** (P3): Package MUST mark only its CSS files as having side effects
 - **FR:package.notices** (P2): Package MUST ship the license and the third-party notices for icons and fonts
 - **FR:package.output** (P1): Styled markup and the `--gen-*` values in the product
@@ -31,14 +31,14 @@ Product Engineer needs one stylesheet so that a product in any stack shows the G
 Product Engineer needs to style `gen-*` markup with no framework so that any stack gets the same look.
 
 - **FR:css.markup** (P1): Stylesheet MUST style the documented `gen-*` markup with no JavaScript
-- **FR:css.prefix** (P1): Stylesheet MUST prefix every class with `gen-` and every value with `--gen-`
+- **FR:css.prefix** (P1): Stylesheet MUST prefix every class with `gen-`, except the `is-*` state classes, and every custom property with `--gen-`
   > - @req FR:design-system/values.@css
 - **FR:css.states** (P3): Stylesheet MUST render a state for reference through the classes `is-hover`, `is-active`, `is-focus`, `is-selected`, and `is-disabled`
 - **FR:css.focusable** (P1): Stylesheet MUST show the focus ring on any element with `gen-focusable` on `:focus-visible` only
 - **FR:css.roles** (P1): Component rules MUST read role values only
   > - @req FR:design-system/contract.roles
 - **FR:css.unframed** (P2): Stylesheet MUST NOT depend on a UI framework or read the docs site at runtime
-- **FR:css.output** (P1): Stylesheet (file) — `genesis.css`, one file with no network requests for fonts
+- **FR:css.output** (P1): Stylesheet (file) — `genesis.standalone.css`, one file with no network requests for fonts
 
 ### FR:modes: Modes
 
@@ -64,7 +64,7 @@ Product Engineer needs the fonts to ship with the styles so that text renders th
   > - @req FR:design-foundations/type
 - **FR:fonts.variable** (P2): Stylesheet MUST ship both families as variable fonts
 - **FR:fonts.split** (P2): `./css` MUST load font files from a `fonts` folder beside the stylesheet by relative URL
-- **FR:fonts.embed** (P2): `genesis.css` MUST embed the font files as data
+- **FR:fonts.embed** (P2): `genesis.standalone.css` MUST embed the font files as data
 - **FR:fonts.network** (P1): Stylesheet MUST NOT request fonts from a third-party host
 
 ### FR:access: Stylesheet access

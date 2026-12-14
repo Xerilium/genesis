@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { Button } from "./Button";
 import type { ButtonImportance, ButtonSize } from "./Button";
 import { ChevronDownIcon } from "./icons";
 import { MenuPopup, useMenu } from "./Menu";
 import type { UseMenuOptions } from "./Menu";
 
-export interface SplitButtonProps extends UseMenuOptions {
+export interface SplitButtonProps
+  extends UseMenuOptions,
+    Omit<HTMLAttributes<HTMLDivElement>, "onClick" | "children"> {
   /** Label of the main action. */
   children: ReactNode;
   /** Runs the main action. */
@@ -17,7 +19,6 @@ export interface SplitButtonProps extends UseMenuOptions {
   disabled?: boolean;
   /** Accessible name of the menu segment. Default "More options". */
   menuLabel?: string;
-  className?: string;
 }
 
 export function SplitButton({
@@ -29,12 +30,16 @@ export function SplitButton({
   disabled,
   menuLabel = "More options",
   className,
-  ...state
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...rest
 }: SplitButtonProps) {
-  const m = useMenu(state);
+  const m = useMenu({ open, defaultOpen, onOpenChange });
   const { ref, ...trigger } = m.triggerProps;
   return (
     <div
+      {...rest}
       className={className ? `gen-split ${className}` : "gen-split"}
       role="group"
     >
