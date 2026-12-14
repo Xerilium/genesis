@@ -11,7 +11,7 @@ dependencies: [devops-runner]
 
 ## Purpose
 
-Keep every Genesis workflow on the organization's own compute, on pinned actions, and off the full artifact quota, so a new job cannot quietly reintroduce a hosted runner, a mutable action, or an always-on upload.
+Hold every Genesis workflow to one set of CI safety rules through a test that runs with the repo's tests. Ends at the workflow files; other features own what a workflow does.
 
 ## Scenarios
 

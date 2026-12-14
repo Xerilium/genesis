@@ -2,7 +2,7 @@
 id: devops-release
 title: DevOps Release
 description: Release prep and one gated release workflow that publishes to npm with provenance and records a GitHub release
-dependencies: [devops-build, devops-deployment, devops-runner]
+dependencies: [devops-build, devops-deployment, devops-runner, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -40,6 +40,7 @@ Product Engineer needs the version and changelog ready before release so that th
 Product Engineer needs one workflow that gates, publishes, and records a release so that every release follows the same steps.
 
 - **FR:release.@gh-action** (P1): Interface: `.github/workflows/release.yml`
+- **FR:release.css.@script** (P2): Interface: `build:css:site <dir>` in `@xerilium/genesis-react`, which writes `<dir>/{MAJOR.MINOR}/`, `<dir>/{MAJOR}/`, `<dir>/latest/`, and `<dir>/fonts/`
 - **FR:release.trigger** (P1): Release workflow MUST run only on manual dispatch
 - **FR:release.runner** (P1): Release workflow MUST run on the shared self-hosted runner pool
   > - @req FR:devops-runner/pool.labels
@@ -69,14 +70,12 @@ Product Engineer needs one workflow that gates, publishes, and records a release
   - **FR:release.css.commit** (P2): Release workflow MUST commit the site CSS to `main`
   - **FR:release.css.deploy** (P2): Release workflow MUST start the Pages workflow after it commits the site CSS
     > - @req FR:devops-deployment/pages.triggers.manual
-  - **FR:release.css.@script** (P2): Interface: `build:css:site <dir>` in `@xerilium/genesis-css`, which writes `<dir>/{MAJOR.MINOR}/`, `<dir>/{MAJOR}/`, `<dir>/latest/`, and `<dir>/fonts/`
-    > - @req FR:sdk-css/package.@css
   - **FR:release.css.immutable** (P1): `build:css:site` MUST fail when `<dir>/{MAJOR.MINOR}/` exists
     > - @req FR:docs-site/css.versions.immutable
   - **FR:release.css.skip** (P2): `build:css:site --skip-existing` MUST leave every folder unchanged and succeed when `<dir>/{MAJOR.MINOR}/` exists
   - **FR:release.css.refresh** (P1): Release workflow MUST replace the `{MAJOR}` and `latest` folders whole
     > - @req FR:docs-site/css.latest
-- **FR:release.permissions** (P1): Release workflow MUST request only `contents: write`, `actions: write`, and `id-token: write`
+- **FR:release.permissions** (P1): Release workflow MUST request only write access to contents, Actions, and the OIDC identity service
 - **FR:release.timeout** (P2): Release workflow MUST bound its job to 20 minutes
 - **FR:release.pin** (P1): Release workflow MUST pin every third-party action to a full commit SHA
   > - @req FR:devops-build/ci.pin
@@ -95,4 +94,5 @@ None
 
 - **npm registry** — package publishing with provenance
 - **`pnpm`** — dependency audit, build, and publish
+- **`npm`** — checks whether the version is already published
 - **GitHub CLI** (`gh`) — blocker check, release creation, and Pages workflow dispatch
