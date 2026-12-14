@@ -15,6 +15,7 @@ graph TD
   design_themes[design-themes]
   design_inclusion[design-inclusion]
   config_settings[config-settings]
+  runtime_conventions[runtime-conventions]
   error_registry[error-registry]
   error_handling[error-handling]
   logging[logging]
@@ -35,16 +36,20 @@ graph TD
   design_inclusion --> design_foundations
   design_inclusion --> design_interaction
   design_inclusion --> design_themes
+  config_settings --> runtime_conventions
   error_registry --> design_content
   error_handling --> error_registry
   error_handling --> logging
+  error_handling --> runtime_conventions
   logging --> config_settings
+  logging --> runtime_conventions
   components --> design_foundations
   components --> design_interaction
   components --> design_themes
   components --> design_inclusion
   i18n --> design_content
   i18n --> config_settings
+  i18n --> runtime_conventions
   design_cli --> design_foundations
   design_cli --> design_content
   design_cli --> design_inclusion
@@ -70,7 +75,8 @@ gantt
   axisFormat %s
   section Wave 1.1 Roots
     design-system :design_system, 0, 3
-    config-settings :config_settings, 0, 2
+    runtime-conventions :runtime_conventions, 0, 1
+    config-settings :config_settings, after runtime_conventions, 2
   section Wave 1.2 Design parts and logging
     design-foundations :design_foundations, after design_system, 3
     design-content :design_content, after design_system, 2
@@ -100,35 +106,34 @@ A wave holds features that do not depend on each other. A wave starts after the 
 
 ### Milestones
 
-A milestone is a release. Each milestone holds features and the open PRs that deliver them. Milestones ship in order.
+A milestone is a release. Each milestone lists the features it delivers. Milestones ship in order.
 
-#### 0.1: Internal release
+#### Milestone 0.1: Internal release
 
-_Outcome: Reactor and Stack consume Genesis from one package and one hosted stylesheet._
+_Outcome: Products consume Genesis from one package and one hosted stylesheet._
 
+- Features: sdk-css, sdk-react, docs-site, docs-playground, and the component-\* specs.
 - Package `@xerilium/genesis-react`: foundations, `gen-*` component CSS, and typed React components.
 - Hosted CSS at `css/<MAJOR.MINOR>/genesis.css`, with `css/0/` and `css/latest/`.
-- The docs site, published to GitHub Pages. The site stays under autonomous rework.
-- Seven component mockups, each with a docs page and playground: list row, head, split button, action menu, filter pills, flag, and toast.
-- Out: Runtime packages, which 0.2 owns. Components beyond the seven, which 0.3 owns.
+- The docs site on GitHub Pages: static component mockups, each with a docs page and playground.
+- Out: Runtime packages, which 0.2 owns. Components beyond those above, which 0.3 owns.
 
-#### 0.2: Foundation code
+#### Milestone 0.2: Foundation code
 
-_Outcome: Genesis runtime packages are exact copies of proven code from the source codebase, with product specifics removed._
+_Outcome: Genesis runtime packages match proven code from the source codebase, with product specifics removed._
 
-- Features: config-settings, logging, error-registry, error-handling, and the other foundational code found in the source codebase, such as i18n and URL safety.
-- Copy the latest state of each feature from the source codebase. Copy exactly, then remove product-specific names, keys, and behavior. Do not rewrite.
-- Pull requests written from the blueprint are replaced by these copies.
-- One pattern for every runtime package: classes grouped by namespace, with no loose exported functions. A spec records the pattern as `runtime-conventions`, and every package follows it.
+- Features: runtime-conventions, config-settings, logging, error-registry, error-handling, i18n, and other foundational code the source codebase proves, such as URL safety.
+- Each package carries the latest behavior of its source feature, minus product-specific names, keys, and behavior.
+- Every package follows `runtime-conventions`: classes grouped by namespace, with no loose exported functions.
 - Out: Product-specific code, such as auth and analytics tied to one product.
 
-#### 0.3: Product components
+#### Milestone 0.3: Product components
 
-_Outcome: Genesis holds the components Reactor needs._
+_Outcome: Genesis holds the components the first consuming product needs._
 
-- Components copied from the source codebase and generalized to `gen-*` classes and `--gen-*` values.
-- Each component has a spec entry, a docs page, a playground, and tests.
-- Reactor confirms the list before work starts.
+- Components from the source codebase, generalized to `gen-*` classes and `--gen-*` values.
+- Each component has a `component-{name}` spec, a docs page, a playground, and tests.
+- Open questions: Which components belong in the list. The consuming product confirms the list before work starts.
 
 ### Phase 1: UI
 
@@ -144,8 +149,8 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 - **config-settings** (Medium) — App configuration and feature flags.
   - Scope: In: Ordered provider pipeline of flat key/value layers, typed reads, querystring overrides. Out: Any one product's settings.
   - Dependencies: None
-- **runtime-conventions** (Small) — One class and namespace pattern for runtime packages.
-  - Scope: In: Class and namespace layout, naming, exports, and the ban on loose functions. Out: Any one package's behavior.
+- **runtime-conventions** (Small) — One code pattern, shared Context, and enforcing tooling for runtime packages.
+  - Scope: In: Class and namespace layout, naming, exports, the ban on loose functions, the Context that shares services, and the tooling that enforces them. Out: Any one package's behavior.
   - Dependencies: None
 
 #### Wave 1.2: Design parts and logging
