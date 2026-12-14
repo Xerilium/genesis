@@ -14,14 +14,13 @@ import {
   R,
   read,
   SRC,
+  pageHead,
 } from "./lib.ts";
 import type { Section } from "./lib.ts";
 import type { PageDef } from "./types.ts";
 import { ICON } from "./icons.ts";
 import { join } from "node:path";
 
-const head = (p: PageDef) =>
-  `<header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">${p.group}</p><h1 class="gen-doc-display">${esc(p.title)}</h1><p class="gen-doc-lede">${esc(p.blurb)}</p></header>`;
 const sech = (n: string, title: string, id: string, cap = "") =>
   `<div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">${n}</p><h2 class="gen-doc-h2" id="${id}">${esc(title)}</h2>${cap ? `<p class="gen-doc-cap">${esc(cap)}</p>` : ""}</div>`;
 const seg = (
@@ -95,7 +94,7 @@ function color(p: PageDef) {
     `<div class="gen-doc-duo__p" data-gen-mode="${mode}"><h3 class="gen-doc-duo__h gen-mono">${mode === "light" ? "Light" : "Dark"}</h3>${rolesBy.map(([g, rs]) => `<div class="gen-doc-roles"><h4 class="gen-mono">${g}</h4><ul role="list">${rs.map((r) => `<li><button type="button" class="gen-doc-role gen-focusable" data-copy-var="--gen-color-${r}"><span class="gen-doc-role__c" style="background:var(--gen-color-${r})"></span><span class="gen-doc-role__n">${r.replace(/^(surface|text|border|status)-/, "")}</span><span class="gen-mono gen-doc-role__v"></span></button></li>`).join("")}</ul></div>`).join("")}<div class="gen-doc-roles"><h4 class="gen-mono">Contrast</h4><ul class="gen-doc-contrast" role="list">${pairs.map(([f, b]) => `<li data-contrast data-fg="--gen-color-${f}" data-bg="--gen-color-${b}"><span class="gen-doc-chip" style="color:var(--gen-color-${f});background:var(--gen-color-${b})">Aa</span><span class="gen-doc-contrast__n">${f.replace("status-", "").replace("-foreground", "")}</span><span class="gen-mono" data-ratio></span><span class="gen-flag gen-flag--compact gen-doc-aa" data-aa></span></li>`).join("")}</ul></div></div>`;
   const strip = (title: string, items: string[][], pre: string) =>
     `<div class="gen-doc-rampwrap"><h3 class="gen-doc-h3">${title}</h3><ul class="gen-doc-ramp" role="list">${items.map(([n, v]) => `<li><button type="button" class="gen-focusable" data-copy="${v}" style="background:var(--gen-color-${n})" aria-label="Copy ${n} ${v}"><span class="gen-mono">${n.replace(pre + "-", "")}</span></button></li>`).join("")}</ul></div>`;
-  const body = `<article class="gen-doc" data-viz="color">${head(p)}
+  const body = `<article class="gen-doc" data-viz="color">${pageHead(p)}
 <section class="gen-doc-block" aria-labelledby="accents">${sech("01", "Accents", "accents", "Referential colors for rims, halos, and Flux. Never under text. Click to copy.")}<div class="gen-doc-tiles">${accents.map(tile).join("")}</div><div class="gen-doc-ribbon" aria-hidden="true"></div><div class="gen-doc-tiles gen-doc-tiles--sm">${fills.map(tile).join("")}</div><p class="gen-doc-cap">White text passes 4.5:1 along the whole fill.</p></section>
 <section class="gen-doc-block gen-doc-block--wide" aria-labelledby="modes">${sech("02", "Light and dark, side by side", "modes", "Every role resolves in both modes. Values and contrast update from the live styles.")}<div class="gen-doc-duo">${panel("light")}${panel("dark")}</div></section>
 <section class="gen-doc-block" aria-labelledby="checker">${sech("03", "Contrast checker", "checker", "Enter any two colors. WCAG 2.2 AA needs 4.5:1 for text and 3:1 for large text and essential graphics.")}
@@ -163,7 +162,7 @@ function typography(p: PageDef) {
     ["500", "Control"],
     ["600", "Strong"],
   ];
-  const body = `<article class="gen-doc" data-viz="typography">${head(p)}
+  const body = `<article class="gen-doc" data-viz="typography">${pageHead(p)}
 <section class="gen-doc-block gen-doc-block--wide" aria-labelledby="play">${sech("01", "Type playground", "play", "Type your own text. Weight 200 is for text of 32px or larger.")}
 <div class="gen-doc-tp"><div class="gen-doc-tp__ctl"><label class="gen-field"><span class="gen-field__label">Sample text</span><input class="gen-input" id="tp-text" value="Engineered precision" /></label><label class="gen-doc-range"><span class="gen-field__label">Weight <output class="gen-mono" id="tp-wv">200</output></span><input type="range" id="tp-w" min="200" max="600" step="10" value="200" /></label><label class="gen-doc-range"><span class="gen-field__label">Size <output class="gen-mono" id="tp-sv">72px</output></span><input type="range" id="tp-s" min="12" max="128" step="1" value="72" /></label>${seg(
     "tp-fam",
@@ -205,7 +204,7 @@ function geometry(p: PageDef) {
   for (const [k, v] of radii) roles[k.replace("px", "")] = v;
   const space = tableRows(spc.body);
   const maxW = 96;
-  const body = `<article class="gen-doc" data-viz="geometry">${head(p)}
+  const body = `<article class="gen-doc" data-viz="geometry">${pageHead(p)}
 <section class="gen-doc-block" aria-labelledby="radius">${sech("01", "Radius", "radius", "Square and near-square corners are the dominant language.")}
 ${seg(
   "rad",
@@ -251,7 +250,7 @@ function layering(p: PageDef) {
   const backdrop = `<div class="gen-doc-lay__back" aria-hidden="true"><span></span><span></span><span></span><p>Request summary</p><p>Requests are reviewed in the order they arrive.</p><p class="gen-mono">REQ-1042 · REQ-1043 · REQ-1044</p></div>`;
   const tile = (m: string, e: number) =>
     `<li><div class="gen-doc-lay__stage">${backdrop}<div class="gen-doc-lay__tile gen-doc-lay__tile--${m}" style="box-shadow:${e ? `var(--gen-shape-elevation-${e})` : "none"}"><span class="gen-mono">${m === "glass" ? "Glass" : "Solid"}</span><span class="gen-mono">L${e}</span></div></div></li>`;
-  const body = `<article class="gen-doc" data-viz="layering">${head(p)}
+  const body = `<article class="gen-doc" data-viz="layering">${pageHead(p)}
 <section class="gen-doc-block gen-doc-block--wide" aria-labelledby="stack">${sech("01", "Material and elevation", "stack", "Two independent dimensions. Pick one of each.")}
 <div class="gen-doc-lay__ctl">${seg(
     "lay-m",
@@ -304,7 +303,7 @@ function motion(p: PageDef) {
   ];
   const levels = pick("direction-motion.md", ["Flux extensibility"]);
   void levels;
-  const body = `<article class="gen-doc" data-viz="motion">${head(p)}
+  const body = `<article class="gen-doc" data-viz="motion">${pageHead(p)}
 <section class="gen-doc-block gen-doc-block--wide" aria-labelledby="player">${sech("01", "Duration and easing", "player", "Five durations race on one easing. Ordinary transitions stay short and controlled.")}
 <div class="gen-doc-mo"><div class="gen-doc-mo__ctl">${seg("mo-e", "Easing", ease, "in-out")}<label class="gen-doc-check"><input type="checkbox" id="mo-reduce" /><span>Preview reduced motion</span></label><button type="button" class="gen-btn gen-btn--primary gen-focusable" id="mo-play"><span class="gen-btn__label">Play</span></button></div>
 <div class="gen-doc-mo__tracks">${dur.map(([k, ms, l]) => `<div class="gen-doc-mo__t"><span class="gen-mono gen-doc-mo__l">${l}<br /><span>${ms}</span></span><span class="gen-doc-mo__track" aria-hidden="true"><span class="gen-doc-mo__dot" data-d="${k}"></span></span></div>`).join("")}</div>
@@ -378,7 +377,7 @@ function composition(p: PageDef) {
     ["Group", [32, 48]],
     ["Section", [64, 96]],
   ];
-  const body = `<article class="gen-doc" data-viz="composition">${head(p)}
+  const body = `<article class="gen-doc" data-viz="composition">${pageHead(p)}
 <section class="gen-doc-block gen-doc-block--wide" aria-labelledby="patterns">${sech("01", "Layout patterns", "patterns", "")}
 ${seg(
   "pat",
