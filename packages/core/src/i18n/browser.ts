@@ -3,6 +3,12 @@
  */
 export type SettingsLayer = Record<string, string | number | boolean>;
 
+// The browser provides `navigator`; core builds without the DOM library.
+declare const navigator: {
+  languages?: readonly string[];
+  language?: string;
+};
+
 export class BrowserLocale {
   /**
    * Layered between env defaults and user settings so an explicit user choice overrides it.
