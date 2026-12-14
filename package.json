@@ -7,12 +7,14 @@
     "@types/node": "22.19.1",
     "@xerilium/catalyst": "0.4.1",
     "axe-core": "4.10.3",
+    "jsdom": "26.1.0",
     "markdown-it": "^14.1.0",
     "markdownlint-cli2": "0.18.1",
     "node-html-parser": "^7.1.0",
     "playwright-core": "1.56.1",
     "postcss": "8.5.6",
-    "prettier": "3.6.2"
+    "prettier": "3.6.2",
+    "vitest": "3.2.4"
   },
   "engines": {
     "node": ">=22"
@@ -26,8 +28,8 @@
     "lint": "pnpm lint:md && pnpm -r --if-present lint",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\"",
     "typecheck": "pnpm -r --if-present typecheck",
-    "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
     "docs:a11y": "node --experimental-strip-types --no-warnings scripts/check-a11y.ts"
   }
 }

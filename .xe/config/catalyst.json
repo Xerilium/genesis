@@ -1,5 +1,11 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": ["scripts/build-docs.ts", "scripts/docs/", "docs/assets/"],
+      "test": ["tests/", "scripts/check-a11y.ts"]
+    }
   }
 }
