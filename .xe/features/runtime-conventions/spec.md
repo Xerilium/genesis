@@ -140,7 +140,7 @@ Product Engineer needs to start every package from shared build and test tooling
 
 ### Non-functional Requirements
 
-- **NFR:core.deps** (P2): Core package MUST have no runtime dependency
+- **NFR:core.deps** (P2): Core package MUST list a runtime dependency only when a runtime area needs it
 - **NFR:core.coverage** (P3): Core package tests MUST cover 100% of lines, branches, functions, and statements
 
 ## Data Model
