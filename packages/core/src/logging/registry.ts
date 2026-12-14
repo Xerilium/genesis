@@ -1,6 +1,6 @@
-import { BufferProvider } from './buffer.js';
-import { Redact } from './redact.js';
-import type { LogError, LogProvider } from './types.js';
+import { BufferProvider } from "./buffer.js";
+import { Redact } from "./redact.js";
+import type { LogError, LogProvider } from "./types.js";
 
 /** @req FR:logging/providers.buffer.fifo */
 export const BUFFER_CAPACITY = 1000;
@@ -37,7 +37,11 @@ export class LogRegistry {
         // @req FR:logging/redact.bypass
         let redacted: typeof record | null = null;
         for (const provider of next) {
-          const toEmit = provider.unredacted ? record : (redacted ??= Redact.record(record));
+          // @req FR:logging/providers.buffer.flush.accepts
+          if (provider.accepts && !provider.accepts(record)) continue;
+          const toEmit = provider.unredacted
+            ? record
+            : (redacted ??= Redact.record(record));
           // @req FR:logging/providers.isolate
           try {
             provider.emit(toEmit);

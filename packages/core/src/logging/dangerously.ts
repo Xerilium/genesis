@@ -1,9 +1,9 @@
-import type { Context } from '../context/context.js';
-import { Level } from './level.js';
-import { ConsoleProvider } from './providers/console.js';
-import { Redact } from './redact.js';
-import { LoggingSlots } from './slots.js';
-import type { LogRecord } from './types.js';
+import type { Context } from "../context/context.js";
+import { Level } from "./level.js";
+import { ConsoleProvider } from "./providers/console.js";
+import { Redact } from "./redact.js";
+import { LoggingSlots } from "./slots.js";
+import type { LogRecord } from "./types.js";
 
 export interface DangerousLogOptions {
   /** Attach the durable pseudonymous `userId` from the session. Default `false`. */
@@ -61,8 +61,11 @@ export interface DangerousSettings {
  * not that redaction is skipped.
  *
  * @req FR:logging/dangerously.@api
+ * @req FR:logging/dangerously.input
+ * @req FR:logging/dangerously.record
  * @req FR:logging/dangerously.transport
  * @req FR:logging/dangerously.identifiers
+ * @req FR:logging/dangerously.identifiers.empty
  * @req FR:logging/dangerously.redaction
  * @req FR:logging/dangerously.pii-guard
  * @req FR:logging/dangerously.no-provider
@@ -82,7 +85,7 @@ export class Dangerously {
     options: DangerousLogOptions = {},
   ): void {
     const bypassRedaction = options.bypassRedaction ?? false;
-    // @req FR:logging/level.opt-out.single-check
+    // @req FR:logging/level.opt-out
     const telemetryEnabled = Level.isTelemetryEnabled(
       Level.parse(this.settings.level() || undefined),
     );
@@ -101,7 +104,7 @@ export class Dangerously {
       Redact.containsRedactable(data)
     ) {
       throw new Error(
-        'Dangerously.log: refusing to co-emit redactable personal data with a durable telemetry identifier while bypassing redaction. This links the pseudonymous userId/sessionId to real-world data. Drop the identifier options or stop bypassing redaction.',
+        "Dangerously.log: refusing to co-emit redactable personal data with a durable telemetry identifier while bypassing redaction. This links the pseudonymous userId/sessionId to real-world data. Drop the identifier options or stop bypassing redaction.",
       );
     }
 
@@ -112,15 +115,17 @@ export class Dangerously {
     const session =
       attachUserId || attachSessionId
         ? this.context.get(LoggingSlots.session).get()
-        : { sessionId: '', userId: '' };
+        : { sessionId: "", userId: "" };
     const record: LogRecord = {
       source,
       action,
-      actionModifier: 'mark',
+      actionModifier: "mark",
       data,
-      sessionId: attachSessionId ? session.sessionId : '',
-      userId: attachUserId ? session.userId : '',
-      timestamp: new Date(performance.timeOrigin + performance.now()).toISOString(),
+      sessionId: attachSessionId ? session.sessionId : "",
+      userId: attachUserId ? session.userId : "",
+      timestamp: new Date(
+        performance.timeOrigin + performance.now(),
+      ).toISOString(),
       duration: 0,
     };
 

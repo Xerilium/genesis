@@ -1,9 +1,9 @@
-import type { Context } from '../context/context.js';
-import type { KeyValueStore } from '../context/key-value-store.js';
-import { Logger } from './logger.js';
+import type { Context } from "../context/context.js";
+import type { KeyValueStore } from "../context/key-value-store.js";
+import { Logger } from "./logger.js";
 
-const SESSION_KEY = 'logging.sessionId';
-const USER_KEY = 'logging.userId';
+const SESSION_KEY = "logging.sessionId";
+const USER_KEY = "logging.userId";
 
 /** Where a {@link LogSession} keeps each ID. */
 export interface SessionStores {
@@ -51,9 +51,16 @@ export class LogSession {
    *
    * @req FR:logging/session.storage-fallback.warn-once
    */
-  #warnFallback(action: 'ResolveSessionId' | 'ResolveUserId', storage: string): void {
+  #warnFallback(
+    action: "ResolveSessionId" | "ResolveUserId",
+    storage: string,
+  ): void {
     // @req FR:logging/instrument.source
-    Logger.create(this.context, 'Session').warn(action, undefined, { storage, fallback: 'Memory' });
+    // @req FR:logging/instrument.action
+    Logger.create(this.context, "Session").warn(action, undefined, {
+      storage,
+      fallback: "Memory",
+    });
   }
 
   // @req FR:logging/session.storage-fallback
@@ -63,7 +70,7 @@ export class LogSession {
     this.#memorySessionId ??= crypto.randomUUID();
     if (!this.#sessionFallbackWarned) {
       this.#sessionFallbackWarned = true;
-      this.#warnFallback('ResolveSessionId', 'session');
+      this.#warnFallback("ResolveSessionId", "session");
     }
     return this.#memorySessionId;
   }
@@ -75,7 +82,7 @@ export class LogSession {
     this.#memoryUserId ??= crypto.randomUUID();
     if (!this.#userFallbackWarned) {
       this.#userFallbackWarned = true;
-      this.#warnFallback('ResolveUserId', 'user');
+      this.#warnFallback("ResolveUserId", "user");
     }
     return this.#memoryUserId;
   }
@@ -90,7 +97,7 @@ export class LogSession {
   #persisted(store: KeyValueStore, key: string): string | undefined {
     try {
       // A store that throws on any read is unavailable. Probe before the real read.
-      store.getItem('');
+      store.getItem("");
       const id = store.getItem(key);
       if (id) return id;
       const created = crypto.randomUUID();

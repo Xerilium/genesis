@@ -1,4 +1,4 @@
-import type { LogProvider, LogRecord } from './types.js';
+import type { LogProvider, LogRecord } from "./types.js";
 
 /**
  * Holds records in memory until `drain` hands them over.

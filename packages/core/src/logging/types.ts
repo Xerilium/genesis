@@ -1,6 +1,12 @@
-export type Severity = 'debug' | 'warning' | 'error';
+export type Severity = "debug" | "warning" | "error";
 
-export type ActionModifier = Severity | 'mark' | 'start' | 'cancel' | 'fail' | 'complete';
+export type ActionModifier =
+  | Severity
+  | "mark"
+  | "start"
+  | "cancel"
+  | "fail"
+  | "complete";
 
 /**
  * The error shape that a Logger serializes. Any error with these fields qualifies.
@@ -67,7 +73,11 @@ export interface Operation {
 }
 
 export interface Logger {
-  debug(action: string, data?: Record<string, unknown>, options?: LogOptions): void;
+  debug(
+    action: string,
+    data?: Record<string, unknown>,
+    options?: LogOptions,
+  ): void;
   warn(
     action: string,
     error?: LogError,
@@ -80,6 +90,10 @@ export interface Logger {
     data?: Record<string, unknown>,
     options?: LogOptions,
   ): void;
-  trace(action: string, data?: Record<string, unknown>, options?: LogOptions): void;
+  trace(
+    action: string,
+    data?: Record<string, unknown>,
+    options?: LogOptions,
+  ): void;
   start(action: string, data?: Record<string, unknown>): Operation;
 }

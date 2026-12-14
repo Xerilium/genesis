@@ -33,5 +33,5 @@ See `.xe/features/runtime-conventions/spec.md` for the pattern every package fol
 ```ts
 const context = Genesis.create({ extensions: [new LoggingExtension()] });
 Logger.init(context, { providers: [new ConsoleProvider()] });
-Logger.create(context, 'Checkout').trace('OrderPlaced', { items: 3 });
+Logger.create(context, "Checkout").trace("OrderPlaced", { items: 3 });
 ```

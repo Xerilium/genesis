@@ -1,4 +1,4 @@
-import type { LogError } from '../types.js';
+import type { LogError } from "../types.js";
 
 /** A `LogError` that also carries the display-only `detail` field. */
 export interface TestError extends LogError {
@@ -9,8 +9,8 @@ export interface TestError extends LogError {
 export class TestErrors {
   static create(
     code: string,
-    fields: Partial<Omit<TestError, 'code' | 'message'>> = {},
+    fields: Partial<Omit<TestError, "code" | "message">> = {},
   ): TestError {
-    return { code, message: 'Something went wrong.', ...fields };
+    return { code, message: "Something went wrong.", ...fields };
   }
 }

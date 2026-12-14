@@ -1,7 +1,8 @@
-import type { LogRecord } from './types.js';
+import type { LogRecord } from "./types.js";
 
 // @req FR:logging/redact.rules.guid
-const GUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const GUID_RE =
+  /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
 
 // The leading `(^|[^A-Za-z0-9._%+-])` is a cost control, not a rule. A local part
 // has no fixed prefix, so on a long run with no `@` an unguarded pattern consumed
@@ -32,22 +33,23 @@ const GUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi
 // so every address in the run gets its own attempt at a boundary however many precede it.
 // @req FR:logging/redact.rules.email
 // @req FR:logging/redact.linear
-const EMAIL_RE = /(^|[^A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/;
+const EMAIL_RE =
+  /(^|[^A-Za-z0-9._%+-])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/;
 
 // @req FR:logging/redact.rules.email
 function redactEmails(input: string): string {
-  let out = '';
+  let out = "";
   let rest = input;
   for (;;) {
     const m = rest.match(EMAIL_RE);
     if (!m || m.index === undefined) return out + rest;
-    out += rest.slice(0, m.index) + m[1] + '{email}';
+    out += rest.slice(0, m.index) + m[1] + "{email}";
     rest = rest.slice(m.index + m[0].length);
   }
 }
 
-// @req FR:logging/redact.rules.bearer-token
-const BEARER_TOKEN_RE = /Bearer\s+[A-Za-z0-9._~+/=-]+/gi;
+// @req FR:logging/redact.rules.bearer
+const BEARER_RE = /Bearer\s+[A-Za-z0-9._~+/=-]+/gi;
 
 // @req FR:logging/redact.rules.jwt
 const JWT_RE = /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g;
@@ -55,29 +57,35 @@ const JWT_RE = /eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g;
 // `code` and `source` need no preservation: registry codes (PascalCase) and
 // error sources (component names) don't match any rule.
 // @req FR:logging/redact.preserve
-const PRESERVED_KEYS: readonly string[] = ['correlationId'];
+const PRESERVED_KEYS: readonly string[] = ["correlationId"];
 
 // @req FR:logging/redact.rules
 function redactString(input: string): string {
   // Order matters. Email runs first so a whole address collapses in one piece.
-  // Bearer must precede jwt, or a `{jwt}` fragment leaks from a Bearer token.
+  // Bearer must precede jwt, or a `{jwt}` fragment leaks from a Bearer value.
   return redactEmails(input)
-    .replace(BEARER_TOKEN_RE, '{bearer-token}')
-    .replace(JWT_RE, '{jwt}')
-    .replace(GUID_RE, '{guid}');
+    .replace(BEARER_RE, "{bearer}")
+    .replace(JWT_RE, "{jwt}")
+    .replace(GUID_RE, "{guid}");
 }
 
-function containsRedactable(value: unknown, ancestors = new Set<object>()): boolean {
-  if (typeof value === 'string') return redactString(value) !== value;
-  if (value === null || typeof value !== 'object' || ancestors.has(value)) return false;
+function containsRedactable(
+  value: unknown,
+  ancestors = new Set<object>(),
+): boolean {
+  if (typeof value === "string") return redactString(value) !== value;
+  if (value === null || typeof value !== "object" || ancestors.has(value))
+    return false;
   ancestors.add(value);
-  const items = Array.isArray(value) ? value : Object.values(value as Record<string, unknown>);
+  const items = Array.isArray(value)
+    ? value
+    : Object.values(value as Record<string, unknown>);
   const found = items.some((item) => containsRedactable(item, ancestors));
   ancestors.delete(value);
   return found;
 }
 
-const CIRCULAR = '{circular}';
+const CIRCULAR = "{circular}";
 
 // @req FR:logging/redact.preserve
 // @req FR:logging/redact.circular
@@ -86,10 +94,12 @@ function redactValue(
   parentKey: string | null,
   ancestors: Set<object> = new Set(),
 ): unknown {
-  if (typeof value === 'string') {
-    return parentKey !== null && PRESERVED_KEYS.includes(parentKey) ? value : redactString(value);
+  if (typeof value === "string") {
+    return parentKey !== null && PRESERVED_KEYS.includes(parentKey)
+      ? value
+      : redactString(value);
   }
-  if (value === null || typeof value !== 'object') return value;
+  if (value === null || typeof value !== "object") return value;
   // A value that contains itself would recurse until the stack overflows, and the throw would
   // escape from the logger call into whatever code was reporting a problem.
   if (ancestors.has(value)) return CIRCULAR;
@@ -109,15 +119,16 @@ function redactValue(
 }
 
 /** Scrubs identifiers and secrets from log records. Holds no state. */
-export const Redact = {
+export class Redact {
   /**
    * Returns a deep copy; the input is not mutated, so an `unredacted` provider
    * in the same dispatch still receives the original.
    *
    * @req FR:logging/redact.@api
    * @req FR:logging/redact.record
+   * @req FR:logging/redact.copy
    */
-  record(record: LogRecord): LogRecord {
+  static record(record: LogRecord): LogRecord {
     const out: LogRecord = {
       source: record.source,
       action: record.action,
@@ -131,7 +142,7 @@ export const Redact = {
       out.data = redactValue(record.data, null) as Record<string, unknown>;
     }
     return out;
-  },
+  }
 
   /**
    * Shares the redaction ruleset, so it is intentionally **at least as strict**
@@ -142,7 +153,7 @@ export const Redact = {
    *
    * @req FR:logging/redact.contains
    */
-  containsRedactable(value: unknown): boolean {
+  static containsRedactable(value: unknown): boolean {
     return containsRedactable(value);
-  },
-};
+  }
+}

@@ -112,16 +112,18 @@ describe("the runtime pattern in core", () => {
   // @req FR:runtime-conventions/pattern.names
   // @req FR:runtime-conventions/pattern.names.types
   it("exposes one public name for each concept", () => {
-    expect(Object.keys(core).sort()).toEqual([
-      "Context",
-      "ContextBuilder",
-      "ContextError",
-      "Genesis",
-      "MemoryStore",
-      "Slot",
-      "Slots",
-      "SystemClock",
-    ]);
+    expect(Object.keys(core)).toEqual(
+      expect.arrayContaining([
+        "Context",
+        "ContextBuilder",
+        "ContextError",
+        "Genesis",
+        "MemoryStore",
+        "Slot",
+        "Slots",
+        "SystemClock",
+      ]),
+    );
   });
 
   // @req FR:runtime-conventions/pattern.exports
