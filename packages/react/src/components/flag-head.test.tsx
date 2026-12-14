@@ -5,7 +5,9 @@ import { describe, expect, it } from "vitest";
 import { Flag, Head, Button } from "../index";
 
 describe("Flag", () => {
-  // @req FR:react/components.flag.status
+  // @req FR:component-flag/props.@component
+  // @req FR:component-flag/props.status
+  // @req FR:component-flag/access.label
   it("renders neutral with no status class and an icon plus label", () => {
     const { container } = render(<Flag>Pending</Flag>);
     const flag = container.firstElementChild!;
@@ -18,7 +20,7 @@ describe("Flag", () => {
     expect(screen.getByText("Pending")).toHaveClass("gen-flag__label");
   });
 
-  // @req FR:react/components.flag.status
+  // @req FR:component-flag/props.status
   it.each([
     ["success", "gen-flag--success"],
     ["info", "gen-flag--info"],
@@ -30,8 +32,8 @@ describe("Flag", () => {
     expect(container.firstElementChild).toHaveClass("gen-flag", cls);
   });
 
-  // @req FR:react/components.flag.size
-  // @req FR:react/components.flag.emphasis
+  // @req FR:component-flag/props.size
+  // @req FR:component-flag/props.emphasis
   it("maps size and emphasis", () => {
     const { container } = render(
       <Flag status="success" size="compact" emphasis="quiet">
@@ -44,7 +46,7 @@ describe("Flag", () => {
     );
   });
 
-  // @req FR:react/components.flag.emphasis
+  // @req FR:component-flag/props.emphasis.edge
   it("keeps the edge of an intelligence flag when quiet is set", () => {
     const { container } = render(
       <Flag status="intelligence" emphasis="quiet">
@@ -55,7 +57,7 @@ describe("Flag", () => {
     expect(container.firstElementChild).not.toHaveClass("gen-flag--quiet");
   });
 
-  // @req FR:react/components.flag.icon
+  // @req FR:component-flag/props.icon
   it("replaces the icon", () => {
     const { container } = render(
       <Flag icon={<i data-testid="own" />}>Label</Flag>,
@@ -64,18 +66,27 @@ describe("Flag", () => {
     expect(container.querySelector("svg")).toBeNull();
   });
 
-  // @req FR:react/components.flag.static
-  it("is not interactive and passes native attributes", () => {
-    render(<Flag title="Status">Label</Flag>);
+  // @req FR:component-flag/access.static
+  it("is not interactive", () => {
+    const { container } = render(<Flag>Label</Flag>);
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(container.querySelector("[tabindex], a, button")).toBeNull();
+  });
+
+  // @req FR:component-flag/props.passthrough
+  it("passes native attributes to its root element", () => {
+    render(<Flag title="Status">Label</Flag>);
     expect(screen.getByTitle("Status")).toHaveClass("gen-flag");
   });
 });
 
 describe("Head", () => {
-  // @req FR:react/components.head.level
-  // @req FR:react/components.head.breadcrumb
-  // @req FR:react/access.head
+  // @req FR:component-head/props.@component
+  // @req FR:component-head/props.set
+  // @req FR:component-head/props.level.default
+  // @req FR:component-head/props.breadcrumb
+  // @req FR:component-head/access.breadcrumb
+  // @req FR:component-head/access.current
   it("renders a page head with a named breadcrumb and a current page", () => {
     const { container } = render(
       <Head
@@ -111,8 +122,8 @@ describe("Head", () => {
     expect(container.querySelector(".gen-head__meta")).not.toBeNull();
   });
 
-  // @req FR:react/components.head.variant
-  // @req FR:react/components.head.level
+  // @req FR:component-head/props.variant
+  // @req FR:component-head/props.level.default
   it("renders a section head at level 2 by default", () => {
     const { container } = render(<Head variant="section" title="Open" />);
     expect(container.firstElementChild).toHaveClass(
@@ -122,12 +133,13 @@ describe("Head", () => {
     expect(screen.getByRole("heading", { level: 2 })).toBeInTheDocument();
   });
 
+  // @req FR:component-head/props.level
   it("honors an explicit level", () => {
     render(<Head title="T" level={3} />);
     expect(screen.getByRole("heading", { level: 3 })).toBeInTheDocument();
   });
 
-  // @req FR:react/components.head.intelligence
+  // @req FR:component-head/props.intelligence
   it("adds the wash for contextual intelligence", () => {
     const { container } = render(
       <Head title="Draft" intelligence="contextual" />,
@@ -135,8 +147,9 @@ describe("Head", () => {
     expect(container.firstElementChild).toHaveClass("gen-head--wash");
   });
 
-  // @req FR:react/components.head.state
-  // @req FR:react/access.head
+  // @req FR:component-head/props.state
+  // @req FR:component-head/access.busy
+  // @req FR:component-head/access.busy.label
   it("shows skeletons and a spoken label while loading", () => {
     const { container } = render(
       <Head title="Hidden" state="loading" loadingLabel="Loading request" />,
@@ -150,8 +163,8 @@ describe("Head", () => {
     expect(screen.queryByText("Hidden")).toBeNull();
   });
 
-  // @req FR:react/components.head.state
-  // @req FR:react/access.head
+  // @req FR:component-head/props.state
+  // @req FR:component-head/access.error
   it("announces an error", () => {
     const { container } = render(
       <Head title="Review request" state="error" error="Approval failed." />,
@@ -164,8 +177,16 @@ describe("Head", () => {
   });
 });
 
+describe("Head attributes", () => {
+  // @req FR:component-head/props.passthrough
+  it("passes native attributes to its root element", () => {
+    render(<Head title="T" id="top" data-x="1" />);
+    expect(document.getElementById("top")).toHaveAttribute("data-x", "1");
+  });
+});
+
 describe("flag and head CSS", () => {
-  // @req FR:react/css.roles
+  // @req FR:sdk-css/css.roles
   it.each(["flag.css", "head.css"])("%s reads role values only", (file) => {
     const css = readFileSync(
       resolve(process.cwd(), "src/css", file),
@@ -174,6 +195,6 @@ describe("flag and head CSS", () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
     expect(css).not.toMatch(/--gen-color-(?:accent|ramp|neutral)-/);
     for (const m of css.matchAll(/var\((--[\w-]+)/g))
-      expect(m[1]).toMatch(/^--(gen-|flag-|head-)/);
+      expect(m[1]).toMatch(/^--gen-/);
   });
 });

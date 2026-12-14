@@ -13,17 +13,27 @@ export interface HeadProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
   title: ReactNode;
   /** Heading level of the title. Default 1 for a page head, 2 for a section head. */
   level?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** @req FR:component-head/props.variant */
   variant?: "page" | "section";
-  /** Trail of locations. The last item is the current page. */
+  /**
+   * Trail of locations. The last item is the current page.
+   * @req FR:component-head/props.breadcrumb
+   */
   breadcrumb?: HeadCrumb[];
   /** Page-level actions, such as Button elements. */
   actions?: ReactNode;
   description?: ReactNode;
   /** Ids, status flags, and times. */
   meta?: ReactNode;
-  /** `contextual` adds a restrained wash for intelligence-authored content. */
+  /**
+   * `contextual` adds a restrained wash for intelligence-authored content.
+   * @req FR:component-head/props.intelligence
+   */
   intelligence?: "none" | "contextual";
-  /** `loading` shows skeletons; `error` shows `error` beside the title. */
+  /**
+   * `loading` shows skeletons; `error` shows `error` beside the title.
+   * @req FR:component-head/props.state
+   */
   state?: "default" | "loading" | "error";
   /** Message announced when `state` is `error`. */
   error?: ReactNode;
@@ -35,8 +45,17 @@ export interface HeadProps extends Omit<HTMLAttributes<HTMLElement>, "title"> {
 
 /**
  * Page or section head: breadcrumb, title, actions, description, and metadata.
- * @req FR:react/components.head
- * @req FR:react/access.head
+ * @req FR:component-head/props.@component
+ * @req FR:component-head/props.set
+ * @req FR:component-head/props.passthrough
+ * @req FR:component-head/props.level
+ * @req FR:component-head/props.level.default
+ * @req FR:component-head/props.breadcrumb
+ * @req FR:component-head/access.breadcrumb
+ * @req FR:component-head/access.current
+ * @req FR:component-head/access.busy
+ * @req FR:component-head/access.busy.label
+ * @req FR:component-head/access.error
  */
 export function Head({
   title,
@@ -94,7 +113,7 @@ export function Head({
               return (
                 <li key={i} aria-current={last ? "page" : undefined}>
                   {!last && c.href ? (
-                    <a className="gen-link gen-focusable" href={c.href}>
+                    <a className="gen-focusable" href={c.href}>
                       {c.label}
                     </a>
                   ) : (

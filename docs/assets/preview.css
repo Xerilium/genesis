@@ -28,6 +28,11 @@
   cursor: not-allowed;
 }
 
+.gen-flag--loading {
+  inline-size: 72px;
+  background: var(--gen-color-surface-sunken);
+}
+
 .gen-status {
   display: inline-flex;
   align-items: center;

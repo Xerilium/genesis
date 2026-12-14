@@ -33,12 +33,36 @@
 
 .gen-head__crumbs li + li::before {
   content: "";
-  inline-size: 16px;
-  block-size: 16px;
-  margin-inline-end: var(--gen-space-1);
-  background: var(--gen-color-text-tertiary);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.65 3.15a.5.5 0 0 0 0 .7L9.79 8l-4.14 4.15a.5.5 0 0 0 .7.7l4.5-4.5a.5.5 0 0 0 0-.7l-4.5-4.5a.5.5 0 0 0-.7 0'/%3E%3C/svg%3E")
-    center / contain no-repeat;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline: var(--gen-space-1) var(--gen-space-2);
+  border: solid var(--gen-color-text-tertiary);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.gen-head__crumbs li + li:dir(rtl)::before {
+  transform: rotate(135deg);
+}
+
+/* Links in the trail and in the actions read as links */
+.gen-head__crumbs a,
+.gen-head__actions a {
+  border-radius: var(--gen-shape-radius-sm);
+  color: var(--gen-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gen-head__crumbs a:visited,
+.gen-head__actions a:visited {
+  color: var(--gen-color-text-link-visited);
+}
+
+.gen-head__crumbs a:hover,
+.gen-head__actions a:hover {
+  color: var(--gen-color-brand-foreground-hover);
+  text-decoration-thickness: 2px;
 }
 
 .gen-head__crumbs [aria-current="page"] {

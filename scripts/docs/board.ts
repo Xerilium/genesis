@@ -15,6 +15,7 @@ const flag = (status: string, size = "default", emphasis = "default") =>
   R.flag.render({ status, size, emphasis });
 
 export const boardPages: PageDef[] = [
+  // @req FR:component-list/page.@doc
   {
     group: "Components",
     id: "list-row",
@@ -24,6 +25,7 @@ export const boardPages: PageDef[] = [
       "One item in a list: a title link, quiet metadata, status, and row actions.",
     kind: "component",
   },
+  // @req FR:component-head/page.@doc
   {
     group: "Components",
     id: "head",
@@ -33,6 +35,7 @@ export const boardPages: PageDef[] = [
       "The top of a page or section: location, title, actions, and metadata, with no container.",
     kind: "component",
   },
+  // @req FR:component-split-button/page.@doc
   {
     group: "Components",
     id: "split-button",
@@ -41,6 +44,7 @@ export const boardPages: PageDef[] = [
     blurb: "One main action with a menu of related actions beside it.",
     kind: "component",
   },
+  // @req FR:component-menu/page.@doc
   {
     group: "Components",
     id: "action-menu",
@@ -50,6 +54,7 @@ export const boardPages: PageDef[] = [
       "A floating list of actions that opens from a trigger and closes on a choice.",
     kind: "component",
   },
+  // @req FR:component-pill/page.@doc
   {
     group: "Components",
     id: "filter-pills",
@@ -59,6 +64,7 @@ export const boardPages: PageDef[] = [
       "Toggle a view on or off, or show an applied filter that people can edit and remove.",
     kind: "component",
   },
+  // @req FR:component-flag/page.@doc
   {
     group: "Components",
     id: "flag",
@@ -68,6 +74,7 @@ export const boardPages: PageDef[] = [
       "A small status marker with an icon and a label. It reports state and takes no input.",
     kind: "component",
   },
+  // @req FR:component-toast/page.@doc
   {
     group: "Components",
     id: "toast",
@@ -102,7 +109,7 @@ export const board: Record<string, Cfg> = {
         ),
       ),
     pg: ["list-row"],
-    states: [["row", "state", "Row states"]],
+    states: [["list-row", "state", "Row states"]],
     embeds: [
       ["list-row", "Content"],
       ["list-row", "States"],
@@ -178,8 +185,8 @@ export const board: Record<string, Cfg> = {
     pairs: [
       {
         title: "Mark the current location",
-        do: '<ol class="gen-head__crumbs"><li><a class="gen-link gen-focusable" href="#">Workspace</a></li><li><a class="gen-link gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol>',
-        dont: '<ol class="gen-head__crumbs"><li><a class="gen-link gen-focusable" href="#">Workspace</a></li><li><a class="gen-link gen-focusable" href="#">Requests</a></li><li><a class="gen-link gen-focusable" href="#">REQ-1042</a></li></ol>',
+        do: '<ol class="gen-head__crumbs"><li><a class="gen-focusable" href="#">Workspace</a></li><li><a class="gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol>',
+        dont: '<ol class="gen-head__crumbs"><li><a class="gen-focusable" href="#">Workspace</a></li><li><a class="gen-focusable" href="#">Requests</a></li><li><a class="gen-focusable" href="#">REQ-1042</a></li></ol>',
         dc: "Mark the last crumb as the current page and do not link it.",
         nc: "Do not link the current page or tell it apart by color alone.",
       },
@@ -224,7 +231,7 @@ export const board: Record<string, Cfg> = {
         "Use the contextual wash only on content that intelligence wrote. The wash is a tint, never a gradient fill.",
       ],
     ],
-    classes: ["gen-head", "gen-alert", "gen-link"],
+    classes: ["gen-head", "gen-alert"],
     related: ["action-menu", "flag", "split-button"],
   },
   "split-button": {

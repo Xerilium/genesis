@@ -310,7 +310,9 @@ const input = {
 };
 
 /* ---------- Flag ---------- */
-const flag = {
+// @req FR:component-flag/playground.@playground
+// @req FR:component-flag/playground.names
+export const flag = {
   title: "Flag",
   controls: [
     {
@@ -574,6 +576,8 @@ const pill = {
 };
 
 /* ---------- Head ---------- */
+// @req FR:component-head/playground.@playground
+// @req FR:component-head/playground.names
 const head = {
   title: "Head",
   controls: [
@@ -631,14 +635,14 @@ const head = {
     const tag = section ? "h2" : "h1";
     const crumbs = section
       ? ""
-      : '<nav aria-label="Breadcrumb"><ol class="gen-head__crumbs"><li><a class="gen-link gen-focusable" href="#">Workspace</a></li><li><a class="gen-link gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol></nav>';
+      : '<nav aria-label="Breadcrumb"><ol class="gen-head__crumbs"><li><a class="gen-focusable" href="#">Workspace</a></li><li><a class="gen-focusable" href="#">Requests</a></li><li aria-current="page">REQ-1042</li></ol></nav>';
     const title = section
       ? "Open requests"
       : ai
         ? "Draft summary"
         : "Review request";
     const actions = section
-      ? '<a class="gen-link gen-focusable" href="#">View all</a>'
+      ? '<a class="gen-focusable" href="#">View all</a>'
       : `<button type="button" class="gen-btn gen-focusable"><span class="gen-btn__label">${ai ? "Edit" : "Share"}</span></button><button type="button" class="gen-btn gen-btn--primary gen-focusable"><span class="gen-btn__label">${ai ? "Accept draft" : "Approve"}</span></button>`;
     const alert =
       s.state === "error"

@@ -11,12 +11,22 @@ export type FlagStatus =
   | "intelligence";
 
 export interface FlagProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Meaning of the flag. `intelligence` marks provenance, not status. */
+  /**
+   * Meaning of the flag. `intelligence` marks provenance, not status.
+   * @req FR:component-flag/props.status
+   */
   status?: FlagStatus;
+  /** @req FR:component-flag/props.size */
   size?: "default" | "compact";
-  /** `quiet` drops the background and keeps the icon and label. */
+  /**
+   * `quiet` drops the background and keeps the icon and label.
+   * @req FR:component-flag/props.emphasis
+   */
   emphasis?: "default" | "quiet";
-  /** Replaces the icon of the status. */
+  /**
+   * Replaces the icon of the status.
+   * @req FR:component-flag/props.icon
+   */
   icon?: ReactNode;
   /** Text label. Required: color and icon alone carry no meaning. */
   children: ReactNode;
@@ -24,8 +34,10 @@ export interface FlagProps extends HTMLAttributes<HTMLSpanElement> {
 
 /**
  * Non-interactive status marker with an icon and a text label.
- * @req FR:react/components.flag
- * @req FR:react/access.flag
+ * @req FR:component-flag/props.@component
+ * @req FR:component-flag/props.passthrough
+ * @req FR:component-flag/access.label
+ * @req FR:component-flag/access.static
  */
 export function Flag({
   status = "neutral",
@@ -44,6 +56,7 @@ export function Flag({
         status !== "neutral" &&
           `gen-flag--${status === "intelligence" ? "ai" : status}`,
         size === "compact" && "gen-flag--compact",
+        // @req FR:component-flag/props.emphasis.edge
         // Intelligence provenance always keeps its edge.
         emphasis === "quiet" && status !== "intelligence" && "gen-flag--quiet",
         className,
