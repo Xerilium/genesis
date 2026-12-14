@@ -1,6 +1,6 @@
-import type { Context } from '../context/context.js';
-import { Slots } from '../context/slots.js';
-import { I18nSlots } from './slots.js';
+import type { Context } from "../context/context.js";
+import { Slots } from "../context/slots.js";
+import { I18nSlots } from "./slots.js";
 
 // RTL note: the `Intl`-produced outputs below are CLDR-correct for any locale, but the
 // custom-assembled markers (compact suffixes K/M/B/T/Q, `Q#`, the `<0.01` marker) bypass
@@ -11,9 +11,9 @@ import { I18nSlots } from './slots.js';
 // at the RENDER site instead -- wrap the value in `<bdi>` (or `unicode-bidi: isolate`)
 // where it's actually painted into RTL-capable prose.
 
-const REGION_KEY = 'i18n.region';
-const DEFAULT_REGION = 'en-US';
-const SOURCE = 'I18n';
+const REGION_KEY = "i18n.region";
+const DEFAULT_REGION = "en-US";
+const SOURCE = "I18n";
 
 interface DateRange {
   start: Date;
@@ -32,7 +32,7 @@ interface PercentOptions extends NumberOptions {
 
 interface DateOptions {
   // `full` upgrades the compact label to full month names with the year always shown.
-  style?: 'compact' | 'full';
+  style?: "compact" | "full";
   // Year context for a FULL-CALENDAR-PERIOD label only (a whole month/quarter/year) —
   // `Jul 2026`, not a bare `Jul`. Orthogonal to `style`: the month name stays
   // short. Day-span and single-day labels are untouched (they already name their period).
@@ -57,30 +57,40 @@ interface DateOptions {
 // @req FR:i18n/format.number
 const DIGIT_BUDGET = 5;
 
-type CompactRange = { ceiling: number; divisor: number; decimals: number; suffix: string };
+type CompactRange = {
+  ceiling: number;
+  divisor: number;
+  decimals: number;
+  suffix: string;
+};
 
 // The exact-value range renders a value at full precision, so its ceiling is whatever keeps
 // the render inside the digit budget: the integer part may occupy at most
 // `DIGIT_BUDGET - decimals` digits (2 decimals → below 1,000 → `999.99`, 5 digits).
 // @req FR:i18n/format.number.ranges
 function exactRange(decimals: number): CompactRange {
-  return { ceiling: 10 ** (DIGIT_BUDGET - decimals), divisor: 1, decimals, suffix: '' };
+  return {
+    ceiling: 10 ** (DIGIT_BUDGET - decimals),
+    divisor: 1,
+    decimals,
+    suffix: "",
+  };
 }
 
 // Compact ranges ordered ascending; the first whose ceiling exceeds the value wins. The
 // exact-value range is prepended by `rangesFor` — this table is everything above it.
 // @req FR:i18n/format.number.ranges
 const COMPACT_RANGES: CompactRange[] = [
-  { ceiling: 1e5, divisor: 1, decimals: 0, suffix: '' },
-  { ceiling: 1e6, divisor: 1e3, decimals: 1, suffix: 'K' },
-  { ceiling: 1e7, divisor: 1e6, decimals: 2, suffix: 'M' },
-  { ceiling: 1e9, divisor: 1e6, decimals: 1, suffix: 'M' },
-  { ceiling: 1e10, divisor: 1e9, decimals: 2, suffix: 'B' },
-  { ceiling: 1e12, divisor: 1e9, decimals: 1, suffix: 'B' },
-  { ceiling: 1e13, divisor: 1e12, decimals: 2, suffix: 'T' },
-  { ceiling: 1e15, divisor: 1e12, decimals: 1, suffix: 'T' },
-  { ceiling: 1e16, divisor: 1e15, decimals: 2, suffix: 'Q' },
-  { ceiling: 1e18, divisor: 1e15, decimals: 1, suffix: 'Q' },
+  { ceiling: 1e5, divisor: 1, decimals: 0, suffix: "" },
+  { ceiling: 1e6, divisor: 1e3, decimals: 1, suffix: "K" },
+  { ceiling: 1e7, divisor: 1e6, decimals: 2, suffix: "M" },
+  { ceiling: 1e9, divisor: 1e6, decimals: 1, suffix: "M" },
+  { ceiling: 1e10, divisor: 1e9, decimals: 2, suffix: "B" },
+  { ceiling: 1e12, divisor: 1e9, decimals: 1, suffix: "B" },
+  { ceiling: 1e13, divisor: 1e12, decimals: 2, suffix: "T" },
+  { ceiling: 1e15, divisor: 1e12, decimals: 1, suffix: "T" },
+  { ceiling: 1e16, divisor: 1e15, decimals: 2, suffix: "Q" },
+  { ceiling: 1e18, divisor: 1e15, decimals: 1, suffix: "Q" },
 ];
 
 // The full ascending range list: the exact-value range, then the compact ranges.
@@ -118,7 +128,9 @@ function denoise(value: number): number {
  *
  * @req FR:i18n/format.number.negative-zero
  */
-const NO_NEGATIVE_ZERO = { signDisplay: 'negative' } as unknown as Intl.NumberFormatOptions;
+const NO_NEGATIVE_ZERO = {
+  signDisplay: "negative",
+} as unknown as Intl.NumberFormatOptions;
 
 /**
  * The English empty-cell dash: the one literal every surface falls back to when i18n has
@@ -128,7 +140,7 @@ const NO_NEGATIVE_ZERO = { signDisplay: 'negative' } as unknown as Intl.NumberFo
  *
  * @req FR:i18n/format.@const.empty-cell
  */
-export const EMPTY_CELL_LABEL_EN = '--';
+export const EMPTY_CELL_LABEL_EN = "--";
 
 /**
  * The custom-assembled marker path prepends the sign itself, so it must not fall back to
@@ -138,7 +150,9 @@ export const EMPTY_CELL_LABEL_EN = '--';
  */
 function minusSign(locale: string): string {
   // Formatting -1 always yields a `minusSign` part in every locale.
-  return new Intl.NumberFormat(locale).formatToParts(-1).find((p) => p.type === 'minusSign')!.value;
+  return new Intl.NumberFormat(locale)
+    .formatToParts(-1)
+    .find((p) => p.type === "minusSign")!.value;
 }
 
 /** The smallest representable amount for a number with `digits` decimals (2 → 0.01). */
@@ -169,17 +183,18 @@ function zonedParts(
       lastDay: new Date(year, month + 1, 0).getDate(),
     };
   }
-  const fmt = new Intl.DateTimeFormat('en-US', {
+  const fmt = new Intl.DateTimeFormat("en-US", {
     timeZone: tz,
-    year: 'numeric',
-    month: 'numeric',
-    day: 'numeric',
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
   });
   const parts = fmt.formatToParts(d);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)!.value);
-  const year = get('year');
-  const month = get('month') - 1; // 0-indexed to match Date.getMonth()
-  const day = get('day');
+  const get = (type: string) =>
+    Number(parts.find((p) => p.type === type)!.value);
+  const year = get("year");
+  const month = get("month") - 1; // 0-indexed to match Date.getMonth()
+  const day = get("day");
   // Last day of this zone's month: probe a UTC instant late on the 28th-31st of the zone's
   // month and read its day back through the same zone, taking the max we see. This avoids
   // having to know the zone's offset to construct the "last instant of the month" directly.
@@ -189,19 +204,20 @@ function zonedParts(
     // (no zone offset exceeds 14 hours), so reading it back gives the zone's day-of-month.
     const probe = new Date(Date.UTC(year, month, probeDay, 12));
     const probeParts = fmt.formatToParts(probe);
-    const probeMonth = Number(probeParts.find((p) => p.type === 'month')!.value) - 1;
+    const probeMonth =
+      Number(probeParts.find((p) => p.type === "month")!.value) - 1;
     if (probeMonth !== month) break;
-    lastDay = Number(probeParts.find((p) => p.type === 'day')!.value);
+    lastDay = Number(probeParts.find((p) => p.type === "day")!.value);
   }
   return { year, month, day, lastDay };
 }
 
 // Languages whose short month is not an abbreviation of the full name (Arabic renders
 // the full name), so cutting it to three characters would be unreadable.
-const NATIVE_MONTH_LANGS: readonly string[] = ['ar'];
+const NATIVE_MONTH_LANGS: readonly string[] = ["ar"];
 
 function mmm(native: string): string {
-  return Array.from(native.replace(/\.$/, '')).slice(0, 3).join('');
+  return Array.from(native.replace(/\.$/, "")).slice(0, 3).join("");
 }
 
 /**
@@ -211,13 +227,13 @@ function mmm(native: string): string {
  */
 const ELAPSED_UNITS: readonly {
   readonly ms: number;
-  readonly unit: 'week' | 'day' | 'hour' | 'minute' | 'second';
+  readonly unit: "week" | "day" | "hour" | "minute" | "second";
 }[] = [
-  { ms: 7 * 24 * 60 * 60 * 1000, unit: 'week' },
-  { ms: 24 * 60 * 60 * 1000, unit: 'day' },
-  { ms: 60 * 60 * 1000, unit: 'hour' },
-  { ms: 60 * 1000, unit: 'minute' },
-  { ms: 1000, unit: 'second' },
+  { ms: 7 * 24 * 60 * 60 * 1000, unit: "week" },
+  { ms: 24 * 60 * 60 * 1000, unit: "day" },
+  { ms: 60 * 60 * 1000, unit: "hour" },
+  { ms: 60 * 1000, unit: "minute" },
+  { ms: 1000, unit: "second" },
 ];
 
 /** Formats numbers, percents, dates, elapsed times, and clock times for the configured region. */
@@ -267,10 +283,12 @@ export class Format {
        *   unknown tag (`zz-ZZ`) would silently best-fit to the runtime's browser locale.
        * Action: log and fall back to the default region; the cache keeps this to once per value.
        */
-      this.context.get(I18nSlots.logger).warn(SOURCE, 'ResolveRegion', 'RegionInvalid', {
-        exception: error,
-        region: configured,
-      });
+      this.context
+        .get(I18nSlots.logger)
+        .warn(SOURCE, "ResolveRegion", "RegionInvalid", {
+          exception: error,
+          region: configured,
+        });
       return DEFAULT_REGION;
     }
   }
@@ -295,7 +313,7 @@ export class Format {
    */
   #nonFinite(): string {
     const active = this.context.get(I18nSlots.active);
-    return active.resolveString('Common.emptyCell') || EMPTY_CELL_LABEL_EN;
+    return active.resolveString("Common.emptyCell") || EMPTY_CELL_LABEL_EN;
   }
 
   // @req FR:i18n/format.number
@@ -303,7 +321,7 @@ export class Format {
     // @req FR:i18n/format.number.sign — the sign sits outside the width budget. It is prepended by
     // hand (every path below formats the MAGNITUDE), so the character has to come from the locale:
     // sv-SE writes U+2212, and an ASCII hyphen here would diverge from Intl's own negatives.
-    const sign = value < 0 ? minusSign(this.getRegion()) : '';
+    const sign = value < 0 ? minusSign(this.getRegion()) : "";
     const magnitude = Math.abs(value);
 
     // @req FR:i18n/format.number.small — the bare-number floor. The threshold renders through
@@ -339,8 +357,12 @@ export class Format {
    */
   formatPercent(value: number, options?: PercentOptions): string {
     // Composed from the split form so the two can never disagree about the sign's placement.
-    const { value: text, sign, signPosition } = this.formatPercentParts(value, options);
-    return signPosition === 'Prefix' ? `${sign}${text}` : `${text}${sign}`;
+    const {
+      value: text,
+      sign,
+      signPosition,
+    } = this.formatPercentParts(value, options);
+    return signPosition === "Prefix" ? `${sign}${text}` : `${text}${sign}`;
   }
 
   /**
@@ -350,10 +372,10 @@ export class Format {
   formatPercentParts(
     value: number,
     options?: PercentOptions,
-  ): { value: string; sign: string; signPosition: 'Prefix' | 'Suffix' } {
+  ): { value: string; sign: string; signPosition: "Prefix" | "Suffix" } {
     // @req FR:i18n/format.number.non-finite — the dash stands alone, with no percent sign.
     if (!Number.isFinite(value)) {
-      return { value: this.#nonFinite(), sign: '', signPosition: 'Suffix' };
+      return { value: this.#nonFinite(), sign: "", signPosition: "Suffix" };
     }
     // @req FR:i18n/format.percent.decimals — `precision` pins both bounds (exactly N decimals);
     // `maxPrecision` moves only the upper bound, and Intl then drops trailing zero decimals.
@@ -363,18 +385,18 @@ export class Format {
     const min = options?.precision ?? 0;
     const parts = new Intl.NumberFormat(this.getRegion(), {
       ...NO_NEGATIVE_ZERO,
-      style: 'percent',
+      style: "percent",
       minimumFractionDigits: min,
       maximumFractionDigits: max,
     }).formatToParts(denoise(value));
 
-    const signIndex = parts.findIndex((p) => p.type === 'percentSign');
-    const numberIndex = parts.findIndex((p) => p.type === 'integer');
-    const signPosition = signIndex < numberIndex ? 'Prefix' : 'Suffix';
+    const signIndex = parts.findIndex((p) => p.type === "percentSign");
+    const numberIndex = parts.findIndex((p) => p.type === "integer");
+    const signPosition = signIndex < numberIndex ? "Prefix" : "Suffix";
 
-    let text = '';
-    let sign = '';
-    if (signPosition === 'Prefix') {
+    let text = "";
+    let sign = "";
+    if (signPosition === "Prefix") {
       // A prefix locale writes EVERYTHING ahead of the digits — the percent sign, its spacing
       // literal, and (for a negative share) the minus sign — so the whole leading run is the
       // sign block. The minus in particular must ride the sign, not the value: `sign` is what
@@ -394,7 +416,8 @@ export class Format {
       // bracketing pair across a surface's two spans, breaking the bidi isolation the marks
       // provide.
       // @req FR:i18n/format.percent.parts
-      const start = parts[signIndex - 1]?.type === 'literal' ? signIndex - 1 : signIndex;
+      const start =
+        parts[signIndex - 1]?.type === "literal" ? signIndex - 1 : signIndex;
       parts.forEach((part, index) => {
         if (index >= start) sign += part.value;
         else text += part.value;
@@ -416,19 +439,29 @@ export class Format {
     const cached = this.#mmmCache.get(region);
     if (cached !== undefined) return cached;
     let names: Map<string, string> | null = null;
-    if (!NATIVE_MONTH_LANGS.includes(region.split('-')[0]!.toLowerCase())) {
+    if (!NATIVE_MONTH_LANGS.includes(region.split("-")[0]!.toLowerCase())) {
       names = new Map();
       const seen = new Map<string, number>();
       const formats = [
-        new Intl.DateTimeFormat(region, { month: 'short', timeZone: 'UTC' }),
-        new Intl.DateTimeFormat(region, { month: 'short', day: 'numeric', timeZone: 'UTC' }),
-        new Intl.DateTimeFormat(region, { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+        new Intl.DateTimeFormat(region, { month: "short", timeZone: "UTC" }),
+        new Intl.DateTimeFormat(region, {
+          month: "short",
+          day: "numeric",
+          timeZone: "UTC",
+        }),
+        new Intl.DateTimeFormat(region, {
+          month: "short",
+          year: "numeric",
+          timeZone: "UTC",
+        }),
       ];
       for (let m = 0; m < 12 && names; m++) {
         const day = new Date(Date.UTC(2026, m, 15));
         for (const fmt of formats) {
           // Every format here asks for a month, so the part is always present.
-          const native = fmt.formatToParts(day).find((p) => p.type === 'month')!.value;
+          const native = fmt
+            .formatToParts(day)
+            .find((p) => p.type === "month")!.value;
           const short = mmm(native);
           if ((seen.get(short) ?? m) !== m) {
             names = null;
@@ -447,11 +480,16 @@ export class Format {
    * Join date parts, rendering each short month name as `Mmm` (see `#mmmNames`).
    * @req FR:i18n/format.date.mmm
    */
-  joinMmmParts(parts: readonly Intl.DateTimeFormatPart[], region = this.getRegion()): string {
+  joinMmmParts(
+    parts: readonly Intl.DateTimeFormatPart[],
+    region = this.getRegion(),
+  ): string {
     const names = this.#mmmNames(region);
     return parts
-      .map((p) => (p.type === 'month' && names ? (names.get(p.value) ?? p.value) : p.value))
-      .join('');
+      .map((p) =>
+        p.type === "month" && names ? (names.get(p.value) ?? p.value) : p.value,
+      )
+      .join("");
   }
 
   // Render a single date or date range through Intl so month names and field order
@@ -467,14 +505,16 @@ export class Format {
     full: boolean,
     timeZone?: string,
   ): string {
-    const opts: Intl.DateTimeFormatOptions = { month: full ? 'long' : 'short' };
-    if (withDay) opts.day = 'numeric';
-    if (withYear) opts.year = 'numeric';
+    const opts: Intl.DateTimeFormatOptions = { month: full ? "long" : "short" };
+    if (withDay) opts.day = "numeric";
+    if (withYear) opts.year = "numeric";
     if (timeZone) opts.timeZone = timeZone;
     const fmt = new Intl.DateTimeFormat(this.getRegion(), opts);
     if (full) return end ? fmt.formatRange(start, end) : fmt.format(start);
     // @req FR:i18n/format.date.mmm
-    return this.joinMmmParts(end ? fmt.formatRangeToParts(start, end) : fmt.formatToParts(start));
+    return this.joinMmmParts(
+      end ? fmt.formatRangeToParts(start, end) : fmt.formatToParts(start),
+    );
   }
 
   // @req FR:i18n/format.@api.date
@@ -485,19 +525,27 @@ export class Format {
     // opts in with 'local', which resolves to `undefined` so zonedParts/intlDate fall through
     // to their local-getter path.
     // @req FR:i18n/format.date.timezone.local
-    const tz = options?.timeZone === 'local' ? undefined : (options?.timeZone ?? 'UTC');
+    const tz =
+      options?.timeZone === "local" ? undefined : (options?.timeZone ?? "UTC");
     // Current year is resolved in the same zone as the rest of the decisions, so a date that
     // falls outside the runtime-local year but inside the supplied zone's year (and vice versa)
     // is classified correctly.
     // @req FR:i18n/format.date.now
     const thisYear = zonedParts(options?.now ?? this.#now(), tz).year;
     // @req FR:i18n/format.date.full
-    const full = options?.style === 'full';
+    const full = options?.style === "full";
 
     if (!isRange(value)) {
       const parts = zonedParts(value, tz);
       // `full` always shows the year; otherwise only when the date is outside the current year.
-      return this.#intlDate(value, null, full || parts.year !== thisYear, true, full, tz);
+      return this.#intlDate(
+        value,
+        null,
+        full || parts.year !== thisYear,
+        true,
+        full,
+        tz,
+      );
     }
 
     // @req FR:i18n/format.date.inverted
@@ -553,10 +601,16 @@ export class Format {
     }
 
     // Full quarter(s) — Q# is a fixed marker; the year suffix follows the show-year rule.
-    if (wholeStart && wholeEnd && sParts.month % 3 === 0 && eParts.month % 3 === 2) {
+    if (
+      wholeStart &&
+      wholeEnd &&
+      sParts.month % 3 === 0 &&
+      eParts.month % 3 === 2
+    ) {
       const sQ = this.#digits(Math.floor(sParts.month / 3) + 1);
       const eQ = this.#digits(Math.floor(eParts.month / 3) + 1);
-      if (sParts.year === eParts.year && sQ === eQ) return withYear ? `Q${sQ} ${sYear}` : `Q${sQ}`;
+      if (sParts.year === eParts.year && sQ === eQ)
+        return withYear ? `Q${sQ} ${sYear}` : `Q${sQ}`;
       if (sParts.year === eParts.year) {
         return withYear ? `Q${sQ}-Q${eQ} ${sYear}` : `Q${sQ}-Q${eQ}`;
       }
@@ -565,12 +619,27 @@ export class Format {
 
     // Full month(s) — month name from the locale, no day component.
     if (wholeStart && wholeEnd) {
-      const oneMonth = sParts.year === eParts.year && sParts.month === eParts.month;
-      return this.#intlDate(start, oneMonth ? null : end, withYear, false, full, tz);
+      const oneMonth =
+        sParts.year === eParts.year && sParts.month === eParts.month;
+      return this.#intlDate(
+        start,
+        oneMonth ? null : end,
+        withYear,
+        false,
+        full,
+        tz,
+      );
     }
 
     // Day span (or single day) — Intl.formatRange collapses shared parts per locale.
-    return this.#intlDate(start, sameDay ? null : end, withYear, true, full, tz);
+    return this.#intlDate(
+      start,
+      sameDay ? null : end,
+      withYear,
+      true,
+      full,
+      tz,
+    );
   }
 
   /**
@@ -606,12 +675,13 @@ export class Format {
     // @req FR:i18n/format.elapsed.floor
     // @req FR:i18n/format.elapsed.now
     const step =
-      ELAPSED_UNITS.find((candidate) => elapsed >= candidate.ms) ?? ELAPSED_UNITS.at(-1)!;
+      ELAPSED_UNITS.find((candidate) => elapsed >= candidate.ms) ??
+      ELAPSED_UNITS.at(-1)!;
     const value = Math.max(0, Math.floor(elapsed / step.ms));
     return new Intl.NumberFormat(this.getRegion(), {
-      style: 'unit',
+      style: "unit",
       unit: step.unit,
-      unitDisplay: 'narrow',
+      unitDisplay: "narrow",
       maximumFractionDigits: 0,
     }).format(value);
   }
@@ -626,19 +696,26 @@ export class Format {
    * @req FR:i18n/format.time
    * @req FR:i18n/format.time.timezone
    */
-  formatTime(value: Date, options?: { withSeconds?: boolean; timeZone?: string }): string {
+  formatTime(
+    value: Date,
+    options?: { withSeconds?: boolean; timeZone?: string },
+  ): string {
     const region = this.getRegion();
     const opts: Intl.DateTimeFormatOptions = {
-      timeStyle: options?.withSeconds ? 'medium' : 'short',
+      timeStyle: options?.withSeconds ? "medium" : "short",
     };
-    const tz = options?.timeZone === 'local' ? undefined : (options?.timeZone ?? 'UTC');
+    const tz =
+      options?.timeZone === "local" ? undefined : (options?.timeZone ?? "UTC");
     if (!tz) return new Intl.DateTimeFormat(region, opts).format(value);
     opts.timeZone = tz;
-    const zone = new Intl.DateTimeFormat(region, { timeZone: tz, timeZoneName: 'short' })
+    const zone = new Intl.DateTimeFormat(region, {
+      timeZone: tz,
+      timeZoneName: "short",
+    })
       .formatToParts(value)
-      .filter((p) => p.type === 'timeZoneName')
+      .filter((p) => p.type === "timeZoneName")
       .map((p) => p.value);
     const time = new Intl.DateTimeFormat(region, opts).format(value);
-    return [time, ...zone].join(' ');
+    return [time, ...zone].join(" ");
   }
 }

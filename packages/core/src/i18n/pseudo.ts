@@ -1,4 +1,4 @@
-import type { PostProcessorModule } from 'i18next';
+import type { PostProcessorModule } from "i18next";
 
 // Pseudotranslation, per Microsoft's globalization guidance:
 // https://learn.microsoft.com/globalization/methodology/pseudolocalization
@@ -16,77 +16,77 @@ import type { PostProcessorModule } from 'i18next';
 // hook-tail letters (U+02A0, U+024A) stand in — still readable as q, still not ASCII `q`.
 // @req FR:i18n/strings.pseudoloc.accent
 const ACCENTS: Record<string, string> = {
-  a: 'á',
-  b: 'ḃ',
-  c: 'ç',
-  d: 'ḋ',
-  e: 'é',
-  f: 'ḟ',
-  g: 'ğ',
-  h: 'ĥ',
-  i: 'í',
-  j: 'ĵ',
-  k: 'ķ',
-  l: 'ĺ',
-  m: 'ḿ',
-  n: 'ñ',
-  o: 'ó',
-  p: 'ṗ',
-  q: 'ʠ',
-  r: 'ŕ',
-  s: 'š',
-  t: 'ţ',
-  u: 'ú',
-  v: 'ṽ',
-  w: 'ŵ',
-  x: 'ẋ',
-  y: 'ý',
-  z: 'ž',
-  A: 'Á',
-  B: 'Ḃ',
-  C: 'Ç',
-  D: 'Ḋ',
-  E: 'É',
-  F: 'Ḟ',
-  G: 'Ğ',
-  H: 'Ĥ',
-  I: 'Í',
-  J: 'Ĵ',
-  K: 'Ķ',
-  L: 'Ĺ',
-  M: 'Ḿ',
-  N: 'Ñ',
-  O: 'Ó',
-  P: 'Ṗ',
-  Q: 'Ɋ',
-  R: 'Ŕ',
-  S: 'Š',
-  T: 'Ţ',
-  U: 'Ú',
-  V: 'Ṽ',
-  W: 'Ŵ',
-  X: 'Ẋ',
-  Y: 'Ý',
-  Z: 'Ž',
+  a: "á",
+  b: "ḃ",
+  c: "ç",
+  d: "ḋ",
+  e: "é",
+  f: "ḟ",
+  g: "ğ",
+  h: "ĥ",
+  i: "í",
+  j: "ĵ",
+  k: "ķ",
+  l: "ĺ",
+  m: "ḿ",
+  n: "ñ",
+  o: "ó",
+  p: "ṗ",
+  q: "ʠ",
+  r: "ŕ",
+  s: "š",
+  t: "ţ",
+  u: "ú",
+  v: "ṽ",
+  w: "ŵ",
+  x: "ẋ",
+  y: "ý",
+  z: "ž",
+  A: "Á",
+  B: "Ḃ",
+  C: "Ç",
+  D: "Ḋ",
+  E: "É",
+  F: "Ḟ",
+  G: "Ğ",
+  H: "Ĥ",
+  I: "Í",
+  J: "Ĵ",
+  K: "Ķ",
+  L: "Ĺ",
+  M: "Ḿ",
+  N: "Ñ",
+  O: "Ó",
+  P: "Ṗ",
+  Q: "Ɋ",
+  R: "Ŕ",
+  S: "Š",
+  T: "Ţ",
+  U: "Ú",
+  V: "Ṽ",
+  W: "Ŵ",
+  X: "Ẋ",
+  Y: "Ý",
+  Z: "Ž",
 };
 
 // U+24EA (⓪) then U+2460..U+2468 (①-⑨).
 // @req FR:i18n/strings.pseudoloc.accent
-const CIRCLED_DIGITS = '⓪①②③④⑤⑥⑦⑧⑨';
+const CIRCLED_DIGITS = "⓪①②③④⑤⑥⑦⑧⑨";
 
 // Greek and Cyrillic padding — non-Latin scripts surface font-handling and clipping bugs that
 // Latin padding would not. Every code point is Greek or Cyrillic (no Latin, no symbols) so even a
 // one-character source, whose padding is a single glyph, still exercises a non-Latin script. Cycled
 // deterministically so the padded run is stable across runs.
 // @req FR:i18n/strings.pseudoloc.expand
-const PAD_ALPHABET = 'ΛΞΦЖЙЩЮ';
+const PAD_ALPHABET = "ΛΞΦЖЙЩЮ";
 
 // Microsoft's heuristic for an English source: real translation grows the string ~40%.
 const EXPANSION_RATIO = 0.4;
 
 // @req FR:i18n/strings.pseudoloc.delimit
-const OPEN = '[';
-const CLOSE = ']';
+const OPEN = "[";
+const CLOSE = "]";
 
 // Markers copied through verbatim and excluded from the expansion budget, so padding scales with
 // the translatable prose rather than with the marker syntax. The copy AROUND and INSIDE a marker
@@ -108,11 +108,11 @@ const VERBATIM = /\{\{[^{}]+\}\}|\{[^{}]+\}|<\/?[A-Za-z0-9_-]+\s*\/?>/g;
 // already-localized glyphs) pass through unchanged.
 // @req FR:i18n/strings.pseudoloc.accent
 function accent(text: string): string {
-  let out = '';
+  let out = "";
   for (const char of text) {
     if (ACCENTS[char]) {
       out += ACCENTS[char];
-    } else if (char >= '0' && char <= '9') {
+    } else if (char >= "0" && char <= "9") {
       out += CIRCLED_DIGITS[Number(char)];
     } else {
       out += char;
@@ -124,18 +124,18 @@ function accent(text: string): string {
 // @req FR:i18n/strings.pseudoloc.expand
 function pad(translatableLength: number): string {
   const needed = Math.ceil(translatableLength * EXPANSION_RATIO);
-  if (needed <= 0) return '';
-  let out = ' ';
+  if (needed <= 0) return "";
+  let out = " ";
   for (let i = 0; i < needed; i++) out += PAD_ALPHABET[i % PAD_ALPHABET.length];
   return out;
 }
 
 // @req FR:i18n/strings.pseudoloc — qps-ploc: Microsoft-standard pseudotranslation for unlocalized-string detection
 export const pseudoPloc: PostProcessorModule = {
-  type: 'postProcessor',
-  name: 'qps-ploc',
+  type: "postProcessor",
+  name: "qps-ploc",
   process(value: string): string {
-    let translated = '';
+    let translated = "";
     let translatableLength = 0;
     let cursor = 0;
 
@@ -161,9 +161,9 @@ export const pseudoPloc: PostProcessorModule = {
 // @req FR:i18n/strings.pseudoloc.empty
 // @req FR:i18n/strings.pseudoloc — qps-empty: blanks every string so any visible text is unlocalized
 export const pseudoEmpty: PostProcessorModule = {
-  type: 'postProcessor',
-  name: 'qps-empty',
+  type: "postProcessor",
+  name: "qps-empty",
   process(): string {
-    return '';
+    return "";
   },
 };

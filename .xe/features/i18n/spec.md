@@ -21,11 +21,11 @@ Product Engineer needs i18n to join a Context like every other runtime area so t
 
 - **FR:context.@api** (P1): Interface: `I18nExtension`, installed through `Genesis.create`
 - **FR:context.slots** (P1): I18nExtension MUST register one slot for each of the i18n, active instance, format, config, and logger services
-  - > - @req FR:runtime-conventions/context.slot.owner
+  > - @req FR:runtime-conventions/context.slot.owner
 - **FR:context.extension** (P1): I18nExtension MUST register the i18n, active instance, and format services as lazy factories
-  - > - @req FR:runtime-conventions/context.provide.factory
+  > - @req FR:runtime-conventions/context.provide.factory
 - **FR:context.isolated** (P1): Each Context MUST hold its own active instance and its own region cache
-  - > - @req FR:runtime-conventions/pattern.state.owner
+  > - @req FR:runtime-conventions/pattern.state.owner
 - **FR:context.ports** (P1): Ports — `ConfigReader` (`get`, `isEnabled`) and `I18nLogger` (`warn`) — connect i18n to the settings and logging of the product
   - **FR:context.ports.default** (P1): I18nExtension MUST register an unset config reader and a silent logger for a port that no earlier extension provided
 

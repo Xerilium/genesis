@@ -113,10 +113,18 @@ describe("the runtime pattern in core", () => {
   // @req FR:runtime-conventions/pattern.names.types
   it("exposes one public name for each concept", () => {
     expect(Object.keys(core).sort()).toEqual([
+      "ActiveI18n",
+      "BrowserLocale",
+      "CatalogValidator",
       "Context",
       "ContextBuilder",
       "ContextError",
+      "Direction",
+      "Format",
       "Genesis",
+      "I18n",
+      "I18nExtension",
+      "I18nSlots",
       "MemoryStore",
       "Slot",
       "Slots",
@@ -160,11 +168,14 @@ describe("the runtime pattern in core", () => {
   });
 
   // @req NFR:runtime-conventions/core.deps
-  it("declares no runtime dependency", () => {
+  it("declares only the runtime dependencies that a runtime area needs", () => {
     const pkg = JSON.parse(
       fs.readFileSync(path.join(ROOT, "package.json"), "utf8"),
     ) as Record<string, unknown>;
-    expect(pkg["dependencies"]).toBeUndefined();
+    expect(Object.keys(pkg["dependencies"] as object).sort()).toEqual([
+      "i18next",
+      "react-i18next",
+    ]);
   });
 });
 

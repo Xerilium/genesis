@@ -7,5 +7,10 @@ export interface ConfigReader {
 
 /** Receives the warnings that i18n raises. An app adapts its logger to this shape. */
 export interface I18nLogger {
-  warn(source: string, action: string, code: string, properties?: Record<string, unknown>): void;
+  warn(
+    source: string,
+    action: string,
+    code: string,
+    properties?: Record<string, unknown>,
+  ): void;
 }

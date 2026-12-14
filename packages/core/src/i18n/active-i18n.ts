@@ -1,8 +1,8 @@
-import type { i18n as I18nInstance } from 'i18next';
+import type { i18n as I18nInstance } from "i18next";
 
 // Inlined rather than imported from `i18n.ts`: this module stays free of that
 // module's imports, so the readers of the active instance never form a cycle with it.
-const DEFAULT_LANGUAGE = 'en';
+const DEFAULT_LANGUAGE = "en";
 
 /**
  * Holds the i18n instance that the most recent `I18n.init` returned.
@@ -40,7 +40,8 @@ export class ActiveI18n {
       // unknown one (`zz-ZZ`) returns an EMPTY list — one check covers both while returning
       // the accepted tag un-canonicalized (canonicalizing would rewrite case/script).
       // `Format.getRegion` guards the region setting the same way. The fallback is silent by design.
-      if (Intl.DisplayNames.supportedLocalesOf(language).length === 0) return DEFAULT_LANGUAGE;
+      if (Intl.DisplayNames.supportedLocalesOf(language).length === 0)
+        return DEFAULT_LANGUAGE;
       return language;
     } catch {
       /**
@@ -71,11 +72,13 @@ export class ActiveI18n {
    */
   resolveString(key: string, options?: Record<string, unknown>): string {
     const i18n = this.get();
-    if (!i18n) return '';
+    if (!i18n) return "";
     const resolved = i18n.t(key as never, {
       ...options,
       interpolation: { escapeValue: false },
     }) as unknown;
-    return typeof resolved === 'string' && resolved && resolved !== key ? resolved : '';
+    return typeof resolved === "string" && resolved && resolved !== key
+      ? resolved
+      : "";
   }
 }

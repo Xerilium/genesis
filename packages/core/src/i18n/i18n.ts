@@ -2,19 +2,19 @@ import i18next, {
   type i18n as I18nInstance,
   type PostProcessorModule,
   type Resource,
-} from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import type { Context } from '../context/context.js';
-import { pseudoPloc, pseudoEmpty } from './pseudo.js';
-import { I18nSlots } from './slots.js';
+} from "i18next";
+import { initReactI18next } from "react-i18next";
+import type { Context } from "../context/context.js";
+import { pseudoPloc, pseudoEmpty } from "./pseudo.js";
+import { I18nSlots } from "./slots.js";
 
-const LANG_KEY = 'i18n.lang';
+const LANG_KEY = "i18n.lang";
 // When this setting is off, the dev-only pseudo-locales are inert — set it only in non-production
 // config so a crafted `?i18n.lang=qps-empty` URL cannot blank a live UI.
-const PSEUDO_LOC_KEY = 'i18n.enablePseudoLoc';
-const DEFAULT_LANG = 'en';
-const NAMESPACE = 'translation';
-const SOURCE = 'I18n';
+const PSEUDO_LOC_KEY = "i18n.enablePseudoLoc";
+const DEFAULT_LANG = "en";
+const NAMESPACE = "translation";
+const SOURCE = "I18n";
 
 /** @req FR:i18n/$catalog */
 // A flat or nested catalog of string values, keyed by dot path through nested objects.
@@ -31,12 +31,17 @@ export interface InitI18nOptions {
  * @req FR:i18n/strings.terminal-period
  */
 const terminalPeriod: PostProcessorModule = {
-  type: 'postProcessor',
-  name: 'terminal-period',
-  process(value: string, _key: string | string[], options: Record<string, unknown>): string {
+  type: "postProcessor",
+  name: "terminal-period",
+  process(
+    value: string,
+    _key: string | string[],
+    options: Record<string, unknown>,
+  ): string {
     let out = value;
     for (const v of Object.values(options)) {
-      if (typeof v === 'string' && v.endsWith('.')) out = out.replaceAll(`${v}.`, v);
+      if (typeof v === "string" && v.endsWith("."))
+        out = out.replaceAll(`${v}.`, v);
     }
     return out;
   },
@@ -44,8 +49,8 @@ const terminalPeriod: PostProcessorModule = {
 
 // Pseudo-locales are derived from English at runtime via a post-processor — they are not catalogs.
 const PSEUDO_LOCALES: Record<string, string> = {
-  'qps-ploc': pseudoPloc.name,
-  'qps-empty': pseudoEmpty.name,
+  "qps-ploc": pseudoPloc.name,
+  "qps-empty": pseudoEmpty.name,
 };
 
 /**
@@ -64,7 +69,9 @@ export class I18n {
     loadLanguage: (language: string) => Promise<Catalog | null>,
   ): Promise<Catalog | null> {
     const logger = this.context.get(I18nSlots.logger);
-    const candidates = active.includes('-') ? [active, active.split('-')[0]!] : [active];
+    const candidates = active.includes("-")
+      ? [active, active.split("-")[0]!]
+      : [active];
     for (const candidate of candidates) {
       try {
         const catalog = await loadLanguage(candidate);
@@ -75,13 +82,13 @@ export class I18n {
          * Reason: a missing or malformed catalog must not abort startup.
          * Action: log and continue; init falls through to the bundled English catalog.
          */
-        logger.warn(SOURCE, 'LoadCatalog', 'CatalogLoadFailed', {
+        logger.warn(SOURCE, "LoadCatalog", "CatalogLoadFailed", {
           exception: error,
           language: candidate,
         });
       }
     }
-    logger.warn(SOURCE, 'LoadCatalog', 'CatalogMissing', { language: active });
+    logger.warn(SOURCE, "LoadCatalog", "CatalogMissing", { language: active });
     return null;
   }
 
@@ -102,7 +109,8 @@ export class I18n {
     const pseudoEnabled = config.isEnabled(PSEUDO_LOC_KEY);
     const pseudo = pseudoEnabled ? PSEUDO_LOCALES[requested] : undefined;
     // A pseudo-locale request that is not enabled is treated as an unknown language → English.
-    const active = pseudo || !PSEUDO_LOCALES[requested] ? requested : DEFAULT_LANG;
+    const active =
+      pseudo || !PSEUDO_LOCALES[requested] ? requested : DEFAULT_LANG;
 
     const resources: Resource = { en: { [NAMESPACE]: options.en } };
 
@@ -115,10 +123,16 @@ export class I18n {
     // English too — `lang`/`dir` and every `getLanguage` consumer read it.
     // @req FR:i18n/lang.default.rendered
     const rendered =
-      resources[active] || active.split('-')[0] === DEFAULT_LANG ? active : DEFAULT_LANG;
+      resources[active] || active.split("-")[0] === DEFAULT_LANG
+        ? active
+        : DEFAULT_LANG;
 
     const instance = i18next.createInstance();
-    instance.use(terminalPeriod).use(pseudoPloc).use(pseudoEmpty).use(initReactI18next);
+    instance
+      .use(terminalPeriod)
+      .use(pseudoPloc)
+      .use(pseudoEmpty)
+      .use(initReactI18next);
 
     await instance.init({
       // A pseudo-locale has no resources of its own; it reads English and post-processes it.
@@ -134,14 +148,16 @@ export class I18n {
       interpolation: { escapeValue: false },
       // @req FR:i18n/strings.pseudoloc — activate the matching post-processor for the active pseudo-locale
       // @req FR:i18n/strings.terminal-period
-      postProcess: pseudo ? [terminalPeriod.name, pseudo] : [terminalPeriod.name],
+      postProcess: pseudo
+        ? [terminalPeriod.name, pseudo]
+        : [terminalPeriod.name],
       // A missing key signals in telemetry instead of silently rendering the raw dotted path.
       saveMissing: true,
       missingKeyHandler: (lngs, ns, key) => {
-        logger.warn(SOURCE, 'ResolveString', 'MissingKey', {
+        logger.warn(SOURCE, "ResolveString", "MissingKey", {
           key,
           namespace: ns,
-          language: lngs.join(','),
+          language: lngs.join(","),
         });
       },
     });

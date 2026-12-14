@@ -8,12 +8,12 @@ export class BrowserLocale {
    * @req FR:i18n/lang.browser
    */
   static get(): SettingsLayer {
-    const tag = (navigator.languages?.[0] ?? navigator.language ?? '').trim();
+    const tag = (navigator.languages?.[0] ?? navigator.language ?? "").trim();
     // No browser language: contribute nothing, leaving lower config layers in effect.
     if (!tag) return {};
     return {
-      'i18n.lang': tag.split('-')[0]!,
-      'i18n.region': tag,
+      "i18n.lang": tag.split("-")[0]!,
+      "i18n.region": tag,
     };
   }
 }

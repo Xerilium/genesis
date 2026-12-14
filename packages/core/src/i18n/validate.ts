@@ -1,11 +1,11 @@
-import type { Catalog } from './i18n.js';
+import type { Catalog } from "./i18n.js";
 
 // Collect every leaf key path (dot-joined) in a nested catalog.
-function leafKeys(catalog: Catalog, prefix = ''): string[] {
+function leafKeys(catalog: Catalog, prefix = ""): string[] {
   const keys: string[] = [];
   for (const [key, value] of Object.entries(catalog)) {
     const path = prefix ? `${prefix}.${key}` : key;
-    if (value !== null && typeof value === 'object') {
+    if (value !== null && typeof value === "object") {
       keys.push(...leafKeys(value as Catalog, path));
     } else {
       keys.push(path);
@@ -21,7 +21,7 @@ export class CatalogValidator {
     const missing = leafKeys(english).filter((key) => !have.has(key));
     if (missing.length > 0) {
       throw new Error(
-        `[i18n] "${language}" catalog is missing ${missing.length} key(s):\n  ${missing.join('\n  ')}`,
+        `[i18n] "${language}" catalog is missing ${missing.length} key(s):\n  ${missing.join("\n  ")}`,
       );
     }
   }
