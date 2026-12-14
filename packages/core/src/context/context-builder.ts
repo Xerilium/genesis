@@ -1,18 +1,19 @@
-import { Context, type SlotEntry } from './context.js';
-import { ContextError } from './context-error.js';
-import type { Slot } from './slot.js';
+import { Context, type SlotEntry } from "./context.js";
+import { ContextError } from "./context-error.js";
+import type { Slot } from "./slot.js";
 
 /**
  * Collects slot values while `Genesis.create` runs, then builds the Context.
  *
  * @req FR:runtime-conventions/context.provide
+ * @req FR:runtime-conventions/$context-builder
  */
 export class ContextBuilder {
   readonly #entries = new Map<Slot<unknown>, SlotEntry>();
 
   /** @req FR:runtime-conventions/context.provide.duplicate */
   provide<T>(slot: Slot<T>, value: T): this {
-    return this.#add(slot, { kind: 'value', value });
+    return this.#add(slot, { kind: "value", value });
   }
 
   /**
@@ -20,16 +21,22 @@ export class ContextBuilder {
    * passes itself in, so a class gets its Context without a global or a lazy lookup.
    *
    * @req FR:runtime-conventions/context.provide.factory
+   * @req FR:runtime-conventions/pattern.unit.class
+   * @req FR:runtime-conventions/pattern.cycles
    */
   provideFactory<T>(slot: Slot<T>, factory: (context: Context) => T): this {
-    return this.#add(slot, { kind: 'factory', factory });
+    return this.#add(slot, { kind: "factory", factory });
   }
 
   has(slot: Slot<unknown>): boolean {
     return this.#entries.has(slot);
   }
 
-  /** Build a read-only Context. Later registrations do not reach it. */
+  /**
+   * Build a read-only Context. Later registrations do not reach it.
+   *
+   * @req FR:runtime-conventions/context.sealed
+   */
   build(): Context {
     return new Context(this.#entries);
   }
