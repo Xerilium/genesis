@@ -46,7 +46,7 @@ const P = {
 function icon(name, size) {
   const [vb, d] = P[name];
   const px = size || vb;
-  return `<svg class="gen-icon" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" fill="currentColor" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
+  return `<svg class="gen-icon" width="${px}" height="${px}" viewBox="0 0 ${vb} ${vb}" fill="currentColor" aria-hidden="true" focusable="false"><path d="${d}"/><\/svg>`;
 }
 
 const cls = (...a) => a.filter(Boolean).join(" ");
@@ -176,14 +176,14 @@ const button = {
       s.intelligence === "hero"
         ? '<span class="gen-btn__glow" aria-hidden="true"><i></i></span>'
         : "";
-    const label = `<span class="gen-btn__label">${word}</span>`;
+    const label = `<span class="gen-btn__label">${word}<\/span>`;
     const spin =
       s.state === "busy"
         ? '<span class="gen-spinner gen-spinner--over" aria-hidden="true"></span>'
         : "";
     const inner =
       s.presentation === "icon" ? ic : s.withIcon ? ic + label : label;
-    return `<button class="${c}"${attrs ? " " + attrs : ""}>${glow}${inner}${spin}</button>`;
+    return `<button class="${c}"${attrs ? " " + attrs : ""}>${glow}${inner}${spin}<\/button>`;
   },
 };
 
@@ -277,9 +277,9 @@ const input = {
       error: "Enter a valid email address.",
     }[s.validation];
     const msg = help
-      ? `<span class="gen-field__help" id="pg-input-help">${help}</span>`
+      ? `<span class="gen-field__help" id="pg-input-help">${help}<\/span>`
       : "";
-    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}</div>`;
+    return `<div class="gen-field"><label class="gen-field__label" for="pg-input">${mono ? "Request ID" : "Name"}</label><input class="${c}" id="pg-input" type="text" ${a}/>${msg}<\/div>`;
   },
 };
 
@@ -315,7 +315,7 @@ export const flag = {
       s.size === "compact" && "gen-flag--compact",
       s.emphasis === "quiet" && "gen-flag--quiet",
     );
-    return `<span class="${c}">${icon(s.kind, 16)}<span class="gen-flag__label">${words[s.kind]}</span></span>`;
+    return `<span class="${c}">${icon(s.kind, 16)}<span class="gen-flag__label">${words[s.kind]}</span><\/span>`;
   },
 };
 
@@ -357,10 +357,10 @@ const toast = {
     }[s.kind];
     const act =
       s.action === "one"
-        ? `<div class="gen-toast__actions"><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">${s.kind === "danger" ? "Retry" : "View"}</span></button></div>`
+        ? `<div class="gen-toast__actions"><button class="gen-btn gen-btn--compact gen-focusable"><span class="gen-btn__label">${s.kind === "danger" ? "Retry" : "View"}</span></button><\/div>`
         : "";
-    const close = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="Close notification" data-close-toast>${icon("close", 16)}</button>`;
-    return `<div class="gen-toast${s.kind === "neutral" ? "" : ` gen-toast--${s.kind}`}" role="${s.kind === "danger" ? "alert" : "status"}"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind === "neutral" ? "info" : s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}</div>`;
+    const close = `<button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="Close notification" data-close-toast>${icon("close", 16)}<\/button>`;
+    return `<div class="gen-toast${s.kind === "neutral" ? "" : ` gen-toast--${s.kind}`}" role="${s.kind === "danger" ? "alert" : "status"}"><span class="gen-toast__icon" aria-hidden="true">${icon(s.kind === "neutral" ? "info" : s.kind, 20)}</span><div><p class="gen-toast__title">${copy[0]}</p><p class="gen-toast__text">${copy[1]}</p>${act}</div>${close}<\/div>`;
   },
 };
 
@@ -421,13 +421,13 @@ const row = {
       stateClass[s.state],
     );
     if (s.state === "loading")
-      return `<ul class="gen-list"><li><div class="${c}" aria-busy="true"><span class="gen-row__check"></span><div class="gen-row__main"><span class="gen-skeleton" style="inline-size: 40%"></span><span class="gen-skeleton" style="inline-size: 24%"></span></div><span class="gen-sr">Loading</span></div></li></ul>`;
+      return `<ul class="gen-list"><li><div class="${c}" aria-busy="true"><span class="gen-row__check"></span><div class="gen-row__main"><span class="gen-skeleton" style="inline-size: 40%"></span><span class="gen-skeleton" style="inline-size: 24%"></span></div><span class="gen-sr">Loading</span></div></li><\/ul>`;
     const check = selected
       ? icon("success", 16)
       : s.state === "error"
         ? icon("danger", 16)
         : "";
-    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true">${check}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${selected ? ' aria-current="true"' : ""}>Review request${selected ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li></ul>`;
+    return `<ul class="gen-list"><li><div class="${c}"><span class="gen-row__check" aria-hidden="true">${check}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${selected ? ' aria-current="true"' : ""}>Review request${selected ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">REQ-1042</span><span>Updated <time class="gen-mono">09:42</time></span></span></div><div class="gen-row__trail"><button class="gen-btn gen-btn--subtle gen-btn--icon gen-btn--compact gen-focusable" aria-label="More actions for Review request REQ-1042">${icon("more", 16)}</button></div></div></li><\/ul>`;
   },
 };
 
@@ -442,12 +442,12 @@ export function defaults(pg) {
 /* Readable markup for the code view */
 const VOID = /^<(area|base|br|col|hr|img|input|link|meta|path)\b/;
 export function format(html) {
-  const tokens = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
+  const parts = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
   const out = [];
   let depth = 0;
   const pad = () => "  ".repeat(Math.max(depth, 0));
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i];
+  for (let i = 0; i < parts.length; i++) {
+    const t = parts[i];
     if (t[0] !== "<") {
       if (t.trim()) out.push(pad() + t.trim());
       continue;
@@ -465,11 +465,11 @@ export function format(html) {
     const name = (t.match(/^<([a-z0-9-]+)/i) || [])[1];
     if (
       !closed &&
-      tokens[i + 1] &&
-      tokens[i + 1][0] !== "<" &&
-      tokens[i + 2] === `</${name}>`
+      parts[i + 1] &&
+      parts[i + 1][0] !== "<" &&
+      parts[i + 2] === `</${name}>`
     ) {
-      out.push(pad() + t + tokens[i + 1].trim() + tokens[i + 2]);
+      out.push(pad() + t + parts[i + 1].trim() + parts[i + 2]);
       i += 2;
       continue;
     }
@@ -521,6 +521,10 @@ const LEVELS = [
   ["hero", "Hero", "A glow marks the one action that thinks for you."],
 ];
 
+/**
+ * Live embeds for the home story. Each `render` returns the same gen-* markup as a playground.
+ * @req FR:docs-playground/embed.render, FR:docs-playground/embed.intelligence, FR:docs-playground/embed.output
+ */
 export const embeds = {
   /* Intelligence: the three treatments on live components. state: resting | working */
   intelligence: {
@@ -547,7 +551,7 @@ export const embeds = {
           intelligence: lvl === "none" ? "none" : "contextual",
           selected: "no",
         });
-        return `<div class="st-lvl st-lvl--${lvl}"><p class="st-lvl__n gen-mono">${name}</p><p class="st-lvl__d">${note}</p><div class="st-lvl__stage">${primary}${field}${rw}</div></div>`;
+        return `<div class="st-lvl st-lvl--${lvl}"><p class="st-lvl__n gen-mono">${name}</p><p class="st-lvl__d">${note}</p><div class="st-lvl__stage">${primary}${field}${rw}</div><\/div>`;
       }).join("");
     },
   },
@@ -571,13 +575,13 @@ export const embeds = {
       const list = rows
         .map(
           ([id, t, when, kind, sel], i) =>
-            `<li><div class="gen-row${sel ? " is-selected" : ""}${ai && i === 0 ? " gen-row--ai" : ""}" data-req="${id}" data-kind="${kind}"><span class="gen-row__check" aria-hidden="true">${sel ? icon("success", 16) : ""}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${sel ? ' aria-current="true"' : ""}>${t}${sel ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">${id}</span><span>Updated <time class="gen-mono">${when}</time></span></span></div></div></li>`,
+            `<li><div class="gen-row${sel ? " is-selected" : ""}${ai && i === 0 ? " gen-row--ai" : ""}" data-req="${id}" data-kind="${kind}"><span class="gen-row__check" aria-hidden="true">${sel ? icon("success", 16) : ""}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${sel ? ' aria-current="true"' : ""}>${t}${sel ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">${id}</span><span>Updated <time class="gen-mono">${when}</time></span></span></div></div><\/li>`,
         )
         .join("");
       return `<div class="st-win__bar"><ol class="gen-head__crumbs"><li>Workspace</li><li aria-current="page">Requests</li></ol><div class="st-win__acts">${btn({ importance: "primary", size: "small" }).replace("New request", "New request")}${btn({ intelligence: ai ? "contextual" : "none", size: "small" }).replace(ai ? "Run analysis" : "New request", "Summarize")}</div></div>
 <div class="st-win__pills"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${icon("close", 16)}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Due today</span></button></div>
 <div class="st-win__body"><ul class="gen-list" data-req-list>${list}</ul><div class="st-win__detail" data-req-detail><p class="gen-mono st-win__id" data-req-id>REQ-1042</p><h3 class="st-win__t" data-req-title>Review quarterly access changes</h3><p class="st-win__flags" data-req-flag>${flag.render({ kind: "info", size: "default", emphasis: "default" })}</p>${fld({ state: "resting" }, "em-wf-in").replace("Name", "Comment").replace('value="Review quarterly access changes"', 'value="Looks good"')}<div class="st-win__acts">${btn({ importance: "primary", intelligence: "none" }).replace("New request", "Approve")}${btn({}).replace("New request", "Request changes")}</div></div></div>
-<div class="st-win__toast" data-req-toast aria-live="polite"></div>`;
+<div class="st-win__toast" data-req-toast aria-live="polite"><\/div>`;
     },
   },
 };

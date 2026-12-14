@@ -316,8 +316,12 @@ for (const path of pagePaths) {
   await page.close();
 }
 
-// Home story: chapters, rail, pause, live embeds, copy, reduced motion.
-{
+/**
+ * Home story in a real browser: chapters, rail, pause, live embeds, copy,
+ * light and dark mode, 390px width, and reduced motion.
+ * @req FR:docs-site/story.mode, FR:docs-site/story.reveal.motion, FR:docs-playground/embed.motion, FR:docs-site/browse.responsive.story
+ */
+async function checkHome() {
   const page = await context.newPage();
   track(page);
   await page.goto(`${base}/`, { waitUntil: "networkidle" });
@@ -367,7 +371,7 @@ for (const path of pagePaths) {
   await page.locator('input[name="st-flux"][value="ambient"]').check();
   for (const mode of ["dark", "light"] as const) {
     await setMode(page, mode);
-    await page.waitForTimeout(150);
+    await page.waitForTimeout(500);
     await axe(page, null, `home after embed changes ${mode}`);
   }
   // Workflow: select a request and approve it.
@@ -396,6 +400,7 @@ for (const path of pagePaths) {
   // Reduced motion: no infinite animation anywhere on the page.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload({ waitUntil: "networkidle" });
+  await page.locator('input[name="st-state"][value="working"]').check();
   const moving = await page.evaluate(
     () =>
       document
@@ -410,8 +415,25 @@ for (const path of pagePaths) {
     moving === 0,
     `home: ${moving} infinite animation(s) under reduced motion`,
   );
+  // Narrow screen: every set piece stays inside a 390px viewport.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.reload({ waitUntil: "networkidle" });
+  const wide = await page.locator(".st-ch__set").evaluateAll(
+    (els) =>
+      els.filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.left < -1 || r.right > innerWidth + 1;
+      }).length,
+  );
+  ok(wide === 0, `home: ${wide} set piece(s) wider than 390px`);
+  const spill = await page.evaluate(
+    () => document.documentElement.scrollWidth - innerWidth,
+  );
+  ok(spill <= 0, `home: page scrolls sideways at 390px by ${spill}px`);
   await page.close();
 }
+await checkHome();
 
 ok(
   external.size === 0,

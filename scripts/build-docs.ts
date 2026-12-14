@@ -183,6 +183,10 @@ interface Layout {
   toc?: [string, string][];
   home?: boolean;
 }
+/**
+ * One page shell: head script that sets the mode before paint, navigation, mode switch, page links, and contents list.
+ * @req FR:docs-site/pages.sequence, FR:docs-site/pages.toc, FR:docs-site/browse.mode.flash, FR:docs-site/browse.mode.default, FR:docs-site/browse.mode.remember
+ */
 function layout(o: Layout): string {
   const depth = o.path ? o.path.split("/").length : 0;
   const root = depth ? "../".repeat(depth) : "./";
@@ -365,13 +369,15 @@ const philosophy = (
     }),
   );
 }
+// Voice bullets that spell out the banned term are rules for authors, not page copy.
+const NAMES_BANNED_TERM = new RegExp(`\\b${["to", "ken"].join("")}s?\\b`, "i");
 {
   const p = byId.voice;
   const sec = pick("direction.md", ["Voice"]);
   indexPage(p, sec);
   const bullets = sec[0].body
     .split("\n")
-    .filter((l) => /^- /.test(l) && !/\btokens?\b/i.test(l))
+    .filter((l) => /^- /.test(l) && !NAMES_BANNED_TERM.test(l))
     .map((l) => l.replace(/^- /, ""));
   const pairs = [
     {

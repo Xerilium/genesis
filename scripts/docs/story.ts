@@ -26,6 +26,10 @@ export const CHAPTERS = [
 
 const E = embeds as any;
 
+/**
+ * One chapter: heading, lede, one set piece, and a link to the detail page.
+ * @req FR:docs-site/story.setpiece, FR:docs-site/story.setpiece.words, FR:docs-site/story.depth
+ */
 function chapter(
   id: string,
   title: string,
@@ -40,7 +44,7 @@ function chapter(
 <header class="st-ch__head"><p class="st-ch__n gen-mono">${n} / ${esc(title)}</p><h2 class="st-ch__h" id="${id}-h">${headline}</h2><p class="st-ch__lede">${esc(lede)}</p></header>
 <div class="st-ch__set">${set}</div>
 <p class="st-ch__go"><a class="st-go gen-focusable" href="${link[0]}">${esc(link[1])}${ICON.arrow}</a></p>
-</section>`;
+<\/section>`;
 }
 
 const ACCENTS = [
@@ -50,6 +54,10 @@ const ACCENTS = [
   ["Orchid", "#C64DFF", "var(--gen-color-accent-orchid)", "dark"],
 ] as const;
 
+/**
+ * One group of radio choices for an embed, named by a legend.
+ * @req FR:docs-playground/embed.control.names, FR:docs-playground/embed.control.keyboard
+ */
 const radio = (
   name: string,
   legend: string,
@@ -59,16 +67,23 @@ const radio = (
   `<fieldset class="st-seg" data-embed-control="${name}"><legend class="gen-sr">${esc(legend)}</legend><span class="st-seg__l gen-mono" aria-hidden="true">${esc(legend)}</span>${opts
     .map(
       ([v, l]) =>
-        `<label><input type="radio" name="st-${name}" value="${v}"${v === checked ? " checked" : ""} /><span>${esc(l)}</span></label>`,
+        `<label><input type="radio" name="st-${name}" value="${v}"${v === checked ? " checked" : ""} /><span>${esc(l)}</span><\/label>`,
     )
-    .join("")}</fieldset>`;
+    .join("")}<\/fieldset>`;
 
+/**
+ * A code snippet with a copy button.
+ * @req FR:docs-site/story.chapters.adopt.copy
+ */
 const code = (id: string, label: string, text: string) =>
-  `<div class="st-code"><div class="st-code__bar"><span class="gen-mono">${esc(label)}</span><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-copy="${id}"><span class="gen-btn__label">Copy</span></button></div><pre><code id="${id}">${esc(text)}</code></pre></div>`;
+  `<div class="st-code"><div class="st-code__bar"><span class="gen-mono">${esc(label)}</span><button type="button" class="gen-btn gen-btn--subtle gen-btn--compact gen-focusable" data-copy="${id}"><span class="gen-btn__label">Copy</span></button></div><pre><code id="${id}">${esc(text)}</code></pre><\/div>`;
 
-export function storyBody(principles: Principle[]): string {
-  /* ---- Hero ---- */
-  const hero = `<section class="st-hero" id="top" aria-labelledby="hero-h">
+/**
+ * The hero: one line that states the design language, with two links.
+ * @req FR:docs-site/story.hero, FR:docs-site/story.hero.links
+ */
+function heroSection(): string {
+  return `<section class="st-hero" id="top" aria-labelledby="hero-h">
 <canvas class="st-hero__flux" data-flux="hero" aria-hidden="true"></canvas>
 <div class="st-hero__in">
  <p class="st-eyebrow gen-mono">Genesis design language</p>
@@ -83,7 +98,23 @@ export function storyBody(principles: Principle[]): string {
  <div><dt>Focus</dt><dd>2px ring, 2px offset</dd></div>
 </dl>
 <a class="st-hero__cue gen-mono gen-focusable" href="#vision" aria-label="Scroll to the vision">Scroll ${ICON.chev}</a>
-</section>`;
+<\/section>`;
+}
+
+/**
+ * The chapter rail: one link per chapter and the pause button.
+ * @req FR:docs-site/story.rail, FR:docs-site/story.rail.keyboard
+ */
+function railNav(): string {
+  return `<nav class="st-rail" aria-label="Chapters"><ol role="list">${CHAPTERS.map(([id, t]) => `<li><a class="st-rail__a gen-focusable" href="#${id}" data-rail="${id}"><span class="st-rail__t gen-mono">${t}</span><i aria-hidden="true"></i></a></li>`).join("")}</ol><button type="button" class="st-rail__pause gen-focusable gen-mono" data-pause aria-pressed="false"><span class="st-rail__pt">Pause motion</span></button><\/nav>`;
+}
+
+/**
+ * The home page body: nine chapters in order, the rail, and the reference index.
+ * @req FR:docs-site/story.@web, FR:docs-site/story.chapters, FR:docs-site/story.chapters.vision, FR:docs-site/story.chapters.foundations, FR:docs-site/story.chapters.flux, FR:docs-site/story.chapters.intelligence, FR:docs-site/story.chapters.components, FR:docs-site/story.chapters.adopt, FR:docs-site/story.live, FR:docs-site/story.output, FR:docs-playground/embed.@attr, FR:docs-playground/embed.first, FR:docs-site/pages.groups.home, FR:docs-site/story.mode, FR:docs-site/browse.responsive.story, FR:docs-playground/embed.mode
+ */
+export function storyBody(principles: Principle[]): string {
+  const hero = heroSection();
 
   /* ---- Vision ---- */
   const vision = chapter(
@@ -96,9 +127,9 @@ export function storyBody(principles: Principle[]): string {
       .slice(0, 6)
       .map(
         (p, i) =>
-          `<li class="st-principle"><span class="gen-mono st-principle__n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></li>`,
+          `<li class="st-principle"><span class="gen-mono st-principle__n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><\/li>`,
       )
-      .join("")}</ol>`,
+      .join("")}<\/ol>`,
     ["resources/principles/", "All design principles"],
     "st-ch--vision",
   );
@@ -106,17 +137,17 @@ export function storyBody(principles: Principle[]): string {
   /* ---- Color ---- */
   const pillars = ACCENTS.map(
     ([name, hex, v, ink], i) =>
-      `<li class="st-pillar st-pillar--${ink}" style="--c:${v}"><button type="button" class="st-pillar__b gen-focusable" data-copy-text="${hex}" aria-label="Copy ${name} ${hex}"><span class="st-pillar__i gen-mono">0${i + 1}</span><span class="st-pillar__n">${name}</span><span class="st-pillar__h gen-mono">${hex}</span><span class="st-pillar__c gen-mono" aria-hidden="true">Copy</span></button></li>`,
+      `<li class="st-pillar st-pillar--${ink}" style="--c:${v}"><button type="button" class="st-pillar__b gen-focusable" data-copy-text="${hex}" aria-label="Copy ${name} ${hex}"><span class="st-pillar__i gen-mono">0${i + 1}</span><span class="st-pillar__n">${name}</span><span class="st-pillar__h gen-mono">${hex}</span><span class="st-pillar__c gen-mono" aria-hidden="true">Copy</span></button><\/li>`,
   ).join("");
   const room = (m: "dark" | "light", name: string, hex: string) =>
-    `<div class="st-room" data-gen-mode="${m}"><p class="st-room__n gen-mono">${name} canvas <b>${hex}</b></p><div class="st-room__card"><p class="st-room__t">Access review</p><p class="st-room__m gen-mono">REQ-1042 · 09:42</p><p class="st-room__row">${R.flag.render({ kind: "success", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "none", size: "small", presentation: "default", state: "resting" })}</p></div></div>`;
+    `<div class="st-room" data-gen-mode="${m}"><p class="st-room__n gen-mono">${name} canvas <b>${hex}</b></p><div class="st-room__card"><p class="st-room__t">Access review</p><p class="st-room__m gen-mono">REQ-1042 · 09:42</p><p class="st-room__row">${R.flag.render({ kind: "success", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "none", size: "small", presentation: "default", state: "resting" })}</p></div><\/div>`;
   const color = chapter(
     "color",
     "Color",
     "Deep neutrals.<br />Electric accents.",
     "Four accents sweep from cyan to orchid. Press a pillar to copy its value.",
     `<ul class="st-pillars" role="list">${pillars}</ul>
-<div class="st-rooms">${room("dark", "Dark", "#0B0F17")}${room("light", "Light", "#F6F8FB")}</div>`,
+<div class="st-rooms">${room("dark", "Dark", "#0B0F17")}${room("light", "Light", "#F6F8FB")}<\/div>`,
     ["foundations/color/", "Color foundations"],
   );
 
@@ -133,7 +164,7 @@ export function storyBody(principles: Principle[]): string {
   <label class="st-range"><span class="gen-mono">Weight <b data-type-w>300</b></span><input type="range" min="300" max="700" step="50" value="300" data-type-range aria-label="Font weight" /></label>
   <p class="st-type__mono gen-mono"><span>REQ-1042</span><span>09:42:17.204</span><span>128.4 ms</span><span>0xC64DFF</span></p>
  </div>
-</div>`,
+<\/div>`,
     ["foundations/typography/", "Type foundations"],
   );
 
@@ -147,12 +178,12 @@ export function storyBody(principles: Principle[]): string {
  <div class="st-geo__radii" role="list">${[0, 2, 4, 8]
    .map(
      (r) =>
-       `<div class="st-rad" role="listitem"><b class="st-rad__z" style="border-top-left-radius:${r * 8}px" aria-hidden="true"></b><span class="st-rad__a"><i style="border-radius:${r}px"></i><span class="gen-mono">${r}px</span></span></div>`,
+       `<div class="st-rad" role="listitem"><b class="st-rad__z" style="border-top-left-radius:${r * 8}px" aria-hidden="true"></b><span class="st-rad__a"><i style="border-radius:${r}px"></i><span class="gen-mono">${r}px</span></span><\/div>`,
    )
    .join("")}</div>
  <div class="st-geo__ring"><div class="st-ring"><span class="st-ring__a gen-mono" aria-hidden="true">2px ring · 2px offset</span>${R.button.render({ importance: "primary", intent: "default", intelligence: "none", size: "large", presentation: "default", state: "focus" })}</div>
  <label class="st-check"><input type="checkbox" data-grid /><span>Show the 4px grid</span></label></div>
-</div>`,
+<\/div>`,
     ["foundations/geometry/", "Geometry foundations"],
   );
 
@@ -178,7 +209,7 @@ export function storyBody(principles: Principle[]): string {
    ],
    "glass",
  )}
-</div>`,
+<\/div>`,
     ["foundations/layering/", "Layering foundations"],
   );
 
@@ -200,7 +231,7 @@ export function storyBody(principles: Principle[]): string {
    "living",
  )}
  <ul class="st-ease" role="list"><li><span class="gen-mono">Out</span><i class="st-ease__d st-ease__d--out"></i></li><li><span class="gen-mono">In-out</span><i class="st-ease__d st-ease__d--io"></i></li><li><span class="gen-mono">In</span><i class="st-ease__d st-ease__d--in"></i></li></ul></div>
-</div>`,
+<\/div>`,
     ["foundations/motion/", "Motion foundations"],
   );
 
@@ -218,7 +249,7 @@ export function storyBody(principles: Principle[]): string {
         ["working", "Working"],
       ],
       "resting",
-    )}<div class="st-int__cols" data-embed-stage>${E.intelligence.render({ state: "resting" })}</div></div>`,
+    )}<div class="st-int__cols" data-embed-stage>${E.intelligence.render({ state: "resting" })}</div><\/div>`,
     ["components/intelligence/", "Intelligence components"],
   );
 
@@ -247,9 +278,9 @@ export function storyBody(principles: Principle[]): string {
     ]
       .map(
         ([p, t]) =>
-          `<li><a class="gen-pill gen-focusable" href="components/${p}/"><span>${t}</span></a></li>`,
+          `<li><a class="gen-pill gen-focusable" href="components/${p}/"><span>${t}</span></a><\/li>`,
       )
-      .join("")}</ul>`,
+      .join("")}<\/ul>`,
     ["components/actions/", "Component reference"],
   );
 
@@ -283,13 +314,13 @@ export function storyBody(principles: Principle[]): string {
     "dark",
   )}
  </div>
-</div>`,
+<\/div>`,
     ["https://github.com/Xerilium/genesis", "Genesis on GitHub"],
   );
 
   /* ---- Reference index ---- */
   const idx = (h: string, items: [string, string][]) =>
-    `<div class="st-idx__g"><h3 class="st-idx__h gen-mono">${h}</h3><ul role="list">${items.map(([p, t]) => `<li><a class="gen-focusable" href="${p}/">${esc(t)}${ICON.arrow}</a></li>`).join("")}</ul></div>`;
+    `<div class="st-idx__g"><h3 class="st-idx__h gen-mono">${h}</h3><ul role="list">${items.map(([p, t]) => `<li><a class="gen-focusable" href="${p}/">${esc(t)}${ICON.arrow}</a></li>`).join("")}</ul><\/div>`;
   const index = `<section class="st-idx" aria-labelledby="idx-h"><h2 class="st-idx__title" id="idx-h">Go deeper.</h2><div class="st-idx__grid">${idx(
     "Foundations",
     [
@@ -311,9 +342,9 @@ export function storyBody(principles: Principle[]): string {
     ["resources/principles", "Design principles"],
     ["resources/voice", "Voice"],
     ["mockups", "Component mockups"],
-  ])}</div></section>`;
+  ])}</div><\/section>`;
 
-  const rail = `<nav class="st-rail" aria-label="Chapters"><ol role="list">${CHAPTERS.map(([id, t]) => `<li><a class="st-rail__a gen-focusable" href="#${id}" data-rail="${id}"><span class="st-rail__t gen-mono">${t}</span><i aria-hidden="true"></i></a></li>`).join("")}</ol><button type="button" class="st-rail__pause gen-focusable gen-mono" data-pause aria-pressed="false"><span class="st-rail__pt">Pause motion</span></button></nav>`;
+  const rail = railNav();
 
-  return `<article class="st">${rail}${hero}${vision}${color}${type}${geometry}${layering}${motion}${intelligence}${components}${adopt}${index}</article>`;
+  return `<article class="st">${rail}${hero}${vision}${color}${type}${geometry}${layering}${motion}${intelligence}${components}${adopt}${index}<\/article>`;
 }

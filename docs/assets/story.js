@@ -21,8 +21,11 @@ const say = (() => {
   };
 })();
 
-/* ---------- Flux ---------- */
+const chapters = $$("[data-ch]");
 const fluxes = [];
+let motionFlux = null;
+
+/* ---------- Flux ---------- */
 const mk = (sel, opts) => {
   const c = $(sel);
   if (!c) return null;
@@ -30,77 +33,92 @@ const mk = (sel, opts) => {
   fluxes.push(f);
   return f;
 };
-const heroFlux = mk('[data-flux="hero"]', {
-  count: 7,
-  alpha: 0.55,
-  scale: 0.3,
-  speed: 0.7,
-  amp: 1,
-});
-const heroAlpha = () =>
-  heroFlux?.set({
-    alpha:
-      document.documentElement.getAttribute("data-gen-mode") === "light"
-        ? 0.28
-        : 0.55,
+
+function initFlux() {
+  const heroFlux = mk('[data-flux="hero"]', {
+    count: 7,
+    alpha: 0.55,
+    scale: 0.3,
+    speed: 0.7,
+    amp: 1,
   });
-new MutationObserver(heroAlpha).observe(document.documentElement, {
-  attributes: true,
-  attributeFilter: ["data-gen-mode"],
-});
-heroAlpha();
-mk('[data-flux="layer"]', { count: 4, alpha: 0.5, scale: 0.3, speed: 0.6 });
-const motionFlux = mk('[data-flux="motion"]', {
-  count: 8,
-  alpha: 0.7,
-  scale: 0.35,
-  speed: 0.9,
-  amp: 1.2,
-  level: "living",
-});
-
-/* ---------- Pause ---------- */
-const pause = $("[data-pause]");
-pause?.addEventListener("click", () => {
-  const on = pause.getAttribute("aria-pressed") !== "true";
-  pause.setAttribute("aria-pressed", String(on));
-  body.classList.toggle("is-paused", on);
-  fluxes.forEach((f) => f.pause(on));
-  say(on ? "Motion paused" : "Motion resumed");
-});
-
-/* ---------- Chapters: reveal and rail ---------- */
-const chapters = $$("[data-ch]");
-const reveal = new IntersectionObserver(
-  (entries) =>
-    entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-in")),
-  { rootMargin: "0px 0px -8% 0px" },
-);
-chapters.forEach((c) => reveal.observe(c));
-
-const links = $$(".st-rail__a");
-const mark = () => {
-  const mid = innerHeight * 0.45;
-  let on = null;
-  for (const c of chapters) {
-    const r = c.getBoundingClientRect();
-    if (r.top <= mid && r.bottom > mid) on = c.id;
-  }
-  links.forEach((a) => {
-    const hit = a.dataset.rail === on;
-    a.classList.toggle("is-on", hit);
-    if (hit) a.setAttribute("aria-current", "true");
-    else a.removeAttribute("aria-current");
+  const heroAlpha = () =>
+    heroFlux?.set({
+      alpha:
+        document.documentElement.getAttribute("data-gen-mode") === "light"
+          ? 0.28
+          : 0.55,
+    });
+  new MutationObserver(heroAlpha).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-gen-mode"],
   });
-};
-addEventListener("scroll", () => requestAnimationFrame(mark), {
-  passive: true,
-});
-mark();
+  heroAlpha();
+  mk('[data-flux="layer"]', { count: 4, alpha: 0.5, scale: 0.3, speed: 0.6 });
+  motionFlux = mk('[data-flux="motion"]', {
+    count: 8,
+    alpha: 0.7,
+    scale: 0.35,
+    speed: 0.9,
+    amp: 1.2,
+    level: "living",
+  });
+}
 
-/* ---------- Vision: lines light up as they cross the middle ---------- */
-const lines = $$("[data-scrub] li");
-if (lines.length && !reduce.matches) {
+/** @req FR:docs-site/story.pause */
+function initPause() {
+  const pause = $("[data-pause]");
+  pause?.addEventListener("click", () => {
+    const on = pause.getAttribute("aria-pressed") !== "true";
+    pause.setAttribute("aria-pressed", String(on));
+    body.classList.toggle("is-paused", on);
+    fluxes.forEach((f) => f.pause(on));
+    say(on ? "Motion paused" : "Motion resumed");
+  });
+}
+
+/** @req FR:docs-site/story.reveal */
+function initReveal() {
+  const reveal = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(
+        (e) => e.isIntersecting && e.target.classList.add("is-in"),
+      ),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  chapters.forEach((c) => reveal.observe(c));
+}
+
+/** @req FR:docs-site/story.rail.mark */
+function initRail() {
+  const links = $$(".st-rail__a");
+  const mark = () => {
+    const mid = innerHeight * 0.45;
+    let on = null;
+    for (const c of chapters) {
+      const r = c.getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) on = c.id;
+    }
+    links.forEach((a) => {
+      const hit = a.dataset.rail === on;
+      a.classList.toggle("is-on", hit);
+      if (hit) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+  addEventListener("scroll", () => requestAnimationFrame(mark), {
+    passive: true,
+  });
+  mark();
+}
+
+/**
+ * Vision: lines light up as they cross the middle. Skipped under reduced motion.
+ * @req FR:docs-site/story.reveal.motion
+ */
+function initScrub() {
+  const lines = $$("[data-scrub] li");
+  if (!lines.length || reduce.matches) return;
   const tick = () => {
     const mid = innerHeight * 0.55;
     lines.forEach((li) => {
@@ -115,7 +133,6 @@ if (lines.length && !reduce.matches) {
   tick();
 }
 
-/* ---------- Copy ---------- */
 async function copy(text) {
   try {
     await navigator.clipboard.writeText(text);
@@ -132,41 +149,54 @@ async function copy(text) {
     return ok;
   }
 }
-document.addEventListener("click", async (ev) => {
-  const t = ev.target.closest("[data-copy], [data-copy-text]");
-  if (!t) return;
-  const text =
-    t.dataset.copyText ??
-    document.getElementById(t.dataset.copy)?.textContent ??
-    "";
-  if (!(await copy(text))) return;
-  say(`Copied ${t.dataset.copyText ?? "code"}`);
-  const l = $(".gen-btn__label", t);
-  t.classList.add("is-copied");
-  if (l) l.textContent = "Copied";
-  setTimeout(() => {
-    t.classList.remove("is-copied");
-    if (l) l.textContent = "Copy";
-  }, 1400);
-});
 
-/* ---------- Type ---------- */
-const type = $("[data-type]");
-type?.addEventListener("input", (ev) => {
-  if (!ev.target.matches("[data-type-range]")) return;
-  type.style.setProperty("--w", ev.target.value);
-  $("[data-type-w]", type).textContent = ev.target.value;
-});
+/**
+ * @req FR:docs-site/story.chapters.adopt.copy, FR:docs-site/story.chapters.foundations.color
+ */
+function initCopy() {
+  document.addEventListener("click", async (ev) => {
+    const t = ev.target.closest("[data-copy], [data-copy-text]");
+    if (!t) return;
+    const text =
+      t.dataset.copyText ??
+      document.getElementById(t.dataset.copy)?.textContent ??
+      "";
+    if (!(await copy(text))) return;
+    say(`Copied ${t.dataset.copyText ?? "code"}`);
+    const l = $(".gen-btn__label", t);
+    t.classList.add("is-copied");
+    if (l) l.textContent = "Copied";
+    setTimeout(() => {
+      t.classList.remove("is-copied");
+      if (l) l.textContent = "Copy";
+    }, 1400);
+  });
+}
 
-/* ---------- Geometry ---------- */
-const geo = $("[data-geo]");
-$("[data-grid]", geo)?.addEventListener("change", (ev) =>
-  geo.classList.toggle("is-grid", ev.target.checked),
-);
+/** @req FR:docs-site/story.chapters.foundations.type */
+function initType() {
+  const type = $("[data-type]");
+  type?.addEventListener("input", (ev) => {
+    if (!ev.target.matches("[data-type-range]")) return;
+    type.style.setProperty("--w", ev.target.value);
+    $("[data-type-w]", type).textContent = ev.target.value;
+  });
+}
 
-/* ---------- Layering ---------- */
-const lay = $('[data-embed="layering"]');
-if (lay) {
+/** @req FR:docs-site/story.chapters.foundations.geometry */
+function initGeometry() {
+  const geo = $("[data-geo]");
+  $("[data-grid]", geo)?.addEventListener("change", (ev) =>
+    geo.classList.toggle("is-grid", ev.target.checked),
+  );
+}
+
+/**
+ * @req FR:docs-site/story.chapters.foundations.layering, FR:docs-playground/embed.control, FR:docs-playground/embed.motion
+ */
+function initLayering() {
+  const lay = $('[data-embed="layering"]');
+  if (!lay) return;
   const top = $("[data-lay-top]", lay);
   lay.addEventListener("change", () => {
     const m = checked("st-material", lay);
@@ -188,24 +218,35 @@ if (lay) {
   });
 }
 
-/* ---------- Motion ---------- */
-const mo = $('[data-embed="flux"]');
-mo?.addEventListener("change", () => {
-  motionFlux?.set({ level: checked("st-flux", mo) });
-  say(`Flux ${checked("st-flux", mo)}`);
-});
-
-/* ---------- Intelligence ---------- */
-const intel = $('[data-embed="intelligence"]');
-intel?.addEventListener("change", () => {
-  $("[data-embed-stage]", intel).innerHTML = embeds.intelligence.render({
-    state: checked("st-state", intel),
+/**
+ * @req FR:docs-site/story.chapters.flux, FR:docs-playground/embed.control
+ */
+function initMotion() {
+  const mo = $('[data-embed="flux"]');
+  mo?.addEventListener("change", () => {
+    motionFlux?.set({ level: checked("st-flux", mo) });
+    say(`Flux ${checked("st-flux", mo)}`);
   });
-});
+}
 
-/* ---------- Components workflow ---------- */
-const wf = $('[data-embed="workflow"]');
-if (wf) {
+/**
+ * @req FR:docs-site/story.chapters.intelligence, FR:docs-playground/embed.control
+ */
+function initIntelligence() {
+  const intel = $('[data-embed="intelligence"]');
+  intel?.addEventListener("change", () => {
+    $("[data-embed-stage]", intel).innerHTML = embeds.intelligence.render({
+      state: checked("st-state", intel),
+    });
+  });
+}
+
+/**
+ * @req FR:docs-site/story.chapters.components.select, FR:docs-site/story.chapters.components.decide, FR:docs-playground/embed.control
+ */
+function initWorkflow() {
+  const wf = $('[data-embed="workflow"]');
+  if (!wf) return;
   const stage = $("[data-embed-stage]", wf);
   wf.addEventListener("change", (ev) => {
     if (!ev.target.matches('input[name="st-intel"]')) return;
@@ -261,10 +302,28 @@ if (wf) {
   });
 }
 
-/* ---------- Themes ---------- */
-const th = $('[data-embed="themes"]');
-th?.addEventListener("change", () => {
-  const m = checked("st-theme", th);
-  $("[data-theme-box]", th).setAttribute("data-gen-mode", m);
-  $("[data-theme-name]", th).textContent = `data-gen-mode="${m}"`;
-});
+/**
+ * @req FR:docs-site/story.chapters.adopt, FR:docs-playground/embed.control
+ */
+function initThemes() {
+  const th = $('[data-embed="themes"]');
+  th?.addEventListener("change", () => {
+    const m = checked("st-theme", th);
+    $("[data-theme-box]", th).setAttribute("data-gen-mode", m);
+    $("[data-theme-name]", th).textContent = `data-gen-mode="${m}"`;
+  });
+}
+
+initFlux();
+initPause();
+initReveal();
+initRail();
+initScrub();
+initCopy();
+initType();
+initGeometry();
+initLayering();
+initMotion();
+initIntelligence();
+initWorkflow();
+initThemes();
