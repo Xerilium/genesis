@@ -3,12 +3,17 @@
 The Genesis runtime core: the `Context` and the extension point that runtime areas register into.
 
 ```ts
-import { Genesis, Slot } from '@xerilium/genesis-core';
+import { Genesis, Slot } from "@xerilium/genesis-core";
 
-const greeting = new Slot<string>('greeting');
+const greeting = new Slot<string>("greeting");
 
 const context = Genesis.create({
-  extensions: [{ name: 'greeting', install: (builder) => void builder.provide(greeting, 'hello') }],
+  extensions: [
+    {
+      name: "greeting",
+      install: (builder) => void builder.provide(greeting, "hello"),
+    },
+  ],
 });
 
 context.get(greeting); // 'hello'

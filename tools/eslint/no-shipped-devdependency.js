@@ -15,11 +15,15 @@
  * go through the same dependency check as any other package.
  */
 
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const REPO_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "..",
+);
 
 // Matches the package folder of a shipped source file: `packages/<name>/src/`.
 const SRC_FILE = /(?:^|\/)(packages\/[^/]+)\/src\//;
@@ -29,7 +33,7 @@ const allowedCache = new Map();
 function allowedPackages(packageJsonPath) {
   const cached = allowedCache.get(packageJsonPath);
   if (cached) return cached;
-  const pkg = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(packageJsonPath, "utf8"));
   const allowed = new Set([
     pkg.name,
     ...Object.keys(pkg.dependencies ?? {}),
@@ -39,34 +43,56 @@ function allowedPackages(packageJsonPath) {
   return allowed;
 }
 
-/** The npm package name a bare import specifier resolves to, or null when it isn't a package import. */
+/**
+ * The npm package name a bare import specifier resolves to, or null when it isn't a package import.
+ * A `node:` specifier is never a package import.
+ *
+ * @req FR:runtime-conventions/lint.dependency.builtin
+ */
 function packageName(specifier) {
-  if (specifier.startsWith('.') || specifier.startsWith('/') || specifier.startsWith('node:'))
+  if (
+    specifier.startsWith(".") ||
+    specifier.startsWith("/") ||
+    specifier.startsWith("node:")
+  )
     return null;
-  const firstSegment = specifier.split('/')[0];
-  return specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : firstSegment;
+  const firstSegment = specifier.split("/")[0];
+  return specifier.startsWith("@")
+    ? specifier.split("/").slice(0, 2).join("/")
+    : firstSegment;
 }
 
-/** True when a declaration (or every one of its specifiers) is type-only and therefore erased at compile time. */
+/**
+ * True when a declaration (or every one of its specifiers) is type-only and therefore erased at compile time.
+ *
+ * @req FR:runtime-conventions/lint.dependency.types
+ */
 function isTypeOnly(node) {
-  if (node.importKind === 'type' || node.exportKind === 'type') return true;
+  if (node.importKind === "type" || node.exportKind === "type") return true;
   return (
     (node.specifiers?.length ?? 0) > 0 &&
-    node.specifiers.every((s) => s.importKind === 'type' || s.exportKind === 'type')
+    node.specifiers.every(
+      (s) => s.importKind === "type" || s.exportKind === "type",
+    )
   );
 }
 
-export default {
+/**
+ * The rule.
+ *
+ * @req FR:runtime-conventions/lint.dependency
+ */
+const rule = {
   meta: {
-    type: 'problem',
+    type: "problem",
     docs: {
       description:
         "Disallow a shipped-source import of a package absent from that workspace's dependencies/peerDependencies",
     },
     schema: [
       {
-        type: 'object',
-        properties: { root: { type: 'string' } },
+        type: "object",
+        properties: { root: { type: "string" } },
         additionalProperties: false,
       },
     ],
@@ -77,7 +103,10 @@ export default {
   },
 
   create(context) {
-    const filename = (context.filename ?? context.getFilename()).replace(/\\/g, '/');
+    const filename = (context.filename ?? context.getFilename()).replace(
+      /\\/g,
+      "/",
+    );
     const match = SRC_FILE.exec(filename);
     if (!match) return {};
     const root = context.options[0]?.root ?? REPO_ROOT;
@@ -85,13 +114,17 @@ export default {
     const allowed = allowedPackages(path.join(root, workspace.packageJson));
 
     function check(sourceNode) {
-      if (!sourceNode || sourceNode.type !== 'Literal' || typeof sourceNode.value !== 'string')
+      if (
+        !sourceNode ||
+        sourceNode.type !== "Literal" ||
+        typeof sourceNode.value !== "string"
+      )
         return;
       const name = packageName(sourceNode.value);
       if (!name || allowed.has(name)) return;
       context.report({
         node: sourceNode,
-        messageId: 'notDeclared',
+        messageId: "notDeclared",
         data: { name, packageJson: workspace.packageJson },
       });
     }
@@ -104,3 +137,5 @@ export default {
     };
   },
 };
+
+export default rule;

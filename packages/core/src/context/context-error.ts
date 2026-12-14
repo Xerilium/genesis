@@ -1,4 +1,4 @@
-import type { Slot } from './slot.js';
+import type { Slot } from "./slot.js";
 
 /** Error from a Context or its builder. Names the slot or the extension involved. */
 export class ContextError extends Error {
@@ -9,7 +9,7 @@ export class ContextError extends Error {
     options?: ErrorOptions,
   ) {
     super(message, options);
-    this.name = 'ContextError';
+    this.name = "ContextError";
   }
 
   /** A read found no value for the slot. */
