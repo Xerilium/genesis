@@ -23,7 +23,7 @@ Product Engineer needs the version and changelog ready before release so that th
 - **FR:prep.trigger** (P1): Release prep workflow MUST run only on manual dispatch
 - **FR:prep.stable** (P1): Release prep workflow MUST remove the `-dev` identifier from the version of each released package
   > - @req FR:devops-build/version.source
-- **FR:prep.bump** (P1): Release prep workflow MUST find the smallest version bump the changes since the last release tag require
+- **FR:prep.bump** (P1): Release prep workflow MUST find the smallest version bump that covers the changes since the last release tag
   - A public name is a `--gen-*` property, a `gen-*` class, or a public prop.
   - **FR:prep.bump.major** (P1): Release prep workflow MUST require a major bump when a public name was removed or renamed
   - **FR:prep.bump.minor** (P2): Release prep workflow MUST require a minor bump when a value, class, or prop was added

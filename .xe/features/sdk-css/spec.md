@@ -2,7 +2,8 @@
 id: sdk-css
 title: CSS SDK
 description: The gen-* CSS, --gen-* values, modes, fonts, and stable surfaces, shipped in @xerilium/genesis-react
-dependencies: [design-foundations, design-inclusion, design-system, design-themes]
+dependencies:
+  [design-foundations, design-inclusion, design-system, design-themes]
 ---
 
 <!-- markdownlint-disable single-title -->
