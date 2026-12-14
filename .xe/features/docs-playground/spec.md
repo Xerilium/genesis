@@ -48,7 +48,7 @@ Product Designer needs live components inside the design-language story so that 
     > - @req FR:design-inclusion/keyboard
 - **FR:embed.intelligence** (P1): Embeds MUST show the None, Contextual, and Hero treatments
   > - @req FR:component-button/props.intelligence
-- **FR:embed.mode** (P2): Embed MUST follow the page mode
+- **FR:embed.mode** (P2): Embed MUST follow the page mode until its own control sets a mode
 - **FR:embed.motion** (P2): Embed MUST stop animated states under reduced motion
   > - @req FR:design-inclusion/motion
 - **FR:embed.output** (P1): Live component in the story, in the chosen state
