@@ -1,10 +1,11 @@
 ---
 id: docs-site
 title: Docs Site
-description: The Genesis GitHub Pages site: a design-language story, page structure, navigation, search, and hosted CSS
+description: "The Genesis GitHub Pages site: a design-language story, page structure, navigation, search, and hosted CSS"
 dependencies:
   - design-foundations
   - design-inclusion
+  - design-system
   - design-themes
   - sdk-css
 ---
@@ -21,40 +22,48 @@ Tell the Genesis design language as a story in a browser and host its CSS at sta
 
 ### FR:story: Design-language story
 
-Product Designer needs a home that walks through the design language so that the vision, the look, and the way to adopt it land in one scroll.
+Product Designer needs to read the design language as one story so that the vision, the look, and the way to adopt it land in one visit.
 
 - **FR:story.@web** (P1): Interface: The site root `index.html`, one scrolling page of chapters
-- **FR:story.hero** (P1): Home MUST open with a full-height hero that states the design language in one line
-  - **FR:story.hero.links** (P1): Hero MUST link to the first chapter and to the reference pages
+- **FR:story.hero** (P1): Home MUST open with a hero that states the design language in one line
+  - **FR:story.hero.links** (P1): Hero MUST link to the first chapter and to a reference page
 - **FR:story.chapters** (P1): Home MUST present these chapters in order: Vision, Color, Type, Geometry, Layering, Motion, Intelligence, Components, and Adopt
   - **FR:story.chapters.vision** (P1): Vision chapter MUST state the vision and the design principles
     > - @req FR:design-system/scope.interfaces.principles
-  - **FR:story.chapters.foundations** (P1): Foundation chapters MUST each show their foundation as a live visual
+  - **FR:story.chapters.foundations** (P1): Color, Type, Geometry, and Layering chapters MUST each show their foundation as a live visual
     > - @req FR:design-foundations/color
-    - **FR:story.chapters.foundations.change** (P1): Foundation visual MUST respond to the reader
+    - **FR:story.chapters.foundations.color** (P1): Color chapter MUST copy an accent value when a person presses its pillar
+    - **FR:story.chapters.foundations.type** (P1): Type chapter MUST change the sample weight with a range control
+    - **FR:story.chapters.foundations.geometry** (P1): Geometry chapter MUST show the 4px grid when a person turns on its switch
+    - **FR:story.chapters.foundations.layering** (P1): Layering chapter MUST switch its overlay between glass and solid
   - **FR:story.chapters.flux** (P1): Motion chapter MUST show Flux at the Ambient and Living levels with a control to switch between them
   - **FR:story.chapters.intelligence** (P1): Intelligence chapter MUST show the None, Contextual, and Hero treatments on live components with a control to switch between them
   - **FR:story.chapters.components** (P1): Components chapter MUST show live components together in one realistic workflow
+    - **FR:story.chapters.components.select** (P2): Components chapter MUST show the details of a request when a person selects it
+    - **FR:story.chapters.components.decide** (P2): Components chapter MUST show a result message when a person approves or returns a request
   - **FR:story.chapters.adopt** (P1): Adopt chapter MUST show the stylesheet link, the React import, and the mode switch
     - **FR:story.chapters.adopt.copy** (P1): Adopt chapter MUST put a copy button on each snippet
-- **FR:story.setpiece** (P1): Each chapter MUST hold one visual set piece that fills the viewport width
-  - **FR:story.setpiece.words** (P2): Each chapter MUST hold no more than 60 words of running text
-- **FR:story.depth** (P1): Each chapter MUST link to the reference page that holds its detail
-- **FR:story.rail** (P2): Home MUST show a chapter rail that marks the chapter in view and jumps to any chapter
+- **FR:story.setpiece** (P1): Each chapter MUST hold one set piece
+  - **FR:story.setpiece.words** (P2): Each chapter MUST hold no more than 60 words in its heading and lede
+- **FR:story.depth** (P1): Each chapter MUST end with a link to the page that holds its detail
+- **FR:story.rail** (P2): Home MUST show a chapter rail with one link to each chapter
+  - **FR:story.rail.mark** (P2): Chapter rail MUST mark the chapter in view with `aria-current`
   - **FR:story.rail.keyboard** (P2): Chapter rail MUST work from the keyboard alone
-- **FR:story.pause** (P1): Home MUST let a person pause every animated visual from one button that sets `aria-pressed`
+    > - @req FR:design-inclusion/keyboard
+- **FR:story.pause** (P1): Home MUST pause every animated visual from one button that sets `aria-pressed`
   > - @req FR:design-inclusion/motion.auto
 - **FR:story.reveal** (P3): Chapters MUST reveal their content as they enter the viewport
   - **FR:story.reveal.motion** (P2): Home MUST show every chapter fully and still under reduced motion
     > - @req FR:design-inclusion/motion
 - **FR:story.live** (P1): Home MUST render its live components from the same `gen-*` markup and hosted stylesheet that products use
   > - @req FR:sdk-css/css.markup
-- **FR:story.mode** (P1): Home MUST show every chapter in both light and dark mode
-- **FR:story.output** (P1): One page that reads top to bottom as the Genesis design language
+- **FR:story.mode** (P1): Home MUST show every chapter without an accessibility violation in light and dark mode
+  > - @req FR:design-inclusion/wcag
+- **FR:story.output** (P1): One page with nine chapters, a chapter rail, and a pause button
 
 ### FR:pages: Site structure
 
-Product Designer needs a site with a stable structure so that anyone can find any foundation, component, or guidance.
+Product Designer needs to find any foundation, component, or guideline in one stable site structure so that every page has one home.
 
 - **FR:pages.@web** (P1): Interface: A static site on GitHub Pages, one `index.html` per page path
 - **FR:pages.groups** (P1): Site MUST group its pages as Foundations, Components, Resources, and Mockups
@@ -125,7 +134,6 @@ None
 
 - Site MUST be static files with no server code
 - Site MUST NOT load a third-party script or font host at runtime
-- Site MUST NOT hold any reference image in its folder
   > - @req FR:sdk-css/fonts.network
 
 ## External Dependencies
