@@ -1,33 +1,31 @@
 /* Button */
-/* @req FR:sdk-css/css.markup */
-/* @req FR:sdk-css/css.roles */
 /* ---------- Buttons ---------- */
 /*
-  Pure CSS, no images. Importance sets --gen-fill, intelligence sets --gen-edge and border width.
+  Pure CSS, no images. Importance sets --fill, intelligence sets --edge and border width.
   Size ramp: Small 32, Medium 40, Large 48, Hero 56 (provisional).
 */
 .gen-btn {
-  --gen-h: var(--gen-size-medium);
-  --gen-pad: var(--gen-space-3);
-  --gen-icon: 20px;
-  --gen-bw: 1px;
-  --gen-fill: var(--gen-btn-secondary-fill);
-  --gen-edge: var(--gen-btn-secondary-edge);
-  --gen-fg: var(--gen-color-text-primary);
+  --h: var(--gen-size-medium);
+  --pad: var(--gen-space-3);
+  --icon: 20px;
+  --bw: 1px;
+  --fill: var(--gen-btn-secondary-fill);
+  --edge: var(--gen-btn-secondary-edge);
+  --fg: var(--gen-color-text-primary);
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--gen-space-icon-gap);
-  block-size: var(--gen-h);
-  padding-inline: calc(var(--gen-pad) - var(--gen-bw) + 1px);
-  border: var(--gen-bw) solid transparent;
+  block-size: var(--h);
+  padding-inline: calc(var(--pad) - var(--bw) + 1px);
+  border: var(--bw) solid transparent;
   border-radius: var(--gen-shape-radius-md);
   background:
-    var(--gen-fill) padding-box,
-    var(--gen-edge) border-box;
-  color: var(--gen-fg);
+    var(--fill) padding-box,
+    var(--edge) border-box;
+  color: var(--fg);
   font: inherit;
   font-weight: var(--gen-font-weight-medium);
   white-space: nowrap;
@@ -46,36 +44,35 @@
 }
 
 .gen-btn .gen-icon {
-  inline-size: var(--gen-icon);
-  block-size: var(--gen-icon);
+  inline-size: var(--icon);
+  block-size: var(--icon);
 }
 
 /* Sizes */
 .gen-btn--compact {
-  --gen-h: var(--gen-size-small);
-  --gen-pad: var(--gen-space-3);
-  --gen-icon: 16px;
+  --h: var(--gen-size-small);
+  --pad: var(--gen-space-3);
+  --icon: 16px;
 }
 
 .gen-btn--lg {
-  --gen-h: var(--gen-size-large);
-  --gen-pad: var(--gen-space-5);
-  --gen-icon: 24px;
+  --h: var(--gen-size-large);
+  --pad: var(--gen-space-5);
+  --icon: 24px;
 }
 
 .gen-btn--xl {
-  --gen-h: var(--gen-size-hero);
-  --gen-pad: var(--gen-space-6);
-  --gen-icon: 24px;
+  --h: var(--gen-size-hero);
+  --pad: var(--gen-space-6);
+  --icon: 24px;
   font-size: var(--gen-font-size-body-large);
 }
 
-/* @req FR:sdk-css/css.states */
 /* Secondary states: brighter surface, brighter edge */
 .gen-btn:hover,
 .gen-btn.is-hover {
-  --gen-fill: var(--gen-btn-secondary-fill-hover);
-  --gen-edge: linear-gradient(
+  --fill: var(--gen-btn-secondary-fill-hover);
+  --edge: linear-gradient(
     var(--gen-color-border-hover),
     var(--gen-color-border-hover)
   );
@@ -83,49 +80,49 @@
 
 .gen-btn:active,
 .gen-btn.is-active {
-  --gen-fill: var(--gen-btn-secondary-fill-active);
+  --fill: var(--gen-btn-secondary-fill-active);
 }
 
 /* Primary: fill gradient, 1px border in the same gradient */
 .gen-btn--primary {
-  --gen-fill: var(--gen-gradient-fill);
-  --gen-edge: var(--gen-gradient-fill);
-  --gen-fg: var(--gen-color-text-on-fill);
+  --fill: var(--gen-gradient-fill);
+  --edge: var(--gen-gradient-fill);
+  --fg: var(--gen-color-text-on-fill);
 }
 
 .gen-btn--primary:hover,
 .gen-btn--primary.is-hover {
-  --gen-fill: var(--gen-gradient-fill);
-  --gen-edge: var(--gen-gradient-fill);
+  --fill: var(--gen-gradient-fill);
+  --edge: var(--gen-gradient-fill);
   filter: brightness(1.14) saturate(1.05);
 }
 
 .gen-btn--primary:active,
 .gen-btn--primary.is-active {
-  --gen-fill: var(--gen-gradient-fill);
+  --fill: var(--gen-gradient-fill);
   filter: brightness(0.86);
 }
 
 /* Tertiary: text and icon only */
 .gen-btn--subtle {
-  --gen-fill: linear-gradient(transparent, transparent);
-  --gen-edge: linear-gradient(transparent, transparent);
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
 }
 
 .gen-btn--subtle:hover,
 .gen-btn--subtle.is-hover {
-  --gen-fill: linear-gradient(var(--gen-wash-hover), var(--gen-wash-hover));
-  --gen-edge: linear-gradient(transparent, transparent);
+  --fill: linear-gradient(var(--gen-wash-hover), var(--gen-wash-hover));
+  --edge: linear-gradient(transparent, transparent);
 }
 
 .gen-btn--subtle:active,
 .gen-btn--subtle.is-active {
-  --gen-fill: linear-gradient(var(--gen-wash-active), var(--gen-wash-active));
+  --fill: linear-gradient(var(--gen-wash-active), var(--gen-wash-active));
 }
 
 /* Destructive intent: independent of importance and never intelligent */
 .gen-btn--danger {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     color-mix(
       in srgb,
       var(--gen-color-status-danger-border) 7%,
@@ -137,16 +134,16 @@
       var(--gen-btn-secondary-bg)
     )
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-color-status-danger-border),
     var(--gen-color-status-danger-border)
   );
-  --gen-fg: var(--gen-color-status-danger-foreground);
+  --fg: var(--gen-color-status-danger-foreground);
 }
 
 .gen-btn--danger:hover,
 .gen-btn--danger.is-hover {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     color-mix(
       in srgb,
       var(--gen-color-status-danger-border) 16%,
@@ -158,7 +155,7 @@
       var(--gen-btn-secondary-bg)
     )
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-color-status-danger-foreground),
     var(--gen-color-status-danger-foreground)
   );
@@ -166,7 +163,7 @@
 
 .gen-btn--danger:active,
 .gen-btn--danger.is-active {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     color-mix(
       in srgb,
       var(--gen-color-status-danger-border) 24%,
@@ -181,24 +178,24 @@
 }
 
 .gen-btn--danger.gen-btn--primary {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     var(--gen-btn-danger-fill),
     var(--gen-btn-danger-fill)
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-btn-danger-fill),
     var(--gen-btn-danger-fill)
   );
-  --gen-fg: var(--gen-color-text-on-fill);
+  --fg: #ffffff;
 }
 
 .gen-btn--danger.gen-btn--primary:hover,
 .gen-btn--danger.gen-btn--primary.is-hover {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     var(--gen-btn-danger-fill-hover),
     var(--gen-btn-danger-fill-hover)
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-btn-danger-fill-hover),
     var(--gen-btn-danger-fill-hover)
   );
@@ -207,11 +204,11 @@
 
 .gen-btn--danger.gen-btn--primary:active,
 .gen-btn--danger.gen-btn--primary.is-active {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     var(--gen-btn-danger-fill-active),
     var(--gen-btn-danger-fill-active)
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-btn-danger-fill-active),
     var(--gen-btn-danger-fill-active)
   );
@@ -219,31 +216,31 @@
 }
 
 .gen-btn--danger.gen-btn--subtle {
-  --gen-fill: linear-gradient(transparent, transparent);
-  --gen-edge: linear-gradient(transparent, transparent);
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
 }
 
 .gen-btn--danger.gen-btn--subtle:hover,
 .gen-btn--danger.gen-btn--subtle.is-hover {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     color-mix(in srgb, var(--gen-color-status-danger-border) 14%, transparent),
     color-mix(in srgb, var(--gen-color-status-danger-border) 14%, transparent)
   );
-  --gen-edge: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
 }
 
 /* Contextual: the same fill with a 2px gradient rim (cyan top-left, magenta bottom-right) */
 .gen-btn--ctx,
 .gen-btn--hero {
-  --gen-bw: 2px;
-  --gen-edge: var(--gen-gradient-rim);
+  --bw: 2px;
+  --edge: var(--gen-gradient-rim);
 }
 
 .gen-btn--ctx:hover,
 .gen-btn--ctx.is-hover,
 .gen-btn--hero:hover,
 .gen-btn--hero.is-hover {
-  --gen-edge: var(--gen-gradient-rim);
+  --edge: var(--gen-gradient-rim);
 }
 
 /* Hero: Contextual + inner glow + outer halo */
@@ -295,12 +292,12 @@
     rgb(var(--gen-halo-end))
   );
   -webkit-mask:
-    linear-gradient(currentcolor 0 0) content-box,
-    linear-gradient(currentcolor 0 0);
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask:
-    linear-gradient(currentcolor 0 0) content-box exclude,
-    linear-gradient(currentcolor 0 0);
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
 }
 
 /* Secondary glow runs at about 40% so the surface stays quiet */
@@ -318,32 +315,32 @@
 .gen-btn--subtle.gen-btn--hero,
 .gen-btn--subtle.gen-btn--ctx:hover,
 .gen-btn--subtle.gen-btn--hero:hover {
-  --gen-bw: 1px;
-  --gen-edge: linear-gradient(transparent, transparent);
+  --bw: 1px;
+  --edge: linear-gradient(transparent, transparent);
   box-shadow: none;
 }
 
 /* Disabled: recessed, with no gradient, glow, or motion */
 .gen-btn[aria-disabled="true"],
 .gen-btn:disabled {
-  --gen-fill: linear-gradient(
+  --fill: linear-gradient(
     var(--gen-color-surface-sunken),
     var(--gen-color-surface-sunken)
   );
-  --gen-edge: linear-gradient(
+  --edge: linear-gradient(
     var(--gen-color-border-subtle),
     var(--gen-color-border-subtle)
   );
-  --gen-fg: var(--gen-color-text-disabled);
-  --gen-bw: 1px;
+  --fg: var(--gen-color-text-disabled);
+  --bw: 1px;
   box-shadow: none;
   filter: none;
   cursor: not-allowed;
 }
 
 .gen-btn--subtle[aria-disabled="true"] {
-  --gen-fill: linear-gradient(transparent, transparent);
-  --gen-edge: linear-gradient(transparent, transparent);
+  --fill: linear-gradient(transparent, transparent);
+  --edge: linear-gradient(transparent, transparent);
 }
 
 .gen-btn[aria-disabled="true"] > .gen-btn__glow,
@@ -356,7 +353,7 @@
 }
 
 .gen-btn--icon {
-  inline-size: var(--gen-h);
+  inline-size: var(--h);
   padding-inline: 0;
 }
 
@@ -365,16 +362,16 @@
 }
 
 .gen-btn[aria-expanded="true"] {
-  --gen-fill: var(--gen-btn-secondary-fill-active);
+  --fill: var(--gen-btn-secondary-fill-active);
 }
 
 .gen-btn--primary[aria-expanded="true"] {
-  --gen-fill: var(--gen-gradient-fill);
+  --fill: var(--gen-gradient-fill);
   filter: brightness(0.86);
 }
 
 .gen-btn[aria-busy="true"]:hover {
-  --gen-fill: var(--gen-btn-secondary-fill);
+  --fill: var(--gen-btn-secondary-fill);
 }
 
 .gen-btn--primary[aria-busy="true"]:hover {
@@ -435,7 +432,6 @@
   animation: gen-flux 9s var(--gen-motion-easing-in-out) infinite;
 }
 
-/* @req FR:sdk-css/access.forced */
 /* Forced colors: drop decorative fills and keep real borders */
 @media (forced-colors: active) {
   .gen-btn {
@@ -455,7 +451,6 @@
   opacity: 0.85;
 }
 
-/* @req FR:sdk-css/access.touch */
 /* Coarse pointers: 44px targets */
 @media (pointer: coarse) {
   .gen-btn--compact {

@@ -6,7 +6,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import MarkdownIt from "markdown-it";
 import { parse } from "node-html-parser";
-import type { PageDef } from "./types.ts";
 import {
   playgrounds,
   flag,
@@ -69,12 +68,10 @@ export function sections(file: string): Section[] {
 }
 export const skip =
   /^(Validation status|Validation and open decisions|Design system pages)$/;
-/* Source lines that name internal vocabulary stay out of the published pages. */
-export const internalTerm = /\bto[k]ens?\b/i;
-export const dropInternalLines = (body: string) =>
+export const dropTokenLines = (body: string) =>
   body
     .split("\n")
-    .filter((l) => !internalTerm.test(l))
+    .filter((l) => !/\btokens?\b/i.test(l))
     .join("\n");
 export const plain = (t: string) =>
   t
@@ -98,7 +95,7 @@ export function linkRefs(html: string, root: string): string {
 }
 export function renderSection(s: Section, root: string, level = 3): string {
   const html = md.render(
-    `${"#".repeat(level)} ${s.title}\n${dropInternalLines(s.body).replace(/^### /gm, "#".repeat(level + 1) + " ")}`,
+    `${"#".repeat(level)} ${s.title}\n${dropTokenLines(s.body).replace(/^### /gm, "#".repeat(level + 1) + " ")}`,
   );
   return linkRefs(html, root);
 }
@@ -139,13 +136,10 @@ export function prefixIds(html: string, p: string): string {
     .replace(
       /\b(aria-controls|aria-describedby|aria-labelledby)="([^"]+)"/g,
       (_m, a, v) =>
-        a +
-        '="' +
-        v
+        `${a}="${v
           .split(/\s+/)
-          .map((x: string) => p + "-" + x)
-          .join(" ") +
-        '"',
+          .map((x: string) => `${p}-${x}`)
+          .join(" ")}"`,
     );
 }
 export const clean = (h: string) =>
@@ -183,12 +177,6 @@ export function firstOf(file: string, selector: string, idp = file): string {
   return el ? prefixIds(clean(el.outerHTML), idp) : "";
 }
 
-/* ---------- Page head ---------- */
-// @req FR:docs-site/pages.blurb
-export function pageHead(p: PageDef): string {
-  return `<header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">${p.group}</p><h1 class="gen-doc-display">${esc(p.title)}</h1><p class="gen-doc-lede">${esc(p.blurb)}</p></header>`;
-}
-
 /* ---------- Preview cards ---------- */
 let uid = 0;
 export const nextId = () => `code-${++uid}`;
@@ -216,41 +204,25 @@ export function embed(file: string, title: string, heading = true): string {
   return `<section class="gen-doc-set" aria-labelledby="set-${slug(file + title)}">${heading ? `<h3 id="set-${slug(file + title)}">${esc(title)}</h3>` : ""}<div class="gen-doc-grid">${body}</div></section>`;
 }
 
-// @req FR:docs-playground/play.control
-// @req FR:docs-playground/play.options
-// @req FR:docs-playground/controls.blocked
-// @req FR:docs-playground/controls.blocked.note
-// @req FR:docs-playground/play-access.keyboard
-// @req FR:docs-playground/play-access.names
-function controlHtml(key: string, c: any, state: any, off?: string): string {
-  const opts = c.options
-    .map(
-      ([v, l]: string[]) =>
-        `<label class="gen-doc-opt"><input type="radio" name="${key}-${c.id}" value="${v}"${state[c.id] === v ? " checked" : ""}${off ? " disabled" : ""} /><span>${esc(l)}</span></label>`,
-    )
-    .join("");
-  return `<fieldset class="gen-doc-ctl" data-control="${c.id}"><legend>${esc(c.label)}</legend><div class="gen-doc-opts">${opts}</div><p class="gen-hint gen-doc-note" data-note${off ? "" : " hidden"}>${off ? esc(off) : ""}</p></fieldset>`;
-}
-
-// @req FR:docs-playground/controls.theme
-// @req FR:docs-playground/play-access.names
-function themeControl(key: string): string {
-  return `<fieldset class="gen-doc-ctl"><legend>Theme</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="auto" checked /><span>Page</span></label><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="light" /><span>Light</span></label><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="dark" /><span>Dark</span></label></div></fieldset>`;
-}
-
-// @req FR:docs-playground/play.@attr
-// @req FR:docs-playground/play.first
-// @req FR:docs-playground/play.output
 export function playground(key: string): string {
   const pg = R[key];
   const state = defaults(pg);
   const dis = pg.disabled(state);
   const id = nextId();
   const controls = pg.controls
-    .map((c: any) => controlHtml(key, c, state, dis[c.id]))
+    .map((c: any) => {
+      const off = dis[c.id];
+      const opts = c.options
+        .map(
+          ([v, l]: string[]) =>
+            `<label class="gen-doc-opt"><input type="radio" name="${key}-${c.id}" value="${v}"${state[c.id] === v ? " checked" : ""}${off ? " disabled" : ""} /><span>${esc(l)}</span></label>`,
+        )
+        .join("");
+      return `<fieldset class="gen-doc-ctl" data-control="${c.id}"><legend>${esc(c.label)}</legend><div class="gen-doc-opts">${opts}</div><p class="gen-hint gen-doc-note" data-note${off ? "" : " hidden"}>${off ? esc(off) : ""}</p></fieldset>`;
+    })
     .join("");
   const html = pg.render(state);
-  return `<div class="gen-doc-play" data-playground="${key}"><div class="gen-doc-variant__bar"><span class="gen-doc-variant__cap">${esc(pg.title)} playground</span>${tools(id)}</div><div class="gen-doc-stage gen-doc-stage--play" data-stage aria-live="polite">${html}</div><form class="gen-doc-play__controls" aria-label="${esc(pg.title)} options" onsubmit="return false">${controls}${themeControl(key)}</form>${codePre(html, id)}</div>`;
+  return `<div class="gen-doc-play" data-playground="${key}"><div class="gen-doc-variant__bar"><span class="gen-doc-variant__cap">${esc(pg.title)} playground</span>${tools(id)}</div><div class="gen-doc-stage gen-doc-stage--play" data-stage aria-live="polite">${html}</div><form class="gen-doc-play__controls" aria-label="${esc(pg.title)} options" onsubmit="return false">${controls}<fieldset class="gen-doc-ctl"><legend>Theme</legend><div class="gen-doc-opts"><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="auto" checked /><span>Page</span></label><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="light" /><span>Light</span></label><label class="gen-doc-opt"><input type="radio" name="${key}-theme" value="dark" /><span>Dark</span></label></div></fieldset></form>${codePre(html, id)}</div>`;
 }
 
 /* One row of the component across a control's values */
@@ -345,8 +317,7 @@ export const anatomies: Record<string, Anat> = {
   },
   row: {
     title: "List row",
-    html: () =>
-      R["list-row"].render({ state: "default", intelligence: "none" }),
+    html: () => R.row.render({ state: "default", intelligence: "none" }),
     parts: [
       ["Row", ".gen-row"],
       ["Selection", ".gen-row__check"],

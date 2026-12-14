@@ -29,7 +29,6 @@ body {
   background: var(--gen-color-surface-canvas);
   color: var(--gen-color-text-primary);
 }
-/* @req FR:docs-site/browse.access.motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -233,7 +232,6 @@ body {
     grid-template-columns: 240px minmax(0, 1fr);
   }
 }
-/* @req FR:docs-site/browse.responsive */
 @media (max-width: 899px) {
   .gen-doc-shell {
     grid-template-columns: minmax(0, 1fr);
@@ -254,7 +252,6 @@ body {
   gap: var(--gen-space-4);
   align-content: start;
 }
-/* @req FR:docs-site/browse.nav.small */
 @media (max-width: 899px) {
   .gen-doc-nav {
     position: fixed;
@@ -501,7 +498,6 @@ details:not([open]) > .gen-doc-nav__h .gen-icon {
   padding: 0;
   background: none;
 }
-/* @req FR:docs-site/browse.responsive */
 .gen-doc-scroll {
   overflow-x: auto;
   max-inline-size: 100%;

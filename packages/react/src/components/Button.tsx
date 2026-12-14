@@ -49,8 +49,6 @@ const SIZE_CLASS: Record<ButtonSize, string | undefined> = {
   hero: "gen-btn--xl",
 };
 
-// @req FR:sdk-react/shared.classes
-// @req FR:sdk-css/stable.classes
 /** Class names for a button; shared with SplitButton. */
 export function buttonClasses(
   p: Pick<

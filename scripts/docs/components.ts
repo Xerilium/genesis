@@ -19,7 +19,6 @@ import {
   codePre,
   tools,
   nextId,
-  pageHead,
   R,
 } from "./lib.ts";
 import type { Section } from "./lib.ts";
@@ -54,7 +53,6 @@ const btn = (cls: string, label: string, extra = "") =>
   `<button class="gen-btn ${cls} gen-focusable"${extra}><span class="gen-btn__label">${label}</span></button>`;
 const hero = (html: string) => `<div class="gen-doc-herostage">${html}</div>`;
 
-// @req FR:docs-site/pages.contribute
 const cfg: Record<string, Cfg> = {
   actions: {
     file: "direction-actions.md",
@@ -304,8 +302,8 @@ const cfg: Record<string, Cfg> = {
       hero(
         `<div class="gen-doc-herostage__wide">${groupHtml("list-row", "States", "dh")}</div>`,
       ),
-    pg: ["list-row"],
-    states: [["list-row", "state", "Row states"]],
+    pg: ["row"],
+    states: [["row", "state", "Row states"]],
     embeds: [
       ["list-row", "Content"],
       ["filter-pills", "Filter bar"],
@@ -455,7 +453,7 @@ function a11yTable(file: string): string {
 }
 
 function pairHtml(p: Pair): string {
-  return `<div class="gen-doc-pair"><h4 class="gen-doc-pair__t">${esc(p.title)}</h4><div class="gen-doc-pair__grid"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${p.do}</div><p><span class="gen-doc-pair__k">${ICON.ok}Do</span>${esc(p.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini" aria-hidden="true" inert>${p.dont}</div><p><span class="gen-doc-pair__k">${ICON.no}Don't</span>${esc(p.nc)}</p></div></div></div>`;
+  return `<div class="gen-doc-pair"><h4 class="gen-doc-pair__t">${esc(p.title)}</h4><div class="gen-doc-pair__grid"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${p.do}</div><p><span class="gen-doc-pair__k">${ICON.ok}Do</span>${esc(p.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini">${p.dont}</div><p><span class="gen-doc-pair__k">${ICON.no}Don't</span>${esc(p.nc)}</p></div></div></div>`;
 }
 
 function related(ids: string[], pages: PageDef[]): string {
@@ -568,7 +566,7 @@ export function componentBody(
     )
     .join("");
   const body = `<article class="gen-doc gen-doc--comp">
-${pageHead(p)}
+<header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Components</p><h1 class="gen-doc-display">${esc(p.title)}</h1><p class="gen-doc-lede">${esc(p.blurb)}</p></header>
 ${c.hero()}
 <div class="gen-doc-tabs" data-tabs><div class="gen-doc-tablist" role="tablist" aria-label="${esc(p.title)} sections">${tablist}</div>${tabPanels}</div>
 <section class="gen-doc-block" aria-labelledby="rel"><h2 class="gen-doc-h2" id="rel">Related</h2>${related(c.related, pages)}</section>

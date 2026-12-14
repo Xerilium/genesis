@@ -1,44 +1,29 @@
-# @req FR:devops-deployment/pages.@gh-action
 name: pages
 
-# @req FR:devops-deployment/pages.triggers
-# @req FR:devops-deployment/pages.triggers.previews
 on:
   push:
     branches: [main]
     paths: [docs/**, .github/workflows/pages.yml]
-  # @req FR:devops-deployment/pages.triggers.manual
   workflow_dispatch:
 
-# @req FR:devops-deployment/pages.permissions
-# @req FR:devops-runner/trust.permissions
-# @req FR:devops-runner/trust.secrets
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# @req FR:devops-deployment/pages.concurrency
 concurrency:
   group: pages
-  # @req FR:devops-deployment/pages.concurrency.latest
   cancel-in-progress: true
 
 jobs:
   deploy:
-    # @req FR:devops-deployment/pages.runner
-    # @req FR:devops-runner/pool.labels
-    # @req FR:devops-runner/pool.boundary
     runs-on: [self-hosted, linux, x64, xe]
     timeout-minutes: 15
-    # @req FR:devops-deployment/pages.deploy
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # @req FR:devops-deployment/pages.pin
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      # @req FR:devops-deployment/pages.gate
       - name: Require a passing CI check
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,7 +40,6 @@ jobs:
           done
           echo "::error::CI check did not finish for $GITHUB_SHA"; exit 1
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-      # @req FR:devops-runner/pool.prereqs
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
@@ -63,27 +47,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       # Builds the pages, the search index, and the hosted CSS (docs/css). Released
       # css/<MAJOR.MINOR> folders stay as committed; only a missing version is built.
-      # @req FR:devops-deployment/pages.build
-      # @req FR:devops-deployment/pages.build.fail
-      # @req FR:devops-build/docs.@script, FR:devops-build/docs.input, FR:devops-build/docs.generate
-      # @req FR:devops-build/docs.nojekyll, FR:devops-build/docs.sync, FR:devops-build/docs.output
       - run: pnpm docs:build
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
-      # @req FR:devops-deployment/pages.artifact
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: docs
-      # @req FR:devops-deployment/pages.deploy
       - id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
-      # @req FR:devops-deployment/pages.verify
-      # @req FR:devops-deployment/pages.verify.site
-      # @req FR:devops-deployment/pages.verify.css
-      # @req FR:devops-deployment/pages.verify.retry
-      # @req FR:devops-deployment/pages.output
       - name: Verify the deployed site and CSS
         env:
-          # @req FR:devops-deployment/pages.input
           SITE: ${{ steps.deployment.outputs.page_url }}
         run: |
           check() {

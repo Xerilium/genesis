@@ -11,7 +11,7 @@
 }
 
 .gen-split > .gen-btn:not(:first-child) {
-  inline-size: var(--gen-h);
+  inline-size: var(--h);
   padding-inline: 0;
   border-start-start-radius: 0;
   border-end-start-radius: 0;
@@ -21,10 +21,10 @@
 .gen-split > .gen-btn--primary:not(:first-child) {
   margin-inline-start: 0;
   border-inline-start: var(--gen-shape-stroke-hairline) solid
-    color-mix(in srgb, var(--gen-color-text-on-fill) 32%, transparent);
+    rgb(255 255 255 / 32%);
   background:
-    var(--gen-fill) padding-box,
-    var(--gen-edge) border-box;
+    var(--fill) padding-box,
+    var(--edge) border-box;
 }
 
 /* Raise the focused part so its full ring stays visible */

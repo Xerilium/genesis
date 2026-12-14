@@ -1,6 +1,6 @@
 # Component mockups
 
-Static HTML mockups for the base components. Open `index.html` in a browser: no build, no framework.
+Static HTML mockups for ten base components. Open `index.html` in a browser: no build, no framework.
 
 - `mockups.css` holds the foundations (`--gen-*` values for light and dark) and every component rule
 - `mockups.js` holds the mode toggle and a few live interactions

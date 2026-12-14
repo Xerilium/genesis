@@ -18,7 +18,7 @@
 }
 
 .gen-input {
-  --gen-ring: transparent;
+  --ring: transparent;
   inline-size: 100%;
   block-size: var(--gen-size-medium);
   padding-inline: var(--gen-space-3);

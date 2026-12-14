@@ -14,7 +14,6 @@ body {
   margin: 0;
 }
 
-/* @req FR:sdk-css/modes.base */
 [data-gen-mode] {
   background: var(--gen-color-surface-canvas);
   font-variant-numeric: tabular-nums;
@@ -54,7 +53,6 @@ body {
   white-space: nowrap;
 }
 
-/* @req FR:sdk-css/css.focusable */
 /* Shared focus ring: solid 2px neutral ring at a 2px offset; never lit, never a gradient */
 .gen-focusable:focus-visible,
 .is-focus {
@@ -129,7 +127,6 @@ body {
   }
 }
 
-/* @req FR:sdk-css/access.motion */
 /* Reduced motion: remove nonessential movement and keep static equivalents */
 @media (prefers-reduced-motion: reduce) {
   *,

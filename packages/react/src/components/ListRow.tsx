@@ -8,11 +8,7 @@ export function List({ className, ...rest }: ListProps) {
   return <ul {...rest} className={cx("gen-list", className)} />;
 }
 
-export interface ListRowProps
-  extends Omit<
-    HTMLAttributes<HTMLLIElement>,
-    "title" | "onClick" | "children"
-  > {
+export interface ListRowProps {
   /** Row title. A link when `href` is set, a button when `onClick` is set. */
   title: ReactNode;
   href?: string;
@@ -33,9 +29,9 @@ export interface ListRowProps
   loadingLabel?: string;
   /** Leading glyph for an error row. */
   leading?: ReactNode;
+  className?: string;
 }
 
-// @req FR:sdk-react/shared.strings
 /** One list item (`li`); place inside a List. */
 export function ListRow({
   title,
@@ -51,7 +47,6 @@ export function ListRow({
   loadingLabel = "Loading",
   leading,
   className,
-  ...rest
 }: ListRowProps) {
   const cls = cx(
     "gen-row",
@@ -65,12 +60,12 @@ export function ListRow({
 
   if (state === "loading") {
     return (
-      <li {...rest}>
+      <li>
         <div className={cls} aria-busy="true">
           <span className="gen-row__check" />
           <div className="gen-row__main">
-            <span className="gen-skeleton" />
-            <span className="gen-skeleton" />
+            <span className="gen-skeleton" style={{ inlineSize: "40%" }} />
+            <span className="gen-skeleton" style={{ inlineSize: "24%" }} />
           </div>
           <span className="gen-sr">{loadingLabel}</span>
         </div>
@@ -112,7 +107,7 @@ export function ListRow({
   }
 
   return (
-    <li {...rest}>
+    <li>
       <div className={cls}>
         <span className="gen-row__check" aria-hidden="true">
           {state === "error" ? leading : selected ? <RowCheckIcon /> : null}

@@ -1,15 +1,3 @@
-// @req FR:sdk-react/package.@npm
-// @req FR:sdk-react/package.@esm
-// @req FR:sdk-react/package.peers
-// @req FR:sdk-react/package.types
-// @req FR:sdk-react/package.styles
-// @req FR:sdk-react/package.output
-// @req FR:sdk-css/package.sideeffects
-// @req FR:sdk-css/package.notices
-// @req FR:sdk-css/stable.surface
-// @req FR:sdk-css/stable.deprecate
-// @req FR:sdk-css/stable.docs
-// @req FR:sdk-css/stable.docs.internal
 export { Button } from "./components/Button";
 export type {
   ButtonProps,
