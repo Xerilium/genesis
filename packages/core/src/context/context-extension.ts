@@ -1,4 +1,4 @@
-import type { ContextBuilder } from './context-builder.js';
+import type { ContextBuilder } from "./context-builder.js";
 
 /**
  * Adds values to a Context while `Genesis.create` runs. Each runtime area

@@ -5,6 +5,7 @@
  * can pick the same name without a clash.
  *
  * @req FR:runtime-conventions/context.slot
+ * @req FR:runtime-conventions/context.slot.identity
  * @req FR:runtime-conventions/$slot
  */
 export class Slot<T> {

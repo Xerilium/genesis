@@ -1,5 +1,5 @@
-import { afterAll, beforeAll, vi } from 'vitest';
-import type { Clock } from '../context/clock.js';
+import { afterAll, beforeAll, vi } from "vitest";
+import type { Clock } from "../context/clock.js";
 
 /**
  * A clock that reports one fixed instant: 15 June of a year that the caller gives.
@@ -13,7 +13,10 @@ import type { Clock } from '../context/clock.js';
 export class FrozenClock implements Clock {
   readonly #instant: Date;
 
-  /** @param year The year of the frozen instant. No default: a test names its year. */
+  /**
+   * @param year The year of the frozen instant. No default: a test names its year.
+   * @req FR:runtime-conventions/testing.clock.zone
+   */
   constructor(readonly year: number) {
     this.#instant = new Date(Date.UTC(year, 5, 15));
   }
@@ -28,11 +31,13 @@ export class FrozenClock implements Clock {
    * timers and promises behave as they do untouched.
    *
    * @req FR:runtime-conventions/testing.freeze
+   * @req FR:runtime-conventions/testing.freeze.scope
+   * @req FR:runtime-conventions/testing.freeze.restore
    */
   static freeze(year: number): FrozenClock {
     const clock = new FrozenClock(year);
     beforeAll(() => {
-      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.useFakeTimers({ toFake: ["Date"] });
       vi.setSystemTime(clock.now());
     });
     afterAll(() => {
