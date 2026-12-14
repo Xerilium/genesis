@@ -14,11 +14,15 @@ const RTL_LANGUAGES: readonly string[] = [
   "sam",
 ];
 
-/** @req FR:i18n/$text-direction */
+/**
+ * @req FR:i18n/$text-direction
+ */
 export type TextDirection = "ltr" | "rtl";
 
 export class Direction {
-  /** @req FR:i18n/lang.dir */
+  /**
+   * @req FR:i18n/lang.dir
+   */
   static of(language: string): TextDirection {
     // String.split always yields a one-element array minimum, so [0] is always a string.
     const primary = language.toLowerCase().split("-")[0]!;

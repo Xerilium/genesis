@@ -34,8 +34,7 @@ describe("formatter interface", () => {
     expect(typeof t.format.formatNumber(1, { precision: 2 })).toBe("string");
   });
 
-  /** @req FR:i18n/format.number.non-finite */
-  // @req FR:i18n/format.@const.empty-cell
+  // @req FR:i18n/format.number.non-finite
   it("shows the empty-cell dash for a non-finite value, with no symbol or suffix", () => {
     expect(EMPTY_CELL_LABEL_EN).toBe("--");
     for (const value of [NaN, Infinity, -Infinity]) {
@@ -44,7 +43,9 @@ describe("formatter interface", () => {
     }
   });
 
-  /** @req FR:i18n/format.number.non-finite */
+  /**
+   * @req FR:i18n/format.number.non-finite
+   */
   it("shows the language's own empty-cell placeholder for a non-finite value", async () => {
     await t.i18n.init({ en: { Common: { emptyCell: "—" } } });
     expect(t.format.formatNumber(NaN)).toBe("—");
@@ -91,7 +92,9 @@ describe("formatPercent", () => {
     expect(t.format.formatPercent(0.4)).toBe("%40");
   });
 
-  /** @req FR:i18n/format.number.non-finite */
+  /**
+   * @req FR:i18n/format.number.non-finite
+   */
   it("shows the empty-cell dash for a non-finite share, with no percent sign", () => {
     const dash = { value: "--", sign: "", signPosition: "Suffix" };
     expect(t.format.formatPercent(NaN)).toBe("--");
@@ -123,6 +126,7 @@ describe("float noise and negative zero", () => {
 
 describe("formatNumber", () => {
   // @req FR:i18n/format.number.ranges
+  // @req FR:i18n/format.number.ranges.small
   it("formats values below 1,000 with up to 2 decimals", () => {
     expect(t.format.formatNumber(12.5)).toBe("12.5");
     expect(t.format.formatNumber(123.45)).toBe("123.45");
@@ -130,18 +134,21 @@ describe("formatNumber", () => {
   });
 
   // @req FR:i18n/format.number.ranges
+  // @req FR:i18n/format.number.ranges.grouped
   it("formats values below 100,000 grouped with no decimals", () => {
     expect(t.format.formatNumber(12345)).toBe("12,345");
     expect(t.format.formatNumber(99999)).toBe("99,999");
   });
 
   // @req FR:i18n/format.number.ranges
+  // @req FR:i18n/format.number.ranges.compact
   it("formats thousands with a K suffix", () => {
     expect(t.format.formatNumber(123456)).toBe("123.5K");
     expect(t.format.formatNumber(999499)).toBe("999.5K");
   });
 
   // @req FR:i18n/format.number.ranges
+  // @req FR:i18n/format.number.ranges.compact
   it("formats millions with M, billions with B, trillions with T, quadrillions with Q", () => {
     expect(t.format.formatNumber(1234567)).toBe("1.23M");
     expect(t.format.formatNumber(12345678)).toBe("12.3M");
@@ -192,6 +199,7 @@ describe("formatNumber", () => {
   });
 
   // @req FR:i18n/format.number.precise
+  // @req FR:i18n/format.number.precise.no-compact
   it("renders exactly the requested precision and bypasses the compact rule", () => {
     expect(t.format.formatNumber(1.2345, { precision: 4 })).toBe("1.2345");
     expect(t.format.formatNumber(0.001, { precision: 4 })).toBe("0.0010");
@@ -927,13 +935,13 @@ describe("formatDate", () => {
   });
 });
 
-// @req FR:i18n/format.@api.elapsed
-// @req FR:i18n/format.elapsed
 describe("formatElapsed", () => {
   const now = new Date("2026-09-25T12:00:00Z");
   const ago = (ms: number): string =>
     t.format.formatElapsed(new Date(now.getTime() - ms), { now });
 
+  // @req FR:i18n/format.@api.elapsed
+  // @req FR:i18n/format.elapsed
   it("names the largest whole unit, from seconds up to weeks", () => {
     expect(ago(45_000)).toBe("45s");
     expect(ago(2 * 60_000)).toBe("2m");
@@ -965,15 +973,16 @@ describe("formatElapsed", () => {
 
   // Nothing pinned the clock: the default `now` is the real one, so a stamp taken
   // moments ago still reads in seconds.
+  // @req FR:i18n/format.elapsed.now
   it("measures against the current time when none is supplied", () => {
     expect(t.format.formatElapsed(new Date())).toBe("0s");
   });
 });
 
-// @req FR:i18n/format.@api.time
 describe("formatTime", () => {
   const at = new Date("2026-09-25T14:05:09Z");
 
+  // @req FR:i18n/format.@api.time
   // @req FR:i18n/format.time
   it("renders hours and minutes in the configured region", () => {
     expect(t.format.formatTime(at, { timeZone: "UTC" })).toBe("2:05 PM UTC");
@@ -1017,8 +1026,6 @@ describe("formatTime", () => {
   });
 });
 
-// @req FR:i18n/format.date.mmm
-// @req FR:i18n/format.date.mmm.native
 describe("formatDate — Mmm month names", () => {
   const sep = new Date(Date.UTC(2025, 8, 1));
   const jul = new Date(Date.UTC(2025, 6, 1));
@@ -1031,21 +1038,25 @@ describe("formatDate — Mmm month names", () => {
   };
   afterEach(() => t.load({ "i18n.region": "en-US" }));
 
+  // @req FR:i18n/format.date.mmm
   it("cuts a longer short name to three characters with no period", () => {
     expect(at("de-DE", sep)).toBe("Sep 2025");
     expect(at("en-GB", sep)).toBe("Sep 2025");
     expect(at("es-ES", sep)).toMatch(/^sep\b/);
   });
 
+  // @req FR:i18n/format.date.mmm
   it("leaves a name already three characters or fewer", () => {
     expect(at("ja-JP", sep)).toContain("9月");
     expect(at("en-US", jul)).toBe("Jul 2025");
   });
 
+  // @req FR:i18n/format.date.mmm.native
   it("keeps French's own names, where June and July would both read 'jui'", () => {
     expect(at("fr-FR", jul)).toContain("juil.");
   });
 
+  // @req FR:i18n/format.date.mmm.native
   it("keeps Arabic month names whole", () => {
     expect(at("ar-EG", sep)).toContain(
       new Intl.DateTimeFormat("ar-EG", {

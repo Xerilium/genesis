@@ -15,7 +15,9 @@ function leafKeys(catalog: Catalog, prefix = ""): string[] {
 }
 
 export class CatalogValidator {
-  /** @req FR:i18n/strings.missing */
+  /**
+   * @req FR:i18n/strings.missing
+   */
   static validate(language: string, catalog: Catalog, english: Catalog): void {
     const have = new Set(leafKeys(catalog));
     const missing = leafKeys(english).filter((key) => !have.has(key));

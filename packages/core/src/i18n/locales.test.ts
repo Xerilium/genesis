@@ -26,7 +26,9 @@ function inRegion(region: string): void {
   t.load({ "i18n.region": region });
 }
 
-/** Expectations keyed by region, so a missing region is a compile error, not a silent skip. */
+/**
+ * Expectations keyed by region, so a missing region is a compile error, not a silent skip.
+ */
 type PerRegion<T> = Record<Region, T>;
 
 FrozenClock.freeze(FIXTURE_YEAR);

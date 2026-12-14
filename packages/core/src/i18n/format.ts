@@ -68,6 +68,7 @@ type CompactRange = {
 // the render inside the digit budget: the integer part may occupy at most
 // `DIGIT_BUDGET - decimals` digits (2 decimals → below 1,000 → `999.99`, 5 digits).
 // @req FR:i18n/format.number.ranges
+// @req FR:i18n/format.number.ranges.small
 function exactRange(decimals: number): CompactRange {
   return {
     ceiling: 10 ** (DIGIT_BUDGET - decimals),
@@ -80,6 +81,8 @@ function exactRange(decimals: number): CompactRange {
 // Compact ranges ordered ascending; the first whose ceiling exceeds the value wins. The
 // exact-value range is prepended by `rangesFor` — this table is everything above it.
 // @req FR:i18n/format.number.ranges
+// @req FR:i18n/format.number.ranges.grouped
+// @req FR:i18n/format.number.ranges.compact
 const COMPACT_RANGES: CompactRange[] = [
   { ceiling: 1e5, divisor: 1, decimals: 0, suffix: "" },
   { ceiling: 1e6, divisor: 1e3, decimals: 1, suffix: "K" },
@@ -138,7 +141,7 @@ const NO_NEGATIVE_ZERO = {
  * literal so they and an app's placeholder labels cannot drift apart. The `Common.emptyCell`
  * translation itself lives in the app's catalog; the formatters only read it.
  *
- * @req FR:i18n/format.@const.empty-cell
+ * @req FR:i18n/format.number.non-finite
  */
 export const EMPTY_CELL_LABEL_EN = "--";
 
@@ -155,7 +158,9 @@ function minusSign(locale: string): string {
     .find((p) => p.type === "minusSign")!.value;
 }
 
-/** The smallest representable amount for a number with `digits` decimals (2 → 0.01). */
+/**
+ * The smallest representable amount for a number with `digits` decimals (2 → 0.01).
+ */
 function minorUnit(digits: number): number {
   return 10 ** -digits;
 }
@@ -236,7 +241,9 @@ const ELAPSED_UNITS: readonly {
   { ms: 1000, unit: "second" },
 ];
 
-/** Formats numbers, percents, dates, elapsed times, and clock times for the configured region. */
+/**
+ * Formats numbers, percents, dates, elapsed times, and clock times for the configured region.
+ */
 export class Format {
   // Resolution cache, keyed by the RAW configured value so a changed setting re-resolves.
   // Formatters run on every render, and canonicalizing a tag each time is pure overhead.
@@ -253,13 +260,13 @@ export class Format {
     const configured = this.context.get(I18nSlots.config).get(REGION_KEY);
     if (!configured) return DEFAULT_REGION;
     if (this.#resolved?.configured === configured) return this.#resolved.region;
-    this.#resolved = { configured, region: this.#canonicalize(configured) };
+    this.#resolved = { configured, region: this.canonicalize(configured) };
     return this.#resolved.region;
   }
 
   // @req FR:i18n/format.region.fallback
   // @req FR:i18n/format.region.fallback.log
-  #canonicalize(configured: string): string {
+  private canonicalize(configured: string): string {
     try {
       // Canonicalizing applies the same structural check every `Intl` constructor does,
       // so a tag that survives here cannot throw out of a formatter later. A single
@@ -295,7 +302,7 @@ export class Format {
 
   // Render `value` grouped with up to `decimals` places, trimming trailing zero decimals.
   // @req FR:i18n/format.number.decimals
-  #grouped(value: number, decimals: number): string {
+  private grouped(value: number, decimals: number): string {
     return new Intl.NumberFormat(this.getRegion(), {
       minimumFractionDigits: 0,
       maximumFractionDigits: decimals,
@@ -311,13 +318,13 @@ export class Format {
    *
    * @req FR:i18n/format.number.non-finite
    */
-  #nonFinite(): string {
+  private nonFinite(): string {
     const active = this.context.get(I18nSlots.active);
     return active.resolveString("Common.emptyCell") || EMPTY_CELL_LABEL_EN;
   }
 
   // @req FR:i18n/format.number
-  #compact(value: number): string {
+  private compact(value: number): string {
     // @req FR:i18n/format.number.sign — the sign sits outside the width budget. It is prepended by
     // hand (every path below formats the MAGNITUDE), so the character has to come from the locale:
     // sv-SE writes U+2212, and an ASCII hyphen here would diverge from Intl's own negatives.
@@ -328,19 +335,21 @@ export class Format {
     // Intl so its decimal separator follows the locale (`<0,01` in de-DE).
     // @req FR:i18n/format.number.small.locale
     if (magnitude > 0 && magnitude < minorUnit(DEFAULT_DECIMALS)) {
-      return `${sign}<${this.#grouped(minorUnit(DEFAULT_DECIMALS), DEFAULT_DECIMALS)}`;
+      return `${sign}<${this.grouped(minorUnit(DEFAULT_DECIMALS), DEFAULT_DECIMALS)}`;
     }
 
     const range = selectRange(magnitude, rangesFor(DEFAULT_DECIMALS));
-    return `${sign}${this.#grouped(magnitude / range.divisor, range.decimals)}${range.suffix}`;
+    return `${sign}${this.grouped(magnitude / range.divisor, range.decimals)}${range.suffix}`;
   }
 
   // @req FR:i18n/format.@api.number
   formatNumber(raw: number, options?: NumberOptions): string {
     // @req FR:i18n/format.number.non-finite
-    if (!Number.isFinite(raw)) return this.#nonFinite();
+    if (!Number.isFinite(raw)) return this.nonFinite();
     const value = denoise(raw);
-    // @req FR:i18n/format.number.precise — explicit precision bypasses the compact width rule
+    // Explicit precision bypasses the compact width rule.
+    // @req FR:i18n/format.number.precise
+    // @req FR:i18n/format.number.precise.no-compact
     if (options?.precision !== undefined) {
       return new Intl.NumberFormat(this.getRegion(), {
         ...NO_NEGATIVE_ZERO,
@@ -348,7 +357,7 @@ export class Format {
         maximumFractionDigits: options.precision,
       }).format(value);
     }
-    return this.#compact(value);
+    return this.compact(value);
   }
 
   /**
@@ -375,10 +384,11 @@ export class Format {
   ): { value: string; sign: string; signPosition: "Prefix" | "Suffix" } {
     // @req FR:i18n/format.number.non-finite — the dash stands alone, with no percent sign.
     if (!Number.isFinite(value)) {
-      return { value: this.#nonFinite(), sign: "", signPosition: "Suffix" };
+      return { value: this.nonFinite(), sign: "", signPosition: "Suffix" };
     }
-    // @req FR:i18n/format.percent.decimals — `precision` pins both bounds (exactly N decimals);
-    // `maxPrecision` moves only the upper bound, and Intl then drops trailing zero decimals.
+    // `precision` pins both bounds (exactly N decimals); `maxPrecision` moves only the
+    // upper bound, and Intl then drops trailing zero decimals.
+    // @req FR:i18n/format.percent.decimals
     // @req FR:i18n/format.percent.precision
     // @req FR:i18n/format.percent.decimals.precedence
     const max = options?.precision ?? options?.maxPrecision ?? 0;
@@ -435,7 +445,7 @@ export class Format {
    * @req FR:i18n/format.date.mmm
    * @req FR:i18n/format.date.mmm.native
    */
-  #mmmNames(region: string): Map<string, string> | null {
+  private mmmNames(region: string): Map<string, string> | null {
     const cached = this.#mmmCache.get(region);
     if (cached !== undefined) return cached;
     let names: Map<string, string> | null = null;
@@ -484,7 +494,7 @@ export class Format {
     parts: readonly Intl.DateTimeFormatPart[],
     region = this.getRegion(),
   ): string {
-    const names = this.#mmmNames(region);
+    const names = this.mmmNames(region);
     return parts
       .map((p) =>
         p.type === "month" && names ? (names.get(p.value) ?? p.value) : p.value,
@@ -492,12 +502,17 @@ export class Format {
       .join("");
   }
 
-  // Render a single date or date range through Intl so month names and field order
-  // follow the locale; the year fields are included only when `withYear` is set.
-  // @req FR:i18n/format.date.full — `full` renders full month names
-  // @req FR:i18n/format.date.timezone — `timeZone` resolves date fields in the given zone
-  // @req FR:i18n/format.date.locale
-  #intlDate(
+  /**
+   * Renders a single date or date range through Intl so month names and field order
+   * follow the locale; the year fields are included only when `withYear` is set.
+   * `full` renders full month names; `timeZone` resolves date fields in the given zone.
+   *
+   * @req FR:i18n/format.date.full
+   * @req FR:i18n/format.date.timezone
+   * @req FR:i18n/format.date.mmm
+   * @req FR:i18n/format.date.locale
+   */
+  private intlDate(
     start: Date,
     end: Date | null,
     withYear: boolean,
@@ -511,7 +526,6 @@ export class Format {
     if (timeZone) opts.timeZone = timeZone;
     const fmt = new Intl.DateTimeFormat(this.getRegion(), opts);
     if (full) return end ? fmt.formatRange(start, end) : fmt.format(start);
-    // @req FR:i18n/format.date.mmm
     return this.joinMmmParts(
       end ? fmt.formatRangeToParts(start, end) : fmt.formatToParts(start),
     );
@@ -521,7 +535,7 @@ export class Format {
   // @req FR:i18n/format.date
   // @req FR:i18n/format.date.timezone
   formatDate(value: Date | DateRange, options?: DateOptions): string {
-    // Default UTC (@req FR:i18n/format.date.timezone); a caller wanting the runtime's own zone
+    // Default UTC; a caller wanting the runtime's own zone
     // opts in with 'local', which resolves to `undefined` so zonedParts/intlDate fall through
     // to their local-getter path.
     // @req FR:i18n/format.date.timezone.local
@@ -531,14 +545,14 @@ export class Format {
     // falls outside the runtime-local year but inside the supplied zone's year (and vice versa)
     // is classified correctly.
     // @req FR:i18n/format.date.now
-    const thisYear = zonedParts(options?.now ?? this.#now(), tz).year;
+    const thisYear = zonedParts(options?.now ?? this.now(), tz).year;
     // @req FR:i18n/format.date.full
     const full = options?.style === "full";
 
     if (!isRange(value)) {
       const parts = zonedParts(value, tz);
       // `full` always shows the year; otherwise only when the date is outside the current year.
-      return this.#intlDate(
+      return this.intlDate(
         value,
         null,
         full || parts.year !== thisYear,
@@ -559,11 +573,11 @@ export class Format {
     // caller takes the plain compact label
     const periodYear = options?.periodYear === true;
 
-    return this.#formatCalendar(start, end, thisYear, full, tz, periodYear);
+    return this.formatCalendar(start, end, thisYear, full, tz, periodYear);
   }
 
   // @req FR:i18n/format.date.compact
-  #formatCalendar(
+  private formatCalendar(
     start: Date,
     end: Date,
     thisYear: number,
@@ -593,8 +607,8 @@ export class Format {
       eParts.year !== thisYear ||
       (periodYear && wholeStart && wholeEnd);
 
-    const sYear = this.#digits(sParts.year);
-    const eYear = this.#digits(eParts.year);
+    const sYear = this.digits(sParts.year);
+    const eYear = this.digits(eParts.year);
     // Full year(s) — bare year numbers in the region's digits.
     if (wholeStart && wholeEnd && sParts.month === 0 && eParts.month === 11) {
       return sParts.year === eParts.year ? sYear : `${sYear}-${eYear}`;
@@ -607,8 +621,8 @@ export class Format {
       sParts.month % 3 === 0 &&
       eParts.month % 3 === 2
     ) {
-      const sQ = this.#digits(Math.floor(sParts.month / 3) + 1);
-      const eQ = this.#digits(Math.floor(eParts.month / 3) + 1);
+      const sQ = this.digits(Math.floor(sParts.month / 3) + 1);
+      const eQ = this.digits(Math.floor(eParts.month / 3) + 1);
       if (sParts.year === eParts.year && sQ === eQ)
         return withYear ? `Q${sQ} ${sYear}` : `Q${sQ}`;
       if (sParts.year === eParts.year) {
@@ -621,7 +635,7 @@ export class Format {
     if (wholeStart && wholeEnd) {
       const oneMonth =
         sParts.year === eParts.year && sParts.month === eParts.month;
-      return this.#intlDate(
+      return this.intlDate(
         start,
         oneMonth ? null : end,
         withYear,
@@ -632,27 +646,22 @@ export class Format {
     }
 
     // Day span (or single day) — Intl.formatRange collapses shared parts per locale.
-    return this.#intlDate(
-      start,
-      sameDay ? null : end,
-      withYear,
-      true,
-      full,
-      tz,
-    );
+    return this.intlDate(start, sameDay ? null : end, withYear, true, full, tz);
   }
 
   /**
    * A period-label number (year, quarter) in the region's own digits, ungrouped.
    * @req FR:i18n/format.date.digits
    */
-  #digits(n: number, width = 1): string {
+  private digits(n: number, width = 1): string {
     const fmt = new Intl.NumberFormat(this.getRegion(), { useGrouping: false });
     return fmt.format(n).padStart(width, fmt.format(0));
   }
 
-  /** The Context clock reads the instant that counts as now. */
-  #now(): Date {
+  /**
+   * The Context clock reads the instant that counts as now.
+   */
+  private now(): Date {
     return this.context.get(Slots.clock).now();
   }
 
@@ -669,7 +678,7 @@ export class Format {
    * @req FR:i18n/format.elapsed.units
    */
   formatElapsed(since: Date, options?: { now?: Date }): string {
-    const elapsed = (options?.now ?? this.#now()).getTime() - since.getTime();
+    const elapsed = (options?.now ?? this.now()).getTime() - since.getTime();
     // A clock that has not moved (or has moved backwards — a device clock correction
     // mid-session) reads as zero rather than blank or negative.
     // @req FR:i18n/format.elapsed.floor

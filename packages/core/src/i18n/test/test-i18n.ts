@@ -22,7 +22,9 @@ export interface Warning {
   properties?: Record<string, unknown>;
 }
 
-/** A fresh Context with i18n installed, a settings object a test can swap, and a warning log. */
+/**
+ * A fresh Context with i18n installed, a settings object a test can swap, and a warning log.
+ */
 export class TestI18n {
   readonly warnings: Warning[] = [];
   readonly context: Context;
@@ -64,7 +66,9 @@ export class TestI18n {
     return new TestI18n({ ...settings }, year);
   }
 
-  /** Replace every setting, like a fresh config load. */
+  /**
+   * Replace every setting, like a fresh config load.
+   */
   load(settings: Settings = {}): void {
     this.#settings = { ...settings };
   }

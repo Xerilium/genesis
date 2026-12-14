@@ -20,6 +20,7 @@ const SILENT_LOGGER: I18nLogger = { warn: () => undefined };
  * @req FR:i18n/context.@api
  * @req FR:i18n/context.extension
  * @req FR:i18n/context.ports.default
+ * @req FR:i18n/context.isolated
  */
 export class I18nExtension implements ContextExtension {
   readonly name = "i18n";

@@ -1,4 +1,6 @@
-/** A flat settings layer: dotted keys to scalar values. */
+/**
+ * A flat settings layer: dotted keys to scalar values.
+ */
 export type SettingsLayer = Record<string, string | number | boolean>;
 
 export class BrowserLocale {
@@ -6,6 +8,7 @@ export class BrowserLocale {
    * Layered between env defaults and user settings so an explicit user choice overrides it.
    *
    * @req FR:i18n/lang.browser
+   * @req FR:i18n/lang.browser.none
    */
   static get(): SettingsLayer {
     const tag = (navigator.languages?.[0] ?? navigator.language ?? "").trim();

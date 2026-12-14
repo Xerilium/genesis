@@ -16,8 +16,8 @@ const DEFAULT_LANG = "en";
 const NAMESPACE = "translation";
 const SOURCE = "I18n";
 
-/** @req FR:i18n/$catalog */
 // A flat or nested catalog of string values, keyed by dot path through nested objects.
+// @req FR:i18n/$catalog
 export type Catalog = Record<string, unknown>;
 
 export interface InitI18nOptions {
@@ -56,15 +56,15 @@ const PSEUDO_LOCALES: Record<string, string> = {
 /**
  * Creates the i18n instance for the app and records it as the active one.
  *
- * @req FR:i18n/context.isolated
  * @req FR:i18n/strings.@api
+ * @req NFR:i18n/i18n.deps
  */
 export class I18n {
   constructor(private readonly context: Context) {}
 
   // Load a non-English catalog, tolerating a region subtag: `fr-FR` falls back to `fr`.
   // A loader rejection or a fully-missing catalog resolves to null so init falls through to English.
-  async #loadCatalog(
+  private async loadCatalog(
     active: string,
     loadLanguage: (language: string) => Promise<Catalog | null>,
   ): Promise<Catalog | null> {
@@ -92,16 +92,20 @@ export class I18n {
     return null;
   }
 
-  // @req FR:i18n/strings.input
-  // @req FR:i18n/strings.lookup
-  // @req FR:i18n/strings.active-only
-  // @req FR:i18n/strings.active-only.no-inactive
-  // @req FR:i18n/lang.resolution
-  // @req FR:i18n/lang.default
-  // @req FR:i18n/strings.pseudoloc
-  // @req FR:i18n/strings.pseudoloc.disabled
-  // @req FR:i18n/strings.warnings
-  // @req FR:i18n/strings.active-only.region
+  /**
+   * Creates the i18n instance and records it as the active one.
+   *
+   * @req FR:i18n/strings.input
+   * @req FR:i18n/strings.lookup
+   * @req FR:i18n/strings.active-only
+   * @req FR:i18n/strings.active-only.no-inactive
+   * @req FR:i18n/lang.resolution
+   * @req FR:i18n/lang.default
+   * @req FR:i18n/strings.pseudoloc
+   * @req FR:i18n/strings.pseudoloc.disabled
+   * @req FR:i18n/strings.warnings
+   * @req FR:i18n/strings.active-only.region
+   */
   async init(options: InitI18nOptions): Promise<I18nInstance> {
     const config = this.context.get(I18nSlots.config);
     const logger = this.context.get(I18nSlots.logger);
@@ -115,7 +119,7 @@ export class I18n {
     const resources: Resource = { en: { [NAMESPACE]: options.en } };
 
     if (!pseudo && active !== DEFAULT_LANG && options.loadLanguage) {
-      const catalog = await this.#loadCatalog(active, options.loadLanguage);
+      const catalog = await this.loadCatalog(active, options.loadLanguage);
       if (catalog) resources[active] = { [NAMESPACE]: catalog };
     }
 
@@ -146,8 +150,7 @@ export class I18n {
       // React renders that escaped string as literal text instead of undoing
       // it. `initReactI18next` does not set this for you.
       interpolation: { escapeValue: false },
-      // @req FR:i18n/strings.pseudoloc — activate the matching post-processor for the active pseudo-locale
-      // @req FR:i18n/strings.terminal-period
+      // Activate the matching post-processor for the active pseudo-locale.
       postProcess: pseudo
         ? [terminalPeriod.name, pseudo]
         : [terminalPeriod.name],

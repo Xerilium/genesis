@@ -40,7 +40,7 @@ describe("BrowserLocale", () => {
     });
   });
 
-  // @req FR:i18n/lang.browser
+  // @req FR:i18n/lang.browser.none
   it("returns no keys when the browser exposes no language", () => {
     stubLanguages(undefined, undefined);
     expect(BrowserLocale.get()).toEqual({});

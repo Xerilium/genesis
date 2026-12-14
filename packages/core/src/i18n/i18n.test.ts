@@ -26,20 +26,24 @@ describe("I18n.init", () => {
     );
   });
 
-  /** @req FR:i18n/strings.input */
+  /**
+   * @req FR:i18n/strings.input
+   */
   it("takes the English catalog as the only required option", async () => {
     const i18n = await t.i18n.init({ en: enCatalog });
     expect(i18n.isInitialized).toBe(true);
   });
 
-  /** @req FR:i18n/strings.lookup */
+  /**
+   * @req FR:i18n/strings.lookup
+   */
   it("resolves a string from the bundled English catalog by key", async () => {
     const i18n = await t.i18n.init({ en: enCatalog });
     expect(i18n.t("App.title")).toBe("Genesis");
     expect(i18n.t("App.signIn")).toBe("Sign in");
   });
 
-  /** @req FR:i18n/strings.active-only */
+  // @req FR:i18n/strings.active-only
   it("initializes synchronously from bundled English resources without invoking the loader", async () => {
     const loadLanguage = vi.fn();
     t.load({ "i18n.lang": "en" });
@@ -48,7 +52,7 @@ describe("I18n.init", () => {
     expect(loadLanguage).not.toHaveBeenCalled();
   });
 
-  /** @req FR:i18n/strings.active-only */
+  // @req FR:i18n/strings.active-only
   // @req FR:i18n/strings.active-only.no-inactive
   it("fetches only the active non-English language via the loader", async () => {
     const loadLanguage = vi.fn(async (lng: string) =>
@@ -62,7 +66,9 @@ describe("I18n.init", () => {
     expect(i18n.t("App.title")).toBe("Genesis FR");
   });
 
-  /** @req FR:i18n/strings.active-only.region */
+  /**
+   * @req FR:i18n/strings.active-only.region
+   */
   it("retries the loader with the primary subtag when a region-tagged catalog is missing", async () => {
     const loadLanguage = vi.fn(async (lng: string) =>
       lng === "fr"
@@ -76,7 +82,9 @@ describe("I18n.init", () => {
     expect(i18n.t("App.title")).toBe("Genesis FR");
   });
 
-  /** @req FR:i18n/lang.default */
+  /**
+   * @req FR:i18n/lang.default
+   */
   it("falls through to English when the catalog loader rejects", async () => {
     const loadLanguage = vi.fn(async () => {
       throw new Error("network failure");
@@ -87,14 +95,18 @@ describe("I18n.init", () => {
     expect(i18n.t("App.title")).toBe("Genesis");
   });
 
-  /** @req FR:i18n/strings.lookup */
+  /**
+   * @req FR:i18n/strings.lookup
+   */
   it("returns the key itself when it is absent from every catalog", async () => {
     const i18n = await t.i18n.init({ en: enCatalog });
     // A missing key resolves to the key text — the missing-key handler logs it for telemetry.
     expect(i18n.t("App.unknownKey")).toBe("App.unknownKey");
   });
 
-  /** @req FR:i18n/lang.resolution */
+  /**
+   * @req FR:i18n/lang.resolution
+   */
   it("resolves the active language from the i18n.lang config setting", async () => {
     t.load({ "i18n.lang": "fr" });
     const i18n = await t.i18n.init({
@@ -106,13 +118,17 @@ describe("I18n.init", () => {
     expect(i18n.language).toBe("fr");
   });
 
-  /** @req FR:i18n/lang.default */
+  /**
+   * @req FR:i18n/lang.default
+   */
   it("defaults to English when i18n.lang is unset", async () => {
     const i18n = await t.i18n.init({ en: enCatalog });
     expect(i18n.language).toBe("en");
   });
 
-  /** @req FR:i18n/lang.default */
+  /**
+   * @req FR:i18n/lang.default
+   */
   it("falls back to the English value when a key is absent from the active catalog", async () => {
     t.load({ "i18n.lang": "fr" });
     const i18n = await t.i18n.init({
@@ -150,7 +166,9 @@ describe("I18n.init", () => {
     expect(i18n.language).toBe("en-GB");
   });
 
-  /** @req FR:i18n/strings.pseudoloc */
+  /**
+   * @req FR:i18n/strings.pseudoloc
+   */
   it("applies the qps-ploc post-processor when that pseudo-locale is active and enabled", async () => {
     t.load({ "i18n.lang": "qps-ploc", "i18n.enablePseudoLoc": true });
     const i18n = await t.i18n.init({ en: enCatalog });
@@ -164,7 +182,9 @@ describe("I18n.init", () => {
     );
   });
 
-  /** @req FR:i18n/strings.pseudoloc */
+  /**
+   * @req FR:i18n/strings.pseudoloc
+   */
   it("applies the qps-empty post-processor when that pseudo-locale is active and enabled", async () => {
     t.load({ "i18n.lang": "qps-empty", "i18n.enablePseudoLoc": true });
     const i18n = await t.i18n.init({ en: enCatalog });
@@ -172,7 +192,9 @@ describe("I18n.init", () => {
     expect(i18n.t("App.signIn")).toBe("");
   });
 
-  /** @req FR:i18n/strings.pseudoloc.disabled */
+  /**
+   * @req FR:i18n/strings.pseudoloc.disabled
+   */
   it("ignores a pseudo-locale request when i18n.enablePseudoLoc is off", async () => {
     // i18n.enablePseudoLoc is unset (production default) — the UI must not blank.
     t.load({ "i18n.lang": "qps-empty" });
@@ -213,11 +235,11 @@ describe("ActiveI18n.resolveString", () => {
     expect(t.active.resolveString("App.missing")).toBe("");
   });
 
-  // @req FR:i18n/strings.enforced.escape
   // i18next's default `escapeValue: true` HTML-escapes interpolated values — correct for
   // a React render target, but wrong for a non-HTML target this function serves (e.g. an
   // spreadsheet cell), where nothing decodes the entity back out.
   // @req FR:i18n/strings.enforced
+  // @req FR:i18n/strings.enforced.escape
   it("does not HTML-escape an interpolated value", async () => {
     await t.i18n.init({ en: enCatalog });
     expect(t.active.resolveString("App.greeting", { name: "Ann's" })).toBe(

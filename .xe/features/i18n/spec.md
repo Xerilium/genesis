@@ -17,21 +17,21 @@ Give every Genesis product one way to resolve language and region, look up trans
 
 ### FR:context: Context wiring
 
-Product Engineer needs i18n to join a Context like every other runtime area so that classes read it from the Context and tests build it fresh.
+Product Engineer needs to install i18n on a Context so that classes read it from the Context and tests build it fresh.
 
 - **FR:context.@api** (P1): Interface: `I18nExtension`, installed through `Genesis.create`
-- **FR:context.slots** (P1): I18nExtension MUST register one slot for each of the i18n, active instance, format, config, and logger services
+- **FR:context.slots** (P1): I18nSlots MUST declare one slot for each of the i18n, active instance, format, config, and logger services
   > - @req FR:runtime-conventions/context.slot.owner
 - **FR:context.extension** (P1): I18nExtension MUST register the i18n, active instance, and format services as lazy factories
   > - @req FR:runtime-conventions/context.provide.factory
-- **FR:context.isolated** (P1): Each Context MUST hold its own active instance and its own region cache
+- **FR:context.isolated** (P1): I18nExtension MUST give each Context its own active instance and its own formatter
   > - @req FR:runtime-conventions/pattern.state.owner
-- **FR:context.ports** (P1): Ports — `ConfigReader` (`get`, `isEnabled`) and `I18nLogger` (`warn`) — connect i18n to the settings and logging of the product
-  - **FR:context.ports.default** (P1): I18nExtension MUST register an unset config reader and a silent logger for a port that no earlier extension provided
+- **FR:context.@ports** (P1): Interface: `ConfigReader` (`get`, `isEnabled`) and `I18nLogger` (`warn`)
+- **FR:context.ports.default** (P1): I18nExtension MUST register an unset config reader and a silent logger for a port that no earlier extension provided
 
 ### FR:lang: Language, direction, and browser locale
 
-Product Engineer needs one resolved language and text direction so that every surface renders the same language.
+Product Engineer needs to resolve one language and text direction so that every surface renders the same language.
 
 - **FR:lang.@api** (P1): Interface: `ActiveI18n.getLanguage()`, `Direction.of(language)`, and `BrowserLocale.get()`
 - **FR:lang.resolution** (P1): I18n MUST read the language from the `i18n.lang` setting
@@ -42,15 +42,16 @@ Product Engineer needs one resolved language and text direction so that every su
     - **FR:lang.default.malformed.verbatim** (P2): ActiveI18n MUST return a supported language tag unchanged
 - **FR:lang.dir** (P1): Direction MUST return `rtl` for a right-to-left primary language subtag and `ltr` for every other tag
 - **FR:lang.browser** (P2): BrowserLocale MUST map the first browser language to `i18n.lang` (primary subtag) and `i18n.region` (full tag)
+  - **FR:lang.browser.none** (P3): BrowserLocale MUST return no setting when the browser reports no language
 
 ### FR:strings: Strings and catalogs
 
-Product Engineer needs string lookup with English fallback so that a missing translation never blanks a surface.
+Product Engineer needs to look up a string with English fallback so that a missing translation never blanks a surface.
 
 - **FR:strings.@api** (P1): Interface: `I18n.init(options)` and `ActiveI18n.resolveString(key, options)`
 - **FR:strings.input** (P1): Options for `init`
-  - English catalog (`en`) — required; a flat or nested object of strings
-  - Loader (`loadLanguage`) — optional; takes a language tag and returns a catalog or null
+  - English catalog (@req FR:$catalog) — required, under the `en` option
+  - Loader (function) — optional, under the `loadLanguage` option; takes a language tag (string) and returns a catalog or null
 - **FR:strings.lookup** (P1): I18n MUST resolve a string by its dotted key path
 - **FR:strings.active-only** (P1): I18n MUST load only the catalog of the active language
   - **FR:strings.active-only.no-inactive** (P2): I18n MUST NOT call the loader for English
@@ -65,26 +66,25 @@ Product Engineer needs string lookup with English fallback so that a missing tra
 
 - **FR:strings.pseudoloc** (P2): I18n MUST derive the `qps-ploc` and `qps-empty` pseudo-locales from English when `i18n.enablePseudoLoc` is on
   - **FR:strings.pseudoloc.disabled** (P1): I18n MUST treat a pseudo-locale request as an unknown language when `i18n.enablePseudoLoc` is off
-  - **FR:strings.pseudoloc.empty** (P2): `qps-empty` MUST return an empty string for every string
-  - **FR:strings.pseudoloc.accent** (P2): `qps-ploc` MUST replace each ASCII letter with an accented letter and each digit with a circled digit
-  - **FR:strings.pseudoloc.expand** (P2): `qps-ploc` MUST pad each string with Greek and Cyrillic letters by 40 percent of its translatable length
-  - **FR:strings.pseudoloc.delimit** (P2): `qps-ploc` MUST wrap each string in square brackets, with the padding inside
-  - **FR:strings.pseudoloc.placeholders** (P1): `qps-ploc` MUST copy each interpolation placeholder unchanged and leave it out of the padding length
-  - **FR:strings.pseudoloc.markup** (P2): `qps-ploc` MUST copy each component tag unchanged and leave it out of the padding length
+  - **FR:strings.pseudoloc.empty** (P2): I18n MUST return an empty string for every string in `qps-empty`
+  - **FR:strings.pseudoloc.accent** (P2): I18n MUST render each ASCII letter as an accented letter and each digit as a circled digit in `qps-ploc`
+  - **FR:strings.pseudoloc.expand** (P2): I18n MUST pad each `qps-ploc` string with Greek and Cyrillic letters by 40 percent of its translatable length
+  - **FR:strings.pseudoloc.delimit** (P2): I18n MUST wrap each `qps-ploc` string in square brackets, with the padding inside
+  - **FR:strings.pseudoloc.placeholders** (P1): I18n MUST copy each interpolation placeholder unchanged in `qps-ploc` and leave it out of the padding length
+  - **FR:strings.pseudoloc.markup** (P2): I18n MUST copy each component tag unchanged in `qps-ploc` and leave it out of the padding length
 
 ### FR:format: Number, percent, date, and time formats
 
-Product Engineer needs compact, locale-correct values so that every surface formats the same value the same way.
+Product Engineer needs to format numbers, percents, dates, and times for the region so that every surface shows the same value the same way.
 
-- **FR:format.@api** (P1): Interface: `Format` methods `getRegion`, `formatNumber`, `formatPercent`, `formatPercentParts`, `formatDate`, `joinMmmParts`, `formatElapsed`, and `formatTime`
-  - **FR:format.@api.region** (P1): `getRegion()` returns the region tag
-  - **FR:format.@api.number** (P1): `formatNumber(value, { precision? })` returns a string
-  - **FR:format.@api.percent** (P1): `formatPercent(fraction, { precision?, maxPrecision? })` returns a string
-  - **FR:format.@api.percent-parts** (P1): `formatPercentParts(fraction, options)` returns the value, the sign, and the sign position
-  - **FR:format.@api.date** (P1): `formatDate(date or { start, end }, { style?, periodYear?, now?, timeZone? })` returns a string
-  - **FR:format.@api.elapsed** (P1): `formatElapsed(since, { now? })` returns a string
-  - **FR:format.@api.time** (P1): `formatTime(date, { withSeconds?, timeZone? })` returns a string
-- **FR:format.@const.empty-cell** (P2): `EMPTY_CELL_LABEL_EN` is the English dash `--`, exported from `format.ts`
+- **FR:format.@api** (P1): Interface: `Format`
+  - **FR:format.@api.region** (P1): Interface: `getRegion(): string`
+  - **FR:format.@api.number** (P1): Interface: `formatNumber(value, { precision? }): string`
+  - **FR:format.@api.percent** (P1): Interface: `formatPercent(fraction, { precision?, maxPrecision? }): string`
+  - **FR:format.@api.percent-parts** (P1): Interface: `formatPercentParts(fraction, options): { value, sign, signPosition }`
+  - **FR:format.@api.date** (P1): Interface: `formatDate(date or { start, end }, { style?, periodYear?, now?, timeZone? }): string`
+  - **FR:format.@api.elapsed** (P1): Interface: `formatElapsed(since, { now? }): string`
+  - **FR:format.@api.time** (P1): Interface: `formatTime(date, { withSeconds?, timeZone? }): string`
 
 #### Region
 
@@ -95,17 +95,18 @@ Product Engineer needs compact, locale-correct values so that every surface form
 #### Numbers
 
 - **FR:format.number** (P1): Format MUST render a number within 5 digits, with a compact suffix above 99,999
-  - **FR:format.number.ranges** (P1): Format MUST pick the range from this table
-    - Under 1,000 — up to 2 decimals
-    - Under 100,000 — grouped, no decimals
-    - Above — `K`, `M`, `B`, `T`, or `Q` suffix
+  - **FR:format.number.ranges** (P1): Format MUST render a number in the range that its magnitude falls in
+    - **FR:format.number.ranges.small** (P1): Format MUST render a magnitude under 1,000 with up to 2 decimals
+    - **FR:format.number.ranges.grouped** (P1): Format MUST render a magnitude under 100,000 grouped, with no decimals
+    - **FR:format.number.ranges.compact** (P1): Format MUST render a larger magnitude with a `K`, `M`, `B`, `T`, or `Q` suffix
   - **FR:format.number.rounding** (P1): Format MUST pick the range after rounding
   - **FR:format.number.decimals** (P2): Format MUST omit a decimal part that rounds to zero
   - **FR:format.number.sign** (P2): Format MUST place the sign outside the digit budget
     - **FR:format.number.sign.locale** (P2): Format MUST use the minus sign of the region
   - **FR:format.number.small** (P2): Format MUST render a value between 0 and 0.01 as `<0.01`
     - **FR:format.number.small.locale** (P2): Format MUST use the decimal separator of the region in the marker
-  - **FR:format.number.precise** (P2): Format MUST render exactly `precision` decimals and skip the compact rule when `precision` is set
+  - **FR:format.number.precise** (P2): Format MUST render exactly `precision` decimals when `precision` is set
+  - **FR:format.number.precise.no-compact** (P2): Format MUST skip the compact rule when `precision` is set
   - **FR:format.number.noise** (P2): Format MUST render a magnitude below 1e-9 as zero
   - **FR:format.number.negative-zero** (P2): Format MUST show no sign on a negative value that rounds to zero
   - **FR:format.number.non-finite** (P2): Format MUST render NaN and infinity as the `Common.emptyCell` string, or `--` when that string is missing
@@ -147,8 +148,7 @@ Product Engineer needs compact, locale-correct values so that every surface form
 
 ### Non-functional Requirements
 
-- **NFR:i18n.deps** (P2): i18n MUST depend only on `i18next` and `react-i18next` at run time
-- **NFR:i18n.coverage** (P3): i18n tests MUST cover 100% of lines, branches, functions, and statements
+- **NFR:i18n.deps** (P2): i18n code MUST import only `i18next`, `react-i18next`, and Context modules
 
 ## Data Model
 
@@ -158,10 +158,10 @@ Product Engineer needs compact, locale-correct values so that every surface form
 
 ## Architecture Constraints
 
-- Decision: i18n follows the runtime pattern. Services live on the Context behind slots, and no module holds state.
-- Decision: Config and logger enter through two small ports. The product adapts its own config reader and logger. i18n takes no dependency on the config or logging areas.
-- Decision: The formatter returns plain strings. A renderer isolates a value in right-to-left text, because a returned string also feeds exports and other non-visual consumers.
-- Decision: Currency and fiscal-period formats stay out. Both depend on a product's own data.
+- i18n follows the runtime pattern: services live on the Context behind slots, and no module holds state.
+- Config and logger enter through the two ports. i18n has no dependency on the config or logging areas.
+- Formatters return plain strings. A renderer isolates a value in right-to-left text.
+- Currency and fiscal-period formats stay with the product.
 
 ## External Dependencies
 

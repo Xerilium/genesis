@@ -16,6 +16,7 @@ describe("I18nExtension", () => {
     expect(context.has(I18nSlots.format)).toBe(true);
   });
 
+  // @req FR:i18n/context.@ports
   // @req FR:i18n/context.ports.default
   it("reads no setting and drops every warning when no port is provided", async () => {
     const context = Genesis.create({ extensions: [new I18nExtension()] });

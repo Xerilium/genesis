@@ -128,7 +128,7 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 - **error-registry** (Medium) — Per-package error registries.
   - Scope: In: The message model (code, severity, message, next step), Markdown entries, generated typed codes and locale files, runtime composition. Out: Wording rules, which design-content owns.
   - Dependencies: design-content
-- ✅ [i18n](./i18n/spec.md) (Medium) — Locale, strings, pseudo-locales, and compact date, number, and currency formats.
+- ✅ [i18n](./i18n/spec.md) (Medium) — Locale, strings, pseudo-locales, and compact number, percent, date, and time formats.
 
 #### Wave 1.4: Access, runtime, and error handling
 

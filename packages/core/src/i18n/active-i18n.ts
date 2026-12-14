@@ -12,12 +12,16 @@ const DEFAULT_LANGUAGE = "en";
 export class ActiveI18n {
   #instance: I18nInstance | null = null;
 
-  /** Returns the i18n instance created by the most recent `I18n.init`, or null if none. */
+  /**
+   * Returns the i18n instance created by the most recent `I18n.init`, or null if none.
+   */
   get(): I18nInstance | null {
     return this.#instance;
   }
 
-  /** @internal Set by `I18n.init`. */
+  /**
+   * @internal Set by `I18n.init`.
+   */
   set(instance: I18nInstance): void {
     this.#instance = instance;
   }
