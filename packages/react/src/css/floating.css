@@ -1,0 +1,57 @@
+/* Floating surface shared by menu and toast */
+/* ---------- Floating surfaces: menu and toast ---------- */
+.gen-menu-host {
+  position: relative;
+  display: inline-block;
+}
+
+/* L2 Floating: solid by default, a neutral hairline, and a defined shadow */
+.gen-menu,
+.gen-toast {
+  position: relative;
+  border: var(--gen-shape-stroke-hairline) solid var(--gen-shape-tier-edge);
+  background: var(--gen-color-surface-overlay);
+  box-shadow:
+    var(--gen-shape-elevation-2),
+    inset 0 1px 0 var(--gen-shape-tier-highlight);
+}
+
+/* Glass is opt-in, where overlap makes underlying context valuable */
+.gen-menu--glass {
+  background: var(--gen-shape-tier-glass);
+  -webkit-backdrop-filter: var(--gen-shape-tier-blur);
+  backdrop-filter: var(--gen-shape-tier-blur);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .gen-menu--glass {
+    background: var(--gen-color-surface-overlay);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .gen-menu--glass {
+    background: var(--gen-color-surface-overlay);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* Popup placement: a menu inside a host or a split button opens below its trigger */
+.gen-menu-host > .gen-menu,
+.gen-split > .gen-menu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+}
+
+.gen-menu[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .gen-menu,
+  .gen-toast {
+    border: 1px solid CanvasText;
+  }
+}

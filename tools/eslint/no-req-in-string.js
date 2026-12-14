@@ -15,26 +15,31 @@
  * `it(...)`/`describe(...)` call, typically) — `local/no-file-level-req`
  * enforces that the moved-to comment then lands on the right element.
  *
- * Scope: `packages/**` and `tools/**` (see `eslint.config.js`). This rule's own
+ * Scope: `packages/**` and `tools/**` (see `tools/eslint/config.js`). This rule's own
  * test (`tools/eslint/no-req-in-string.test.js`) embeds an `@req` tag naming
  * `FR:foo/bar` inside `code: \`…\`` template literals to represent SOURCE
  * TEXT under test, not a real string literal shipped anywhere, so
- * `eslint.config.js` excludes that one file.
+ * `tools/eslint/config.js` excludes that one file.
  */
 
 const TAG = /@req\s+((?:FR|NFR):[^\s'"`]+)/g;
 
-export default {
+/**
+ * The rule.
+ *
+ * @req FR:runtime-conventions/lint.traceability.string
+ */
+const rule = {
   meta: {
-    type: 'problem',
+    type: "problem",
     docs: {
       description:
-        'Disallow @req traceability tags inside string or template literals — invisible to the traceability scanner, which reads only comment lines',
+        "Disallow @req traceability tags inside string or template literals — invisible to the traceability scanner, which reads only comment lines",
     },
     schema: [],
     messages: {
       inString:
-        'Move `@req {{tag}}` out of the string/template literal onto its own comment line above the code it documents (e.g. above `it(...)`/`describe(...)`). `catalyst traceability` reads a tag only from a comment line, so text inside a string is silently invisible and the requirement reports uncovered — see `.xe/engineering.md`.',
+        "Move `@req {{tag}}` out of the string/template literal onto its own comment line above the code it documents (e.g. above `it(...)`/`describe(...)`). `catalyst traceability` reads a tag only from a comment line, so text inside a string is silently invisible and the requirement reports uncovered — see `.xe/engineering.md`.",
     },
   },
 
@@ -52,7 +57,7 @@ export default {
         const start = node.range[0] + match.index;
         context.report({
           loc: sourceCode.getLocFromIndex(start),
-          messageId: 'inString',
+          messageId: "inString",
           data: { tag: match[1] },
         });
       }
@@ -60,7 +65,7 @@ export default {
 
     return {
       Literal(node) {
-        if (typeof node.value === 'string') reportTagsIn(node);
+        if (typeof node.value === "string") reportTagsIn(node);
       },
       TemplateElement(node) {
         reportTagsIn(node);
@@ -68,3 +73,5 @@ export default {
     };
   },
 };
+
+export default rule;

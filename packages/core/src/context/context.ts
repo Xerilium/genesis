@@ -1,11 +1,14 @@
-import { ContextError } from './context-error.js';
-import type { Slot } from './slot.js';
+import { ContextError } from "./context-error.js";
+import type { Slot } from "./slot.js";
 
 /** What a Context holds for one slot. A factory becomes a value on the first read. */
 export type SlotEntry =
-  | { readonly kind: 'value'; readonly value: unknown }
-  | { readonly kind: 'factory'; readonly factory: (context: Context) => unknown }
-  | { readonly kind: 'running' };
+  | { readonly kind: "value"; readonly value: unknown }
+  | {
+      readonly kind: "factory";
+      readonly factory: (context: Context) => unknown;
+    }
+  | { readonly kind: "running" };
 
 /**
  * The services of one application, built once at the composition root.
@@ -13,6 +16,7 @@ export type SlotEntry =
  * A Context is read-only. Build one with `Genesis.create`.
  *
  * @req FR:runtime-conventions/context.output
+ * @req FR:runtime-conventions/pattern.state.shared
  */
 export class Context {
   readonly #entries: Map<Slot<unknown>, SlotEntry>;
@@ -28,16 +32,18 @@ export class Context {
    * @req FR:runtime-conventions/context.provide.factory.lazy
    * @req FR:runtime-conventions/context.provide.factory.once
    * @req FR:runtime-conventions/context.provide.factory.circular
+   * @req FR:runtime-conventions/context.provide.factory.retry
+   * @req FR:runtime-conventions/pattern.global
    */
   get<T>(slot: Slot<T>): T {
     const entry = this.#entries.get(slot);
     if (!entry) throw ContextError.missing(slot);
-    if (entry.kind === 'value') return entry.value as T;
-    if (entry.kind === 'running') throw ContextError.circular(slot);
-    this.#entries.set(slot, { kind: 'running' });
+    if (entry.kind === "value") return entry.value as T;
+    if (entry.kind === "running") throw ContextError.circular(slot);
+    this.#entries.set(slot, { kind: "running" });
     try {
       const value = entry.factory(this) as T;
-      this.#entries.set(slot, { kind: 'value', value });
+      this.#entries.set(slot, { kind: "value", value });
       return value;
     } catch (error) {
       this.#entries.set(slot, entry);

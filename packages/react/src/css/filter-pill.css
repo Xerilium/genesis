@@ -1,0 +1,156 @@
+/* Filter pill */
+/* ---------- Filter pills ---------- */
+/* Pill geometry is the one intentional exception to the radius system */
+.gen-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-3);
+  flex-wrap: wrap;
+}
+
+.gen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gen-space-icon-gap);
+  block-size: var(--gen-size-small);
+  padding-inline: var(--gen-space-3);
+  border: var(--gen-shape-stroke-hairline) solid var(--gen-input-border);
+  border-radius: var(--gen-shape-radius-full);
+  background: transparent;
+  color: var(--gen-color-text-primary);
+  font: inherit;
+  font-weight: var(--gen-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--gen-motion-duration-immediate)
+      var(--gen-motion-easing-in-out),
+    border-color var(--gen-motion-duration-immediate)
+      var(--gen-motion-easing-in-out);
+}
+
+.gen-pill:hover,
+.gen-pill.is-hover {
+  border-color: var(--gen-input-border-hover);
+  background: var(--gen-wash-hover);
+}
+
+.gen-pill:active,
+.gen-pill.is-active {
+  background: var(--gen-wash-active);
+}
+
+/* Applied: a subtle accent-tinted fill; the label opens its editor, the close icon removes it */
+.gen-pill[aria-pressed="true"],
+.gen-pill--applied {
+  border-color: transparent;
+  background: var(--gen-tint-selected);
+  color: var(--gen-color-text-primary);
+}
+
+.gen-pill[aria-pressed="true"]:hover,
+.gen-pill[aria-pressed="true"].is-hover,
+.gen-pill--applied:hover,
+.gen-pill--applied.is-hover {
+  border-color: transparent;
+  background: var(--gen-tint-selected-hover);
+}
+
+.gen-pill--applied {
+  padding-inline: var(--gen-space-3) var(--gen-space-1);
+  gap: var(--gen-space-1);
+  cursor: default;
+}
+
+.gen-pill--applied .gen-pill__field {
+  color: var(--gen-color-text-secondary);
+  font-weight: var(--gen-font-weight-regular);
+}
+
+.gen-pill__edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gen-space-1);
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gen-shape-radius-full);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.gen-pill__close {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--gen-shape-radius-full);
+  background: transparent;
+  color: var(--gen-color-text-secondary);
+  cursor: pointer;
+}
+
+.gen-pill__close:hover {
+  background: var(--gen-wash-active);
+  color: var(--gen-color-text-primary);
+}
+
+.gen-pill__close .gen-icon {
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.gen-pill[aria-disabled="true"] {
+  border-color: var(--gen-color-border-subtle);
+  background: var(--gen-color-surface-sunken);
+  color: var(--gen-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.gen-pill__count {
+  color: var(--gen-color-text-secondary);
+}
+
+.gen-pill[aria-pressed="true"] .gen-pill__count {
+  color: inherit;
+}
+
+.gen-pill[aria-disabled="true"] .gen-pill__count {
+  color: var(--gen-color-text-disabled);
+}
+
+/* Toggle pills show a check when pressed */
+.gen-pill[aria-pressed="true"]::before {
+  content: "";
+  width: 4px;
+  height: 8px;
+  margin-inline-end: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+  flex: none;
+}
+
+/* Coarse pointers: 44px targets */
+@media (pointer: coarse) {
+  .gen-pill,
+  .gen-pill__edit,
+  .gen-pill__close {
+    min-block-size: 44px;
+  }
+
+  .gen-pill__close {
+    min-inline-size: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  .gen-pill[aria-pressed="true"],
+  .gen-pill--applied {
+    border-color: Highlight;
+  }
+}
