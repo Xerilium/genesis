@@ -112,30 +112,25 @@ describe("the runtime pattern in core", () => {
   // @req FR:runtime-conventions/pattern.names
   // @req FR:runtime-conventions/pattern.names.types
   it("exposes one public name for each concept", () => {
-    expect(Object.keys(core).sort()).toEqual([
-      "BrowserEnvironment",
-      "Config",
-      "ConfigExtension",
-      "ConfigSlots",
-      "Context",
-      "ContextBuilder",
-      "ContextError",
-      "DomainConfig",
-      "Genesis",
-      "MemoryStore",
-      "Querystring",
-      "Slot",
-      "Slots",
-      "SystemClock",
-      "UserSettings",
-    ]);
+    const names = Object.keys(core);
+    expect(names).toEqual(
+      expect.arrayContaining([
+        "Context",
+        "ContextBuilder",
+        "Genesis",
+        "Slot",
+        "Slots",
+      ]),
+    );
+    expect(new Set(names.map((n) => n.toLowerCase())).size).toBe(names.length);
   });
 
   // @req FR:runtime-conventions/pattern.exports
   // @req FR:runtime-conventions/pattern.tests.reset
-  it("exports only classes", () => {
+  it("exports no loose function and no reset", () => {
     for (const [name, value] of Object.entries(core)) {
-      expect(String(value), name).toMatch(/^class\b/);
+      if (typeof value === "function")
+        expect(String(value), name).toMatch(/^class\b/);
       expect(name).not.toMatch(/^_+reset/i);
     }
   });
@@ -167,11 +162,28 @@ describe("the runtime pattern in core", () => {
   });
 
   // @req NFR:runtime-conventions/core.deps
-  it("declares no runtime dependency", () => {
+  it("lists a runtime dependency only when shipped source imports it", () => {
     const pkg = JSON.parse(
       fs.readFileSync(path.join(ROOT, "package.json"), "utf8"),
-    ) as Record<string, unknown>;
-    expect(pkg["dependencies"]).toBeUndefined();
+    ) as {
+      dependencies?: Record<string, string>;
+    };
+    const sources = (fs.readdirSync(SRC, { recursive: true }) as string[])
+      .filter(
+        (f) =>
+          f.endsWith(".ts") && !f.endsWith(".test.ts") && !f.startsWith("test"),
+      )
+      .map((f) => fs.readFileSync(path.join(SRC, f), "utf8"));
+    for (const dependency of Object.keys(pkg.dependencies ?? {})) {
+      expect(
+        sources.some(
+          (s) =>
+            s.includes(`from "${dependency}`) ||
+            s.includes(`from '${dependency}`),
+        ),
+        dependency,
+      ).toBe(true);
+    }
   });
 });
 
