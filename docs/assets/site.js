@@ -20,15 +20,38 @@ const live = document.createElement("div");
 live.className = "gen-sr";
 live.setAttribute("role", "status");
 document.body.appendChild(live);
+// @req FR:docs-playground/code.copy.status
 const say = (t) => {
   live.textContent = "";
   setTimeout(() => (live.textContent = t), 30);
 };
+// @req FR:docs-site/browse.access.motion
 const reduceMotion = () =>
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- Playgrounds ---------- */
-$$("[data-playground]").forEach((el) => {
+// @req FR:docs-playground/controls.blocked
+// @req FR:docs-playground/controls.blocked.note
+function applyBlocked(pg, form, off) {
+  pg.controls.forEach((c) => {
+    const set = $(`[data-control="${c.id}"]`, form);
+    const note = $("[data-note]", set);
+    $$("input", set).forEach(
+      (i) => (i.disabled = isBlocked(off[c.id], i.value)),
+    );
+    note.hidden = !off[c.id];
+    note.textContent = noteOf(off[c.id]);
+  });
+}
+// @req FR:docs-playground/controls.theme
+function applyTheme(key, form, el, stage) {
+  const th = checked(`${key}-theme`, form);
+  if (th && th !== "auto") stage.setAttribute("data-gen-mode", th);
+  else if ($("[data-flip][aria-pressed=true]", el)) syncFlips();
+  else stage.removeAttribute("data-gen-mode");
+}
+// @req FR:docs-playground/play.@attr
+function bindPlayground(el) {
   const key = el.dataset.playground;
   const pg = playgrounds[key];
   const form = $("form", el);
@@ -41,49 +64,71 @@ $$("[data-playground]").forEach((el) => {
     );
     return s;
   };
+  // @req FR:docs-playground/play.update
   const update = () => {
     const s = read();
-    const off = pg.disabled(s);
-    pg.controls.forEach((c) => {
-      const set = $(`[data-control="${c.id}"]`, form);
-      const note = $("[data-note]", set);
-      $$("input", set).forEach(
-        (i) => (i.disabled = isBlocked(off[c.id], i.value)),
-      );
-      note.hidden = !off[c.id];
-      note.textContent = noteOf(off[c.id]);
-    });
+    applyBlocked(pg, form, pg.disabled(s));
     const html = pg.render(s);
     stage.innerHTML = html;
     code.innerHTML = highlight(format(html));
-    const th = checked(`${key}-theme`, form);
-    if (th && th !== "auto") stage.setAttribute("data-gen-mode", th);
-    else if ($("[data-flip][aria-pressed=true]", el)) syncFlips();
-    else stage.removeAttribute("data-gen-mode");
+    applyTheme(key, form, el, stage);
   };
   form.addEventListener("change", update);
-});
+}
+$$("[data-playground]").forEach(bindPlayground);
 
 /* ---------- Code view, copy, flip ---------- */
+// @req FR:docs-playground/code.copy.fallback
+function selectCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.cssText = "position:fixed;opacity:0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand("copy");
+  } catch (err) {}
+  ta.remove();
+  return ok;
+}
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.cssText = "position:fixed;opacity:0";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try {
-      ok = document.execCommand("copy");
-    } catch (err) {}
-    ta.remove();
-    return ok;
+    return selectCopy(text);
   }
 }
+// @req FR:docs-playground/code.view.toggle
+function toggleCode(t) {
+  const pre = document.getElementById(t.getAttribute("aria-controls"));
+  const open = t.getAttribute("aria-expanded") === "true";
+  t.setAttribute("aria-expanded", String(!open));
+  pre.hidden = open;
+  $(".gen-btn__label", t).textContent = open ? "Code" : "Hide code";
+}
+// @req FR:docs-playground/code.copy
+async function copyCode(c) {
+  const ok = await copyText(
+    document.getElementById(c.dataset.codeCopy).textContent,
+  );
+  const label = $(".gen-btn__label", c);
+  const prev = label.textContent;
+  label.textContent = ok ? "Copied" : "Copy failed";
+  say(ok ? "Copied to clipboard" : "Copy failed");
+  setTimeout(() => (label.textContent = prev), 1600);
+}
+// @req FR:docs-playground/code.flip
+function toggleFlip(f) {
+  f.setAttribute(
+    "aria-pressed",
+    String(f.getAttribute("aria-pressed") !== "true"),
+  );
+  syncFlips();
+}
+// @req FR:docs-playground/code.flip
 function syncFlips() {
   const opposite = mode() === "dark" ? "light" : "dark";
   $$("[data-flip]").forEach((b) => {
@@ -108,35 +153,11 @@ new MutationObserver(syncFlips).observe(root, {
 
 document.addEventListener("click", async (ev) => {
   const t = ev.target.closest("[data-code-toggle]");
-  if (t) {
-    const pre = document.getElementById(t.getAttribute("aria-controls"));
-    const open = t.getAttribute("aria-expanded") === "true";
-    t.setAttribute("aria-expanded", String(!open));
-    pre.hidden = open;
-    $(".gen-btn__label", t).textContent = open ? "Code" : "Hide code";
-    return;
-  }
+  if (t) return toggleCode(t);
   const c = ev.target.closest("[data-code-copy]");
-  if (c) {
-    const ok = await copyText(
-      document.getElementById(c.dataset.codeCopy).textContent,
-    );
-    const label = $(".gen-btn__label", c);
-    const prev = label.textContent;
-    label.textContent = ok ? "Copied" : "Copy failed";
-    say(ok ? "Copied to clipboard" : "Copy failed");
-    setTimeout(() => (label.textContent = prev), 1600);
-    return;
-  }
+  if (c) return copyCode(c);
   const f = ev.target.closest("[data-flip]");
-  if (f) {
-    f.setAttribute(
-      "aria-pressed",
-      String(f.getAttribute("aria-pressed") !== "true"),
-    );
-    syncFlips();
-    return;
-  }
+  if (f) return toggleFlip(f);
   const cp = ev.target.closest("[data-copy], [data-copy-var]");
   if (cp) {
     const v =
@@ -182,6 +203,7 @@ $$("[data-tabs]").forEach((tabs) => {
     document.dispatchEvent(new CustomEvent("gen:shown", { detail: panels[i] }));
   };
   btns.forEach((b, i) => b.addEventListener("click", () => select(i)));
+  // @req FR:docs-site/browse.access.keyboard
   list.addEventListener("keydown", (ev) => {
     const i = btns.indexOf(document.activeElement);
     if (i < 0) return;
@@ -217,9 +239,8 @@ $$("[data-tabs]").forEach((tabs) => {
 });
 
 /* ---------- Navigation (small screens) ---------- */
-const menu = $(".gen-doc-menu");
-const nav = $("#site-nav");
-if (menu && nav) {
+// @req FR:docs-site/browse.nav.small
+function bindMenu(menu, nav) {
   menu.addEventListener("click", () => {
     const open = nav.classList.toggle("is-open");
     menu.setAttribute("aria-expanded", String(open));
@@ -233,6 +254,9 @@ if (menu && nav) {
     }
   });
 }
+const menu = $(".gen-doc-menu");
+const nav = $("#site-nav");
+if (menu && nav) bindMenu(menu, nav);
 
 /* ---------- Current section in "On this page" ---------- */
 const tocLinks = $$(".gen-doc-toc a").filter(
@@ -344,13 +368,15 @@ if (dlg && dlg.showModal) {
       /[&<>"]/g,
       (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
     );
+  // @req FR:docs-site/browse.search.status
+  const setStatus = (text) => (status.textContent = text);
+  // @req FR:docs-site/browse.search.results
   const run = async () => {
     const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     const d = await load();
     if (!terms.length) {
       list.innerHTML = "";
-      status.textContent =
-        "Type to search. Arrow keys move, Enter opens, Escape closes.";
+      setStatus("Type to search. Arrow keys move, Enter opens, Escape closes.");
       q.setAttribute("aria-expanded", "false");
       return;
     }
@@ -381,11 +407,10 @@ if (dlg && dlg.showModal) {
       })
       .join("");
     q.setAttribute("aria-expanded", String(scored.length > 0));
-    status.textContent = scored.length
-      ? `${scored.length} results`
-      : "No results.";
+    setStatus(scored.length ? `${scored.length} results` : "No results.");
     mark(0);
   };
+  // @req FR:docs-site/browse.search
   const open = () => {
     if (!dlg.open) dlg.showModal();
     q.focus();
@@ -398,6 +423,7 @@ if (dlg && dlg.showModal) {
     const o = ev.target.closest("#search-results [role=option]");
     if (o) location.href = o.dataset.href;
   });
+  // @req FR:docs-site/browse.search
   document.addEventListener("keydown", (ev) => {
     if (
       (ev.key === "k" && (ev.metaKey || ev.ctrlKey)) ||
@@ -410,8 +436,10 @@ if (dlg && dlg.showModal) {
     }
   });
   q.addEventListener("input", run);
+  // @req FR:docs-site/browse.search.keys
   q.addEventListener("keydown", (ev) => {
-    if (ev.key === "ArrowDown") (ev.preventDefault(), mark(active + 1));
+    if (ev.key === "Escape") dlg.close();
+    else if (ev.key === "ArrowDown") (ev.preventDefault(), mark(active + 1));
     else if (ev.key === "ArrowUp") (ev.preventDefault(), mark(active - 1));
     else if (ev.key === "Enter") {
       const o = items()[active];
@@ -420,59 +448,6 @@ if (dlg && dlg.showModal) {
   });
   if (/Mac|iPhone|iPad/.test(navigator.platform))
     $$(".gen-doc-search__k").forEach((k) => (k.textContent = "⌘K"));
-}
-
-/* ---------- Landing: hero Flux and live cluster ---------- */
-const heroFlux = $('[data-flux="hero"]');
-if (heroFlux)
-  startFlux(heroFlux, {
-    count: 6,
-    alpha: 0.5,
-    scale: 0.28,
-    speed: 0.7,
-    amp: 1,
-  });
-const miniFlux = $('[data-flux="mini"]');
-if (miniFlux)
-  startFlux(miniFlux, { count: 4, alpha: 0.6, scale: 0.5, speed: 0.8 });
-const cluster = $("[data-cluster]");
-if (cluster) {
-  const render = () => {
-    const lvl = checked("cl-int", cluster);
-    const intel = lvl === "none" ? "none" : "contextual";
-    const prog = lvl === "active";
-    $('[data-live="button"]', cluster).innerHTML =
-      playgrounds.button.render({
-        importance: "primary",
-        intent: "default",
-        intelligence: intel,
-        size: "medium",
-        presentation: "default",
-        state: prog ? "busy" : "resting",
-      }) +
-      playgrounds.button.render({
-        importance: "secondary",
-        intent: "default",
-        intelligence: intel,
-        size: "medium",
-        presentation: "default",
-        state: "resting",
-      });
-    $('[data-live="input"]', cluster).innerHTML = playgrounds.input
-      .render({
-        state: "filled",
-        validation: "default",
-        intelligence: intel,
-        format: "text",
-      })
-      .replace(/pg-input/g, "cl-input");
-    $('[data-live="toast"]', cluster).innerHTML = playgrounds.toast.render({
-      kind: lvl === "none" ? "info" : "ai",
-      action: "none",
-    });
-  };
-  cluster.addEventListener("change", render);
-  render();
 }
 
 /* ---------- Color ---------- */

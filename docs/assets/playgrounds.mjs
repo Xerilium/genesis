@@ -67,6 +67,7 @@ function icon(name, size) {
 
 const cls = (...a) => a.filter(Boolean).join(" ");
 
+// @req FR:docs-playground/controls.state
 const stateClass = {
   hover: "is-hover",
   focus: "is-focus",
@@ -74,6 +75,8 @@ const stateClass = {
 };
 
 /* ---------- Button ---------- */
+// @req FR:component-button/playground.@playground
+// @req FR:component-button/playground.names
 const button = {
   title: "Button",
   controls: [
@@ -140,6 +143,7 @@ const button = {
       value: "resting",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     const d = {};
     if (s.intent === "danger")
@@ -149,12 +153,14 @@ const button = {
         "Tertiary actions look the same at every intelligence level.";
     return d;
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.intent === "danger" || n.importance === "tertiary")
       n.intelligence = "none";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const flux = s.state === "busy" && s.intelligence !== "none";
@@ -204,6 +210,7 @@ const button = {
 };
 
 /* ---------- Input ---------- */
+// @req FR:component-field/playground.@playground
 const input = {
   title: "Input",
   controls: [
@@ -249,17 +256,20 @@ const input = {
       value: "text",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "disabled" || s.state === "readonly"
       ? { validation: "Disabled and read-only fields show no validation." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "disabled" || n.state === "readonly")
       n.validation = "default";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const mono = s.format === "mono";
@@ -648,6 +658,7 @@ const head = {
 };
 
 /* ---------- Toast ---------- */
+// @req FR:component-toast/playground.@playground
 const toast = {
   title: "Toast",
   controls: [
@@ -674,6 +685,7 @@ const toast = {
     },
   ],
   disabled: () => ({}),
+  // @req FR:docs-playground/play.render
   render(s) {
     const copy = {
       success: ["Request approved", "REQ-1042 moved to Approved."],
@@ -693,6 +705,7 @@ const toast = {
 };
 
 /* ---------- Row ---------- */
+// @req FR:component-list/playground.@playground
 const row = {
   title: "List row",
   controls: [
@@ -727,16 +740,19 @@ const row = {
       value: "no",
     },
   ],
+  // @req FR:docs-playground/controls.blocked
   disabled(s) {
     return s.state === "loading"
       ? { selected: "A loading row has no selection." }
       : {};
   },
+  // @req FR:docs-playground/controls.blocked.normalize
   normalize(s) {
     const n = { ...s };
     if (n.state === "loading") n.selected = "no";
     return n;
   },
+  // @req FR:docs-playground/play.render
   render(s) {
     s = this.normalize(s);
     const selected = s.selected === "yes";
@@ -759,6 +775,7 @@ const row = {
   },
 };
 
+// @req FR:docs-playground/play.options
 export const playgrounds = {
   button,
   split,
@@ -768,7 +785,7 @@ export const playgrounds = {
   pill,
   flag,
   head,
-  row,
+  "list-row": row,
 };
 
 export function defaults(pg) {
@@ -779,13 +796,14 @@ export function defaults(pg) {
 
 /* Readable markup for the code view */
 const VOID = /^<(area|base|br|col|hr|img|input|link|meta|path)\b/;
+// @req FR:docs-playground/code.view
 export function format(html) {
-  const tokens = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
+  const parts = html.replace(/>\s+</g, "><").match(/<[^>]+>|[^<]+/g) || [];
   const out = [];
   let depth = 0;
   const pad = () => "  ".repeat(Math.max(depth, 0));
-  for (let i = 0; i < tokens.length; i++) {
-    const t = tokens[i];
+  for (let i = 0; i < parts.length; i++) {
+    const t = parts[i];
     if (t[0] !== "<") {
       if (t.trim()) out.push(pad() + t.trim());
       continue;
@@ -803,11 +821,11 @@ export function format(html) {
     const name = (t.match(/^<([a-z0-9-]+)/i) || [])[1];
     if (
       !closed &&
-      tokens[i + 1] &&
-      tokens[i + 1][0] !== "<" &&
-      tokens[i + 2] === `</${name}>`
+      parts[i + 1] &&
+      parts[i + 1][0] !== "<" &&
+      parts[i + 2] === `</${name}>`
     ) {
-      out.push(pad() + t + tokens[i + 1].trim() + tokens[i + 2]);
+      out.push(pad() + t + parts[i + 1].trim() + parts[i + 2]);
       i += 2;
       continue;
     }
@@ -818,6 +836,7 @@ export function format(html) {
 }
 
 /* Light syntax color for the code view */
+// @req FR:docs-playground/code.view.highlight
 export function highlight(code) {
   return code
     .replace(/&/g, "&amp;")
@@ -836,3 +855,95 @@ export const isBlocked = (off, value) =>
   Boolean(off) && (typeof off === "string" || off.values.includes(value));
 export const noteOf = (off) =>
   !off ? "" : typeof off === "string" ? off : off.note;
+/* ---------- Story embeds ---------- */
+const btn = (o) =>
+  button.render({
+    importance: "secondary",
+    intent: "default",
+    intelligence: "none",
+    size: "medium",
+    presentation: "default",
+    state: "resting",
+    ...o,
+  });
+const fld = (o, id) =>
+  input
+    .render({
+      state: "filled",
+      validation: "default",
+      intelligence: "none",
+      format: "text",
+      ...o,
+    })
+    .replace(/pg-input/g, id);
+
+const LEVELS = [
+  ["none", "None", "Quiet. Structure carries the meaning."],
+  ["contextual", "Contextual", "A rim of light marks help that is near."],
+  ["hero", "Hero", "A glow marks the one action that thinks for you."],
+];
+
+/**
+ * Live embeds for the home story. Each `render` returns the same gen-* markup as a playground.
+ * @req FR:docs-story/embed.render, FR:docs-story/embed.intelligence, FR:docs-story/embed.output
+ */
+export const embeds = {
+  /* Intelligence: the three treatments on live components. state: resting | working */
+  intelligence: {
+    defaults: { state: "resting" },
+    render(s) {
+      const busy = s.state === "working";
+      return LEVELS.map(([lvl, name, note]) => {
+        const primary = btn({
+          importance:
+            lvl === "none"
+              ? "primary"
+              : lvl === "hero"
+                ? "primary"
+                : "secondary",
+          intelligence: lvl,
+          state: busy && lvl !== "none" ? "busy" : "resting",
+        });
+        const field = fld(
+          { intelligence: lvl === "hero" ? "contextual" : lvl },
+          `em-in-${lvl}`,
+        );
+        const rw = row.render({
+          state: "default",
+          intelligence: lvl === "none" ? "none" : "contextual",
+          selected: "no",
+        });
+        return `<div class="st-lvl st-lvl--${lvl}"><p class="st-lvl__n gen-mono">${name}</p><p class="st-lvl__d">${note}</p><div class="st-lvl__stage">${primary}${field}${rw}</div><\/div>`;
+      }).join("");
+    },
+  },
+  /* Workflow: components working together. intel: none | contextual */
+  workflow: {
+    defaults: { intel: "contextual" },
+    render(s) {
+      const ai = s.intel === "contextual";
+      const rows = [
+        ["REQ-1042", "Review quarterly access changes", "09:42", "info", true],
+        ["REQ-1041", "Approve vendor onboarding", "09:10", "warning", false],
+        [
+          "REQ-1038",
+          "Rotate shared credentials",
+          "Yesterday",
+          "success",
+          false,
+        ],
+        ["REQ-1033", "Archive stale workspaces", "Mon", "info", false],
+      ];
+      const list = rows
+        .map(
+          ([id, t, when, kind, sel], i) =>
+            `<li><div class="gen-row${sel ? " is-selected" : ""}${ai && i === 0 ? " gen-row--ai" : ""}" data-req="${id}" data-kind="${kind}"><span class="gen-row__check" aria-hidden="true">${sel ? icon("success", 16) : ""}</span><div class="gen-row__main"><a class="gen-row__title gen-focusable" href="#"${sel ? ' aria-current="true"' : ""}>${t}${sel ? '<span class="gen-sr">, selected</span>' : ""}</a><span class="gen-row__meta"><span class="gen-mono">${id}</span><span>Updated <time class="gen-mono">${when}</time></span></span></div></div><\/li>`,
+        )
+        .join("");
+      return `<div class="st-win__bar"><ol class="gen-head__crumbs"><li>Workspace</li><li aria-current="page">Requests</li></ol><div class="st-win__acts">${btn({ importance: "primary", size: "small" }).replace("New request", "New request")}${btn({ intelligence: ai ? "contextual" : "none", size: "small" }).replace(ai ? "Run analysis" : "New request", "Summarize")}</div></div>
+<div class="st-win__pills"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${icon("close", 16)}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Due today</span></button></div>
+<div class="st-win__body"><ul class="gen-list" data-req-list>${list}</ul><div class="st-win__detail" data-req-detail><p class="gen-mono st-win__id" data-req-id>REQ-1042</p><h3 class="st-win__t" data-req-title>Review quarterly access changes</h3><p class="st-win__flags" data-req-flag>${flag.render({ status: "info", size: "default", emphasis: "default" })}</p>${fld({ state: "resting" }, "em-wf-in").replace("Name", "Comment").replace('value="Review quarterly access changes"', 'value="Looks good"')}<div class="st-win__acts">${btn({ importance: "primary", intelligence: "none" }).replace("New request", "Approve")}${btn({}).replace("New request", "Request changes")}</div></div></div>
+<div class="st-win__toast" data-req-toast aria-live="polite"><\/div>`;
+    },
+  },
+};

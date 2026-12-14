@@ -4,11 +4,17 @@ import { cx } from "./cx";
 
 export type ListProps = HTMLAttributes<HTMLUListElement>;
 
+// @req FR:component-list/props.@component
 export function List({ className, ...rest }: ListProps) {
   return <ul {...rest} className={cx("gen-list", className)} />;
 }
 
-export interface ListRowProps {
+// @req FR:component-list/props.set
+export interface ListRowProps
+  extends Omit<
+    HTMLAttributes<HTMLLIElement>,
+    "title" | "onClick" | "children"
+  > {
   /** Row title. A link when `href` is set, a button when `onClick` is set. */
   title: ReactNode;
   href?: string;
@@ -21,7 +27,10 @@ export interface ListRowProps {
   disabled?: boolean;
   /** Contextual intelligence perimeter. */
   intelligence?: "none" | "contextual";
-  /** `loading` shows skeletons; `error` marks a failed row. */
+  /**
+   * `loading` shows skeletons; `error` marks a failed row.
+   * @req FR:component-list/props.state
+   */
   state?: "default" | "loading" | "error";
   /** Text spoken for a selected row. Default "selected". */
   selectedLabel?: string;
@@ -29,9 +38,12 @@ export interface ListRowProps {
   loadingLabel?: string;
   /** Leading glyph for an error row. */
   leading?: ReactNode;
-  className?: string;
 }
 
+// @req FR:sdk-react/shared.strings
+// @req FR:component-list/props.@component
+// @req FR:component-list/props.element
+// @req FR:component-list/access.row
 /** One list item (`li`); place inside a List. */
 export function ListRow({
   title,
@@ -47,6 +59,7 @@ export function ListRow({
   loadingLabel = "Loading",
   leading,
   className,
+  ...rest
 }: ListRowProps) {
   const cls = cx(
     "gen-row",
@@ -60,12 +73,12 @@ export function ListRow({
 
   if (state === "loading") {
     return (
-      <li>
+      <li {...rest}>
         <div className={cls} aria-busy="true">
           <span className="gen-row__check" />
           <div className="gen-row__main">
-            <span className="gen-skeleton" style={{ inlineSize: "40%" }} />
-            <span className="gen-skeleton" style={{ inlineSize: "24%" }} />
+            <span className="gen-skeleton" />
+            <span className="gen-skeleton" />
           </div>
           <span className="gen-sr">{loadingLabel}</span>
         </div>
@@ -107,7 +120,7 @@ export function ListRow({
   }
 
   return (
-    <li>
+    <li {...rest}>
       <div className={cls}>
         <span className="gen-row__check" aria-hidden="true">
           {state === "error" ? leading : selected ? <RowCheckIcon /> : null}

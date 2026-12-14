@@ -84,24 +84,24 @@ export const board: Record<string, Cfg> = {
     hero: () =>
       hero(
         col(
-          R.row.render({
+          R["list-row"].render({
             state: "default",
             intelligence: "none",
             selected: "no",
           }) +
-            R.row.render({
+            R["list-row"].render({
               state: "default",
               intelligence: "none",
               selected: "yes",
             }) +
-            R.row.render({
+            R["list-row"].render({
               state: "default",
               intelligence: "contextual",
               selected: "no",
             }),
         ),
       ),
-    pg: ["row"],
+    pg: ["list-row"],
     states: [["row", "state", "Row states"]],
     embeds: [
       ["list-row", "Content"],

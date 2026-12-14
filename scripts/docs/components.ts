@@ -19,6 +19,7 @@ import {
   codePre,
   tools,
   nextId,
+  pageHead,
   R,
 } from "./lib.ts";
 import type { Section } from "./lib.ts";
@@ -34,7 +35,11 @@ const btn = (cls: string, label: string, extra = "") =>
   `<button class="gen-btn ${cls} gen-focusable"${extra}><span class="gen-btn__label">${label}</span></button>`;
 const hero = (html: string) => `<div class="gen-doc-herostage">${html}</div>`;
 
+// @req FR:docs-site/pages.contribute
 const cfg: Record<string, Cfg> = {
+  // @req FR:component-button/page.@doc
+  // @req FR:component-split-button/page.@doc
+  // @req FR:component-icon/page.@doc
   actions: {
     file: "direction-actions.md",
     hero: () =>
@@ -100,6 +105,7 @@ const cfg: Record<string, Cfg> = {
     classes: ["gen-btn", "gen-split", "gen-link"],
     related: ["inputs", "intelligence", "feedback"],
   },
+  // @req FR:component-field/page.@doc
   inputs: {
     file: "direction-inputs.md",
     hero: () =>
@@ -169,6 +175,7 @@ const cfg: Record<string, Cfg> = {
     ],
     related: ["actions", "feedback", "intelligence"],
   },
+  // @req FR:component-menu/page.@doc
   navigation: {
     file: "direction-navigation.md",
     hero: () =>
@@ -216,6 +223,7 @@ const cfg: Record<string, Cfg> = {
     classes: ["gen-head", "gen-menu", "gen-link"],
     related: ["actions", "composition", "data"],
   },
+  // @req FR:component-toast/page.@doc
   feedback: {
     file: "direction-feedback.md",
     hero: () =>
@@ -277,14 +285,16 @@ const cfg: Record<string, Cfg> = {
     ],
     related: ["actions", "data", "intelligence"],
   },
+  // @req FR:component-pill/page.@doc
+  // @req FR:component-list/page.@doc
   data: {
     file: "direction-data.md",
     hero: () =>
       hero(
         `<div class="gen-doc-herostage__wide">${groupHtml("list-row", "States", "dh")}</div>`,
       ),
-    pg: ["row"],
-    states: [["row", "state", "Row states"]],
+    pg: ["list-row"],
+    states: [["list-row", "state", "Row states"]],
     embeds: [
       ["list-row", "Content"],
       ["filter-pills", "Filter bar"],
@@ -439,7 +449,7 @@ function a11yTable(c: Cfg): string {
 }
 
 function pairHtml(p: Pair): string {
-  return `<div class="gen-doc-pair"><h4 class="gen-doc-pair__t">${esc(p.title)}</h4><div class="gen-doc-pair__grid"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${p.do}</div><p><span class="gen-doc-pair__k">${ICON.ok}Do</span>${esc(p.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini">${p.dont}</div><p><span class="gen-doc-pair__k">${ICON.no}Don't</span>${esc(p.nc)}</p></div></div></div>`;
+  return `<div class="gen-doc-pair"><h4 class="gen-doc-pair__t">${esc(p.title)}</h4><div class="gen-doc-pair__grid"><div class="gen-doc-pair__c gen-doc-pair__c--do"><div class="gen-doc-stage gen-doc-stage--mini">${p.do}</div><p><span class="gen-doc-pair__k">${ICON.ok}Do</span>${esc(p.dc)}</p></div><div class="gen-doc-pair__c gen-doc-pair__c--dont"><div class="gen-doc-stage gen-doc-stage--mini" aria-hidden="true" inert>${p.dont}</div><p><span class="gen-doc-pair__k">${ICON.no}Don't</span>${esc(p.nc)}</p></div></div></div>`;
 }
 
 function related(ids: string[], pages: PageDef[]): string {
@@ -573,7 +583,7 @@ export function componentBody(
     )
     .join("");
   const body = `<article class="gen-doc gen-doc--comp">
-<header class="gen-doc-head"><p class="gen-doc-eyebrow gen-mono">Components</p><h1 class="gen-doc-display">${esc(p.title)}</h1><p class="gen-doc-lede">${esc(p.blurb)}</p></header>
+${pageHead(p)}
 ${c.hero()}
 <div class="gen-doc-tabs" data-tabs><div class="gen-doc-tablist" role="tablist" aria-label="${esc(p.title)} sections">${tablist}</div>${tabPanels}</div>
 <section class="gen-doc-block" aria-labelledby="rel"><h2 class="gen-doc-h2" id="rel">Related</h2>${related(c.related, pages)}</section>

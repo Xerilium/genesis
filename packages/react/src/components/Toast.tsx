@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { Button } from "./Button";
 import { DismissIcon, StatusIcon } from "./icons";
 import { cx } from "./cx";
 
 export type ToastStatus = "neutral" | "success" | "info" | "warning" | "danger";
 
-export interface ToastProps {
+// @req FR:component-toast/props.set
+export interface ToastProps
+  extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "children"> {
   status?: ToastStatus;
   title: ReactNode;
   /** Supporting text. */
@@ -19,9 +21,12 @@ export interface ToastProps {
   duration?: number;
   /** Accessible name of the dismiss button. Default "Close notification". */
   dismissLabel?: string;
-  className?: string;
 }
 
+// @req FR:sdk-react/shared.passthrough
+// @req FR:component-toast/props.@component
+// @req FR:component-toast/access.role
+// @req FR:component-toast/access.pause
 /** A single notification. Placement and stacking belong to the app. */
 export function Toast({
   status = "neutral",
@@ -32,6 +37,11 @@ export function Toast({
   duration,
   dismissLabel = "Close notification",
   className,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
+  ...rest
 }: ToastProps) {
   const [paused, setPaused] = useState(false);
   const cb = useRef(onDismiss);
@@ -44,16 +54,29 @@ export function Toast({
 
   return (
     <div
+      {...rest}
       role={status === "danger" ? "alert" : "status"}
       className={cx(
         "gen-toast",
         status !== "neutral" && `gen-toast--${status}`,
         className,
       )}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onMouseEnter={(e) => {
+        setPaused(true);
+        onMouseEnter?.(e);
+      }}
+      onMouseLeave={(e) => {
+        setPaused(false);
+        onMouseLeave?.(e);
+      }}
+      onFocus={(e) => {
+        setPaused(true);
+        onFocus?.(e);
+      }}
+      onBlur={(e) => {
+        setPaused(false);
+        onBlur?.(e);
+      }}
     >
       <span className="gen-toast__icon" aria-hidden="true">
         <StatusIcon status={status} />

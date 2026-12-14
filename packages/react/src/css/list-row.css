@@ -141,7 +141,12 @@
   border: var(--gen-shape-stroke-hairline) solid transparent;
 }
 
+.gen-row--loading .gen-skeleton:first-child {
+  inline-size: 40%;
+}
+
 .gen-row--loading .gen-skeleton + .gen-skeleton {
+  inline-size: 24%;
   margin-block-start: var(--gen-space-1);
 }
 
