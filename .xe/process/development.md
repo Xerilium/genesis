@@ -29,7 +29,10 @@ Follow the full TDD cycle for every change:
 ## Branching
 
 - `xe/{rollout-id}` for Catalyst-executed work
-- `{username}/{rollout-id}` for manual work
+- `features/{name}` for shared multi-author work
+- `{username}/{name}` for solo human work
+
+PRs target `dev`; `main` holds releases. See `.xe/process/branching.md` for PR titles, merge methods, releases, and hotfixes.
 
 ## Feature Documentation
 
