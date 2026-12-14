@@ -1,18 +1,25 @@
 {
   "name": "genesis",
   "private": true,
+  "type": "module",
   "license": "Apache-2.0",
   "description": "Open design system, components, and runtime framework",
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "22.19.1",
+    "@typescript-eslint/parser": "^8.61.0",
     "@xerilium/catalyst": "0.4.1",
     "axe-core": "4.10.3",
+    "eslint": "^10.4.1",
+    "globals": "^17.6.0",
     "markdown-it": "^14.1.0",
     "markdownlint-cli2": "0.18.1",
     "node-html-parser": "^7.1.0",
     "playwright-core": "1.56.1",
     "postcss": "8.5.6",
-    "prettier": "3.6.2"
+    "prettier": "3.6.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.60.1"
   },
   "engines": {
     "node": ">=22"
@@ -23,11 +30,12 @@
     "format:check": "prettier --check .",
     "docs:css": "pnpm -F @xerilium/genesis-react build:css:site docs/css --skip-existing",
     "docs:build": "pnpm docs:css && node --experimental-strip-types --no-warnings scripts/build-docs.ts",
-    "lint": "pnpm lint:md && pnpm -r --if-present lint",
+    "docs:a11y": "node --experimental-strip-types --no-warnings scripts/check-a11y.ts",
+    "lint": "pnpm lint:md && pnpm lint:code && pnpm -r --if-present lint",
     "lint:md": "markdownlint-cli2 \"**/*.md\" \"#**/node_modules\" \"#.xe/runs\" \"#**/dist\"",
+    "lint:code": "eslint .",
     "typecheck": "pnpm -r --if-present typecheck",
     "build": "pnpm -r --if-present build",
-    "test": "pnpm -r --if-present test",
-    "docs:a11y": "node --experimental-strip-types --no-warnings scripts/check-a11y.ts"
+    "test": "pnpm -r --if-present test"
   }
 }

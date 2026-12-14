@@ -1,5 +1,15 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": ["packages/*/", "tools/", ".xe/standards/"],
+      "test": [
+        "packages/*/src/**/*.test.ts",
+        "packages/*/test/**",
+        "tools/**/*.test.*"
+      ]
+    }
   }
 }
