@@ -1,5 +1,18 @@
 {
   "labels": {
     "style": "key-value"
+  },
+  "traceability": {
+    "paths": {
+      "code": [
+        "packages/react/src/",
+        "packages/react/scripts/",
+        "scripts/",
+        ".github/workflows/",
+        "docs/assets/",
+        "packages/react/tsup.config.ts"
+      ],
+      "test": ["**/*.test.*"]
+    }
   }
 }

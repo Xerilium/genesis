@@ -1,11 +1,8 @@
 ---
 id: docs-playground
 title: Docs Playground
-description: The one playground component on the docs site: controls, rendered gen-* markup, code view, copy, and mode flip
-dependencies:
-  - design-inclusion
-  - docs-site
-  - sdk-css
+description: The one playground component on the docs site, with controls, rendered gen-* markup, code view, copy, and mode flip
+dependencies: [design-inclusion, docs-site, sdk-css]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -14,7 +11,7 @@ dependencies:
 
 ## Purpose
 
-Let a reader change a component's options and see the real result. One playground component serves every component page. It shows the same `gen-*` markup that products use. Each component feature declares which options its playground offers. Ends at the demo; the site owns the page around it.
+Let a reader change a component's options and see the real result in the same `gen-*` markup that products use. Ends at the demo; the site owns the page around it.
 
 ## Scenarios
 
@@ -23,6 +20,7 @@ Let a reader change a component's options and see the real result. One playgroun
 Product Designer needs to change a component's options and see it update so that the right variant is clear before any code is written.
 
 - **FR:play.@attr** (P1): Interface: `data-playground="<name>"` on a page element, with one form of controls, one stage, and one code block
+  > - @req FR:docs-site/pages.contribute
 - **FR:play.options** (P1): Playground MUST build its controls from the options that a component feature declares in its `@playground` FR
 - **FR:play.control** (P1): Playground MUST offer one radio group per option, with one choice selected
 - **FR:play.render** (P1): Playground MUST render the stage from real `gen-*` markup that the hosted stylesheet styles
@@ -51,7 +49,7 @@ Product Engineer needs the demo's markup so that a chosen variant becomes code i
   - **FR:code.view.highlight** (P3): Playground MUST highlight the markup by syntax
 - **FR:code.copy** (P1): Playground MUST copy the markup to the clipboard from a button
   - **FR:code.copy.status** (P2): Playground MUST confirm the copy to screen readers
-  - **FR:code.copy.fallback** (P3): Playground MUST fall back to a legacy copy when the clipboard API is unavailable
+  - **FR:code.copy.fallback** (P3): Playground MUST copy through a text selection when the clipboard API is unavailable
 - **FR:code.flip** (P2): Playground MUST flip a demo to the opposite mode from a button that sets `aria-pressed`
   > - @req FR:sdk-css/modes.scope
 

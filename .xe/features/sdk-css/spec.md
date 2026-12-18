@@ -1,12 +1,9 @@
 ---
 id: sdk-css
 title: CSS SDK
-description: The @xerilium/genesis-css package: gen-* CSS, --gen-* values, modes, fonts, stable surfaces
+description: The gen-* CSS, --gen-* values, modes, fonts, and stable surfaces, shipped in @xerilium/genesis-react
 dependencies:
-  - design-foundations
-  - design-inclusion
-  - design-system
-  - design-themes
+  [design-foundations, design-inclusion, design-system, design-themes]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -15,7 +12,7 @@ dependencies:
 
 ## Purpose
 
-Give any stack the Genesis look as one framework-neutral package: the CSS, the `--gen-*` values, the modes, and the fonts. Other SDKs, such as `sdk-react`, build on it. Ends at the package; products compose their own screens.
+Give any stack the Genesis look as framework-neutral CSS: the `--gen-*` values, the modes, and the fonts. Ends at the stylesheet; components and products compose it.
 
 ## Scenarios
 
@@ -23,8 +20,8 @@ Give any stack the Genesis look as one framework-neutral package: the CSS, the `
 
 Product Engineer needs one stylesheet so that a product in any stack shows the Genesis look.
 
-- **FR:package.@css** (P1): Interface: CSS export `./css` of `@xerilium/genesis-css`, the full stylesheet with font files beside it
-- **FR:package.@file** (P2): Interface: `genesis.css`, one stylesheet with the fonts embedded
+- **FR:package.@css** (P1): Interface: CSS export `./css` of `@xerilium/genesis-react`, the full stylesheet with font files beside it
+- **FR:package.@file** (P2): Interface: `genesis.standalone.css`, one stylesheet with the fonts embedded
 - **FR:package.sideeffects** (P3): Package MUST mark only its CSS files as having side effects
 - **FR:package.notices** (P2): Package MUST ship the license and the third-party notices for icons and fonts
 - **FR:package.output** (P1): Styled markup and the `--gen-*` values in the product
@@ -34,13 +31,14 @@ Product Engineer needs one stylesheet so that a product in any stack shows the G
 Product Engineer needs to style `gen-*` markup with no framework so that any stack gets the same look.
 
 - **FR:css.markup** (P1): Stylesheet MUST style the documented `gen-*` markup with no JavaScript
-- **FR:css.prefix** (P1): Stylesheet MUST prefix every class with `gen-` and every value with `--gen-`
+- **FR:css.prefix** (P1): Stylesheet MUST prefix every class with `gen-`, except the `is-*` state classes, and every custom property with `--gen-`
   > - @req FR:design-system/values.@css
 - **FR:css.states** (P3): Stylesheet MUST render a state for reference through the classes `is-hover`, `is-active`, `is-focus`, `is-selected`, and `is-disabled`
 - **FR:css.focusable** (P1): Stylesheet MUST show the focus ring on any element with `gen-focusable` on `:focus-visible` only
 - **FR:css.roles** (P1): Component rules MUST read role values only
   > - @req FR:design-system/contract.roles
-- **FR:css.output** (P1): `genesis.css` — one stylesheet, no network requests for fonts
+- **FR:css.unframed** (P2): Stylesheet MUST NOT depend on a UI framework or read the docs site at runtime
+- **FR:css.output** (P1): Stylesheet (file) — `genesis.standalone.css`, one file with no network requests for fonts
 
 ### FR:modes: Modes
 
@@ -66,12 +64,12 @@ Product Engineer needs the fonts to ship with the styles so that text renders th
   > - @req FR:design-foundations/type
 - **FR:fonts.variable** (P2): Stylesheet MUST ship both families as variable fonts
 - **FR:fonts.split** (P2): `./css` MUST load font files from a `fonts` folder beside the stylesheet by relative URL
-- **FR:fonts.embed** (P2): `genesis.css` MUST embed the font files as data
+- **FR:fonts.embed** (P2): `genesis.standalone.css` MUST embed the font files as data
 - **FR:fonts.network** (P1): Stylesheet MUST NOT request fonts from a third-party host
 
 ### FR:access: Stylesheet access
 
-Every person needs styles that adapt to their setting so that no one is blocked by the look.
+Product Engineer needs styles that adapt to each person's setting so that no one is blocked by the look.
 
 - **FR:access.motion** (P1): Stylesheet MUST remove nonessential movement under reduced motion and keep static states
   > - @req FR:design-inclusion/motion
@@ -80,17 +78,18 @@ Every person needs styles that adapt to their setting so that no one is blocked 
 - **FR:access.forced** (P1): Stylesheet MUST swap gradient edges for system colors under forced colors
   > - @req FR:design-inclusion/forced
 
-### Non-functional Requirements
+### FR:stable: Stable surfaces
 
-- **NFR:stable.surface** (P1): Package MUST treat exactly three surfaces as stable: `--gen-*` values, `gen-*` classes, and the props of each SDK component
-  - **NFR:stable.values** (P1): Stable values MUST include each `--gen-*` name and its role, not its literal value
+Product Engineer needs to know which surfaces stay stable so that an upgrade never breaks a product silently.
+
+- **FR:stable.surface** (P1): Package MUST keep exactly three surfaces stable: `--gen-*` values, `gen-*` classes, and component props
+  - **FR:stable.values** (P1): Package MUST keep each `--gen-*` name and its role, not its literal value
     > - @req FR:design-system/values.pin
-  - **NFR:stable.classes** (P1): Stable classes MUST include every `gen-*` class that the documented markup uses
-- **NFR:stable.internal** (P1): Package MUST treat everything else as internal
-  - **NFR:stable.internal.list** (P2): Internal surface MUST include source layout, CSS rule order, build output paths, and undocumented DOM structure
-- **NFR:stable.deprecate** (P2): Package MUST keep a deprecated stable surface, with its replacement named, for one major version
+  - **FR:stable.classes** (P1): Package MUST keep every `gen-*` class that the documented markup uses
+- **FR:stable.deprecate** (P2): Package MUST keep a deprecated stable surface, with its replacement named, for one major version
   > - @req FR:design-system/values.deprecate
-- **NFR:stable.docs** (P2): Package README MUST list the stable surfaces
+- **FR:stable.docs** (P2): Package README MUST list the stable surfaces
+  - **FR:stable.docs.internal** (P2): Package README MUST name source layout, CSS rule order, build output paths, and undocumented DOM structure as internal
 
 ## Data Model
 
@@ -98,9 +97,7 @@ None
 
 ## Architecture Constraints
 
-- Package MUST NOT read a literal color, space, or type value in a component rule; role values only
-  > - @req FR:design-system/contract.roles
-- Package MUST NOT depend on a UI framework or read the docs site at runtime
+None
 
 ## External Dependencies
 
