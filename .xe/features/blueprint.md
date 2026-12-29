@@ -15,6 +15,7 @@ graph TD
   design_themes[design-themes]
   design_inclusion[design-inclusion]
   config_settings[config-settings]
+  runtime_conventions[runtime-conventions]
   error_registry[error-registry]
   error_handling[error-handling]
   logging[logging]
@@ -35,16 +36,20 @@ graph TD
   design_inclusion --> design_foundations
   design_inclusion --> design_interaction
   design_inclusion --> design_themes
+  config_settings --> runtime_conventions
   error_registry --> design_content
   error_handling --> error_registry
   error_handling --> logging
+  error_handling --> runtime_conventions
   logging --> config_settings
+  logging --> runtime_conventions
   components --> design_foundations
   components --> design_interaction
   components --> design_themes
   components --> design_inclusion
   i18n --> design_content
   i18n --> config_settings
+  i18n --> runtime_conventions
   design_cli --> design_foundations
   design_cli --> design_content
   design_cli --> design_inclusion
@@ -70,7 +75,8 @@ gantt
   axisFormat %s
   section Wave 1.1 Roots
     design-system :design_system, 0, 3
-    config-settings :config_settings, 0, 2
+    runtime-conventions :runtime_conventions, 0, 1
+    config-settings :config_settings, after runtime_conventions, 2
   section Wave 1.2 Design parts and logging
     design-foundations :design_foundations, after design_system, 3
     design-content :design_content, after design_system, 2
@@ -96,7 +102,9 @@ gantt
 
 `design-system` is the root. It states the scope, how the parts fit, and the consumer contract. The other features follow that contract.
 
-A wave holds features that do not depend on each other. A wave starts after the waves it depends on finish. A check mark links a feature to its spec.
+A wave holds features that do not depend on each other. A wave starts after the waves it depends on finish. A check mark links a feature to its spec. Each feature shows its size and the version that ships it.
+
+Version 0.1 is the internal release: products consume Genesis from one package and one hosted stylesheet. Version 0.2 holds the runtime packages, which match proven code from the source codebase with product specifics removed. Version 0.3 holds the components the first consuming product needs.
 
 ### Phase 1: UI
 
@@ -108,45 +116,68 @@ Open items: `OPEN:brand.mark`, mark artwork deferred. `OPEN:imagery`, imagery di
 
 #### Wave 1.1: Roots
 
-- ✅ [design-system](./design-system/spec.md) (Large) — Shared visual contract: Values, brand assets, and the consumer contract.
-- **config-settings** (Medium) — App configuration and feature flags.
+- ✅ [design-system](./design-system/spec.md) (Large, 0.1) — Shared visual contract: Values, brand assets, and the consumer contract.
+- **config-settings** (Medium, 0.2) — App configuration and feature flags.
   - Scope: In: Ordered provider pipeline of flat key/value layers, typed reads, querystring overrides. Out: Any one product's settings.
+  - Dependencies: None
+- **runtime-conventions** (Small, 0.2) — One code pattern, shared Context, and enforcing tooling for runtime packages.
+  - Scope: In: Class and namespace layout, naming, exports, the ban on loose functions, the Context that shares services, and the tooling that enforces them. Out: Any one package's behavior.
   - Dependencies: None
 
 #### Wave 1.2: Design parts and logging
 
-- ✅ [design-foundations](./design-foundations/spec.md) (Large) — Color, type, space, shape, elevation, icon, and gradient values.
-- ✅ [design-content](./design-content/spec.md) (Medium) — Voice, terms, message wording, and strings for every interface.
-- **logging** (Medium) — One Logger with pluggable providers.
+- ✅ [design-foundations](./design-foundations/spec.md) (Large, 0.1) — Color, type, space, shape, elevation, icon, and gradient values.
+- ✅ [design-content](./design-content/spec.md) (Medium, 0.1) — Voice, terms, message wording, and strings for every interface.
+- **logging** (Medium, 0.2) — One Logger with pluggable providers.
   - Scope: In: Severity logs, structured telemetry, buffer, redaction, providers, consent level. Out: Any one product's events.
   - Dependencies: config-settings
 
 #### Wave 1.3: Themes, interaction, and runtime services
 
-- ✅ [design-interaction](./design-interaction/spec.md) (Medium) — Motion, states, AI-forward behavior, and patterns.
-- ✅ [design-themes](./design-themes/spec.md) (Medium) — Theme and preset model for customization.
-- **error-registry** (Medium) — Per-package error registries.
+- ✅ [design-interaction](./design-interaction/spec.md) (Medium, 0.1) — Motion, states, AI-forward behavior, and patterns.
+- ✅ [design-themes](./design-themes/spec.md) (Medium, 0.1) — Theme and preset model for customization.
+- **error-registry** (Medium, 0.2) — Per-package error registries.
   - Scope: In: The message model (code, severity, message, next step), Markdown entries, generated typed codes and locale files, runtime composition. Out: Wording rules, which design-content owns.
   - Dependencies: design-content
-- **i18n** (Medium) — Locale, strings, plurals, and formats.
+- **i18n** (Medium, 0.2) — Locale, strings, plurals, and formats.
   - Scope: In: String catalogs, language and region resolution, pseudo-locales, text direction resolved per language (mirrored values live in design-foundations), date, number, and currency formats. Out: Translations.
   - Dependencies: design-content, config-settings
 
 #### Wave 1.4: Access, runtime, and error handling
 
-- ✅ [design-inclusion](./design-inclusion/spec.md) (Small) — Access rules for people and agents, each linked to the part that owns it.
-- **error-handling** (Small) — Coded errors and an error boundary.
+- ✅ [design-inclusion](./design-inclusion/spec.md) (Small, 0.1) — Access rules for people and agents, each linked to the part that owns it.
+- **error-handling** (Small, 0.2) — Coded errors and an error boundary.
   - Scope: In: Error classes, registry lookup, error boundary. Out: Error text and rendering per product.
   - Dependencies: error-registry, logging
-- **design-runtime** (Medium) — Runtime that applies design values, themes, and modes in the UI package.
+- **design-runtime** (Medium, 0.2) — Runtime that applies design values, themes, and modes in the UI package.
   - Scope: In: The value layer as CSS custom properties and a typed map, theme objects and the theme registry, theme and breakpoint hooks, forced-colors detection, contrast helpers, brand names. Out: Values and rules, which the design parts own.
   - Dependencies: design-system, design-foundations, design-themes
 
 #### Wave 1.5: Components
 
-- **components** (Large) — Themed components that read foundation values.
-  - Scope: In: Component roles and anatomy, states from design-interaction, theme-driven styling, accessible behavior, usage guidance. Out: Product views and the values owned by design-foundations.
+- **components** (Large, 0.1 and 0.3) — Themed components that read foundation values.
+  - Scope: In: Component roles and anatomy, states from design-interaction, theme-driven styling, accessible behavior, usage guidance. Version 0.3 adds components from the source codebase, generalized to `gen-*` classes and `--gen-*` values. Out: Product views and the values owned by design-foundations.
   - Dependencies: design-foundations, design-interaction, design-themes, design-inclusion
+  - Open: Which 0.3 components belong in the list. The consuming product confirms the list before work starts.
+- [sdk-css](./sdk-css/spec.md) (0.1) — The CSS package: `gen-*` classes, `--gen-*` values, and hosted CSS at `css/<MAJOR.MINOR>/genesis.css`, with `css/0/` and `css/latest/`.
+  - Dependencies: design-system, design-foundations, design-inclusion
+- [docs-site](./docs-site/spec.md) (0.1) — The docs site on GitHub Pages.
+  - Dependencies: design-foundations, design-inclusion, design-themes
+
+#### Wave 1.6: Playground
+
+- [docs-playground](./docs-playground/spec.md) (0.1) — The one playground component on the docs site.
+  - Dependencies: design-inclusion, docs-site, sdk-css
+
+#### Wave 1.7: Component specs
+
+- `component-*` specs (0.1) — One spec per component, each with a docs page and a playground: button, field, icon, list, menu, pill, split-button, and toast.
+  - Dependencies: docs-playground, design-interaction, design-inclusion
+
+#### Wave 1.8: React package
+
+- [sdk-react](./sdk-react/spec.md) (0.1) — The `@xerilium/genesis-react` package: typed React components over the CSS SDK.
+  - Dependencies: component-\*
 
 ### Phase 2: CLI
 
@@ -154,7 +185,7 @@ _Strategic intent: Give command-line tools one look, voice, and grammar._
 
 #### Wave 2.1: CLI standards
 
-- **design-cli** (Medium) — Terminal output and command standards.
+- **design-cli** (Medium, unscheduled) — Terminal output and command standards.
   - Scope: In: ANSI palette, symbols, no-color and non-TTY behavior, progress, command grammar, flags, help layout, exit codes. Out: Any one product's commands.
   - Dependencies: design-foundations, design-content, design-inclusion
 
@@ -164,7 +195,7 @@ _Strategic intent: Give AI agents tools and results they use without guessing._
 
 #### Wave 3.1: MCP standards
 
-- **design-mcp** (Medium) — Tool and result standards written for agents.
+- **design-mcp** (Medium, unscheduled) — Tool and result standards written for agents.
   - Scope: In: Tool description and parameter rules, result shape, error mapping from the error registry. Out: Wire protocol and any one product's tools.
   - Dependencies: design-content, design-inclusion
 
@@ -174,6 +205,6 @@ _Strategic intent: Give every API one structure and one error model._
 
 #### Wave 4.1: API standards
 
-- **design-api** (Medium) — Resource and error standards.
+- **design-api** (Medium, unscheduled) — Resource and error standards.
   - Scope: In: Resource structure, ids, paging, filtering, error fields and codes mapped from the error registry. Out: Transport and any one product's resources.
   - Dependencies: design-content, design-inclusion
