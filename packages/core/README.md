@@ -25,3 +25,42 @@ context.get(greeting); // 'hello'
 - In tests, build a fresh `Context` for each test. There is no reset function.
 
 See `.xe/features/runtime-conventions/spec.md` for the pattern every package follows.
+
+## Config
+
+Layered settings and feature flags. Each provider is a flat dict, and a later provider overrides an earlier one.
+
+```ts
+import {
+  BrowserEnvironment,
+  ConfigExtension,
+  ConfigSlots,
+  Genesis,
+} from "@xerilium/genesis-core";
+
+const context = Genesis.create({
+  extensions: [
+    new ConfigExtension({ environment: new BrowserEnvironment(window) }),
+  ],
+});
+
+const config = context.get(ConfigSlots.config);
+config.load([
+  { "app.theme": "light", "$app.locked": true },
+  context
+    .get(ConfigSlots.domainConfig)
+    .load({ staging: { "app.theme": "dark" } }),
+  context.get(ConfigSlots.userSettings).load(),
+  context.get(ConfigSlots.querystring).load(),
+]);
+
+config.get("app.theme"); // 'dark' on the staging host, unless a user setting or `?app.theme=` overrides it
+config.isEnabled("app.locked"); // true: a `$` prefix seals a key against every higher provider
+```
+
+- `Config` reads text, numbers, dates, and flags. An unknown key returns the zero value.
+- `Querystring` mirrors a namespaced `?key=value` into per-tab storage. A bare `?key` is a flag.
+- `UserSettings` keeps one store for each account. Call `hydrate(accountKey)` after sign-in and `clear()` after sign-out.
+- Sealing locks behavior and is not security. No setting may hold a secret.
+
+See `.xe/features/config-settings/spec.md` for the contract.
