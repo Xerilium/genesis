@@ -100,6 +100,7 @@ const config = tseslint.config(
       "**/dist/**",
       "**/build/**",
       "**/coverage/**",
+      "**/generated/**",
       "**/node_modules/**",
       "**/.claude/**",
       "**/.worktrees/**",
