@@ -1,11 +1,8 @@
 ---
 id: component-toast
 title: Toast
-description: The Toast component: status, title, actions, auto-dismiss, and live-region roles
-dependencies:
-  - design-inclusion
-  - docs-playground
-  - sdk-react
+description: "The Toast component: status, title, actions, auto-dismiss, and live-region roles"
+dependencies: [design-inclusion, docs-playground, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -44,7 +41,7 @@ Product Designer needs to try each toast option so that the right variant is cle
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Toast page under Components
+- **FR:page.@doc** (P2): Interface: Toast page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

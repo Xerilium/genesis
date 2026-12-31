@@ -1,11 +1,8 @@
 ---
 id: component-split-button
 title: Split Button
-description: The SplitButton component: a primary action with a menu of related actions
-dependencies:
-  - component-button
-  - component-menu
-  - sdk-react
+description: "The SplitButton component: a primary action with a menu of related actions"
+dependencies: [component-button, component-menu, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -31,7 +28,7 @@ Product Engineer needs typed props so that a primary action and its alternatives
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Split Button page under Components
+- **FR:page.@doc** (P2): Interface: Split Button page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

@@ -1,17 +1,8 @@
 ---
 id: sdk-react
 title: React SDK
-description: The @xerilium/genesis-react package: typed React components over the CSS SDK
-dependencies:
-  - component-button
-  - component-field
-  - component-icon
-  - component-list
-  - component-menu
-  - component-pill
-  - component-split-button
-  - component-toast
-  - sdk-css
+description: Typed React components in the @xerilium/genesis-react package, styled by the CSS SDK
+dependencies: [design-content, design-foundations, sdk-css]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -20,7 +11,7 @@ dependencies:
 
 ## Purpose
 
-Give React products the Genesis components as one installable package. It builds on the CSS SDK, which owns the stylesheet. Each component feature owns its props and behavior; this feature owns what they share. Ends at the package; products compose their own screens.
+Give React products the Genesis components as one installable package, styled by the CSS SDK. Ends at the package; products compose their own screens.
 
 ## Scenarios
 
@@ -28,16 +19,12 @@ Give React products the Genesis components as one installable package. It builds
 
 Product Engineer needs to import typed components so that a product shows the Genesis look in React.
 
+- **FR:package.@npm** (P1): Interface: npm package `@xerilium/genesis-react`, published with public access
 - **FR:package.@esm** (P1): Interface: ES module export `.` with the components and their prop types
-  > - @req FR:sdk-css/package.@css
 - **FR:package.peers** (P1): Package MUST accept React 18.2 and later and React 19 as peer dependencies
 - **FR:package.types** (P1): Package MUST ship type declarations for every component and prop
-- **FR:package.depends** (P1): Package MUST depend on the CSS SDK and re-export its `./css` stylesheet as `@xerilium/genesis-react/css`
+- **FR:package.styles** (P1): Package MUST export the CSS SDK stylesheet as `@xerilium/genesis-react/css`
   > - @req FR:sdk-css/package.@css
-- **FR:package.sideeffects** (P3): Package MUST mark only its CSS files as having side effects
-  > - @req FR:sdk-css/package.sideeffects
-- **FR:package.notices** (P2): Package MUST ship the license and the third-party notices for icons and fonts
-  > - @req FR:sdk-css/package.notices
 - **FR:package.output** (P1): Typed components and the `--gen-*` values in the product
 
 ### FR:shared: Shared component rules
@@ -56,7 +43,7 @@ None
 
 ## Architecture Constraints
 
-- Package MUST NOT define a style; the CSS SDK owns every rule
+- Components MUST NOT define a style; the CSS SDK owns every rule
 - Package MUST NOT read the docs site or any other product at runtime
 
 ## External Dependencies

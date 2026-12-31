@@ -1,10 +1,8 @@
 ---
 id: component-pill
 title: Filter Pill
-description: The FilterPill component: toggle and applied forms
-dependencies:
-  - design-inclusion
-  - sdk-react
+description: "The FilterPill component: toggle and applied forms"
+dependencies: [design-inclusion, docs-site]
 ---
 
 <!-- markdownlint-disable single-title -->
@@ -36,7 +34,7 @@ Every person needs a pill they can name and operate so that no one is blocked fr
 
 Product Designer needs a page for the component so that anyone can see and learn it.
 
-- **FR:page.docs** (P2): Docs site MUST show a Filter Pill page under Components
+- **FR:page.@doc** (P2): Interface: Filter Pill page under Components of the docs site
   > - @req FR:docs-site/pages.contribute
 
 ## Data Model

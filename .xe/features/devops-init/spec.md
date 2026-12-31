@@ -11,7 +11,7 @@ dependencies: []
 
 ## Purpose
 
-Get an engineer's machine ready to build, test, and ship this repo with one command, so setup is repeatable instead of tribal knowledge.
+Get an engineer's machine ready to build, test, and ship this repo with one command. Ends at tool setup; CI installs its own toolchain.
 
 ## Scenarios
 
@@ -19,9 +19,9 @@ Get an engineer's machine ready to build, test, and ship this repo with one comm
 
 Product Engineer needs the repo prerequisites installed with one command so that the build, test, and release tooling runs on any machine.
 
-- **FR:init.@script** (P1): Interface: `pnpm init:repo`, a TypeScript script at `scripts/init.ts`
+- **FR:init.@script** (P1): Interface: `pnpm init:repo`
 - **FR:init.input** (P2):
-  - DryRun (boolean) – Default: false; previews actions without changing the machine
+  - Dry run (boolean) — default: false; previews actions without changing the machine
 - **FR:init.node** (P1): Script MUST install Node.js 22 when it is missing
 - **FR:init.pnpm** (P1): Script MUST activate pnpm through Corepack at the version the repo pins
 - **FR:init.gh** (P1): Script MUST install the GitHub CLI (`gh`) when it is missing
@@ -36,17 +36,13 @@ Product Engineer needs the repo prerequisites installed with one command so that
 - **FR:init.exit** (P2): Script MUST exit non-zero when any tool reports `Failed`
 - **FR:init.output** (P1): Status summary (string) — one line per tool, printed at the end of every run
 
-### Non-functional Requirements
-
-- **NFR:init.idempotency** (P1): Script MUST produce zero changes on a second run with the same inputs
-
 ## Data Model
 
 None
 
 ## Architecture Constraints
 
-- Script MUST be TypeScript run through the repo's pnpm workspace, with no other scripting language.
+- Script MUST be TypeScript at `scripts/init.ts`, run through the repo's pnpm workspace, with no other scripting language
 
 ## External Dependencies
 
