@@ -5,7 +5,7 @@
   "description": "Open design system, components, and runtime framework",
   "devDependencies": {
     "@types/node": "22.19.1",
-    "@xerilium/catalyst": "0.4.1",
+    "@xerilium/catalyst": "0.4.2",
     "axe-core": "4.10.3",
     "happy-dom": "21.0.4",
     "jsdom": "26.1.0",
