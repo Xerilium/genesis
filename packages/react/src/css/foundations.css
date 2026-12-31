@@ -1,4 +1,7 @@
 /* ---------- Foundations: ramps ---------- */
+/* @req FR:sdk-css/package.output */
+/* @req FR:sdk-css/css.prefix */
+/* @req FR:sdk-css/stable.values */
 :root {
   --gen-color-neutral-0: #ffffff;
   --gen-color-neutral-50: #f6f8fb;
@@ -142,6 +145,9 @@
   --gen-halo-end: 230, 80, 255;
 }
 
+/* @req FR:sdk-css/modes.@attr */
+/* @req FR:sdk-css/modes.scope */
+/* @req FR:sdk-css/modes.switch */
 /* ---------- Foundations: light role values ---------- */
 :root,
 [data-gen-mode="light"],
@@ -361,6 +367,7 @@
   --gen-input-tint-ctx: rgb(92 155 255 / 6%);
 }
 
+/* @req FR:sdk-css/modes.contrast */
 /* ---------- Foundations: contrast role values ---------- */
 [data-gen-mode="contrast"] {
   color-scheme: dark;
@@ -447,6 +454,7 @@
   --gen-input-tint-ctx: #000000;
 }
 
+/* @req FR:sdk-css/modes.auto */
 /* ---------- Foundations: auto mode ----------
    Order: contrast (prefers more contrast), then dark, then light.
    Keep these bodies identical to the dark and contrast blocks; a test checks it. */

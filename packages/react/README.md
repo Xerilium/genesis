@@ -47,7 +47,13 @@ Link the stylesheet with no package. Pin `css/<MAJOR.MINOR>` for an unchanging f
 
 ## Public contract
 
-Three things are stable: `--gen-*` values, `gen-*` classes, and component props. Everything else is internal.
+Three surfaces are stable: `--gen-*` values, `gen-*` classes, and component props. A `--gen-*` name keeps its role; its literal value can change. Every `gen-*` class in the documented markup keeps its name.
+
+These are internal and can change in any release: source layout, CSS rule order, build output paths, and any DOM structure that this README does not document.
+
+### Deprecation
+
+A deprecated stable surface stays for one major version. The CHANGELOG names its replacement.
 
 ### Foundations values
 

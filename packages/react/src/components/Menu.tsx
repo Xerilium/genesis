@@ -10,6 +10,7 @@ import {
 } from "react";
 import type {
   ButtonHTMLAttributes,
+  HTMLAttributes,
   KeyboardEvent,
   MouseEvent,
   ReactNode,
@@ -20,6 +21,7 @@ import { cx } from "./cx";
 
 const MenuContext = createContext<{ close: () => void }>({ close: () => {} });
 
+// @req FR:component-menu/props.trigger
 export interface MenuTriggerProps {
   ref: Ref<HTMLButtonElement>;
   "aria-haspopup": "menu";
@@ -64,6 +66,7 @@ export function useMenu({ open, defaultOpen, onOpenChange }: UseMenuOptions) {
     el?.focus();
   }, [isOpen]);
 
+  // @req FR:component-menu/access.outside
   useEffect(() => {
     if (!isOpen) return;
     const onDown = (e: Event) => {
@@ -76,6 +79,8 @@ export function useMenu({ open, defaultOpen, onOpenChange }: UseMenuOptions) {
     return () => document.removeEventListener("pointerdown", onDown);
   }, [isOpen, setOpen]);
 
+  // @req FR:component-menu/access.trigger
+  // @req FR:component-menu/access.opening
   const triggerProps: MenuTriggerProps = {
     ref: triggerRef,
     "aria-haspopup": "menu",
@@ -125,6 +130,8 @@ export function MenuPopup({
   glass,
   children,
 }: MenuPopupProps) {
+  // @req FR:component-menu/access.keys
+  // @req FR:component-menu/access.close
   const onKeyDown = (e: KeyboardEvent<HTMLUListElement>) => {
     const items = Array.from(
       e.currentTarget.querySelectorAll<HTMLElement>(ITEMS),
@@ -159,7 +166,10 @@ export function MenuPopup({
   );
 }
 
-export interface MenuProps extends UseMenuOptions {
+// @req FR:component-menu/props.menu
+export interface MenuProps
+  extends UseMenuOptions,
+    Omit<HTMLAttributes<HTMLDivElement>, "children"> {
   /** Accessible name of the menu. */
   label: string;
   /** Renders the trigger; spread the given props onto a Button. */
@@ -168,10 +178,21 @@ export interface MenuProps extends UseMenuOptions {
   children?: ReactNode;
 }
 
-export function Menu({ label, trigger, glass, children, ...state }: MenuProps) {
-  const m = useMenu(state);
+// @req FR:component-menu/props.@component
+export function Menu({
+  label,
+  trigger,
+  glass,
+  children,
+  className,
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...rest
+}: MenuProps) {
+  const m = useMenu({ open, defaultOpen, onOpenChange });
   return (
-    <div className="gen-menu-host">
+    <div {...rest} className={cx("gen-menu-host", className)}>
       {trigger(m.triggerProps)}
       {m.isOpen && (
         <MenuPopup
@@ -188,6 +209,7 @@ export function Menu({ label, trigger, glass, children, ...state }: MenuProps) {
   );
 }
 
+// @req FR:component-menu/props.item
 export interface MenuItemProps
   extends Omit<
     ButtonHTMLAttributes<HTMLButtonElement>,
@@ -205,6 +227,9 @@ export interface MenuItemProps
   checked?: boolean;
 }
 
+// @req FR:component-menu/props.@component
+// @req FR:component-menu/props.ref
+// @req FR:component-menu/access.roles
 export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
   function MenuItem(
     {
@@ -258,6 +283,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
   },
 );
 
+// @req FR:component-menu/props.@component
 export function MenuSeparator() {
   return <li role="separator" className="gen-menu__sep" />;
 }

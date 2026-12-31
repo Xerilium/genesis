@@ -9,33 +9,62 @@ export type ButtonSize = "small" | "medium" | "large" | "hero";
 
 interface ButtonCommon
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "disabled"> {
-  /** Visual weight. Default `secondary`. */
+  /**
+   * Visual weight. Default `secondary`.
+   * @req FR:component-button/props.importance
+   */
   importance?: ButtonImportance;
-  /** `danger` marks a destructive action. Default `default`. */
+  /**
+   * `danger` marks a destructive action. Default `default`.
+   * @req FR:component-button/props.intent
+   */
   intent?: ButtonIntent;
-  /** Intelligence treatment. Tertiary actions ignore it at rest. Default `none`. */
+  /**
+   * Intelligence treatment. Tertiary actions ignore it at rest. Default `none`.
+   * @req FR:component-button/props.intelligence
+   */
   intelligence?: ButtonIntelligence;
-  /** Control height: small 32, medium 40, large 48, hero 56. Default `medium`. */
+  /**
+   * Control height: small 32, medium 40, large 48, hero 56. Default `medium`.
+   * @req FR:component-button/props.size
+   */
   size?: ButtonSize;
-  /** Stays focusable; ignores activation. */
+  /**
+   * Stays focusable; ignores activation.
+   * @req FR:component-button/props.busy
+   */
   disabled?: boolean;
-  /** Work in progress. Shows a spinner, ignores activation. */
+  /**
+   * Work in progress. Shows a spinner, ignores activation.
+   * @req FR:component-button/props.busy
+   */
   busy?: boolean;
 }
 
 export interface LabeledButtonProps extends ButtonCommon {
+  // @req FR:component-button/props.presentation
   presentation?: "default";
-  /** Icon before the label. */
+  /**
+   * Icon before the label.
+   * @req FR:component-button/props.slots
+   */
   icon?: ReactNode;
-  /** Icon after the label. */
+  /**
+   * Icon after the label.
+   * @req FR:component-button/props.slots
+   */
   iconEnd?: ReactNode;
 }
 
 export interface IconButtonProps
   extends Omit<ButtonCommon, "children" | "aria-label"> {
+  // @req FR:component-button/props.presentation
   presentation: "icon";
   icon: ReactNode;
-  /** Accessible name; required because there is no visible label. */
+  /**
+   * Accessible name; required because there is no visible label.
+   * @req FR:component-button/access.name
+   */
   "aria-label": string;
   children?: never;
 }
@@ -49,6 +78,8 @@ const SIZE_CLASS: Record<ButtonSize, string | undefined> = {
   hero: "gen-btn--xl",
 };
 
+// @req FR:sdk-react/shared.classes
+// @req FR:sdk-css/stable.classes
 /** Class names for a button; shared with SplitButton. */
 export function buttonClasses(
   p: Pick<
@@ -73,6 +104,10 @@ export function buttonClasses(
   );
 }
 
+// @req FR:component-button/props.@component
+// @req FR:component-button/props.ref
+// @req FR:component-button/access.inert
+// @req FR:component-button/access.inert.busy
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button(props, ref) {
     const {

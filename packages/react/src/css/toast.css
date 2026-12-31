@@ -2,7 +2,7 @@
 /* ---------- Toast ---------- */
 /* L2 Floating, solid, 4px radius, neutral surface with a thin semantic leading edge */
 .gen-toast {
-  --toast-accent: var(--gen-color-border-strong);
+  --gen-toast-accent: var(--gen-color-border-strong);
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: start;
@@ -24,32 +24,32 @@
   inset-inline-start: 0;
   inline-size: 3px;
   border-radius: var(--gen-shape-radius-md) 0 0 var(--gen-shape-radius-md);
-  background: var(--toast-accent);
+  background: var(--gen-toast-accent);
 }
 
 .gen-toast--success {
-  --toast-accent: var(--gen-color-status-success-border);
-  --toast-fg: var(--gen-color-status-success-foreground);
+  --gen-toast-accent: var(--gen-color-status-success-border);
+  --gen-toast-fg: var(--gen-color-status-success-foreground);
 }
 
 .gen-toast--info {
-  --toast-accent: var(--gen-color-status-info-border);
-  --toast-fg: var(--gen-color-status-info-foreground);
+  --gen-toast-accent: var(--gen-color-status-info-border);
+  --gen-toast-fg: var(--gen-color-status-info-foreground);
 }
 
 .gen-toast--warning {
-  --toast-accent: var(--gen-color-status-warning-border);
-  --toast-fg: var(--gen-color-status-warning-foreground);
+  --gen-toast-accent: var(--gen-color-status-warning-border);
+  --gen-toast-fg: var(--gen-color-status-warning-foreground);
 }
 
 .gen-toast--danger {
-  --toast-accent: var(--gen-color-status-danger-border);
-  --toast-fg: var(--gen-color-status-danger-foreground);
+  --gen-toast-accent: var(--gen-color-status-danger-border);
+  --gen-toast-fg: var(--gen-color-status-danger-foreground);
 }
 
 /* Ordinary notifications carry no intelligence illumination */
 .gen-toast--ai {
-  --toast-fg: var(--gen-color-text-secondary);
+  --gen-toast-fg: var(--gen-color-text-secondary);
 }
 
 .gen-toast__icon {
@@ -58,7 +58,7 @@
   justify-content: center;
   inline-size: 20px;
   block-size: 20px;
-  color: var(--toast-fg, var(--gen-color-text-secondary));
+  color: var(--gen-toast-fg, var(--gen-color-text-secondary));
 }
 
 .gen-toast__icon .gen-icon {

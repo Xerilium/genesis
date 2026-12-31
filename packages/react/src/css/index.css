@@ -1,3 +1,12 @@
+/* @req FR:sdk-css/package.@css */
+/* @req FR:sdk-css/package.@file */
+/* @req FR:sdk-css/css.unframed */
+/* @req FR:sdk-css/css.output */
+/* @req FR:sdk-css/fonts.family */
+/* @req FR:sdk-css/fonts.variable */
+/* @req FR:sdk-css/fonts.split */
+/* @req FR:sdk-css/fonts.embed */
+/* @req FR:sdk-css/fonts.network */
 @import "@fontsource-variable/geist/wght.css";
 @import "@fontsource-variable/geist-mono/wght.css";
 @import "./foundations.css";

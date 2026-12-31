@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { DismissIcon } from "./icons";
 import { cx } from "./cx";
 
@@ -13,7 +13,8 @@ export interface ToggleFilterPillProps
   onRemove?: undefined;
 }
 
-export interface AppliedFilterPillProps {
+export interface AppliedFilterPillProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, "children"> {
   /** Filter name, shown before the value. */
   field: string;
   /** Filter value. */
@@ -24,12 +25,15 @@ export interface AppliedFilterPillProps {
   onEdit?: () => void;
   editLabel?: string;
   removeLabel?: string;
-  className?: string;
 }
 
+// @req FR:component-pill/props.set
 export type FilterPillProps = ToggleFilterPillProps | AppliedFilterPillProps;
 
 /** Toggle pill (aria-pressed), or applied pill with edit and remove actions. */
+// @req FR:component-pill/props.@component
+// @req FR:component-pill/access.pressed
+// @req FR:component-pill/access.names
 export function FilterPill(props: FilterPillProps) {
   if (props.onRemove) {
     const {
@@ -40,10 +44,14 @@ export function FilterPill(props: FilterPillProps) {
       editLabel,
       removeLabel,
       className,
+      ...attrs
     } = props as AppliedFilterPillProps;
     const value = typeof children === "string" ? children : "";
     return (
-      <span className={cx("gen-pill", "gen-pill--applied", className)}>
+      <span
+        {...attrs}
+        className={cx("gen-pill", "gen-pill--applied", className)}
+      >
         <button
           type="button"
           className="gen-pill__edit gen-focusable"
