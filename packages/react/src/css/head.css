@@ -1,0 +1,153 @@
+/* ---------- Head ---------- */
+/* Containerless: spacing and type carry the hierarchy */
+.gen-head {
+  display: grid;
+  gap: var(--gen-space-6);
+  padding: var(--gen-space-6) 0;
+  border-radius: var(--gen-shape-radius-none);
+  background: transparent;
+}
+
+/* Contextual intelligence: a restrained tint, never a gradient fill */
+.gen-head--wash {
+  padding-inline: var(--gen-space-6);
+  background: var(--gen-color-ai-tint);
+}
+
+.gen-head__crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--gen-color-text-secondary);
+  font-size: var(--gen-font-size-caption);
+  line-height: var(--gen-font-line-caption);
+}
+
+.gen-head__crumbs li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gen-head__crumbs li + li::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline: var(--gen-space-1) var(--gen-space-2);
+  border: solid var(--gen-color-text-tertiary);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+
+.gen-head__crumbs li + li:dir(rtl)::before {
+  transform: rotate(135deg);
+}
+
+/* Links in the trail and in the actions read as links */
+.gen-head__crumbs a,
+.gen-head__actions a {
+  border-radius: var(--gen-shape-radius-sm);
+  color: var(--gen-color-text-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gen-head__crumbs a:visited,
+.gen-head__actions a:visited {
+  color: var(--gen-color-text-link-visited);
+}
+
+.gen-head__crumbs a:hover,
+.gen-head__actions a:hover {
+  color: var(--gen-color-brand-foreground-hover);
+  text-decoration-thickness: 2px;
+}
+
+.gen-head__crumbs [aria-current="page"] {
+  color: var(--gen-color-text-primary);
+  font-weight: var(--gen-font-weight-medium);
+}
+
+.gen-head__row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gen-space-4);
+  flex-wrap: wrap;
+}
+
+.gen-head__title {
+  margin: 0;
+  letter-spacing: -0.02em;
+  font-size: var(--gen-font-size-title-1);
+  line-height: var(--gen-font-line-title-1);
+  font-weight: var(--gen-font-weight-heading);
+}
+
+.gen-head__desc {
+  margin: 0;
+  max-inline-size: 72ch;
+  color: var(--gen-color-text-secondary);
+}
+
+.gen-head__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-4);
+  color: var(--gen-color-text-secondary);
+  flex-wrap: wrap;
+}
+
+.gen-head__actions {
+  display: flex;
+  gap: var(--gen-space-5);
+  flex-wrap: wrap;
+}
+
+.gen-head--section {
+  padding: var(--gen-space-3) 0 var(--gen-space-4);
+  border-block-end: var(--gen-shape-stroke-hairline) solid
+    var(--gen-color-border-subtle);
+  background: transparent;
+}
+
+.gen-head--section .gen-head__title {
+  font-size: var(--gen-font-size-title-3);
+  line-height: var(--gen-font-line-title-3);
+}
+
+.gen-head--error {
+  padding-inline-start: var(--gen-space-4);
+  box-shadow: inset 2px 0 0 var(--gen-color-status-danger-border);
+}
+
+.gen-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--gen-space-4);
+  padding: var(--gen-space-4) var(--gen-space-5);
+  box-shadow: inset 2px 0 0 var(--gen-color-status-danger-border);
+  border-radius: var(--gen-shape-radius-md);
+  background: var(--gen-color-status-danger-background);
+  color: var(--gen-color-status-danger-foreground);
+}
+
+.gen-head--section .gen-head__row {
+  align-items: center;
+}
+
+/* Loading placeholders keep the shape of the eyebrow, title, and text */
+.gen-head__skeleton--eyebrow {
+  inline-size: 96px;
+}
+
+.gen-head__skeleton--title {
+  inline-size: 40%;
+  block-size: var(--gen-space-6);
+}
+
+.gen-head__skeleton--text {
+  inline-size: 64%;
+}

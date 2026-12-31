@@ -9,10 +9,11 @@ import { parse } from "node-html-parser";
 import type { PageDef } from "./types.ts";
 import {
   playgrounds,
-  flag,
   defaults,
   format,
   highlight,
+  isBlocked,
+  noteOf,
 } from "../../docs/assets/playgrounds.mjs";
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -34,7 +35,7 @@ export const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export { playgrounds, defaults, format, highlight };
-export const R = { ...playgrounds, flag } as any;
+export const R = playgrounds as any;
 
 /* ---------- Markdown ---------- */
 export const md = new MarkdownIt({ html: true });
@@ -222,14 +223,14 @@ export function embed(file: string, title: string, heading = true): string {
 // @req FR:docs-playground/controls.blocked.note
 // @req FR:docs-playground/play-access.keyboard
 // @req FR:docs-playground/play-access.names
-function controlHtml(key: string, c: any, state: any, off?: string): string {
+function controlHtml(key: string, c: any, state: any, off?: any): string {
   const opts = c.options
     .map(
       ([v, l]: string[]) =>
-        `<label class="gen-doc-opt"><input type="radio" name="${key}-${c.id}" value="${v}"${state[c.id] === v ? " checked" : ""}${off ? " disabled" : ""} /><span>${esc(l)}</span></label>`,
+        `<label class="gen-doc-opt"><input type="radio" name="${key}-${c.id}" value="${v}"${state[c.id] === v ? " checked" : ""}${isBlocked(off, v) ? " disabled" : ""} /><span>${esc(l)}</span></label>`,
     )
     .join("");
-  return `<fieldset class="gen-doc-ctl" data-control="${c.id}"><legend>${esc(c.label)}</legend><div class="gen-doc-opts">${opts}</div><p class="gen-hint gen-doc-note" data-note${off ? "" : " hidden"}>${off ? esc(off) : ""}</p></fieldset>`;
+  return `<fieldset class="gen-doc-ctl" data-control="${c.id}"><legend>${esc(c.label)}</legend><div class="gen-doc-opts">${opts}</div><p class="gen-hint gen-doc-note" data-note${off ? "" : " hidden"}>${esc(noteOf(off))}</p></fieldset>`;
 }
 
 // @req FR:docs-playground/controls.theme
@@ -324,7 +325,11 @@ export const anatomies: Record<string, Anat> = {
   flag: {
     title: "Flag",
     html: () =>
-      R.flag.render({ kind: "success", size: "default", emphasis: "default" }),
+      R.flag.render({
+        status: "success",
+        size: "default",
+        emphasis: "default",
+      }),
     parts: [
       ["Container", ".gen-flag"],
       ["Icon", ".gen-icon"],
@@ -367,6 +372,45 @@ export const anatomies: Record<string, Anat> = {
       ["Actions", ".gen-head__actions"],
       ["Description", ".gen-head__desc"],
       ["Metadata", ".gen-head__meta"],
+    ],
+  },
+  split: {
+    title: "Split button",
+    html: () =>
+      R.split.render({ importance: "primary", size: "medium", state: "open" }),
+    parts: [
+      ["Group", ".gen-split"],
+      ["Main segment", ".gen-split > .gen-btn:first-child"],
+      ["Menu segment", ".gen-split > .gen-btn--icon"],
+      ["Menu", ".gen-menu"],
+    ],
+  },
+  menu: {
+    title: "Action menu",
+    html: () =>
+      R.menu.render({ open: "open", material: "solid", item: "hover" }),
+    parts: [
+      ["Host", ".gen-menu-host"],
+      ["Trigger", "[aria-haspopup]"],
+      ["Menu", ".gen-menu"],
+      ["Item", ".gen-menu__item"],
+      ["Icon", ".gen-menu__icon"],
+      ["Keyboard hint", ".gen-menu__hint"],
+      ["Separator", ".gen-menu__sep"],
+      ["Danger item", ".gen-menu__item--danger"],
+    ],
+  },
+  pill: {
+    title: "Filter pill",
+    html: () =>
+      R.pill.render({ form: "applied", state: "resting", count: "no" }) +
+      R.pill.render({ form: "toggle", state: "pressed", count: "yes" }),
+    parts: [
+      ["Applied pill", ".gen-pill--applied"],
+      ["Edit button", ".gen-pill__edit"],
+      ["Field", ".gen-pill__field"],
+      ["Remove button", ".gen-pill__close"],
+      ["Count", ".gen-pill__count"],
     ],
   },
   headAi: {

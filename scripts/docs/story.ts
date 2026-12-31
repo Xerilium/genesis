@@ -140,7 +140,7 @@ export function storyBody(principles: Principle[], siteNav: string): string {
       `<li class="st-pillar st-pillar--${ink}" style="--c:${v}"><button type="button" class="st-pillar__b gen-focusable" data-copy-text="${hex}" aria-label="Copy ${name} ${hex}"><span class="st-pillar__i gen-mono">0${i + 1}</span><span class="st-pillar__n">${name}</span><span class="st-pillar__h gen-mono">${hex}</span><span class="st-pillar__c gen-mono" aria-hidden="true">Copy</span></button><\/li>`,
   ).join("");
   const room = (m: "dark" | "light", name: string, hex: string) =>
-    `<div class="st-room" data-gen-mode="${m}"><p class="st-room__n gen-mono">${name} canvas <b>${hex}</b></p><div class="st-room__card"><p class="st-room__t">Access review</p><p class="st-room__m gen-mono">REQ-1042 · 09:42</p><p class="st-room__row">${R.flag.render({ kind: "success", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "none", size: "small", presentation: "default", state: "resting" })}</p></div><\/div>`;
+    `<div class="st-room" data-gen-mode="${m}"><p class="st-room__n gen-mono">${name} canvas <b>${hex}</b></p><div class="st-room__card"><p class="st-room__t">Access review</p><p class="st-room__m gen-mono">REQ-1042 · 09:42</p><p class="st-room__row">${R.flag.render({ status: "success", size: "default", emphasis: "default" })}${R.button.render({ importance: "primary", intent: "default", intelligence: "none", size: "small", presentation: "default", state: "resting" })}</p></div><\/div>`;
   const color = chapter(
     "color",
     "Color",
@@ -301,7 +301,7 @@ export function storyBody(principles: Principle[], siteNav: string): string {
  </div>
  <div class="st-adopt__c st-adopt__c--theme" data-embed="themes">
   <p class="st-adopt__k gen-mono">Themes</p>
-  <div class="st-theme" data-theme-box data-gen-mode="dark"><p class="st-theme__n gen-mono" data-theme-name>data-gen-mode="dark"</p>${R.button.render({ importance: "primary", intent: "default", intelligence: "contextual", size: "medium", presentation: "default", state: "resting" })}${R.flag.render({ kind: "ai", size: "default", emphasis: "default" })}</div>
+  <div class="st-theme" data-theme-box data-gen-mode="dark"><p class="st-theme__n gen-mono" data-theme-name>data-gen-mode="dark"</p>${R.button.render({ importance: "primary", intent: "default", intelligence: "contextual", size: "medium", presentation: "default", state: "resting" })}${R.flag.render({ status: "intelligence", size: "default", emphasis: "default" })}</div>
   ${radio(
     "theme",
     "Mode",

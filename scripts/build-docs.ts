@@ -22,6 +22,7 @@ import type { Section } from "./docs/lib.ts";
 import type { PageDef } from "./docs/types.ts";
 import { foundationBody } from "./docs/foundations.ts";
 import { componentBody } from "./docs/components.ts";
+import { boardPages } from "./docs/board.ts";
 import { ICON } from "./docs/icons.ts";
 import { storyBody } from "./docs/story.ts";
 
@@ -146,6 +147,7 @@ const pages: PageDef[] = [
       "Three levels of presence: None, Contextual, Hero. The label, not the treatment, tells people what an action does.",
     kind: "component",
   },
+  ...boardPages,
   {
     group: "Resources",
     id: "principles",
