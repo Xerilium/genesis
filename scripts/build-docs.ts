@@ -13,7 +13,6 @@ import {
   plain,
   renderSection,
   pagePath,
-  firstOf,
   pageHead,
   internalTerm,
   R,
@@ -23,7 +22,8 @@ import type { Section } from "./docs/lib.ts";
 import type { PageDef } from "./docs/types.ts";
 import { foundationBody } from "./docs/foundations.ts";
 import { componentBody } from "./docs/components.ts";
-import { ICON, SVG } from "./docs/icons.ts";
+import { ICON } from "./docs/icons.ts";
+import { storyBody } from "./docs/story.ts";
 
 writePreviewCss();
 
@@ -244,6 +244,16 @@ function layout(o: Layout): string {
   const root = depth ? "../".repeat(depth) : "./";
   const toc = tocAside(o.toc);
   const pn = sequenceNav(o.current, root);
+  const shell = o.home
+    ? `<main id="main" tabindex="-1">${o.body}</main>`
+    : `<div class="gen-doc-shell">
+<nav class="gen-doc-nav" id="site-nav" aria-label="Site">${nav(o.current, root)}</nav>
+<main id="main" class="gen-doc-main" tabindex="-1">
+${o.body}
+${pn}
+</main>
+${toc}
+</div>`;
   const full =
     o.title === "Genesis"
       ? "Genesis design language"
@@ -258,30 +268,33 @@ ${VIEWPORT}
 <meta name="color-scheme" content="dark light" />
 ${MODE_SCRIPT}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x2=%271%27 y2=%271%27%3E%3Cstop stop-color=%27%2300b4e6%27/%3E%3Cstop offset=%271%27 stop-color=%27%23c93cf0%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27url(%23g)%27/%3E%3C/svg%3E" />
-${stylesheets(root)}
+${stylesheets(root)}${
+    o.home
+      ? `
+<link rel="stylesheet" href="${root}assets/story.css" />`
+      : ""
+  }
 </head>
-<body>
+<body${o.home ? ' class="st-home"' : ""}>
 ${SKIP_LINK}
 <header class="gen-doc-bar">
-${MENU_BUTTON}
+${o.home ? "" : MENU_BUTTON}
 <a class="gen-doc-brand gen-focusable" href="${root}" aria-label="Genesis home"><span class="gen-doc-brand__mark" aria-hidden="true"></span><span>Genesis</span></a>
 <span class="gen-doc-ver gen-mono" title="Design language preview">Preview</span>
 <span class="gen-doc-bar__fill"></span>
-${SEARCH_BUTTON}
+${o.home ? `<nav class="st-barnav" aria-label="Reference"><a class="gen-focusable" href="${root}foundations/color/">Foundations</a><a class="gen-focusable" href="${root}components/actions/">Components</a><a class="gen-focusable" href="${root}resources/principles/">Resources</a></nav>\n` : ""}${SEARCH_BUTTON}
 <a class="gen-link gen-focusable gen-doc-bar__link" href="https://github.com/Xerilium/genesis">GitHub</a>
 ${MODE_TOGGLE}
 </header>
-<div class="gen-doc-shell${o.home ? " gen-doc-shell--home" : ""}">
-<nav class="gen-doc-nav" id="site-nav" aria-label="Site">${nav(o.current, root)}</nav>
-<main id="main" class="gen-doc-main" tabindex="-1">
-${o.body}
-${pn}
-</main>
-${toc}
-</div>
+${shell}
 ${SEARCH_DIALOG}
 <script src="${root}mockups/mockups.js"></script>
-<script type="module" src="${root}assets/site.js"></script>
+<script type="module" src="${root}assets/site.js"></script>${
+    o.home
+      ? `
+<script type="module" src="${root}assets/story.js"></script>`
+      : ""
+  }
 </body>
 </html>
 `;
@@ -442,136 +455,9 @@ const philosophy = (
   );
 }
 
-/* ---------- Landing ---------- */
+/* ---------- Home: the design-language story ---------- */
 // @req FR:docs-site/pages.groups.home
-function writeLanding() {
-  const root = "./";
-  const strip = [0, 2, 3, 6]
-    .map(
-      (i, n) =>
-        philosophy[i] &&
-        `<li><span class="gen-mono gen-doc-principle__n">${String(n + 1).padStart(2, "0")}</span><h3>${esc(philosophy[i].t)}</h3><p>${esc(philosophy[i].d)}</p></li>`,
-    )
-    .filter(Boolean)
-    .join("");
-  const close = SVG(
-    "m2.59 2.72.06-.07a.5.5 0 0 1 .63-.06l.07.06L8 7.29l4.65-4.64a.5.5 0 0 1 .7.7L8.71 8l4.64 4.65c.18.17.2.44.06.63l-.06.07a.5.5 0 0 1-.63.06l-.07-.06L8 8.71l-4.65 4.64a.5.5 0 0 1-.7-.7L7.29 8 2.65 3.35a.5.5 0 0 1-.06-.63l.06-.07z",
-  );
-  const menu = firstOf("action-menu", "#menu-live-light", "home");
-  const live = `
-<div class="gen-doc-cluster" data-cluster>
- <div class="gen-doc-cluster__bar"><span class="gen-mono gen-doc-cluster__cap">Live components</span>
-  <fieldset class="gen-doc-seg" aria-label="Intelligence level"><legend class="gen-sr">Intelligence level</legend><label><input type="radio" name="cl-int" value="none" /><span>None</span></label><label><input type="radio" name="cl-int" value="contextual" checked /><span>Contextual</span></label><label><input type="radio" name="cl-int" value="active" /><span>Active</span></label></fieldset></div>
- <div class="gen-doc-cluster__grid">
-  <div class="gen-doc-cluster__a" data-live="button"></div>
-  <div class="gen-doc-cluster__b" data-live="input"></div>
-  <div class="gen-doc-cluster__c"><span class="gen-pill gen-pill--applied"><button class="gen-pill__edit gen-focusable" aria-label="Edit filter Status: Open"><span class="gen-pill__field">Status:</span> <span>Open</span></button><button class="gen-pill__close gen-focusable" aria-label="Remove filter Status">${close}</button></span><button type="button" class="gen-pill gen-focusable" aria-pressed="false"><span>Assigned to me</span></button><div class="gen-menu-host"><button class="gen-btn gen-focusable" aria-haspopup="menu" aria-expanded="false" data-menu-trigger aria-controls="home-menu-live-light"><span class="gen-btn__label">Actions</span></button>${menu.replace(/\shidden(="")?/, " hidden")}</div></div>
-  <div class="gen-doc-cluster__d" data-live="toast"></div>
-  
- </div>
-</div>`;
-  const card = (cls: string, p: PageDef, pv: string) =>
-    `<li class="gen-doc-bento__i ${cls}"><a class="gen-doc-bento__a gen-focusable" href="${root}${p.path}/"><span class="gen-doc-bento__pv" aria-hidden="true" inert>${pv}</span><span class="gen-doc-bento__t">${esc(p.title)}</span><span class="gen-doc-bento__d">${esc(p.blurb.split(/[.;]/)[0])}.</span><span class="gen-doc-bento__go">${ICON.arrow}</span></a></li>`;
-  const btn = (importance: string, intel: string) =>
-    R.button.render({
-      importance,
-      intent: "default",
-      intelligence: intel,
-      size: "small",
-      presentation: "default",
-      state: "resting",
-    });
-  const fnd = [
-    card(
-      "b-wide",
-      byId.color,
-      '<span class="gen-doc-mini-ramp"><i style="background:var(--gen-color-accent-cyan)"></i><i style="background:var(--gen-color-accent-blue)"></i><i style="background:var(--gen-color-accent-violet)"></i><i style="background:var(--gen-color-accent-orchid)"></i></span>',
-    ),
-    card("", byId.typography, '<span class="gen-doc-mini-type">Aa</span>'),
-    card(
-      "",
-      byId.geometry,
-      '<span class="gen-doc-mini-rad"><i style="border-radius:0"></i><i style="border-radius:2px"></i><i style="border-radius:4px"></i><i style="border-radius:8px"></i><i style="border-radius:9999px"></i></span>',
-    ),
-    card(
-      "",
-      byId.layering,
-      '<span class="gen-doc-mini-layer"><i class="gen-doc-mini-layer__back"></i><i class="gen-doc-mini-layer__glass"></i></span>',
-    ),
-    card(
-      "",
-      byId.composition,
-      '<span class="gen-doc-mini-comp"><i></i><i></i><i></i></span>',
-    ),
-    card(
-      "b-full",
-      byId.motion,
-      '<canvas class="gen-doc-mini-flux" data-flux="mini" aria-hidden="true"></canvas>',
-    ),
-  ].join("");
-  const cmp = [
-    card(
-      "b-wide",
-      byId.actions,
-      btn("primary", "none") +
-        btn("secondary", "contextual") +
-        btn("tertiary", "none"),
-    ),
-    card(
-      "",
-      byId.inputs,
-      R.input
-        .render({
-          state: "resting",
-          validation: "default",
-          intelligence: "none",
-          format: "text",
-        })
-        .replace(/pg-input/g, "bn-input"),
-    ),
-    card(
-      "",
-      byId.navigation,
-      '<ol class="gen-head__crumbs"><li>Workspace</li><li>Requests</li><li aria-current="page">REQ-1042</li></ol>',
-    ),
-    card(
-      "",
-      byId.feedback,
-      ["success", "warning", "danger"]
-        .map((k) =>
-          R.flag.render({ kind: k, size: "compact", emphasis: "default" }),
-        )
-        .join(""),
-    ),
-    card(
-      "",
-      byId.data,
-      `<span class="gen-mono">REQ-1042</span>` +
-        R.flag.render({ kind: "info", size: "default", emphasis: "default" }),
-    ),
-    card(
-      "b-full",
-      byId.intelligence,
-      R.flag.render({ kind: "ai", size: "default", emphasis: "default" }) +
-        btn("secondary", "contextual"),
-    ),
-  ].join("");
-  const body = `<article class="gen-doc gen-doc--home">
-<section class="gen-doc-hero">
- <canvas class="gen-doc-hero__flux" data-flux="hero" aria-hidden="true"></canvas>
- <div class="gen-doc-hero__in">
-  <p class="gen-doc-eyebrow gen-mono">Genesis design language</p>
-  <h1 class="gen-doc-display gen-doc-display--hero">Software designed for 2035.</h1>
-  <p class="gen-doc-lede gen-doc-lede--hero">Professional through structure. Premium through materials. Futuristic through behavior.</p>
-  <p class="gen-doc-hero__cta"><a class="gen-btn gen-btn--primary gen-btn--hero gen-btn--lg gen-focusable" href="${root}components/actions/"><span class="gen-btn__glow" aria-hidden="true"><i></i></span><span class="gen-btn__label">Get started</span></a><a class="gen-btn gen-btn--lg gen-focusable" href="${root}foundations/color/"><span class="gen-btn__label">Foundations</span></a></p>
-  ${live}
- </div>
-</section>
-<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="fnd"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">01 / Foundations</p><h2 class="gen-doc-h2" id="fnd">The look, as values you can touch</h2></div><ul class="gen-doc-bento" role="list">${fnd}</ul></section>
-<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="cmp"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">02 / Components</p><h2 class="gen-doc-h2" id="cmp">Built on Fluent 2, tuned for intelligence</h2></div><ul class="gen-doc-bento" role="list">${cmp}</ul></section>
-<section class="gen-doc-block gen-doc-block--wide" aria-labelledby="prn"><div class="gen-doc-sech"><p class="gen-doc-eyebrow gen-mono">03 / Principles</p><h2 class="gen-doc-h2" id="prn">Controlled energy. Engineered precision.</h2></div><ul class="gen-doc-strip" role="list">${strip}</ul></section>
-<section class="gen-doc-cta" aria-labelledby="cta"><h2 class="gen-doc-display gen-doc-display--cta" id="cta">Start building.</h2><p class="gen-doc-hero__cta"><a class="gen-btn gen-btn--primary gen-btn--ctx gen-btn--lg gen-focusable" href="${root}components/actions/"><span class="gen-btn__label">Get started</span></a><a class="gen-btn gen-btn--lg gen-focusable" href="${root}components/actions/"><span class="gen-btn__label">Components</span></a><a class="gen-btn gen-btn--lg gen-btn--subtle gen-focusable" href="https://github.com/Xerilium/genesis"><span class="gen-btn__label">GitHub</span></a></p></section>
-</article>`;
+function writeHome() {
   searchIndex.push({
     t: "Genesis",
     g: "Home",
@@ -583,15 +469,15 @@ function writeLanding() {
     "",
     layout({
       title: "Genesis",
-      desc: "Genesis is the design system for Xerilium's next generation of intelligent products.",
+      desc: "Genesis is the design language for Xerilium's next generation of intelligent products.",
       path: "",
       current: "home",
-      body,
+      body: storyBody(philosophy, nav("home", "./")),
       home: true,
     }),
   );
 }
-writeLanding();
+writeHome();
 // @req FR:docs-site/pages.output
 function writeOutputs() {
   for (const p of pages.filter((x) => x.kind === "mockups"))
