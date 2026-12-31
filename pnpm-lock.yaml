@@ -12,8 +12,8 @@ importers:
         specifier: 22.19.1
         version: 22.19.1
       '@xerilium/catalyst':
-        specifier: 0.4.1
-        version: 0.4.1(ws@8.23.1)
+        specifier: 0.4.2
+        version: 0.4.2(ws@8.23.1)
       axe-core:
         specifier: 4.10.3
         version: 4.10.3
@@ -874,8 +874,8 @@ packages:
   '@vitest/utils@3.2.4':
     resolution: {integrity: sha512-fB2V0JFrQSMsCo9HiSq3Ezpdv4iYaXRG1Sx8edX3MwxfyNn83mKiGzOcH+Fkxt4MHxr3y42fQi1oeAInqgX2QA==}
 
-  '@xerilium/catalyst@0.4.1':
-    resolution: {integrity: sha512-uLoTl4TIv0qTHw5wzW2HEsp850Em+OwqK5qwpHaFMTbiPQZ10zFQBi+4RjRBiuI6OA16W3fv73zFfvonkE+n3w==}
+  '@xerilium/catalyst@0.4.2':
+    resolution: {integrity: sha512-c3XmpWFHZdf44rMSI3LXglIjWH1UkxrnkScxeWbzGtllLHo587JOn7omCXCLZF6zSIESTY0i3IczkQRvB14pwg==}
     hasBin: true
 
   acorn-jsx@5.3.2:
@@ -2691,7 +2691,7 @@ snapshots:
       loupe: 3.2.1
       tinyrainbow: 2.0.0
 
-  '@xerilium/catalyst@0.4.1(ws@8.23.1)':
+  '@xerilium/catalyst@0.4.2(ws@8.23.1)':
     dependencies:
       '@anthropic-ai/sdk': 0.71.2
       '@google/generative-ai': 0.24.1
